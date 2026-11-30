@@ -1,0 +1,31 @@
+/* Registro de todo el contenido de MediQuest. Cada campaña se suma como un ContentPack. */
+
+import { DIABETES } from "./content/diabetes";
+import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
+
+export const PACKS: ContentPack[] = [DIABETES];
+
+const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
+
+export const CAMPAIGNS: Campaign[] = PACKS.map((p) => p.campaign);
+export const MISSIONS: Record<string, Mission> = index(PACKS.flatMap((p) => p.missions));
+export const CONCEPTS: Record<string, Concept> = index(PACKS.flatMap((p) => p.concepts));
+export const ITEMS: Record<string, Item> = index(PACKS.flatMap((p) => p.items));
+export const DEBATES: Record<string, DebateNode> = index(PACKS.flatMap((p) => p.debates));
+export const LADDERS: Record<string, WhyLadder> = index(PACKS.flatMap((p) => p.ladders));
+export const SOURCES: Record<string, Source> = index(PACKS.flatMap((p) => p.sources));
+
+/** Conceptos que trabaja una misión (por sus desafíos y debates). */
+export function missionConcepts(missionId: string): string[] {
+  const m = MISSIONS[missionId];
+  if (!m) return [];
+  const ids = new Set<string>();
+  for (const act of m.acts) {
+    for (const s of act.scenes) {
+      const items = s.kind === "desafio" ? s.items : s.kind === "porque" ? s.ladders.flatMap((l) => LADDERS[l]?.rungs.map((r) => r.item) ?? []) : [];
+      for (const it of items) ITEMS[it]?.assesses.forEach((a) => ids.add(a.concept));
+      if (s.kind === "debate") DEBATES[s.debate]?.assesses.forEach((a) => ids.add(a.concept));
+    }
+  }
+  return [...ids];
+}
