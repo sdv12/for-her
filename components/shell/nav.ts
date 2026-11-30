@@ -42,7 +42,7 @@ export const NAV: NavGroup[] = [
     label: "Estudiar",
     items: [
       { href: "/tarjetas", label: "Tarjetas", icon: Layers, badge: (b) => count(b.tarjetasHoy) },
-      { href: "/casos", label: "Casos clínicos", icon: Stethoscope },
+      { href: "/casos", label: "MediQuest", icon: Stethoscope },
       { href: "/simulacro", label: "Simulacro y tribunal", icon: Mic },
       { href: "/foco", label: "Foco", icon: Timer },
     ],

@@ -91,10 +91,10 @@ export function CasesView({ initialEje = "", initialMateria = "" }: { initialEje
   return (
     <>
       <PageHeader
-        kicker="Estudiar"
-        title="Casos clínicos"
-        backHref="/mas"
-        backLabel="Volver a Más"
+        kicker="MediQuest"
+        title="Casos rápidos"
+        backHref="/casos"
+        backLabel="Volver a MediQuest"
         actions={
           <Button variant="primary" onClick={random} disabled={!list.length}>
             <Dices aria-hidden /> Caso al azar

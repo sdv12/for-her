@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.30.0 — 2026-11-30
+
+- MediQuest: la sección de casos ahora es un juego de historias clínicas largas. Primera misión jugable: «María, 52 años: sed, poliuria y pérdida de peso» (acto I de VIII, campaña Diabetes).
+  - Pantalla de juego en azul noche: paciente, historia clínica que se arma a medida que preguntás, equipo (Nico, Sofía y el Dr. Vega), desafío, concepto clave, progreso, pistas, biblioteca de conceptos y «¿Qué querés hacer?» para moverse entre escenas.
+  - Desafíos de muchos tipos, no solo opción múltiple: respuesta escrita, verdadero o falso con justificación, cadena causal, ordenar, conectar, clasificar, interpretar datos, detectar el error y decisión clínica. Antes de corregir marcás qué tan seguro estás; las respuestas escritas se corrigen con una rúbrica premarcada que revisás vos.
+  - Escalera del porqué para cada dato de la historia, hipótesis iniciales con calibración al cierre y debate con un compañero que solo cambia de opinión con el mecanismo.
+  - Dominio por concepto en cinco niveles (reconoce, recuerda, explica, aplica, integra), experiencia solo por logros nuevos y repaso del día con los errores primero. El progreso se guarda en el navegador y entra en el respaldo.
+- Los 838 casos de siempre siguen en «Casos rápidos» (/casos/rapidos); los enlaces viejos con filtro por eje o materia llevan ahí.
+
 ## v0.29.0 — 2026-11-16
 
 - App instalable en la compu y el celular: Ajustes tiene una tarjeta "Instalar en la compu o el celular" con el botón de instalar (Chrome, Edge, Android) o los pasos para iPhone. El sidebar y "Más" muestran "Instalar la app" cuando el navegador lo permite. Un service worker guarda la app para que abra sin internet, con las pantallas principales y los casos que ya abriste. El manifest ya no fuerza la orientación vertical, así que en la compu se ve apaisada.

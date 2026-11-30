@@ -189,4 +189,13 @@ export type DB = {
   route?: RouteState;
   /** Tildes de "Tu día" en Hoy ("YYYY-MM-DD|item"). Agregado después de la v1: puede faltar. */
   day_checks?: string[];
+  /** Progreso de MediQuest (dominio por concepto, estado de cada misión). Agregado después de la v1: puede faltar. */
+  mediquest?: MediquestProgress;
+};
+
+/** Progreso de MediQuest. Los tipos de adentro viven en lib/mediquest (se guardan tal cual). */
+export type MediquestProgress = {
+  mastery: import("@/lib/mediquest/mastery").MasteryState;
+  missions: Record<string, import("@/lib/mediquest/player").MissionState>;
+  xp: number;
 };

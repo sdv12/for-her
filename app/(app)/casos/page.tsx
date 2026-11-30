@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { CasesView } from "@/components/features/casos/CasesView";
-import { getEje } from "@/lib/programa/ejes";
-import { getMateria } from "@/lib/programa/materias";
+import { redirect } from "next/navigation";
+import { MediquestHome } from "@/components/features/mediquest/MediquestHome";
 
-export const metadata: Metadata = { title: "Casos clínicos" };
+export const metadata: Metadata = { title: "MediQuest" };
 
 export default async function CasosPage({ searchParams }: PageProps<"/casos">) {
+  // Los enlaces viejos con filtro (/casos?eje=… o ?materia=…) eran de la lista de casos: ahora es /casos/rapidos.
   const { eje, materia } = await searchParams;
-  const ejeId = typeof eje === "string" && getEje(eje) ? eje : "";
-  const materiaId = typeof materia === "string" && getMateria(materia) ? materia : "";
-  return <CasesView key={`${ejeId}|${materiaId}`} initialEje={ejeId} initialMateria={materiaId} />;
+  if (typeof eje === "string" || typeof materia === "string") {
+    const q = new URLSearchParams();
+    if (typeof eje === "string") q.set("eje", eje);
+    if (typeof materia === "string") q.set("materia", materia);
+    redirect(`/casos/rapidos?${q}`);
+  }
+  return <MediquestHome />;
 }

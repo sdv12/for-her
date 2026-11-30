@@ -138,12 +138,12 @@ export function MateriaDetail({ id }: { id: string }) {
                   <p className="text-[15px] leading-relaxed">
                     {m.name} entra en todos los casos: en cada resolución, la pestaña Explicación trae la lesión, el mecanismo y el territorio comprometido.
                   </p>
-                  <Link href="/casos" className={buttonClasses({ variant: "secondary", className: "self-start" })}>
+                  <Link href="/casos/rapidos" className={buttonClasses({ variant: "secondary", className: "self-start" })}>
                     Ir a los casos
                   </Link>
                 </div>
               ) : (
-                <CaseLinks cases={cases} played={played} max={6} moreHref={`/casos?materia=${m.id}`} />
+                <CaseLinks cases={cases} played={played} max={6} moreHref={`/casos/rapidos?materia=${m.id}`} />
               )}
             </Section>
           </div>

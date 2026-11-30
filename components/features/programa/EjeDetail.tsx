@@ -124,7 +124,7 @@ export function EjeDetail({ id }: { id: string }) {
             </Section>
 
             <Section title="Casos para practicar" id="casos-eje">
-              <CaseLinks cases={cases} played={played} max={6} moreHref={`/casos?eje=${e.id}`} />
+              <CaseLinks cases={cases} played={played} max={6} moreHref={`/casos/rapidos?eje=${e.id}`} />
             </Section>
 
             <Section title="Autoevaluación del eje" id="autoeval">

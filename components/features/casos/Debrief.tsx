@@ -290,7 +290,7 @@ export function Debrief({ c, outcome, picks, onRetry }: { c: ClinicalCase; outco
         <Button variant="ghost" onClick={onRetry}>
           <RotateCcw aria-hidden /> Jugarlo de nuevo
         </Button>
-        <Link href="/casos" className={buttonClasses({ variant: "ghost" })}>
+        <Link href="/casos/rapidos" className={buttonClasses({ variant: "ghost" })}>
           Volver a casos
         </Link>
       </div>
