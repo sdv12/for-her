@@ -52,7 +52,7 @@ export const M11_ACTO6_ITEMS: Item[] = [
     speaker: "vega",
     prompt: "Elegiste metformina. Defendela: grupo, mecanismo, por qué no da hipoglucemia, efectos adversos y cuándo no se usa.",
     assesses: [{ concept: "metformina", level: 3 }],
-    model: "Es una biguanida. Reduce la producción hepática de glucosa, sobre todo la gluconeogénesis, y mejora la sensibilidad a la insulina. No da hipoglucemia sola porque no estimula la secreción de insulina. Es neutra o baja algo el peso. Efectos adversos: gastrointestinales (diarrea, náuseas: se empieza con dosis baja, con las comidas, y se titula), déficit de B12 con el uso prolongado y acidosis láctica, rara. No se usa con filtrado menor de 30 y no se inicia entre 30 y 45; se suspende transitoriamente con contraste yodado o enfermedad aguda con riesgo de hipoxia o deshidratación.",
+    model: "Es una biguanida. Reduce la producción hepática de glucosa, sobre todo la gluconeogénesis, y mejora la sensibilidad a la insulina. No da hipoglucemia sola porque no estimula la secreción de insulina. Es neutra o baja algo el peso. Efectos adversos: gastrointestinales (diarrea, náuseas: se empieza con dosis baja, con las comidas, y se titula), déficit de B12 con el uso prolongado y acidosis láctica, rara. No se usa con filtrado menor de 30 y no se inicia entre 30 y 45; se suspende transitoriamente ante enfermedad aguda con riesgo de hipoxia o deshidratación, y alrededor de un contraste yodado según el filtrado.",
     rubric: rubric(
       [
         pt("hepatica", "Mecanismo: baja la producción hepática de glucosa.", "hepatic", "higado", "gluconeogenesis"),

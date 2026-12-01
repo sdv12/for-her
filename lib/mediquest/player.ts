@@ -30,6 +30,8 @@ export type MissionState = {
   /** Hipótesis iniciales del jugador, para la calibración del cierre. */
   hypotheses: Array<{ text: string; confidence: "seguro" | "dudo" | "adivino" }>;
   startedAt: string;
+  /** Id de la escena actual: si se agregan escenas o actos antes, la posición se recupera por id. */
+  sceneId?: string;
 };
 
 export function startMission(mission: Mission, now: Date = new Date()): MissionState {
@@ -58,8 +60,13 @@ export function currentScene(mission: Mission, st: MissionState): Scene {
  * lo lleva a la primera escena pendiente.
  */
 export function normalizeState(mission: Mission, st: MissionState): MissionState {
-  if (mission.acts[st.act]?.scenes[st.scene]) return st;
+  const here = mission.acts[st.act]?.scenes[st.scene];
   const all = flatScenes(mission);
+  if (st.sceneId && here?.id !== st.sceneId) {
+    const byId = all.find((s) => s.data.id === st.sceneId);
+    if (byId) return { ...st, act: byId.act, scene: byId.scene };
+  }
+  if (here) return st;
   const first = all.find((s) => !st.done.includes(s.data.id)) ?? all[all.length - 1];
   return { ...st, act: first.act, scene: first.scene };
 }

@@ -378,7 +378,7 @@ export const DIABETES_CONCEPTS_2: Concept[] = [
     materias: ["farmacologia-2", "farmacologia-general"],
     matriz: "EN-01",
     micro: "Biguanida de primera línea en la DM2. Reduce la producción hepática de glucosa (gluconeogénesis) y mejora la sensibilidad a la insulina. Sola no da hipoglucemia y es neutra o baja algo el peso. Efectos adversos: gastrointestinales, déficit de B12, acidosis láctica (rara). No se usa con filtrado menor de 30.",
-    deep: "No se inicia con filtrado de 30 a 45. Se suspende transitoriamente con contraste yodado o enfermedad aguda con riesgo de hipoxia o deshidratación. Se empieza con dosis baja, con las comidas, y se titula.",
+    deep: "No se inicia con filtrado de 30 a 45. Se suspende transitoriamente ante enfermedad aguda con riesgo de hipoxia o deshidratación, y alrededor de un contraste yodado si el filtrado está entre 30 y 60 o el contraste es intraarterial. Se empieza con dosis baja, con las comidas, y se titula.",
     prereqs: ["antidiabeticos-clases"],
     related: [],
     misconceptions: [{ id: "metformina-estimula-pancreas", text: "La metformina estimula al páncreas para que libere insulina.", correction: "No: actúa sobre todo en el hígado. Por eso no da hipoglucemia sola." }],

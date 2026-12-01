@@ -938,7 +938,7 @@ Este acto es largo y se puede jugar en otra sesión. Sofía lo propone como "cap
   - **No da hipoglucemia por sí sola,** porque no estimula la secreción de insulina.
   - **Peso:** neutra o descenso leve.
   - **Efectos adversos:** gastrointestinales (diarrea, náuseas: se empieza con dosis baja, con las comidas, y se titula), déficit de B12 con el uso prolongado, acidosis láctica (rara).
-  - **No se usa:** filtrado menor de 30. No se inicia entre 30 y 45. Se suspende transitoriamente ante contraste yodado o enfermedad aguda con riesgo de hipoxia o deshidratación.
+  - **No se usa:** filtrado menor de 30. No se inicia entre 30 y 45. Se suspende transitoriamente ante enfermedad aguda con riesgo de hipoxia o deshidratación, y alrededor de un contraste yodado si el filtrado está entre 30 y 60 o el contraste es intraarterial (con filtrado conservado y contraste intravenoso no hace falta).
 - Rúbrica:
   - Obligatorio: mecanismo hepático.
   - Obligatorio: sin hipoglucemia y con su porqué.

@@ -349,6 +349,14 @@ describe("charlas, giros y estados guardados", () => {
     expect(currentScene(m, st).id).toBe("e5-relato");
   });
 
+  it("si se agrega un acto antes, la posición se recupera por el id de la escena", () => {
+    const enElPlan = at("e19-relato");
+    // Un estado guardado cuando el plan era el quinto acto (índice 4) apunta ahora al acto V.
+    const viejo = { ...enElPlan, act: 4, scene: 0, sceneId: "e19-relato" };
+    expect(currentScene(m, viejo).id).not.toBe("e19-relato");
+    expect(currentScene(m, normalizeState(m, viejo)).id).toBe("e19-relato");
+  });
+
   it("un estado guardado con una posición que ya no existe se repara", () => {
     const viejo = { ...at("e4-cierre"), act: 0, scene: 99 };
     const st = normalizeState(m, viejo);

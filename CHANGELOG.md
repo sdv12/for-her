@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.32.0 — 2026-12-01
+
+- MediQuest: la misión de María está completa, con 8 actos y 59 escenas.
+  - Acto V, «Cómo se llegó hasta acá»: drenaje portal e irrigación del páncreas, el islote, insulitis frente a amiloide, cómo la célula beta detecta la glucosa y libera insulina (y qué tienen que ver las sulfonilureas, el MODY, la tiazida y el diazóxido), péptido C, acciones de la insulina y el glucagón, señal del receptor y GLUT4, efecto incretina, insulinorresistencia, historia natural, octeto de DeFronzo y la tabla DM1 frente a DM2. Charla con Nico (GLUT, síntesis de insulina, glucagón, amilina) y debate «la DM2 es una DM1 leve».
+  - Acto VII, «Lo que ya dejó marcas»: llegan el fondo de ojo y la ecografía; retinopatía (por qué al diagnóstico, cómo se forman los microaneurismas, estadios), albuminuria y su confirmación, por qué el IECA y el iSGLT2 protegen el riñón, dislipemia aterogénica e hígado graso, complicaciones micro y macrovasculares, niveles de prevención y la familia. Charla con Sofía (enfermedad renal crónica, cortes de albuminuria, Kimmelstiel-Wilson, hígado graso) y debate «con un cociente de 48 ya tiene nefropatía».
+  - Acto VIII, «La mesa»: oral con el Dr. Vega, sin pistas, en ocho temas (dos de integración), con calificación orientativa por tema. Cierre de la misión.
+- 37 desafíos, 2 debates y 18 conceptos nuevos (anatomía, histología, fisiología y complicaciones).
+- Corrección: metformina y contraste yodado. Con filtrado conservado y contraste intravenoso no hace falta suspenderla; se suspende con filtrado de 30 a 60, contraste intraarterial o ciertas comorbilidades.
+- La posición guardada se recupera por la escena, así que agregar actos no corre de lugar a quien ya estaba jugando.
+
 ## v0.31.0 — 2026-12-01
 
 - MediQuest: la misión de María crece de 1 a 5 actos jugables (I, II, III, IV y VI; 39 escenas). El V, el VII y el VIII siguen en preparación.

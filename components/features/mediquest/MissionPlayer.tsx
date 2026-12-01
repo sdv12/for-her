@@ -87,7 +87,7 @@ export function MissionPlayer({ id }: { id: string }) {
   const blocking = blockers(mission, st, LADDERS);
 
   function save(next: MissionState) {
-    saveMission(next);
+    saveMission({ ...next, sceneId: currentScene(mission, next).id });
   }
 
   function graded(itemId: string, result: GradeResult, confidence: Confidence) {
@@ -188,7 +188,7 @@ export function MissionPlayer({ id }: { id: string }) {
             <Bar value={masteryRatio(progressData.mastery, concepts)} color="#2bb5a8" label="Dominio de los conceptos" />
           </LightPanel>
 
-          {activeItem && !st.results[activeItem] && (
+          {activeItem && !st.results[activeItem] && !(scene.kind === "ronda" && scene.exam) && (
             <DarkPanel label="Pistas">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
                 <Lightbulb aria-hidden className="size-5 text-[#ffe3a3]" /> Pistas
@@ -750,6 +750,11 @@ function ClosingScene(p: SceneProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      {finished && (
+        <p className="rounded-xl bg-[#dcf5e8] px-3 py-2 text-[15px] font-bold text-[#1f5e43]">
+          Misión completa. Lo que respondiste queda en tus repasos: los conceptos vuelven cuando toca.
+        </p>
+      )}
       <div className="grid gap-3 desk:grid-cols-3">
         <Stat label="Desafíos resueltos" value={`${results.length}`} />
         <Stat label="Con fundamento" value={`${strong}`} />
@@ -914,6 +919,14 @@ function SceneTiles({ mission, st, onGo }: { mission: Mission; st: MissionState;
   );
 }
 
+/** Calificación orientativa de la mesa, por tema. */
+function examVerdict(c: GradeResult["category"]): string {
+  if (c === "correcta-fundamentada") return "Muy bueno. Siguiente tema.";
+  if (c === "correcta-sin-fundamento" || c === "parcial") return "Aprobado, pero te faltó algo de lo que la mesa espera: mirá la devolución.";
+  if (c === "riesgo-clinico" || c === "error-conceptual") return "Insuficiente: hay un error que la mesa no deja pasar. Revisalo en la devolución.";
+  return "Insuficiente en este tema. Mirá la respuesta modelo antes de seguir.";
+}
+
 const OK_REACTIONS = ["¡Eso! Me sirve.", "Bien, me lo anoto.", "Perfecto, sigamos.", "Ahí está. Esa me la tomaban seguro."];
 
 /** Charla con un compañero: preguntas cortas una atrás de otra, con su reacción a cada respuesta. */
@@ -941,7 +954,8 @@ function RondaScene(p: SceneProps & { scene: Extract<Scene, { kind: "ronda" }> }
                 </button>
               </p>
               <p className="text-sm">
-                <strong style={{ color: SPEAKERS[scene.speaker].color }}>{SPEAKERS[scene.speaker].name}:</strong> {ok ? OK_REACTIONS[k % OK_REACTIONS.length] : `Mmm, no me cierra. ${item.explanation}`}
+                <strong style={{ color: SPEAKERS[scene.speaker].color }}>{SPEAKERS[scene.speaker].name}:</strong>{" "}
+                {scene.exam ? examVerdict(r.category) : ok ? OK_REACTIONS[k % OK_REACTIONS.length] : `Mmm, no me cierra. ${item.explanation}`}
               </p>
             </li>
           );

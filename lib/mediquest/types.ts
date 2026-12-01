@@ -327,7 +327,7 @@ export type Scene =
   | { id: string; kind: "concepto"; title: string; concept: string }
   | { id: string; kind: "giro"; title: string; lines: Line[]; reveals?: string[] }
   /** Ronda de preguntas de un compañero: charla corta, una pregunta atrás de otra (definiciones, diferenciales, métodos). */
-  | { id: string; kind: "ronda"; title: string; speaker: SpeakerId; intro: string; items: string[] }
+  | { id: string; kind: "ronda"; title: string; speaker: SpeakerId; intro: string; items: string[]; /** Modo examen (la mesa): sin pistas. */ exam?: boolean }
   | { id: string; kind: "cierre"; title: string };
 
 /** `n` es el número del acto en el guion (los actos se cargan de a uno y pueden quedar huecos). */

@@ -13,5 +13,9 @@ export const DIABETES_SOURCES: Source[] = [
   { id: "bioquimica-fcm", title: "Bibliografía de Bioquímica de la cátedra", author: "FCM-UNC", kind: "catedra", scope: "Metabolismo de hidratos de carbono y lípidos, cetogénesis" },
   { id: "sad", title: "Guías y consensos de la Sociedad Argentina de Diabetes", author: "Sociedad Argentina de Diabetes", kind: "consenso", scope: "Criterios, clasificación y tratamiento" },
   { id: "msal-dm2", title: "Guía de práctica clínica nacional sobre prevención, diagnóstico y tratamiento de la diabetes mellitus tipo 2", author: "Ministerio de Salud de la Nación", kind: "oficial", scope: "Diagnóstico y tratamiento de la DM2 en el primer nivel" },
+  { id: "latarjet", title: "Anatomía humana", author: "Latarjet y Ruiz Liard", kind: "libro", scope: "Anatomía del páncreas y su irrigación" },
+  { id: "ross", title: "Histología", author: "Ross y Pawlina", kind: "libro", scope: "Histología del páncreas endocrino" },
+  { id: "kdigo", title: "Guía de diabetes en la enfermedad renal crónica", author: "KDIGO", kind: "guia", scope: "Albuminuria, estadios y nefroprotección" },
+  { id: "enfr", title: "Encuesta Nacional de Factores de Riesgo (última edición)", author: "Ministerio de Salud de la Nación e INDEC", kind: "oficial", scope: "Prevalencia de glucemia elevada y factores de riesgo en adultos" },
   { id: "ada", title: "Standards of Care in Diabetes (edición vigente)", author: "American Diabetes Association", kind: "guia", scope: "Criterios, clasificación, tratamiento y tamizaje" },
 ];

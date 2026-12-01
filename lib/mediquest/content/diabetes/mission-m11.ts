@@ -1,7 +1,7 @@
 import { pen, pt, ref, rubric, say } from "../../build";
 import type { DebateNode, Fact, Mission, WhyLadder } from "../../types";
 
-/* Misión 1.1: "María, 52 años: sed, poliuria y pérdida de peso". Actos I, II, III, IV y VI cargados; V, VII y VIII pendientes. */
+/* Misión 1.1: "María, 52 años: sed, poliuria y pérdida de peso". Completa: ocho actos. */
 
 export const M11_DEBATES: DebateNode[] = [
   {
@@ -157,6 +157,53 @@ export const M11_DEBATES: DebateNode[] = [
     },
     citations: [ref("ada"), ref("sad")],
   },
+  {
+    id: "m11-d7-receptores",
+    speaker: "nico",
+    claim: "La DM2 es lo mismo que la DM1 pero más leve: en las dos falta insulina porque no hay receptores.",
+    truth: "falsa",
+    assesses: [
+      { concept: "dm1-vs-dm2", level: 4 },
+      { concept: "insulinorresistencia", level: 4 },
+    ],
+    rubric: rubric(
+      [
+        pt("mecanismos", "Son mecanismos distintos: autoinmune frente a insulinorresistencia con falla progresiva.", "autoinmun", "insulinorresistencia", "distint"),
+        pt("post-receptor", "En la insulinorresistencia el problema es la señal después del receptor, no la falta de receptores.", "post ?receptor", "despues del receptor", "senal", "irs", "pi3k"),
+      ],
+      [pt("insulina-alta", "Al principio la DM2 tiene la insulina alta (hiperinsulinemia).", "hiperinsulinemia", "insulina alta")],
+      [pen("sin-receptores", "Acepta que faltan receptores.", { keywords: ["(no hay|faltan|falta de) receptores"], misconception: "insulinorresistencia-sin-receptores" })],
+    ),
+    replies: {
+      concede: [say("nico", "Tenés razón: en la DM1 se destruye la célula beta; en la DM2 hay insulina, incluso de más al principio, pero la señal falla después del receptor."), say("vega", "Por eso tratarlas igual sería un error.")],
+      askWhy: [say("nico", "¿Y entonces qué es distinto? Las dos tienen la glucemia alta.")],
+      challenge: [say("sofia", "Pará: si en la DM2 faltara insulina desde el principio, ¿por qué María tiene acantosis? ¿Qué hormona está alta?")],
+      explain: [say("vega", "La DM1 es destrucción autoinmune de la célula beta, con déficit absoluto. La DM2 es insulinorresistencia, con hiperinsulinemia al principio y falla progresiva de la célula beta. Y la resistencia no es falta de receptores: es la señal después del receptor (IRS, PI3K).")],
+    },
+    citations: [ref("robbins"), ref("ada")],
+  },
+  {
+    id: "m11-d8-albuminuria",
+    speaker: "sofia",
+    claim: "Con un cociente de 48 ya tiene nefropatía diabética. Lo pongo en el diagnóstico.",
+    truth: "falsa",
+    assesses: [{ concept: "albuminuria-erc", level: 4 }],
+    rubric: rubric(
+      [
+        pt("confirmar", "Hace falta confirmar: 2 de 3 muestras en 3 a 6 meses.", "2 de 3", "dos de tres", "confirm"),
+        pt("transitorias", "Tiene causas transitorias: hiperglucemia e hipertensión descontroladas.", "hiperglucemia", "hipertension", "transitori"),
+      ],
+      [pt("igual-tratar", "Igual se optimiza el IECA y se controla.", "ieca", "control")],
+      [pen("confirmada", "Acepta que ya está confirmada.", { keywords: ["ya (esta|tiene) (confirmada|nefropatia)"], misconception: "albuminuria-una-muestra" })],
+    ),
+    replies: {
+      concede: [say("sofia", "Ok: lo anoto como albuminuria a confirmar. Con la glucemia y la presión así, puede estar aumentada de forma transitoria."), say("vega", "Y mientras tanto, el IECA pleno ya lo indicaste por la presión.")],
+      askWhy: [say("sofia", "¿Por qué no? El número está por arriba de 30.")],
+      challenge: [say("nico", "¿Con una sola muestra? Ella tiene la glucemia en 248 y la presión en 148/94: eso solo puede subir la albuminuria.")],
+      explain: [say("vega", "Para rotular albuminuria hacen falta 2 de 3 muestras alteradas en 3 a 6 meses. María tiene causas transitorias (hiperglucemia, hipertensión no controlada). Se anota como a confirmar y se repite.")],
+    },
+    citations: [ref("kdigo")],
+  },
 ];
 
 export const M11_LADDERS: WhyLadder[] = [
@@ -285,13 +332,15 @@ const FACTS: Fact[] = [
   { id: "f-lab-hepatograma", section: "estudios", label: "Hepatograma", text: "ALT 54, AST 38 U/l." },
   { id: "f-lab-rac", section: "estudios", label: "Albuminuria", text: "Cociente albúmina/creatinina en orina 48 mg/g (a confirmar)." },
   { id: "f-lab-ecg", section: "estudios", label: "ECG", text: "Ritmo sinusal, sin alteraciones." },
+  { id: "f-fo-resultado", section: "estudios", label: "Fondo de ojo", text: "Oftalmología: microaneurismas aislados en ambos ojos, sin otras lesiones." },
+  { id: "f-eco", section: "estudios", label: "Ecografía abdominal", text: "Esteatosis hepática." },
 ];
 
 export const M11: Mission = {
   id: "m11-maria",
   campaign: "diabetes",
   title: "María, 52 años: sed, poliuria y pérdida de peso",
-  status: "parcial",
+  status: "completa",
   patient: { name: "María", age: 52, sex: "F", context: "Empleada administrativa en el Gran Córdoba. Tres hijos.", complaint: "Sed, poliuria y pérdida de peso de tres meses." },
   prereqs: [],
   facts: FACTS,
@@ -461,6 +510,37 @@ export const M11: Mission = {
       ],
     },
     {
+      id: "acto-5",
+      n: 5,
+      title: "Cómo se llegó hasta acá",
+      scenes: [
+        {
+          id: "e14-relato",
+          kind: "relato",
+          title: "Cómo funciona cuando funciona bien",
+          lines: [
+            say("vega", "Ya sabés qué tiene. Ahora quiero que entiendas por qué. Empecemos por cómo funciona cuando funciona bien: el páncreas, el islote y la insulina."),
+            say("sofia", "Este acto es largo. Si estás cansado, cortá acá: queda guardado."),
+          ],
+        },
+        { id: "e14-pancreas", kind: "desafio", title: "El páncreas que no se ve", items: ["m11-porta", "m11-irrigacion"], mandatory: ["m11-porta"] },
+        { id: "e15-islote", kind: "desafio", title: "El islote", items: ["m11-islote", "m11-vf-biopsia"], mandatory: ["m11-islote"] },
+        { id: "e16-beta", kind: "desafio", title: "La célula beta en acción", items: ["m11-cadena-secrecion", "m11-secrecion-integra", "m11-peptido-c"], mandatory: ["m11-cadena-secrecion", "m11-peptido-c"] },
+        { id: "e17-acciones", kind: "desafio", title: "Qué hace la insulina (y el glucagón)", items: ["m11-acciones-hormonas", "m11-cadena-receptor", "m11-incretinas"], mandatory: ["m11-acciones-hormonas", "m11-incretinas"] },
+        {
+          id: "e17-ronda-nico",
+          kind: "ronda",
+          title: "Nico y lo que hay que saber de memoria",
+          speaker: "nico",
+          intro: "Fisio de primero, pero te la toman en el integrador. Preguntas rápidas.",
+          items: ["m11-r5-glut", "m11-r5-sintesis", "m11-r5-glucagon-def", "m11-r5-amilina"],
+        },
+        { id: "e18-falla", kind: "desafio", title: "Qué falló en María", items: ["m11-insulinorresistencia", "m11-historia-natural", "m11-octeto", "m11-dm1-dm2"], mandatory: ["m11-insulinorresistencia", "m11-historia-natural", "m11-dm1-dm2"] },
+        { id: "e18-debate", kind: "debate", title: "Debate: ¿la DM2 es una DM1 leve?", debate: "m11-d7-receptores" },
+        { id: "a5-cierre", kind: "cierre", title: "Cierre del acto V" },
+      ],
+    },
+    {
       id: "acto-6",
       n: 6,
       title: "El plan",
@@ -470,7 +550,7 @@ export const M11: Mission = {
           kind: "relato",
           title: "El plan",
           lines: [
-            say("vega", "El acto V, el de la fisiología, todavía lo estamos armando. Saltemos al plan: cada indicación se defiende con su porqué."),
+            say("vega", "Ya entendés cómo se llegó hasta acá. Ahora el plan: cada indicación se defiende con su porqué."),
             say("paciente", "Doctor, ¿me va a tener que inyectar? Mi mamá terminó con insulina."),
           ],
         },
@@ -497,10 +577,63 @@ export const M11: Mission = {
         { id: "a6-cierre", kind: "cierre", title: "Cierre del acto VI" },
       ],
     },
+    {
+      id: "acto-7",
+      n: 7,
+      title: "Lo que ya dejó marcas",
+      scenes: [
+        {
+          id: "e24-giro",
+          kind: "giro",
+          title: "Vuelven oftalmología y la ecografía",
+          lines: [
+            say("enfermeria", "Llegó el informe de oftalmología y la ecografía de María."),
+            say("vega", "María tiene «reciente diagnóstico». Pero el fondo de ojo y la orina dicen otra cosa. ¿Cuánto tiempo hacía que tenía diabetes?"),
+          ],
+          reveals: ["f-fo-resultado", "f-eco"],
+        },
+        { id: "e24-retina", kind: "desafio", title: "La retina", items: ["m11-fo-por-que", "m11-cadena-microaneurisma", "m11-retinopatia-clasificar"], mandatory: ["m11-fo-por-que", "m11-retinopatia-clasificar"] },
+        { id: "e25-rinon", kind: "desafio", title: "El riñón", items: ["m11-albuminuria", "m11-nefroproteccion"], mandatory: ["m11-albuminuria", "m11-nefroproteccion"] },
+        { id: "e25-debate", kind: "debate", title: "Debate con Sofía: ¿nefropatía ya?", debate: "m11-d8-albuminuria" },
+        { id: "e26-resto", kind: "desafio", title: "Hígado, corazón y nervio", items: ["m11-cadena-dislipemia", "m11-macro-micro"], mandatory: ["m11-macro-micro"] },
+        {
+          id: "e26-ronda-sofia",
+          kind: "ronda",
+          title: "Sofía y las definiciones de las complicaciones",
+          speaker: "sofia",
+          intro: "Esto me lo van a preguntar seguro: definiciones y clasificaciones de las complicaciones.",
+          items: ["m11-r7-erc-def", "m11-r7-albuminuria-cortes", "m11-r7-kimmelstiel", "m11-r7-higado-graso"],
+        },
+        { id: "e27-comunidad", kind: "desafio", title: "Salud comunitaria", items: ["m11-prevencion", "m11-familia-pais"], mandatory: ["m11-familia-pais"] },
+        { id: "a7-cierre", kind: "cierre", title: "Cierre del acto VII" },
+      ],
+    },
+    {
+      id: "acto-8",
+      n: 8,
+      title: "La mesa",
+      scenes: [
+        {
+          id: "e28-relato",
+          kind: "relato",
+          title: "La mesa",
+          lines: [
+            say("vega", "Último acto. Ahora soy la mesa: sin pistas y sin opciones. Respondé como en el oral; después mirá la rúbrica con honestidad."),
+            say("nico", "Suerte. Yo me pongo nervioso solo de verlo."),
+          ],
+        },
+        {
+          id: "e28-oral",
+          kind: "ronda",
+          title: "Oral con el Dr. Vega",
+          speaker: "vega",
+          intro: "Ocho temas. Te escucho.",
+          exam: true,
+          items: ["m11-o-definir", "m11-o-rinon", "m11-o-diagnostico", "m11-o-cetoacidosis", "m11-o-contraste", "m11-o-complicaciones", "m11-o-integracion-obesidad", "m11-o-integracion-hijo"],
+        },
+        { id: "e29-cierre", kind: "cierre", title: "Cierre de la misión" },
+      ],
+    },
   ],
-  pendingActs: [
-    { id: "acto-5", n: 5, title: "Cómo se llegó hasta acá" },
-    { id: "acto-7", n: 7, title: "Lo que ya dejó marcas" },
-    { id: "acto-8", n: 8, title: "La mesa" },
-  ],
+  pendingActs: [],
 };
