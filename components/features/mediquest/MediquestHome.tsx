@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { ArrowRight, Lock, Repeat, Stethoscope } from "lucide-react";
 import { CASES } from "@/lib/cases";
-import { CAMPAIGNS, CONCEPTS, MISSIONS, missionConcepts } from "@/lib/mediquest/index";
-import { conceptStatus, masteryRatio, reviewQueue } from "@/lib/mediquest/mastery";
+import { CAMPAIGNS, MISSIONS, missionConcepts } from "@/lib/mediquest/index";
+import { masteryRatio, reviewQueue } from "@/lib/mediquest/mastery";
 import { flatScenes, isFinished } from "@/lib/mediquest/player";
 import { useDB } from "@/lib/mock/store";
 import { progressOf } from "@/lib/mock/actions/mediquest";
-import { STATUS_LABEL, statusTone } from "./MissionPlayer";
+import { ConceptMap } from "./MissionLayout";
 import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, Portrait } from "./ui";
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
@@ -34,7 +34,6 @@ export function MediquestHome() {
   if (!db) return <GameShell>Cargando…</GameShell>;
   const p = progressOf(db);
   const queue = reviewQueue(p.mastery);
-  const allConcepts = Object.keys(CONCEPTS);
 
   return (
     <GameShell>
@@ -43,7 +42,9 @@ export function MediquestHome() {
           <div className="flex flex-col gap-2">
             <span className="text-xs font-extrabold tracking-wide text-[#9db4dc] uppercase">Historias clínicas jugables</span>
             <h1 className="font-display text-3xl font-semibold">MediQuest</h1>
-            <p className="max-w-xl text-[#b8c8e6]">Cada paciente es una historia larga: interrogás, definís, preguntás el porqué de cada dato, debatís con el equipo y todo se integra. Lo que aprendés vuelve en los repasos.</p>
+            <p className="max-w-xl text-[#b8c8e6]">
+              Cada paciente es una historia larga: interrogás, definís, preguntás el porqué de cada dato, debatís con el equipo y todo se integra. Lo que aprendés vuelve en los repasos.
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex -space-x-3">
@@ -85,7 +86,8 @@ export function MediquestHome() {
                         <h3 className="font-display text-xl font-semibold">{m.title}</h3>
                         <p className="text-sm text-[#4a5f7e]">{m.patient.complaint}</p>
                         <p className="text-sm">
-                          {m.acts.length} actos jugables ({total} escenas){m.pendingActs.length > 0 ? ` · ${m.pendingActs.length} en preparación` : ""}
+                          {m.acts.length} actos jugables ({total} escenas)
+                          {m.pendingActs.length > 0 ? ` · ${m.pendingActs.length} en preparación` : ""}
                         </p>
                         <Bar value={done / total} label={`Progreso de ${m.title}`} />
                         <Link href={`/casos/mision/${mid}`} className={btn("primary", "mt-1 self-start")}>
@@ -130,20 +132,9 @@ export function MediquestHome() {
               </Link>
             </LightPanel>
 
-            <LightPanel label="Mapa de conceptos">
-              <h2 className="font-display text-lg font-semibold">Mapa de conceptos</h2>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {allConcepts.map((id) => {
-                  const s = conceptStatus(p.mastery[id]);
-                  return (
-                    <li key={id} className="flex items-center justify-between gap-2 text-sm">
-                      <span className="min-w-0">{CONCEPTS[id].title}</span>
-                      <Chip tone={statusTone(s)}>{STATUS_LABEL[s]}</Chip>
-                    </li>
-                  );
-                })}
-              </ul>
-            </LightPanel>
+            {CAMPAIGNS.flatMap((c) => c.missions).map((mid) => (
+              <ConceptMap key={mid} mission={MISSIONS[mid]} mastery={p.mastery} />
+            ))}
 
             <DarkPanel label="Casos rápidos">
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold">

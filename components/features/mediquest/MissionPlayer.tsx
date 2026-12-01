@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Check, Lightbulb, Lock, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, ClipboardList, Lock, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { premark } from "@/lib/mediquest/grade";
 import { CAMPAIGNS, CONCEPTS, DEBATES, ITEMS, LADDERS, MISSIONS, missionConcepts } from "@/lib/mediquest/index";
-import { conceptStatus, masteryRatio, reviewQueue, type ConceptStatus } from "@/lib/mediquest/mastery";
+import { conceptStatus, masteryRatio, reviewQueue } from "@/lib/mediquest/mastery";
 import {
   advance,
   ask,
@@ -19,8 +19,6 @@ import {
   jumpTo,
   ladderView,
   normalizeState,
-  nudges,
-  progress,
   recordDebate,
   recordResult,
   setHypotheses,
@@ -33,10 +31,30 @@ import type { Confidence, FactSection, GradeResult, Line, Mission, Scene, Stance
 import { useDB } from "@/lib/mock/store";
 import { progressOf, recordAttempt, resetMission, saveMission } from "@/lib/mock/actions/mediquest";
 import { ItemPlayer } from "./ItemPlayer";
-import { Bar, Bubble, btn, CategoryBadge, Chip, ConfidencePicker, DarkPanel, GameShell, LightPanel, PatientIllustration, SPEAKERS } from "./ui";
+import {
+  actConcepts,
+  actNumber,
+  CaseBanner,
+  ConceptCard,
+  HintPanel,
+  LibraryPanel,
+  MissionHeader,
+  PerformancePanel,
+  ProgressPanel,
+  SceneTiles,
+  sceneConcept,
+  statusTone,
+  STATUS_LABEL,
+  TeamPanel,
+  teamTexts,
+  toRoman,
+} from "./MissionLayout";
+import { Bubble, btn, CategoryBadge, Chip, ConfidencePicker, GameShell, LightPanel, PatientIllustration, SPEAKERS } from "./ui";
 
 /** Diagnóstico de cada misión, para la calibración de las hipótesis iniciales. */
-const DIAGNOSIS: Record<string, RegExp> = { "m11-maria": /diabet|\bdbt\b|\bdm\b/i };
+const DIAGNOSIS: Record<string, RegExp> = {
+  "m11-maria": /diabet|\bdbt\b|\bdm\b/i,
+};
 
 const SECTION_LABEL: Record<FactSection, string> = {
   motivo: "Motivo de consulta",
@@ -49,25 +67,7 @@ const SECTION_LABEL: Record<FactSection, string> = {
   estudios: "Estudios",
 };
 
-export const STATUS_LABEL: Record<ConceptStatus, string> = {
-  nuevo: "Nuevo",
-  "en-aprendizaje": "En aprendizaje",
-  reconoce: "Reconoce",
-  recuerda: "Recuerda",
-  explica: "Explica",
-  aplica: "Aplica",
-  integra: "Integra",
-  consolidado: "Consolidado",
-  olvidado: "Olvidado",
-};
-
-export function statusTone(s: ConceptStatus): "gray" | "blue" | "green" | "red" | "violet" {
-  if (s === "nuevo") return "gray";
-  if (s === "olvidado") return "red";
-  if (s === "consolidado" || s === "aplica" || s === "integra") return "green";
-  if (s === "en-aprendizaje") return "violet";
-  return "blue";
-}
+export { STATUS_LABEL, statusTone } from "./MissionLayout";
 
 export function MissionPlayer({ id }: { id: string }) {
   const db = useDB();
@@ -92,7 +92,15 @@ export function MissionPlayer({ id }: { id: string }) {
 
   function graded(itemId: string, result: GradeResult, confidence: Confidence) {
     const item = ITEMS[itemId];
-    const outcome = recordAttempt({ item: itemId, assesses: item.assesses, category: result.category, misconceptions: result.misconceptions, confidence, hints: st.hints[itemId] ?? 0, at: new Date() });
+    const outcome = recordAttempt({
+      item: itemId,
+      assesses: item.assesses,
+      category: result.category,
+      misconceptions: result.misconceptions,
+      confidence,
+      hints: st.hints[itemId] ?? 0,
+      at: new Date(),
+    });
     setGain({ xp: outcome.xp, levels: outcome.newlyAchieved.length });
     // Fija el desafío para que la devolución quede a la vista hasta que el jugador siga.
     setFocusItem(itemId);
@@ -115,37 +123,39 @@ export function MissionPlayer({ id }: { id: string }) {
   const activeItem = activeItemOf(scene, st, focusItem);
   const concepts = missionConcepts(id);
   const actConceptIds = actConcepts(mission, st.act);
-  const prog = progress(mission, st);
+  const key = sceneConcept(scene, st, activeItem);
+  const hintsOpen = !!activeItem && !st.results[activeItem] && !(scene.kind === "ronda" && scene.exam);
+
+  function onWhy(ladderId: string) {
+    const target = flatScenes(mission).find((s) => s.data.kind === "porque" && s.data.ladders.includes(ladderId));
+    if (!target) return;
+    const moved = jumpTo(mission, st, target.data.id);
+    if (moved === st && currentScene(mission, st).id !== target.data.id) return;
+    const rung = ladderView(LADDERS[ladderId], moved).find((r) => r.status === "actual") ?? ladderView(LADDERS[ladderId], moved)[0];
+    setFocusItem(rung.item);
+    setGain(null);
+    save(moved);
+  }
 
   return (
     <GameShell>
       <MissionHeader mission={mission} st={st} xp={progressData.xp} onGo={go} />
 
-      <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start">
         <div className="flex min-w-0 flex-col gap-4">
-          {/* Fila de la historia: paciente, historia clínica, equipo. En celular va después del desafío. */}
-          <div className="order-2 grid gap-4 desk:order-1 desk:grid-cols-[150px_minmax(0,1fr)_minmax(0,0.9fr)]">
-            <div className="hidden overflow-hidden rounded-[18px] desk:block">
+          <CaseBanner mission={mission} st={st} />
+
+          {/* Paciente, historia clínica y equipo. En celular van después del desafío. */}
+          <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
               <PatientIllustration label={`${mission.patient.name}, ${mission.patient.age} años`} />
             </div>
-            <ClinicalHistory
-              mission={mission}
-              st={st}
-              onWhy={(ladderId) => {
-                const target = flatScenes(mission).find((s) => s.data.kind === "porque" && s.data.ladders.includes(ladderId));
-                if (!target) return;
-                const moved = jumpTo(mission, st, target.data.id);
-                if (moved === st && currentScene(mission, st).id !== target.data.id) return;
-                const rung = ladderView(LADDERS[ladderId], moved).find((r) => r.status === "actual") ?? ladderView(LADDERS[ladderId], moved)[0];
-                setFocusItem(rung.item);
-                setGain(null);
-                save(moved);
-              }}
-            />
-            <TeamPanel lines={teamLines(scene, st)} />
+            <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
+            <TeamPanel team={teamTexts(scene, st)} />
           </div>
 
-          <div className="order-1 desk:order-2">
+          {/* Desafío y concepto clave, lado a lado en la compu. */}
+          <div className="order-1 grid gap-4 desk:order-none desk:grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] desk:items-start">
             <ScenePanel
               key={`${scene.id}-${st.act}-${st.scene}`}
               mission={mission}
@@ -162,67 +172,24 @@ export function MissionPlayer({ id }: { id: string }) {
               onSave={save}
               onNext={next}
             />
+            <ConceptCard conceptId={key.id} resolved={key.resolved} scene={scene} />
           </div>
 
-          {activeItem && (
-            <div className="order-3">
-              <ConceptCard itemId={activeItem} resolved={!!st.results[activeItem]} />
-            </div>
-          )}
-
-          <div className="order-4">
+          <div className="order-3 desk:order-none">
             <SceneTiles mission={mission} st={st} onGo={go} />
           </div>
         </div>
 
         <aside className="flex flex-col gap-4" aria-label="Tu progreso">
-          <LightPanel label="Progreso">
-            <h3 className="font-display text-lg font-semibold">Progreso de la misión</h3>
-            <p className="mb-2 text-sm text-[#4a5f7e]">
-              {prog.done} de {flatScenes(mission).length} escenas jugables.{" "}
-              {mission.pendingActs.length > 0 && `${mission.pendingActs.length} ${mission.pendingActs.length === 1 ? "acto" : "actos"} en preparación.`}
-            </p>
-            <Bar value={prog.done / prog.total} label="Progreso de la misión" />
-            <h3 className="mt-4 font-display text-lg font-semibold">Dominio</h3>
-            <p className="mb-2 text-sm text-[#4a5f7e]">Conceptos de esta misión en «aplica» o más.</p>
-            <Bar value={masteryRatio(progressData.mastery, concepts)} color="#2bb5a8" label="Dominio de los conceptos" />
-          </LightPanel>
-
-          {activeItem && !st.results[activeItem] && !(scene.kind === "ronda" && scene.exam) && (
-            <DarkPanel label="Pistas">
-              <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
-                <Lightbulb aria-hidden className="size-5 text-[#ffe3a3]" /> Pistas
-              </h3>
-              <p className="mt-1 text-sm text-[#b8c8e6]">
-                Usadas: {st.hints[activeItem] ?? 0} de 5. Con 4 o más el desafío no te sube de nivel; la quinta es la resolución.
-              </p>
-              <button type="button" className={btn("violet", "mt-3 w-full")} disabled={(st.hints[activeItem] ?? 0) >= 5} onClick={() => save(takeHint(st, activeItem).state)}>
-                Pedir una pista
-              </button>
-            </DarkPanel>
-          )}
-
-          <LightPanel label="Biblioteca de conceptos">
-            <h3 className="font-display text-lg font-semibold">Biblioteca del acto {toRoman(actNumber(mission, st.act))}</h3>
-            <p className="text-sm text-[#4a5f7e]">
-              {actConceptIds.length} conceptos de este acto. Toda la misión: {concepts.length}.
-            </p>
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {actConceptIds.map((c) => {
-                const s = conceptStatus(progressData.mastery[c]);
-                return (
-                  <li key={c} className="flex items-center justify-between gap-2 text-sm">
-                    <span className="min-w-0">{CONCEPTS[c]?.title ?? c}</span>
-                    <Chip tone={statusTone(s)}>{STATUS_LABEL[s]}</Chip>
-                  </li>
-                );
-              })}
-            </ul>
-          </LightPanel>
-
-          <Link href="/casos" className={btn("ghost", "border-[#24407a] text-[#eef5ff] hover:bg-[#12234a]")}>
-            <ArrowLeft aria-hidden className="size-4" /> Volver a MediQuest
-          </Link>
+          <ProgressPanel mission={mission} st={st} />
+          {hintsOpen && activeItem && <HintPanel used={st.hints[activeItem] ?? 0} onHint={() => save(takeHint(st, activeItem).state)} />}
+          <LibraryPanel
+            title={`Biblioteca del acto ${toRoman(actNumber(mission, st.act))}`}
+            note={`${actConceptIds.length} conceptos de este acto (${concepts.length} en toda la misión).`}
+            concepts={actConceptIds}
+            mastery={progressData.mastery}
+          />
+          <PerformancePanel ratio={masteryRatio(progressData.mastery, concepts)} xp={progressData.xp} />
         </aside>
       </div>
     </GameShell>
@@ -230,17 +197,6 @@ export function MissionPlayer({ id }: { id: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-
-/** Conceptos que trabaja un acto (desafíos, charlas, escaleras y debates). */
-function actConcepts(mission: Mission, act: number): string[] {
-  const ids = new Set<string>();
-  for (const s of mission.acts[act]?.scenes ?? []) {
-    const items = s.kind === "desafio" || s.kind === "ronda" ? s.items : s.kind === "porque" ? s.ladders.flatMap((l) => LADDERS[l]?.rungs.map((r) => r.item) ?? []) : [];
-    for (const i of items) ITEMS[i]?.assesses.forEach((a) => ids.add(a.concept));
-    if (s.kind === "debate") DEBATES[s.debate]?.assesses.forEach((a) => ids.add(a.concept));
-  }
-  return [...ids];
-}
 
 function activeItemOf(scene: Scene, st: MissionState, focus: string | null): string | null {
   if (scene.kind === "desafio" || scene.kind === "ronda") return focus && scene.items.includes(focus) ? focus : (scene.items.find((i) => !st.results[i]) ?? scene.items[scene.items.length - 1]);
@@ -250,20 +206,6 @@ function activeItemOf(scene: Scene, st: MissionState, focus: string | null): str
     return all.find((r) => r.status === "actual")?.item ?? null;
   }
   return null;
-}
-
-function teamLines(scene: Scene, st: MissionState): Line[] {
-  if (scene.kind === "relato" || scene.kind === "giro") return scene.lines;
-  if (scene.kind === "historia") {
-    const n = nudges(scene, st);
-    return n.length ? n : [{ speaker: "vega", text: scene.prompt }];
-  }
-  if (scene.kind === "debate") return [{ speaker: DEBATES[scene.debate].speaker, text: DEBATES[scene.debate].claim }];
-  if (scene.kind === "hipotesis") return [{ speaker: "vega", text: scene.prompt }];
-  if (scene.kind === "ronda") return [{ speaker: scene.speaker, text: scene.intro }];
-  if (scene.kind === "porque") return [{ speaker: "sofia", text: "Cada dato tiene un porqué. Subamos la escalera hasta el mecanismo." }];
-  if (scene.kind === "cierre") return [{ speaker: "vega", text: "Antes de seguir, miremos cómo te fue y qué hay que repasar." }];
-  return [{ speaker: "nico", text: "Vamos con esto." }];
 }
 
 function MissionIntro({ mission }: { mission: Mission }) {
@@ -296,75 +238,14 @@ function MissionIntro({ mission }: { mission: Mission }) {
   );
 }
 
-/** Número de cada acto: el del guion si está, si no su posición. */
-export function actNumber(mission: Mission, index: number) {
-  return mission.acts[index]?.n ?? index + 1;
-}
-
-function MissionHeader({ mission, st, xp, onGo }: { mission: Mission; st: MissionState; xp: number; onGo: (sceneId: string) => void }) {
-  const campaign = CAMPAIGNS.find((c) => c.id === mission.campaign);
-  const all = flatScenes(mission);
-  const firstPending = all.findIndex((s) => !st.done.includes(s.data.id));
-  const limit = firstPending < 0 ? all.length - 1 : firstPending;
-  const acts = [
-    ...mission.acts.map((a, i) => ({ id: a.id, n: actNumber(mission, i), title: a.title, index: i, open: all.findIndex((s) => s.act === i) <= limit, first: a.scenes[0].id })),
-    ...mission.pendingActs.map((a, i) => ({ id: a.id, n: a.n ?? mission.acts.length + i + 1, title: a.title, index: -1, open: false, first: "" })),
-  ].sort((a, b) => a.n - b.n);
-  return (
-    <DarkPanel label="Misión" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          {campaign && (
-            <span className="text-xs font-extrabold tracking-wide text-[#9db4dc] uppercase">
-              MediQuest · Campaña {campaign.title}
-            </span>
-          )}
-          <h1 className="font-display text-xl leading-tight font-semibold desk:text-2xl">{mission.title}</h1>
-        </div>
-        <span className="rounded-full bg-[#ffe3a3] px-3 py-1 text-sm font-extrabold text-[#5f430a]">{xp} XP</span>
-      </div>
-      <ol className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Actos">
-        {acts.map((a) => {
-          const current = a.index === st.act;
-          const ready = a.index >= 0;
-          return (
-            <li key={a.id} className="shrink-0">
-              <button
-                type="button"
-                disabled={!a.open || current}
-                aria-current={current ? "step" : undefined}
-                title={ready ? a.title : `${a.title} (en preparación)`}
-                onClick={() => onGo(a.first)}
-                className={cn(
-                  "flex min-w-24 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold",
-                  current ? "bg-[#4a2fb8] text-[#ffffff]" : a.open ? "bg-[#1b3366] text-[#dbe6fb] hover:bg-[#24407a]" : ready ? "bg-[#14284f] text-[#9db4dc]" : "bg-[#0f1d3e] text-[#6f86b0]",
-                )}
-              >
-                {!a.open && <Lock aria-hidden className="size-3.5" />}
-                <span>
-                  Acto {toRoman(a.n)}
-                  <span className="sr-only">: {a.title}{ready ? "" : " (en preparación)"}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-    </DarkPanel>
-  );
-}
-
-export function toRoman(n: number) {
-  return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] ?? String(n);
-}
-
 function ClinicalHistory({ mission, st, onWhy }: { mission: Mission; st: MissionState; onWhy: (ladderId: string) => void }) {
   const facts = visibleFacts(mission, st);
   const sections = Object.keys(SECTION_LABEL) as FactSection[];
   return (
-    <LightPanel label="Historia clínica" className="flex max-h-[420px] flex-col gap-2 overflow-y-auto">
-      <h2 className="font-display text-lg font-semibold">
-        {mission.patient.name}, {mission.patient.age} años
+    <LightPanel label="Historia clínica" className="flex max-h-[360px] min-w-0 flex-col gap-2 overflow-y-auto">
+      <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+        <ClipboardList aria-hidden className="size-5 text-[#4a2fb8]" />
+        Historia clínica
       </h2>
       {sections.map((sec) => {
         const list = facts.filter((f) => f.section === sec);
@@ -394,17 +275,6 @@ function ClinicalHistory({ mission, st, onWhy }: { mission: Mission; st: Mission
   );
 }
 
-function TeamPanel({ lines }: { lines: Line[] }) {
-  return (
-    <DarkPanel label="Equipo" className="flex flex-col gap-2.5">
-      <h2 className="font-display text-lg font-semibold">Equipo</h2>
-      {lines.map((l, i) => (
-        <Bubble key={i} who={l.speaker} text={l.text} />
-      ))}
-    </DarkPanel>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* Escena actual                                                        */
 /* ------------------------------------------------------------------ */
@@ -427,12 +297,16 @@ function ScenePanel(p: SceneProps) {
   return (
     <section aria-labelledby="escena-titulo" className="overflow-hidden rounded-[18px] bg-[#ffffff] text-[#0e1c33]">
       <header className="flex flex-wrap items-center justify-between gap-2 bg-[#4a2fb8] px-4 py-3 text-[#ffffff]">
-        <h2 id="escena-titulo" className="font-display text-lg font-semibold">
+        <h2 id="escena-titulo" className="flex items-center gap-2.5 font-display text-lg font-semibold">
+          <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#ffffff] text-base font-extrabold text-[#4a2fb8]">
+            ?
+          </span>
           {scene.title}
         </h2>
         {p.gain && (p.gain.xp > 0 || p.gain.levels > 0) && (
           <span className="rounded-full bg-[#ffe3a3] px-3 py-0.5 text-sm font-extrabold text-[#5f430a]" role="status">
-            +{p.gain.xp} XP{p.gain.levels ? ` · ${p.gain.levels} nivel${p.gain.levels > 1 ? "es" : ""} nuevo${p.gain.levels > 1 ? "s" : ""}` : ""}
+            +{p.gain.xp} XP
+            {p.gain.levels ? ` · ${p.gain.levels} nivel${p.gain.levels > 1 ? "es" : ""} nuevo${p.gain.levels > 1 ? "s" : ""}` : ""}
           </span>
         )}
       </header>
@@ -449,7 +323,11 @@ function NextButton({ blocking, onNext, label = "Seguir" }: { blocking: string[]
       <button type="button" className={btn("primary", "self-start")} disabled={blocking.length > 0} onClick={onNext}>
         {label}
       </button>
-      {blocking.length > 0 && <p className="text-sm text-[#4a5f7e]">Para seguir, resolvé lo obligatorio de esta escena ({blocking.length} pendiente{blocking.length > 1 ? "s" : ""}).</p>}
+      {blocking.length > 0 && (
+        <p className="text-sm text-[#4a5f7e]">
+          Para seguir, resolvé lo obligatorio de esta escena ({blocking.length} pendiente{blocking.length > 1 ? "s" : ""}).
+        </p>
+      )}
     </div>
   );
 }
@@ -463,7 +341,8 @@ function SceneBody(p: SceneProps) {
         <div className="flex flex-col gap-3">
           {scene.lines.map((l, i) => (
             <div key={i} className="rounded-xl bg-[#f3f6fc] px-3 py-2 text-[15px]">
-              <strong>{l.speaker === "paciente" ? mission.patient.name : l.speaker === "vega" ? "Dr. Vega" : l.speaker === "nico" ? "Nico" : l.speaker === "sofia" ? "Sofía" : l.speaker}:</strong> {l.text}
+              <strong>{l.speaker === "paciente" ? mission.patient.name : l.speaker === "vega" ? "Dr. Vega" : l.speaker === "nico" ? "Nico" : l.speaker === "sofia" ? "Sofía" : l.speaker}:</strong>{" "}
+              {l.text}
             </div>
           ))}
           <NextButton blocking={p.blocking} onNext={p.onNext} />
@@ -509,42 +388,44 @@ function SceneBody(p: SceneProps) {
     case "porque":
       return (
         <div className="flex flex-col gap-4">
-          {scene.ladders.map((lid) => {
-            const ladder = LADDERS[lid];
-            const view = ladderView(ladder, st);
-            return (
-              <div key={lid} className="rounded-xl border border-[#d8e3f1] p-3">
-                <h3 className="font-semibold">{ladder.question}</h3>
-                <ol className="mt-2 flex flex-wrap gap-1.5" aria-label="Escalones">
-                  {view.map((r, i) => (
-                    <li key={r.item}>
-                      <button
-                        type="button"
-                        disabled={r.status === "bloqueado"}
-                        aria-current={p.focusItem === r.item ? "true" : undefined}
-                        onClick={() => p.setFocusItem(r.item)}
-                        className={cn(
-                          "inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-bold",
-                          p.focusItem === r.item ? "bg-[#4a2fb8] text-[#ffffff]" : r.status === "resuelto" ? "bg-[#dcf5e8] text-[#1f5e43]" : r.status === "actual" ? "bg-[#ece6ff] text-[#4a2fb8]" : "bg-[#eef3fb] text-[#8a9ab5]",
-                        )}
-                      >
-                        {r.status === "resuelto" ? <Check aria-hidden className="size-4" /> : r.status === "bloqueado" ? <Lock aria-hidden className="size-3.5" /> : null}
-                        Escalón {i + 1}
-                        {!r.mandatory && <span className="font-normal"> (extra)</span>}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            );
-          })}
-          {p.focusItem && (
-            <ItemSlot
-              {...p}
-              itemId={p.focusItem}
-              next={scene.ladders.flatMap((l) => ladderView(LADDERS[l], st)).find((r) => r.status === "actual" && r.item !== p.focusItem)?.item}
-            />
-          )}
+          <div className="grid gap-3 desk:grid-cols-2">
+            {scene.ladders.map((lid) => {
+              const ladder = LADDERS[lid];
+              const view = ladderView(ladder, st);
+              return (
+                <div key={lid} className="rounded-xl border border-[#d8e3f1] p-3">
+                  <h3 className="font-semibold">{ladder.question}</h3>
+                  <ol className="mt-2 flex flex-wrap gap-1.5" aria-label="Escalones">
+                    {view.map((r, i) => (
+                      <li key={r.item}>
+                        <button
+                          type="button"
+                          disabled={r.status === "bloqueado"}
+                          aria-current={p.focusItem === r.item ? "true" : undefined}
+                          onClick={() => p.setFocusItem(r.item)}
+                          className={cn(
+                            "inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-bold",
+                            p.focusItem === r.item
+                              ? "bg-[#4a2fb8] text-[#ffffff]"
+                              : r.status === "resuelto"
+                                ? "bg-[#dcf5e8] text-[#1f5e43]"
+                                : r.status === "actual"
+                                  ? "bg-[#ece6ff] text-[#4a2fb8]"
+                                  : "bg-[#eef3fb] text-[#8a9ab5]",
+                          )}
+                        >
+                          {r.status === "resuelto" ? <Check aria-hidden className="size-4" /> : r.status === "bloqueado" ? <Lock aria-hidden className="size-3.5" /> : null}
+                          Escalón {i + 1}
+                          {!r.mandatory && <span className="font-normal"> (extra)</span>}
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              );
+            })}
+          </div>
+          {p.focusItem && <ItemSlot {...p} itemId={p.focusItem} next={scene.ladders.flatMap((l) => ladderView(LADDERS[l], st)).find((r) => r.status === "actual" && r.item !== p.focusItem)?.item} />}
           <NextButton blocking={p.blocking} onNext={p.onNext} />
         </div>
       );
@@ -578,7 +459,10 @@ function ItemTabs({ items, mandatory, st, focus, onPick }: { items: string[]; ma
             type="button"
             aria-current={focus === id ? "true" : undefined}
             onClick={() => onPick(id)}
-            className={cn("inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-bold", focus === id ? "bg-[#4a2fb8] text-[#ffffff]" : st.results[id] ? "bg-[#dcf5e8] text-[#1f5e43]" : "bg-[#ece6ff] text-[#4a2fb8]")}
+            className={cn(
+              "inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-bold",
+              focus === id ? "bg-[#4a2fb8] text-[#ffffff]" : st.results[id] ? "bg-[#dcf5e8] text-[#1f5e43]" : "bg-[#ece6ff] text-[#4a2fb8]",
+            )}
           >
             {st.results[id] && <Check aria-hidden className="size-4" />}
             Desafío {i + 1}
@@ -629,7 +513,20 @@ function HypothesesScene(p: SceneProps & { scene: Extract<Scene, { kind: "hipote
         </div>
       ))}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={btn("secondary")} disabled={!rows.some((r) => r.text.trim())} onClick={() => p.onSave(setHypotheses(st, rows.filter((r) => r.text.trim()), scene.max))}>
+        <button
+          type="button"
+          className={btn("secondary")}
+          disabled={!rows.some((r) => r.text.trim())}
+          onClick={() =>
+            p.onSave(
+              setHypotheses(
+                st,
+                rows.filter((r) => r.text.trim()),
+                scene.max,
+              ),
+            )
+          }
+        >
           {saved ? "Actualizar hipótesis" : "Guardar hipótesis"}
         </button>
       </div>
@@ -662,7 +559,15 @@ function DebateScene(p: SceneProps & { scene: Extract<Scene, { kind: "debate" }>
     setArgument("");
     setStance(null);
     if (turn.record.resolved) {
-      recordAttempt({ item: node.id, assesses: node.assesses, category: turn.record.result.category, misconceptions: turn.record.result.misconceptions, confidence: confidence ?? "dudo", hints: 0, at: new Date() });
+      recordAttempt({
+        item: node.id,
+        assesses: node.assesses,
+        category: turn.record.result.category,
+        misconceptions: turn.record.result.misconceptions,
+        confidence: confidence ?? "dudo",
+        hints: 0,
+        at: new Date(),
+      });
     }
     setConfidence(null);
     p.onSave(recordDebate(p.st, node.id, turn.record));
@@ -689,7 +594,13 @@ function DebateScene(p: SceneProps & { scene: Extract<Scene, { kind: "debate" }>
         <>
           <div role="group" aria-label="Tu postura" className="flex flex-wrap gap-2">
             {STANCES.map((s) => (
-              <button key={s.value} type="button" aria-pressed={stance === s.value} onClick={() => setStance(s.value)} className={cn("min-h-11 rounded-xl border px-4 text-sm font-bold", stance === s.value ? "border-[#6c4ce0] bg-[#ece6ff] text-[#3b2596]" : "border-[#d8e3f1] bg-[#ffffff]")}>
+              <button
+                key={s.value}
+                type="button"
+                aria-pressed={stance === s.value}
+                onClick={() => setStance(s.value)}
+                className={cn("min-h-11 rounded-xl border px-4 text-sm font-bold", stance === s.value ? "border-[#6c4ce0] bg-[#ece6ff] text-[#3b2596]" : "border-[#d8e3f1] bg-[#ffffff]")}
+              >
                 {s.label}
               </button>
             ))}
@@ -709,7 +620,15 @@ function DebateScene(p: SceneProps & { scene: Extract<Scene, { kind: "debate" }>
         <div className="flex flex-col gap-2 border-t border-[#e3e9f3] pt-3">
           <h4 className="font-display text-lg font-semibold">¿Qué puntos cubriste?</h4>
           <p className="text-sm text-[#4a5f7e]">Premarqué lo que encontré en tu argumento. Corregilo si hace falta.</p>
-          {[...node.rubric.must.map((x) => ({ ...x, kind: "Clave" })), ...node.rubric.nice.map((x) => ({ ...x, kind: "Suma" })), ...node.rubric.penalize.map((x) => ({ id: x.id, text: x.text, kind: "Error" }))].map((x) => (
+          {[
+            ...node.rubric.must.map((x) => ({ ...x, kind: "Clave" })),
+            ...node.rubric.nice.map((x) => ({ ...x, kind: "Suma" })),
+            ...node.rubric.penalize.map((x) => ({
+              id: x.id,
+              text: x.text,
+              kind: "Error",
+            })),
+          ].map((x) => (
             <label key={x.id} className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#d8e3f1] px-3 py-2">
               <input type="checkbox" className="mt-1 size-5 accent-[#4a2fb8]" checked={!!marks[x.id]} onChange={() => setMarks({ ...marks, [x.id]: !marks[x.id] })} />
               <span className="flex flex-col gap-1">
@@ -751,9 +670,7 @@ function ClosingScene(p: SceneProps) {
   return (
     <div className="flex flex-col gap-4">
       {finished && (
-        <p className="rounded-xl bg-[#dcf5e8] px-3 py-2 text-[15px] font-bold text-[#1f5e43]">
-          Misión completa. Lo que respondiste queda en tus repasos: los conceptos vuelven cuando toca.
-        </p>
+        <p className="rounded-xl bg-[#dcf5e8] px-3 py-2 text-[15px] font-bold text-[#1f5e43]">Misión completa. Lo que respondiste queda en tus repasos: los conceptos vuelven cuando toca.</p>
       )}
       <div className="grid gap-3 desk:grid-cols-3">
         <Stat label="Desafíos resueltos" value={`${results.length}`} />
@@ -840,82 +757,6 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="text-2xl font-extrabold text-[#3b2596]">{value}</div>
       <div className="text-sm text-[#3b2596]">{label}</div>
     </div>
-  );
-}
-
-function ConceptCard({ itemId, resolved }: { itemId: string; resolved: boolean }) {
-  const item = ITEMS[itemId];
-  const concept = CONCEPTS[item?.assesses[0]?.concept ?? ""];
-  if (!concept) return null;
-  return (
-    <section aria-label="Concepto clave" className="overflow-hidden rounded-[18px] bg-[#fff7e3] text-[#3d2a05]">
-      <header className="bg-[#ffe3a3] px-4 py-2.5">
-        <h2 className="font-display text-lg font-semibold">Concepto clave: {concept.title}</h2>
-      </header>
-      <div className="p-4 text-[15px]">
-        {resolved ? (
-          <div className="flex flex-col gap-2">
-            <p>{concept.micro}</p>
-            {concept.why && <p className="text-sm">{concept.why}</p>}
-          </div>
-        ) : (
-          <p className="text-sm">Se abre cuando resolvés el desafío: primero producís, después leés.</p>
-        )}
-      </div>
-    </section>
-  );
-}
-
-const KIND_LABEL: Record<Scene["kind"], string> = {
-  relato: "Escuchar",
-  hipotesis: "Hipótesis",
-  historia: "Interrogar",
-  desafio: "Definir",
-  porque: "Preguntar por qué",
-  debate: "Debatir",
-  concepto: "Concepto",
-  giro: "Giro",
-  ronda: "Charla",
-  cierre: "Cierre",
-};
-
-/** "¿Qué querés hacer?": las escenas del acto actual como baldosas; se puede volver a cualquiera ya abierta. */
-function SceneTiles({ mission, st, onGo }: { mission: Mission; st: MissionState; onGo: (id: string) => void }) {
-  const all = flatScenes(mission);
-  const firstPending = all.findIndex((s) => !st.done.includes(s.data.id));
-  const limit = firstPending < 0 ? all.length - 1 : firstPending;
-  const current = currentScene(mission, st).id;
-  return (
-    <DarkPanel label="¿Qué querés hacer?">
-      <h2 className="font-display text-lg font-semibold">¿Qué querés hacer?</h2>
-      <ol className="mt-3 grid grid-cols-2 gap-2 desk:grid-cols-4">
-        {all.map((s, i) => {
-          if (s.act !== st.act) return null;
-          const open = i <= limit;
-          const done = st.done.includes(s.data.id);
-          return (
-            <li key={s.data.id}>
-              <button
-                type="button"
-                disabled={!open}
-                aria-current={s.data.id === current ? "step" : undefined}
-                onClick={() => onGo(s.data.id)}
-                className={cn(
-                  "flex min-h-16 w-full flex-col items-start justify-center rounded-xl px-3 py-2 text-left",
-                  s.data.id === current ? "bg-[#4a2fb8] text-[#ffffff]" : done ? "bg-[#1b3366] text-[#dbe6fb] hover:bg-[#24407a]" : open ? "bg-[#1b3366] text-[#ffffff] hover:bg-[#24407a]" : "bg-[#0f1d3e] text-[#6f86b0]",
-                )}
-              >
-                <span className="flex items-center gap-1 text-[11px] font-extrabold tracking-wide uppercase opacity-80">
-                  {done ? <Check aria-hidden className="size-3.5" /> : !open ? <Lock aria-hidden className="size-3" /> : null}
-                  {KIND_LABEL[s.data.kind]}
-                </span>
-                <span className="text-sm font-semibold">{s.data.title}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-    </DarkPanel>
   );
 }
 

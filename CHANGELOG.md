@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.33.0 — 2026-12-01
+
+- MediQuest con el diseño de la imagen de referencia:
+  - Encabezado con los actos en círculos unidos (hechos en verde, el actual en blanco, los cerrados con candado), la campaña en violeta, la experiencia y el rango.
+  - Franja celeste del caso con el acto y la escena.
+  - El equipo completo siempre a la vista: Nico, Sofía y el Dr. Vega, cada uno con su línea según la escena.
+  - El desafío y el concepto clave lado a lado. El concepto trae «Por qué importa acá» y «Profundizar» con las fuentes.
+  - Baldosas de colores en «¿Qué querés hacer?».
+  - A la derecha: progreso por actos, pista en violeta, biblioteca del acto y rendimiento.
+  - Las escaleras del porqué van en dos columnas.
+- El mapa de conceptos del inicio ya no crece hacia abajo: tiene altura fija con su propio scroll, un resumen por estado y los conceptos agrupados por acto en desplegables. La biblioteca de la misión también tiene altura fija.
+
 ## v0.32.0 — 2026-12-01
 
 - MediQuest: la misión de María está completa, con 8 actos y 59 escenas.
