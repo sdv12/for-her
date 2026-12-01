@@ -72,7 +72,7 @@ describe("conceptos", () => {
 describe("desafíos", () => {
   const used = new Set<string>();
   for (const l of Object.values(LADDERS)) l.rungs.forEach((r) => used.add(r.item));
-  for (const m of Object.values(MISSIONS)) for (const a of m.acts) for (const s of a.scenes) if (s.kind === "desafio") s.items.forEach((i) => used.add(i));
+  for (const m of Object.values(MISSIONS)) for (const a of m.acts) for (const s of a.scenes) if (s.kind === "desafio" || s.kind === "ronda") s.items.forEach((i) => used.add(i));
 
   for (const it_ of Object.values(ITEMS)) {
     it(it_.id, () => {
@@ -164,6 +164,11 @@ describe("misiones", () => {
             for (const i of s.items) expect(ITEMS[i], i).toBeTruthy();
             for (const i of s.mandatory) expect(s.items).toContain(i);
           }
+          if (s.kind === "ronda") {
+            expect(s.items.length).toBeGreaterThan(1);
+            for (const i of s.items) expect(ITEMS[i], i).toBeTruthy();
+          }
+          if (s.kind === "giro") for (const f of s.reveals ?? []) expect(factIds.has(f), f).toBe(true);
           if (s.kind === "porque") for (const l of s.ladders) expect(LADDERS[l], l).toBeTruthy();
           if (s.kind === "debate") expect(DEBATES[s.debate]).toBeTruthy();
           if (s.kind === "concepto") expect(CONCEPTS[s.concept]).toBeTruthy();
@@ -178,7 +183,7 @@ describe("misiones", () => {
       });
 
       it("escalera del porqué: cada una sale de un dato, y cada dato con escalera se puede descubrir", () => {
-        const revealed = new Set([...m.facts.filter((f) => f.section === "motivo").map((f) => f.id), ...scenes.flatMap((s) => (s.kind === "historia" ? s.actions.flatMap((a) => (a.reveals ? [a.reveals] : [])) : []))]);
+        const revealed = new Set([...m.facts.filter((f) => f.section === "motivo").map((f) => f.id), ...scenes.flatMap((s) => (s.kind === "historia" ? s.actions.flatMap((a) => (a.reveals ? [a.reveals] : [])) : s.kind === "giro" ? (s.reveals ?? []) : []))]);
         const laddersInScenes = new Set(scenes.flatMap((s) => (s.kind === "porque" ? s.ladders : [])));
         for (const l of laddersInScenes) {
           const ladder = LADDERS[l];

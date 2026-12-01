@@ -85,7 +85,7 @@ export function MediquestHome() {
                         <h3 className="font-display text-xl font-semibold">{m.title}</h3>
                         <p className="text-sm text-[#4a5f7e]">{m.patient.complaint}</p>
                         <p className="text-sm">
-                          Acto I jugable ({total} escenas) · {m.pendingActs.length} actos en preparación
+                          {m.acts.length} actos jugables ({total} escenas) · {m.pendingActs.length} en preparación
                         </p>
                         <Bar value={done / total} label={`Progreso de ${m.title}`} />
                         <Link href={`/casos/mision/${mid}`} className={btn("primary", "mt-1 self-start")}>

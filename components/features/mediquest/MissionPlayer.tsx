@@ -18,6 +18,7 @@ import {
   isFinished,
   jumpTo,
   ladderView,
+  normalizeState,
   nudges,
   progress,
   recordDebate,
@@ -32,7 +33,7 @@ import type { Confidence, FactSection, GradeResult, Line, Mission, Scene, Stance
 import { useDB } from "@/lib/mock/store";
 import { progressOf, recordAttempt, resetMission, saveMission } from "@/lib/mock/actions/mediquest";
 import { ItemPlayer } from "./ItemPlayer";
-import { Bar, Bubble, btn, CategoryBadge, Chip, ConfidencePicker, DarkPanel, GameShell, LightPanel, PatientIllustration } from "./ui";
+import { Bar, Bubble, btn, CategoryBadge, Chip, ConfidencePicker, DarkPanel, GameShell, LightPanel, PatientIllustration, SPEAKERS } from "./ui";
 
 /** Diagnóstico de cada misión, para la calibración de las hipótesis iniciales. */
 const DIAGNOSIS: Record<string, RegExp> = { "m11-maria": /diabet|\bdbt\b|\bdm\b/i };
@@ -76,9 +77,11 @@ export function MissionPlayer({ id }: { id: string }) {
 
   if (!db) return <GameShell>Cargando…</GameShell>;
   const progressData = progressOf(db);
-  const st = progressData.missions[id];
+  const saved = progressData.missions[id];
 
-  if (!st) return <MissionIntro mission={mission} />;
+  if (!saved) return <MissionIntro mission={mission} />;
+  // Si el contenido cambió desde que se guardó (escenas nuevas), la posición se repara.
+  const st = normalizeState(mission, saved);
 
   const scene = currentScene(mission, st);
   const blocking = blockers(mission, st, LADDERS);
@@ -111,11 +114,12 @@ export function MissionPlayer({ id }: { id: string }) {
   // Desafío activo (para la pista y el concepto clave).
   const activeItem = activeItemOf(scene, st, focusItem);
   const concepts = missionConcepts(id);
+  const actConceptIds = actConcepts(mission, st.act);
   const prog = progress(mission, st);
 
   return (
     <GameShell>
-      <MissionHeader mission={mission} st={st} xp={progressData.xp} />
+      <MissionHeader mission={mission} st={st} xp={progressData.xp} onGo={go} />
 
       <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_280px]">
         <div className="flex min-w-0 flex-col gap-4">
@@ -175,7 +179,8 @@ export function MissionPlayer({ id }: { id: string }) {
           <LightPanel label="Progreso">
             <h3 className="font-display text-lg font-semibold">Progreso de la misión</h3>
             <p className="mb-2 text-sm text-[#4a5f7e]">
-              {prog.done} de {flatScenes(mission).length} escenas del acto I. Faltan {mission.pendingActs.length} actos por cargar.
+              {prog.done} de {flatScenes(mission).length} escenas jugables.{" "}
+              {mission.pendingActs.length > 0 && `${mission.pendingActs.length} ${mission.pendingActs.length === 1 ? "acto" : "actos"} en preparación.`}
             </p>
             <Bar value={prog.done / prog.total} label="Progreso de la misión" />
             <h3 className="mt-4 font-display text-lg font-semibold">Dominio</h3>
@@ -198,9 +203,12 @@ export function MissionPlayer({ id }: { id: string }) {
           )}
 
           <LightPanel label="Biblioteca de conceptos">
-            <h3 className="font-display text-lg font-semibold">Biblioteca</h3>
+            <h3 className="font-display text-lg font-semibold">Biblioteca del acto {toRoman(actNumber(mission, st.act))}</h3>
+            <p className="text-sm text-[#4a5f7e]">
+              {actConceptIds.length} conceptos de este acto. Toda la misión: {concepts.length}.
+            </p>
             <ul className="mt-2 flex flex-col gap-1.5">
-              {concepts.map((c) => {
+              {actConceptIds.map((c) => {
                 const s = conceptStatus(progressData.mastery[c]);
                 return (
                   <li key={c} className="flex items-center justify-between gap-2 text-sm">
@@ -223,8 +231,19 @@ export function MissionPlayer({ id }: { id: string }) {
 
 /* ------------------------------------------------------------------ */
 
+/** Conceptos que trabaja un acto (desafíos, charlas, escaleras y debates). */
+function actConcepts(mission: Mission, act: number): string[] {
+  const ids = new Set<string>();
+  for (const s of mission.acts[act]?.scenes ?? []) {
+    const items = s.kind === "desafio" || s.kind === "ronda" ? s.items : s.kind === "porque" ? s.ladders.flatMap((l) => LADDERS[l]?.rungs.map((r) => r.item) ?? []) : [];
+    for (const i of items) ITEMS[i]?.assesses.forEach((a) => ids.add(a.concept));
+    if (s.kind === "debate") DEBATES[s.debate]?.assesses.forEach((a) => ids.add(a.concept));
+  }
+  return [...ids];
+}
+
 function activeItemOf(scene: Scene, st: MissionState, focus: string | null): string | null {
-  if (scene.kind === "desafio") return focus && scene.items.includes(focus) ? focus : (scene.items.find((i) => !st.results[i]) ?? scene.items[0]);
+  if (scene.kind === "desafio" || scene.kind === "ronda") return focus && scene.items.includes(focus) ? focus : (scene.items.find((i) => !st.results[i]) ?? scene.items[scene.items.length - 1]);
   if (scene.kind === "porque") {
     const all = scene.ladders.flatMap((l) => ladderView(LADDERS[l], st));
     if (focus && all.some((r) => r.item === focus && r.status !== "bloqueado")) return focus;
@@ -241,6 +260,7 @@ function teamLines(scene: Scene, st: MissionState): Line[] {
   }
   if (scene.kind === "debate") return [{ speaker: DEBATES[scene.debate].speaker, text: DEBATES[scene.debate].claim }];
   if (scene.kind === "hipotesis") return [{ speaker: "vega", text: scene.prompt }];
+  if (scene.kind === "ronda") return [{ speaker: scene.speaker, text: scene.intro }];
   if (scene.kind === "porque") return [{ speaker: "sofia", text: "Cada dato tiene un porqué. Subamos la escalera hasta el mecanismo." }];
   if (scene.kind === "cierre") return [{ speaker: "vega", text: "Antes de seguir, miremos cómo te fue y qué hay que repasar." }];
   return [{ speaker: "nico", text: "Vamos con esto." }];
@@ -263,7 +283,8 @@ function MissionIntro({ mission }: { mission: Mission }) {
             <h1 className="font-display text-3xl font-semibold">{mission.title}</h1>
             <p className="text-[#b8c8e6]">{mission.patient.context}</p>
             <p className="text-sm text-[#b8c8e6]">
-              {mission.acts.length} acto jugable y {mission.pendingActs.length} en preparación. No hay apuro: cada respuesta se escribe, se fundamenta y se guarda para repasar.
+              {mission.acts.length} {mission.acts.length === 1 ? "acto jugable" : "actos jugables"}
+              {mission.pendingActs.length > 0 && ` y ${mission.pendingActs.length} en preparación`}. No hay apuro: cada respuesta se escribe, se fundamenta y se guarda para repasar.
             </p>
             <button type="button" className={btn("primary", "self-start")} onClick={() => saveMission(startMission(mission))}>
               Empezar la misión
@@ -275,9 +296,20 @@ function MissionIntro({ mission }: { mission: Mission }) {
   );
 }
 
-function MissionHeader({ mission, st, xp }: { mission: Mission; st: MissionState; xp: number }) {
+/** Número de cada acto: el del guion si está, si no su posición. */
+export function actNumber(mission: Mission, index: number) {
+  return mission.acts[index]?.n ?? index + 1;
+}
+
+function MissionHeader({ mission, st, xp, onGo }: { mission: Mission; st: MissionState; xp: number; onGo: (sceneId: string) => void }) {
   const campaign = CAMPAIGNS.find((c) => c.id === mission.campaign);
-  const acts = [...mission.acts.map((a) => ({ id: a.id, title: a.title, ready: true })), ...mission.pendingActs.map((a) => ({ ...a, ready: false }))];
+  const all = flatScenes(mission);
+  const firstPending = all.findIndex((s) => !st.done.includes(s.data.id));
+  const limit = firstPending < 0 ? all.length - 1 : firstPending;
+  const acts = [
+    ...mission.acts.map((a, i) => ({ id: a.id, n: actNumber(mission, i), title: a.title, index: i, open: all.findIndex((s) => s.act === i) <= limit, first: a.scenes[0].id })),
+    ...mission.pendingActs.map((a, i) => ({ id: a.id, n: a.n ?? mission.acts.length + i + 1, title: a.title, index: -1, open: false, first: "" })),
+  ].sort((a, b) => a.n - b.n);
   return (
     <DarkPanel label="Misión" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -292,29 +324,37 @@ function MissionHeader({ mission, st, xp }: { mission: Mission; st: MissionState
         <span className="rounded-full bg-[#ffe3a3] px-3 py-1 text-sm font-extrabold text-[#5f430a]">{xp} XP</span>
       </div>
       <ol className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Actos">
-        {acts.map((a, i) => (
-          <li
-            key={a.id}
-            aria-current={i === st.act ? "step" : undefined}
-            title={a.ready ? a.title : `${a.title} (en preparación)`}
-            className={cn(
-              "flex min-w-24 shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold",
-              i === st.act ? "bg-[#4a2fb8] text-[#ffffff]" : a.ready ? "bg-[#1b3366] text-[#dbe6fb]" : "bg-[#0f1d3e] text-[#6f86b0]",
-            )}
-          >
-            {!a.ready && <Lock aria-hidden className="size-3.5" />}
-            <span>
-              Acto {toRoman(i + 1)}
-              <span className="sr-only">: {a.title}</span>
-            </span>
-          </li>
-        ))}
+        {acts.map((a) => {
+          const current = a.index === st.act;
+          const ready = a.index >= 0;
+          return (
+            <li key={a.id} className="shrink-0">
+              <button
+                type="button"
+                disabled={!a.open || current}
+                aria-current={current ? "step" : undefined}
+                title={ready ? a.title : `${a.title} (en preparación)`}
+                onClick={() => onGo(a.first)}
+                className={cn(
+                  "flex min-w-24 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold",
+                  current ? "bg-[#4a2fb8] text-[#ffffff]" : a.open ? "bg-[#1b3366] text-[#dbe6fb] hover:bg-[#24407a]" : ready ? "bg-[#14284f] text-[#9db4dc]" : "bg-[#0f1d3e] text-[#6f86b0]",
+                )}
+              >
+                {!a.open && <Lock aria-hidden className="size-3.5" />}
+                <span>
+                  Acto {toRoman(a.n)}
+                  <span className="sr-only">: {a.title}{ready ? "" : " (en preparación)"}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ol>
     </DarkPanel>
   );
 }
 
-function toRoman(n: number) {
+export function toRoman(n: number) {
   return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] ?? String(n);
 }
 
@@ -510,6 +550,8 @@ function SceneBody(p: SceneProps) {
       );
     case "debate":
       return <DebateScene {...p} scene={scene} />;
+    case "ronda":
+      return <RondaScene {...p} scene={scene} />;
     case "concepto": {
       const c = CONCEPTS[scene.concept];
       return (
@@ -702,6 +744,9 @@ function ClosingScene(p: SceneProps) {
   const strong = results.filter(([, r]) => r.category === "correcta-fundamentada").length;
   const errors = results.filter(([, r]) => r.misconceptions.length > 0 || r.category === "riesgo-clinico" || r.category === "error-conceptual");
   const queue = reviewQueue(mastery).length;
+  const actN = actNumber(mission, st.act);
+  const hasNextAct = st.act + 1 < mission.acts.length;
+  const nextN = hasNextAct ? actNumber(mission, st.act + 1) : 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -753,14 +798,16 @@ function ClosingScene(p: SceneProps) {
         </ul>
       </div>
 
-      <p className="rounded-xl bg-[#fff7e3] px-3 py-2 text-sm text-[#5f430a]">
-        Los actos II a VIII ({mission.pendingActs.map((a) => a.title).join(", ")}) están en preparación. Lo que aprendiste queda guardado y entra en tus repasos.
-      </p>
+      {mission.pendingActs.length > 0 && (
+        <p className="rounded-xl bg-[#fff7e3] px-3 py-2 text-sm text-[#5f430a]">
+          En preparación: {mission.pendingActs.map((a) => `acto ${toRoman(a.n ?? 0)} (${a.title})`).join(", ")}. Lo que aprendiste queda guardado y entra en tus repasos.
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-2 border-t border-[#e3e9f3] pt-3">
         {!finished && (
           <button type="button" className={btn("primary")} onClick={p.onNext}>
-            Terminar el acto I
+            {hasNextAct ? `Terminar el acto ${toRoman(actN)} y seguir al ${toRoman(nextN)}` : `Terminar el acto ${toRoman(actN)}`}
           </button>
         )}
         {queue > 0 && (
@@ -823,10 +870,11 @@ const KIND_LABEL: Record<Scene["kind"], string> = {
   debate: "Debatir",
   concepto: "Concepto",
   giro: "Giro",
+  ronda: "Charla",
   cierre: "Cierre",
 };
 
-/** "¿Qué querés hacer?": las escenas del acto como baldosas; se puede volver a cualquiera ya abierta. */
+/** "¿Qué querés hacer?": las escenas del acto actual como baldosas; se puede volver a cualquiera ya abierta. */
 function SceneTiles({ mission, st, onGo }: { mission: Mission; st: MissionState; onGo: (id: string) => void }) {
   const all = flatScenes(mission);
   const firstPending = all.findIndex((s) => !st.done.includes(s.data.id));
@@ -837,6 +885,7 @@ function SceneTiles({ mission, st, onGo }: { mission: Mission; st: MissionState;
       <h2 className="font-display text-lg font-semibold">¿Qué querés hacer?</h2>
       <ol className="mt-3 grid grid-cols-2 gap-2 desk:grid-cols-4">
         {all.map((s, i) => {
+          if (s.act !== st.act) return null;
           const open = i <= limit;
           const done = st.done.includes(s.data.id);
           return (
@@ -862,5 +911,61 @@ function SceneTiles({ mission, st, onGo }: { mission: Mission; st: MissionState;
         })}
       </ol>
     </DarkPanel>
+  );
+}
+
+const OK_REACTIONS = ["¡Eso! Me sirve.", "Bien, me lo anoto.", "Perfecto, sigamos.", "Ahí está. Esa me la tomaban seguro."];
+
+/** Charla con un compañero: preguntas cortas una atrás de otra, con su reacción a cada respuesta. */
+function RondaScene(p: SceneProps & { scene: Extract<Scene, { kind: "ronda" }> }) {
+  const { scene, st } = p;
+  const current = p.focusItem;
+  const answered = scene.items.filter((i) => st.results[i] && i !== current);
+  const next = scene.items.find((i) => i !== current && !st.results[i]);
+  return (
+    <div className="flex flex-col gap-3">
+      <ol className="flex flex-col gap-3" aria-label="Charla">
+        {answered.map((id, k) => {
+          const item = ITEMS[id];
+          const r = st.results[id];
+          const ok = r.category === "correcta-fundamentada" || r.category === "correcta-sin-fundamento";
+          return (
+            <li key={id} className="flex flex-col gap-2 rounded-xl bg-[#f3f6fc] p-3">
+              <p className="text-sm">
+                <strong style={{ color: SPEAKERS[scene.speaker].color }}>{SPEAKERS[scene.speaker].name}:</strong> {item.prompt}
+              </p>
+              <p className="flex flex-wrap items-center gap-2 text-sm">
+                <strong>Vos:</strong> <CategoryBadge category={r.category} />
+                <button type="button" className="text-xs font-bold text-[#1e56b8] underline-offset-2 hover:underline" onClick={() => p.setFocusItem(id)}>
+                  Ver la devolución
+                </button>
+              </p>
+              <p className="text-sm">
+                <strong style={{ color: SPEAKERS[scene.speaker].color }}>{SPEAKERS[scene.speaker].name}:</strong> {ok ? OK_REACTIONS[k % OK_REACTIONS.length] : `Mmm, no me cierra. ${item.explanation}`}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+      {current && (
+        <div className="flex flex-col gap-3 rounded-xl border-2 border-[#ece6ff] p-3">
+          <Bubble who={scene.speaker} text={ITEMS[current].prompt} />
+          <ItemPlayer
+            key={current}
+            item={ITEMS[current]}
+            hidePrompt
+            hintsUsed={st.hints[current] ?? 0}
+            previous={st.results[current]}
+            onGraded={(r, c) => p.onGraded(current, r, c)}
+            onContinue={next ? () => p.setFocusItem(next) : undefined}
+            continueLabel="Siguiente pregunta"
+          />
+        </div>
+      )}
+      <p className="text-sm text-[#4a5f7e]">
+        Pregunta {Math.min(scene.items.length, scene.items.filter((i) => st.results[i]).length + (current && !st.results[current] ? 1 : 0))} de {scene.items.length}.
+      </p>
+      <NextButton blocking={p.blocking} onNext={p.onNext} />
+    </div>
   );
 }

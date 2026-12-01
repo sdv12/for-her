@@ -24,6 +24,8 @@ type Props = {
   onGraded: (result: GradeResult, confidence: Confidence) => void;
   onContinue?: () => void;
   continueLabel?: string;
+  /** Si el enunciado ya lo muestra otra pieza (la burbuja del compañero en una charla). */
+  hidePrompt?: boolean;
 };
 
 const textual = (i: Item): Rubric | null =>
@@ -44,7 +46,7 @@ const PRIMITIVE_LABEL: Record<Item["primitive"], string> = {
   decision: "Decisión clínica",
 };
 
-export function ItemPlayer({ item, hintsUsed, previous, onGraded, onContinue, continueLabel = "Seguir" }: Props) {
+export function ItemPlayer({ item, hintsUsed, previous, onGraded, onContinue, continueLabel = "Seguir", hidePrompt = false }: Props) {
   const [phase, setPhase] = useState<"answer" | "check" | "result">(previous ? "result" : "answer");
   const [result, setResult] = useState<GradeResult | null>(previous ?? null);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
@@ -141,9 +143,9 @@ export function ItemPlayer({ item, hintsUsed, previous, onGraded, onContinue, co
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <Chip tone="violet">{PRIMITIVE_LABEL[item.primitive]}</Chip>
-        {item.speaker && <span className="text-xs font-semibold text-[#4a5f7e]">Pregunta de {item.speaker === "vega" ? "el Dr. Vega" : item.speaker === "nico" ? "Nico" : "Sofía"}</span>}
+        {item.speaker && <span className="text-xs font-semibold text-[#4a5f7e]">Pregunta {item.speaker === "vega" ? "del Dr. Vega" : item.speaker === "nico" ? "de Nico" : "de Sofía"}</span>}
       </div>
-      <h3 className="font-display text-xl leading-snug font-semibold">{item.prompt}</h3>
+      {!hidePrompt && <h3 className="font-display text-xl leading-snug font-semibold">{item.prompt}</h3>}
 
       {hints.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-label="Pistas usadas">

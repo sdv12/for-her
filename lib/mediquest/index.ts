@@ -22,7 +22,7 @@ export function missionConcepts(missionId: string): string[] {
   const ids = new Set<string>();
   for (const act of m.acts) {
     for (const s of act.scenes) {
-      const items = s.kind === "desafio" ? s.items : s.kind === "porque" ? s.ladders.flatMap((l) => LADDERS[l]?.rungs.map((r) => r.item) ?? []) : [];
+      const items = s.kind === "desafio" || s.kind === "ronda" ? s.items : s.kind === "porque" ? s.ladders.flatMap((l) => LADDERS[l]?.rungs.map((r) => r.item) ?? []) : [];
       for (const it of items) ITEMS[it]?.assesses.forEach((a) => ids.add(a.concept));
       if (s.kind === "debate") DEBATES[s.debate]?.assesses.forEach((a) => ids.add(a.concept));
     }

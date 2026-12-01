@@ -4,7 +4,7 @@ import { categorize, grade, normalize, premark } from "./grade";
 import { aiGrader, assistedGrader } from "./grader";
 import { DEBATES, ITEMS, LADDERS, MISSIONS } from "./index";
 import { applyAttempt, conceptLevel, conceptStatus, counts, isMastered, meets, pickReviewItem, reviewQueue, type MasteryState } from "./mastery";
-import { advance, ask, blockers, calibration, currentScene, debateTurn, jumpTo, ladderView, nudges, recordDebate, recordResult, setHypotheses, startMission, takeHint, visibleFacts } from "./player";
+import { advance, ask, blockers, calibration, currentScene, debateTurn, flatScenes, jumpTo, ladderView, normalizeState, nudges, recordDebate, recordResult, setHypotheses, startMission, takeHint, visibleFacts, type MissionState } from "./player";
 import type { ChainItem, ChoiceItem, ClassifyItem, ConnectItem, DebateNode, DecisionItem, DetectItem, FreeItem, MarkItem, OrderItem, Scene, TrueFalseItem } from "./types";
 
 const base = { assesses: [{ concept: "x", level: 2 as const }], prompt: "p", hints: ["1", "2", "3", "4", "5"] as [string, string, string, string, string], explanation: "e", difficulty: 1 as const, citations: [] };
@@ -313,5 +313,47 @@ describe("corrector intercambiable", () => {
     const item = ITEMS["m11-poliuria-def"];
     const a = { primitive: "libre-corta" as const, text: "volumen de más de 3 litros en 24 horas; la polaquiuria es frecuencia" };
     expect(await aiGrader.grade(item, a)).toEqual(await assistedGrader.grade(item, a));
+  });
+});
+
+describe("charlas, giros y estados guardados", () => {
+  const m = MISSIONS["m11-maria"];
+  const ok = { category: "correcta-fundamentada" as const, score: 1, misconceptions: [], feedback: "" };
+  /** Estado parado en una escena, con todo lo anterior hecho. */
+  function at(sceneId: string): MissionState {
+    const all = flatScenes(m);
+    const i = all.findIndex((s) => s.data.id === sceneId);
+    return { ...startMission(m), act: all[i].act, scene: all[i].scene, done: all.slice(0, i).map((s) => s.data.id) };
+  }
+
+  it("una charla bloquea hasta responder todas sus preguntas", () => {
+    let st = at("e4-ronda-nico");
+    const scene = currentScene(m, st);
+    if (scene.kind !== "ronda") throw new Error("se esperaba una charla");
+    expect(blockers(m, st, LADDERS)).toEqual(scene.items);
+    for (const i of scene.items) st = recordResult(st, i, ok);
+    expect(blockers(m, st, LADDERS)).toEqual([]);
+  });
+
+  it("al llegar a un giro se suman sus resultados a la historia clínica", () => {
+    let st = at("e9-estudios");
+    expect(st.facts).not.toContain("f-lab-glucemia");
+    st = advance(m, recordResult(st, "m11-pedir-estudios", ok), LADDERS);
+    expect(currentScene(m, st).id).toBe("e9-resultados");
+    expect(st.facts).toEqual(expect.arrayContaining(["f-lab-glucemia", "f-lab-orina", "f-lab-rac"]));
+  });
+
+  it("del cierre de un acto se pasa al primer escenario del siguiente", () => {
+    const st = advance(m, at("e4-cierre"), LADDERS);
+    expect(st.act).toBe(1);
+    expect(currentScene(m, st).id).toBe("e5-relato");
+  });
+
+  it("un estado guardado con una posición que ya no existe se repara", () => {
+    const viejo = { ...at("e4-cierre"), act: 0, scene: 99 };
+    const st = normalizeState(m, viejo);
+    expect(currentScene(m, st).id).toBe("e4-cierre");
+    const bien = at("e5-relato");
+    expect(normalizeState(m, bien)).toBe(bien);
   });
 });

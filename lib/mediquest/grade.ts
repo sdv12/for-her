@@ -170,7 +170,7 @@ export function gradeDecision(item: DecisionItem, selected: string[], marks?: Re
     return { category: "riesgo-clinico", score: 0, misconceptions: [], feedback: `Elegiste algo riesgoso: ${risky.map((r) => r.label).join("; ")}.` };
   }
   const score = Math.max(0, (keyHit - wasted * 0.5) / (key.length || 1));
-  const base = byScore(score, [], `${keyHit} de ${key.length} decisiones clave${wasted ? `, ${wasted} innecesarias` : ""}.`);
+  const base = byScore(score, [], `${keyHit} de ${key.length} decisiones clave${wasted ? `, ${wasted} ${wasted === 1 ? "innecesaria" : "innecesarias"}` : ""}.`);
   if (!item.justify || !marks) return base;
   // Con justificación: acertar sin fundamentar no alcanza.
   const just = categorize(item.justify.rubric, marks);

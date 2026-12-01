@@ -1,7 +1,7 @@
 import { pen, pt, ref, rubric, say } from "../../build";
 import type { DebateNode, Fact, Mission, WhyLadder } from "../../types";
 
-/* Misión 1.1: "María, 52 años: sed, poliuria y pérdida de peso". Acto I cargado; los actos II a VIII, pendientes. */
+/* Misión 1.1: "María, 52 años: sed, poliuria y pérdida de peso". Actos I, II, III, IV y VI cargados; V, VII y VIII pendientes. */
 
 export const M11_DEBATES: DebateNode[] = [
   {
@@ -31,6 +31,129 @@ export const M11_DEBATES: DebateNode[] = [
       explain: [
         say("vega", "La tríada orienta, pero hay que confirmar con criterios, clasificar el tipo y descartar descompensación (cetosis, deshidratación) y complicaciones. Por eso hoy pedimos más que una glucemia."),
       ],
+    },
+    citations: [ref("ada"), ref("sad")],
+  },
+  {
+    id: "m11-d2-tiazida",
+    speaker: "sofia",
+    claim: "Para mí la tiazida le causó la diabetes. Se la sacamos y se cura.",
+    truth: "falsa",
+    assesses: [
+      { concept: "farmacos-que-elevan-glucemia", level: 4 },
+      { concept: "dm-factores-riesgo", level: 4 },
+    ],
+    rubric: rubric(
+      [
+        pt("contribuye", "La tiazida contribuye (por la hipopotasemia), pero no es la causa.", "contribuy", "empeora", "suma", "no (es la )?causa"),
+        pt("multifactorial", "María tiene muchos otros factores: obesidad, herencia, diabetes gestacional.", "obesidad", "herencia", "familiar", "gestacional", "multifactorial", "factores"),
+      ],
+      [pt("ajustar", "Igual conviene ajustar la dosis o cambiarla.", "ajust", "bajar la dosis", "cambiar", "amlodipina")],
+      [pen("causa", "Acepta que la tiazida es la causa y que se cura sacándola.", { keywords: ["se cura (si|sacando|al sacar)"], misconception: "tiazida-causa-dm" })],
+    ),
+    replies: {
+      concede: [
+        say("sofia", "Tenés razón: la tiazida le suma, pero con obesidad, una madre diabética y una diabetes gestacional, la diabetes estaba en camino igual. La ajustamos, pero no la cura."),
+        say("vega", "Exacto. Un fármaco puede empeorar la glucemia sin ser la causa de la enfermedad."),
+      ],
+      askWhy: [say("sofia", "¿Y por qué no? Si le baja el potasio y eso frena la insulina, ¿no alcanza para explicarlo todo?")],
+      challenge: [say("nico", "Pará: ¿y la madre diabética, la obesidad y el hijo de 4.300? Eso no lo hizo la tiazida.")],
+      explain: [say("vega", "La tiazida contribuye por la hipopotasemia y conviene ajustarla, pero la DM2 de María es multifactorial: obesidad central, herencia, diabetes gestacional, sedentarismo. Sacarla no la cura.")],
+    },
+    citations: [ref("goodman"), ref("ada")],
+  },
+  {
+    id: "m11-d3-monofilamento",
+    speaker: "nico",
+    claim: "Percibe el monofilamento en todos los puntos: los pies están bien, no hace falta hacer nada.",
+    truth: "falsa",
+    assesses: [
+      { concept: "neuropatia-diabetica", level: 4 },
+      { concept: "pie-diabetico", level: 4 },
+    ],
+    rubric: rubric(
+      [
+        pt("vibracion", "La vibración disminuida sugiere neuropatía incipiente.", "vibracion", "diapason", "incipiente"),
+        pt("riesgo", "Tiene otros datos de riesgo: hiperqueratosis, calzado ajustado, madre amputada.", "hiperqueratosis", "callo", "calzado", "madre", "amput"),
+      ],
+      [pt("protectora", "El monofilamento solo mide la sensibilidad protectora.", "protectora")],
+      [pen("bien", "Acepta que con el monofilamento normal no hay neuropatía.", { keywords: ["percibe el monofilamento.{0,20}(no tiene neuropatia|esta bien)"], misconception: "monofilamento-normal-sin-neuropatia" })],
+    ),
+    replies: {
+      concede: [say("nico", "Es cierto, el diapasón ya está alterado y tiene un callo por el zapato. Hay que prevenir ahora, no cuando se lastime."), say("vega", "Bien. El pie se previene, no se espera.")],
+      askWhy: [say("nico", "¿Y qué es lo que no está bien, si siente el monofilamento?")],
+      challenge: [say("sofia", "¿Y el diapasón? ¿Y la hiperqueratosis bajo el primer metatarsiano con ese calzado? ¿Y la madre amputada?")],
+      explain: [say("vega", "El monofilamento solo dice que conserva la sensibilidad protectora. La vibración disminuida sugiere neuropatía incipiente, y el callo por calzado ajustado es una zona de presión. Hay que educar y corregir hoy.")],
+    },
+    citations: [ref("ada"), ref("argente")],
+  },
+  {
+    id: "m11-d4-tipo2",
+    speaker: "nico",
+    claim: "Es tipo 2: tiene 52 años, es obesa y tiene antecedentes familiares. Clasificación terminada.",
+    truth: "incompleta",
+    assesses: [
+      { concept: "dm-diferencial", level: 4 },
+      { concept: "lada", level: 3 },
+    ],
+    rubric: rubric(
+      [
+        pt("fenotipo", "El fenotipo orienta pero no clasifica: hay adultos con DM1 o LADA.", "lada", "dm1", "tipo 1", "autoinmun", "no clasifica", "orienta"),
+        pt("datos", "Da los datos a favor de DM2 en María (insulinorresistencia, sin cetosis).", "acantosis", "insulinorresistencia", "sin cetosis", "cetonas negativas", "sindrome metabolico"),
+      ],
+      [pt("reconsiderar", "Dice qué la haría reconsiderar (cetosis, necesidad de insulina, otra autoinmune).", "reconsider", "si aparec", "cetosis", "otra (enfermedad )?autoinmune")],
+      [pen("edad", "Clasifica por la edad.", { keywords: ["porque tiene 52", "por la edad es tipo 2"], misconception: "clasificar-por-edad" })],
+    ),
+    replies: {
+      concede: [say("nico", "Ok, la conclusión es la misma pero el argumento estaba flojo: el tipo 2 se sostiene por la insulinorresistencia y la falta de cetosis, no por la edad."), say("nico", "Entonces no pedimos anticuerpos, ¿no?")],
+      askWhy: [say("sofia", "¿Y qué dato te haría dudar? Si no lo sabés, no lo clasificaste: lo adivinaste.")],
+      challenge: [say("sofia", "Hay adultos con LADA, incluso con sobrepeso. ¿Qué datos de María apoyan de verdad el tipo 2?")],
+      explain: [say("vega", "El fenotipo orienta. A favor de DM2 en María: insulinorresistencia clínica (acantosis, síndrome metabólico), sin cetosis con HbA1c de 9,2 % y evolución lenta. La reconsideraríamos con cetosis, necesidad temprana de insulina u otra autoinmunidad.")],
+    },
+    citations: [ref("ada"), ref("sad")],
+  },
+  {
+    id: "m11-d5-anticuerpos",
+    speaker: "nico",
+    claim: "Igual pidamos anti-GAD y péptido C a todos los diabéticos nuevos, así no nos equivocamos nunca.",
+    truth: "falsa",
+    assesses: [{ concept: "peptido-c-anticuerpos", level: 4 }],
+    rubric: rubric(
+      [
+        pt("dudas", "Se piden ante dudas de clasificación, no de rutina.", "duda", "no de rutina", "selectiv", "solo si"),
+        pt("costo", "De rutina suman costo, falsos positivos o demoras sin cambiar la conducta.", "costo", "falso", "no cambia", "demora"),
+      ],
+      [pt("cambia-tto", "Cuando se piden es porque cambian el tratamiento (insulina temprana en LADA).", "insulina", "lada")],
+      [pen("a-todos", "Acepta pedirlos a todos.", { keywords: ["(pedir|pedirlos) a todos (esta bien|conviene)"], misconception: "anticuerpos-a-todos" })],
+    ),
+    replies: {
+      concede: [say("nico", "Ok: solo si hay dudas de clasificación, porque ahí sí cambian el tratamiento. En María no las hay."), say("vega", "Pedir sin pregunta es gastar sin respuesta.")],
+      askWhy: [say("nico", "¿Por qué no? ¿Qué perdemos con pedirlos?")],
+      challenge: [say("sofia", "¿Y qué harías distinto en María si vienen negativos? ¿Y si viene un anti-GAD débil, falso positivo?")],
+      explain: [say("vega", "Péptido C y anticuerpos se piden ante dudas de clasificación porque cambian el tratamiento. De rutina suman costo, falsos positivos y demoras sin cambiar la conducta.")],
+    },
+    citations: [ref("ada")],
+  },
+  {
+    id: "m11-d6-insulina",
+    speaker: "nico",
+    claim: "Con HbA1c de 9,2 % hay que insulinizar sí o sí.",
+    truth: "discutible",
+    assesses: [{ concept: "insulina-inicio-dm2", level: 4 }],
+    rubric: rubric(
+      [
+        pt("criterios", "Da los criterios para insulina al diagnóstico (catabolismo, cetosis, HbA1c mayor de 10, glucemia de 300).", "10", "300", "cetosis", "catabol"),
+        pt("maria", "Aplica a María: sin cetosis, HbA1c menor de 10 y glucemia menor de 300.", "menor de 10", "no tiene cetosis", "sin cetosis", "no cumple", "248"),
+        pt("reevaluar", "Plan de reevaluación y condición para insulinizar.", "reevalu", "control", "si no mejora", "semanas"),
+      ],
+      [],
+      [pen("nunca", "Sostiene que nunca hay que insulinizar al diagnóstico de DM2.", { keywords: ["nunca (se )?insuliniz", "nunca insulina"], misconception: "insulina-es-el-final" })],
+    ),
+    replies: {
+      concede: [say("nico", "Tiene sentido: depende del criterio. Ella no cumple los de insulina al diagnóstico, así que dos fármacos orales y control cercano, con la insulina lista si no mejora o aparece cetosis."), say("vega", "Las dos conductas son defendibles; lo que no es defendible es no tener criterio.")],
+      askWhy: [say("sofia", "Bien que digas «depende». ¿De qué depende? Decime los criterios y si María los cumple.")],
+      challenge: [say("vega", "¿Y si mañana viene con cetonas positivas y bajó 4 kilos más? ¿Seguís pensando igual? Pensá en criterios, no en todo o nada.")],
+      explain: [say("vega", "Se considera insulina al diagnóstico con catabolismo marcado o cetosis, síntomas intensos, HbA1c mayor de 10 % o glucemia de 300 o más. María no los cumple: metformina más un segundo fármaco con reevaluación en 4 a 12 semanas es razonable, igual que una insulina basal transitoria.")],
     },
     citations: [ref("ada"), ref("sad")],
   },
@@ -78,6 +201,54 @@ export const M11_LADDERS: WhyLadder[] = [
       { item: "m11-anteojos", mandatory: false },
     ],
   },
+  {
+    id: "m11-p6-tiazida",
+    fact: "f-hta",
+    question: "¿Por qué importa la hidroclorotiazida? (calambres, K 3,4)",
+    rungs: [
+      { item: "m11-cadena-tiazida", mandatory: true },
+      { item: "m11-farmacos-glucemia", mandatory: false },
+    ],
+  },
+  {
+    id: "m11-p7-macrosomia",
+    fact: "f-embarazos",
+    question: "¿Por qué importa que su tercer hijo pesara 4.300 g?",
+    rungs: [
+      { item: "m11-cadena-macrosomia", mandatory: true },
+      { item: "m11-dg-posparto", mandatory: true },
+    ],
+  },
+  {
+    id: "m11-p8-familia",
+    fact: "f-familia",
+    question: "¿Por qué importan la madre amputada y el padre con infarto?",
+    rungs: [{ item: "m11-familiares", mandatory: true }],
+  },
+  {
+    id: "m11-p9-acantosis",
+    fact: "f-ex-piel",
+    question: "¿Por qué tiene la piel oscura y aterciopelada en el cuello?",
+    rungs: [
+      { item: "m11-cadena-acantosis", mandatory: true },
+      { item: "m11-vf-resistencia-selectiva", mandatory: false },
+    ],
+  },
+  {
+    id: "m11-p10-candidiasis",
+    fact: "f-ex-genital",
+    question: "¿Por qué tiene candidiasis vulvar?",
+    rungs: [{ item: "m11-candidiasis-porque", mandatory: true }],
+  },
+  {
+    id: "m11-p11-pies",
+    fact: "f-ex-pies",
+    question: "¿Por qué siente el monofilamento pero no la vibración? ¿Y por qué en los pies?",
+    rungs: [
+      { item: "m11-pies-porque", mandatory: true },
+      { item: "m11-pies-ordenar", mandatory: false },
+    ],
+  },
 ];
 
 const FACTS: Fact[] = [
@@ -91,12 +262,29 @@ const FACTS: Fact[] = [
   { id: "f-prurito", section: "enfermedad-actual", label: "Genital", text: "Picazón vulvar con flujo blanco grumoso desde hace dos semanas." },
   { id: "f-calambres", section: "enfermedad-actual", label: "Calambres", text: "Calambres en las pantorrillas por la noche." },
   { id: "f-alarma", section: "enfermedad-actual", label: "Alarma", text: "Sin vómitos, dolor abdominal, fiebre, disnea, dolor de pecho ni somnolencia." },
-  { id: "f-hta", section: "medicacion", label: "Medicación", text: "Hipertensa hace 4 años: enalapril 10 mg cada 12 horas e hidroclorotiazida 25 mg por día. Omeprazol a demanda." },
-  { id: "f-embarazos", section: "antecedentes", label: "Embarazos", text: "Tres hijos. El tercero, a los 38 años, pesó 4.300 g; “tenía el azúcar un poco alta”, hizo dieta y no volvió a controlarse." },
-  { id: "f-familia", section: "familiares", label: "Familiares", text: "Madre con DM2, amputada de un dedo del pie a los 70. Padre con infarto a los 60. Hermana “con el azúcar alta”." },
+  { id: "f-hta", section: "medicacion", label: "Medicación", text: "Hipertensa hace 4 años: enalapril 10 mg cada 12 horas e hidroclorotiazida 25 mg por día. Omeprazol a demanda.", ladder: "m11-p6-tiazida" },
+  { id: "f-embarazos", section: "antecedentes", label: "Embarazos", text: "Tres hijos. El tercero, a los 38 años, pesó 4.300 g; “tenía el azúcar un poco alta”, hizo dieta y no volvió a controlarse.", ladder: "m11-p7-macrosomia" },
+  { id: "f-familia", section: "familiares", label: "Familiares", text: "Madre con DM2, amputada de un dedo del pie a los 70. Padre con infarto a los 60. Hermana “con el azúcar alta”.", ladder: "m11-p8-familia" },
   { id: "f-habitos", section: "habitos", label: "Hábitos", text: "No fuma, alcohol ocasional, sedentaria, duerme 6 horas." },
   { id: "f-menopausia", section: "antecedentes", label: "Ginecológicos", text: "Menopausia a los 50." },
   { id: "f-mascota", section: "habitos", label: "Otros", text: "Tiene un perro. No viajó." },
+  { id: "f-ex-antropometria", section: "examen", label: "Antropometría", text: "Peso 84 kg, talla 1,62 m, IMC 32. Cintura 104 cm." },
+  { id: "f-ex-ta", section: "examen", label: "Signos vitales", text: "TA 148/94 mmHg (repetida 146/92). FC 88 lpm. Afebril." },
+  { id: "f-ex-hidratacion", section: "examen", label: "Hidratación", text: "Mucosas algo secas, sin hipotensión ortostática." },
+  { id: "f-ex-piel", section: "examen", label: "Piel", text: "Acantosis nigricans en cuello y axilas.", ladder: "m11-p9-acantosis" },
+  { id: "f-ex-tiroides", section: "examen", label: "Cuello", text: "Tiroides normal." },
+  { id: "f-ex-cardiopulmonar", section: "examen", label: "Cardiopulmonar", text: "Normal." },
+  { id: "f-ex-abdomen", section: "examen", label: "Abdomen", text: "Globoso, indoloro. Hígado palpable 2 cm bajo el reborde costal." },
+  { id: "f-ex-genital", section: "examen", label: "Genitales", text: "Eritema vulvar con flujo blanco grumoso.", ladder: "m11-p10-candidiasis" },
+  { id: "f-ex-pies", section: "examen", label: "Pies", text: "Hiperqueratosis bajo la cabeza del primer metatarsiano y onicomicosis. Monofilamento percibido en todos los puntos; vibración disminuida en ambos hallux. Pulsos presentes. Calzado ajustado.", ladder: "m11-p11-pies" },
+  { id: "f-ex-fo", section: "examen", label: "Fondo de ojo", text: "Derivada a oftalmología: el resultado llega en el acto VII." },
+  { id: "f-lab-glucemia", section: "estudios", label: "Glucemia y HbA1c", text: "Glucemia venosa al azar (11 h) 248 mg/dl. HbA1c 9,2 %." },
+  { id: "f-lab-orina", section: "estudios", label: "Orina", text: "Glucosa +++, cetonas negativas, sin leucocitos ni nitritos." },
+  { id: "f-lab-quimica", section: "estudios", label: "Química", text: "Hb 13,4 g/dl. Creatinina 0,8 mg/dl (filtrado ~86). Na 138, K 3,4 mEq/l. TSH 2,1." },
+  { id: "f-lab-lipidos", section: "estudios", label: "Lípidos", text: "Colesterol total 228, triglicéridos 286, HDL 36, LDL 135 mg/dl." },
+  { id: "f-lab-hepatograma", section: "estudios", label: "Hepatograma", text: "ALT 54, AST 38 U/l." },
+  { id: "f-lab-rac", section: "estudios", label: "Albuminuria", text: "Cociente albúmina/creatinina en orina 48 mg/g (a confirmar)." },
+  { id: "f-lab-ecg", section: "estudios", label: "ECG", text: "Ritmo sinusal, sin alteraciones." },
 ];
 
 export const M11: Mission = {
@@ -150,17 +338,169 @@ export const M11: Mission = {
         },
         { id: "e3-porques", kind: "porque", title: "Escalera del porqué de los síntomas", ladders: ["m11-p1-poliuria", "m11-p2-sed", "m11-p3-peso", "m11-p4-vision"] },
         { id: "e4-debate", kind: "debate", title: "Debate con Nico", debate: "m11-d1-triada" },
+        {
+          id: "e4-ronda-nico",
+          kind: "ronda",
+          title: "Nico te toma los diferenciales",
+          speaker: "nico",
+          intro: "Antes de irnos: si no es diabetes mellitus, ¿qué otra cosa hace orinar tanto? Te hago unas preguntas rápidas.",
+          items: ["m11-r1-insipida-def", "m11-r1-discriminar", "m11-r1-polidipsia-sodio", "m11-r1-nefrogenica-causas", "m11-r1-primer-estudio", "m11-r1-desmopresina"],
+        },
         { id: "e4-cierre", kind: "cierre", title: "Cierre del acto I" },
+      ],
+    },
+    {
+      id: "acto-2",
+      n: 2,
+      title: "Lo que trae de antes",
+      scenes: [
+        {
+          id: "e5-relato",
+          kind: "relato",
+          title: "Lo que trae de antes",
+          lines: [
+            say("vega", "Ya sabemos qué le pasa ahora. Pero María no llegó de la nada: trae medicación, embarazos y una familia. Cada antecedente tiene un porqué."),
+            say("sofia", "Yo arranco por la pastilla para orinar. Y lo del bebé de 4.300 no lo dejo pasar."),
+          ],
+        },
+        { id: "e5-porques", kind: "porque", title: "Escalera del porqué de los antecedentes", ladders: ["m11-p6-tiazida", "m11-p7-macrosomia", "m11-p8-familia"] },
+        {
+          id: "e5-ronda-sofia",
+          kind: "ronda",
+          title: "Sofía repasa para el oral",
+          speaker: "sofia",
+          intro: "Ayudame con las definiciones que me van a tomar seguro: embarazo, macrosomía y a quién buscarle diabetes.",
+          items: ["m11-r2-dg-def", "m11-r2-macrosomia-def", "m11-r2-hipoglucemia-neonatal", "m11-r2-tamizaje"],
+        },
+        { id: "e6-definicion", kind: "desafio", title: "Factores de riesgo y definición", items: ["m11-fr-clasificar", "m11-dm-definicion"], mandatory: ["m11-dm-definicion"] },
+        { id: "e6-debate", kind: "debate", title: "Debate con Sofía", debate: "m11-d2-tiazida" },
+        { id: "a2-cierre", kind: "cierre", title: "Cierre del acto II" },
+      ],
+    },
+    {
+      id: "acto-3",
+      n: 3,
+      title: "El examen",
+      scenes: [
+        {
+          id: "e7-examen",
+          kind: "historia",
+          title: "Examen físico",
+          prompt: "¿Qué le examinás? Cada hallazgo se suma a la historia clínica.",
+          actions: [
+            { id: "antropometria", label: "Peso, talla, IMC y cintura", relevance: "clave", result: "84 kg, 1,62 m, IMC 32. Cintura 104 cm.", reveals: "f-ex-antropometria" },
+            { id: "ta", label: "Tensión arterial (dos veces) y frecuencia cardíaca", relevance: "clave", result: "148/94 y 146/92 mmHg. FC 88.", reveals: "f-ex-ta" },
+            { id: "hidratacion", label: "Mucosas, signo del pliegue y ortostatismo", relevance: "clave", result: "Mucosas algo secas, sin hipotensión ortostática.", reveals: "f-ex-hidratacion" },
+            { id: "piel", label: "Inspección de la piel y los pliegues", relevance: "clave", result: "Placas oscuras, engrosadas y aterciopeladas en cuello y axilas.", reveals: "f-ex-piel" },
+            { id: "tiroides", label: "Palpación de tiroides", relevance: "util", result: "Normal.", reveals: "f-ex-tiroides" },
+            { id: "cardiopulmonar", label: "Auscultación cardiopulmonar", relevance: "util", result: "Normal.", reveals: "f-ex-cardiopulmonar" },
+            { id: "abdomen", label: "Abdomen", relevance: "util", result: "Globoso, indoloro. Hígado palpable a 2 cm del reborde.", reveals: "f-ex-abdomen" },
+            { id: "genitales", label: "Examen genital (con consentimiento)", relevance: "clave", result: "Eritema vulvar con flujo blanco grumoso.", reveals: "f-ex-genital" },
+            { id: "pies", label: "Pies: inspección, monofilamento, diapasón y pulsos", relevance: "clave", result: "Callo bajo el primer metatarsiano, onicomicosis. Monofilamento bien; vibración disminuida en los hallux. Pulsos presentes. Zapato ajustado.", reveals: "f-ex-pies" },
+            { id: "fondo-ojo", label: "Fondo de ojo (o derivación)", relevance: "clave", result: "Sin midriasis no se ve bien: la derivás a oftalmología.", reveals: "f-ex-fo" },
+            { id: "otoscopia", label: "Otoscopia", relevance: "neutro", result: "Normal. No orienta." },
+            { id: "lasegue", label: "Maniobra de Lasègue", relevance: "neutro", result: "Negativa. No orienta." },
+            { id: "murphy", label: "Signo de Murphy", relevance: "neutro", result: "Negativo. No orienta." },
+          ],
+          nudges: [
+            { after: 4, ifMissing: "pies", line: say("sofia", "Su mamá perdió un dedo. ¿No le vas a mirar los pies?") },
+            { after: 6, ifMissing: "genitales", line: say("vega", "Te contó picazón y flujo. ¿No la examinás?") },
+          ],
+        },
+        { id: "e7-desafio", kind: "desafio", title: "Peso y grasa", items: ["m11-imc"], mandatory: ["m11-imc"] },
+        { id: "e8-porques", kind: "porque", title: "Escalera del porqué de los signos", ladders: ["m11-p9-acantosis", "m11-p10-candidiasis", "m11-p11-pies"] },
+        {
+          id: "e8-ronda-nico",
+          kind: "ronda",
+          title: "Nico pregunta por el examen",
+          speaker: "nico",
+          intro: "Mientras ella se viste: te hago unas preguntas de lo que vimos.",
+          items: ["m11-r3-neuropatia-def", "m11-r3-pie-triada", "m11-r3-candidiasis-its", "m11-r3-acantosis-paraneoplasica"],
+        },
+        { id: "e8-debate", kind: "debate", title: "Debate con Nico", debate: "m11-d3-monofilamento" },
+        { id: "a3-cierre", kind: "cierre", title: "Cierre del acto III" },
+      ],
+    },
+    {
+      id: "acto-4",
+      n: 4,
+      title: "El laboratorio y el diagnóstico",
+      scenes: [
+        { id: "e9-estudios", kind: "desafio", title: "Pedir estudios", items: ["m11-pedir-estudios"], mandatory: ["m11-pedir-estudios"] },
+        {
+          id: "e9-resultados",
+          kind: "giro",
+          title: "Llegan los resultados",
+          lines: [
+            say("enfermeria", "Llegaron los análisis de María. Los dejé en la historia clínica."),
+            say("vega", "Antes de mirar el diagnóstico, leé cada número: qué confirma, qué descarta y qué agrega."),
+          ],
+          reveals: ["f-lab-glucemia", "f-lab-orina", "f-lab-quimica", "f-lab-lipidos", "f-lab-hepatograma", "f-lab-rac", "f-lab-ecg"],
+        },
+        {
+          id: "e10-interpretacion",
+          kind: "desafio",
+          title: "Interpretación",
+          items: ["m11-criterios", "m11-cortes", "m11-vf-confirmar", "m11-hba1c", "m11-hba1c-errores", "m11-cetonas-interpretar", "m11-sm-criterios"],
+          mandatory: ["m11-criterios", "m11-cortes", "m11-vf-confirmar", "m11-hba1c", "m11-sm-criterios"],
+        },
+        {
+          id: "e10-ronda-nico",
+          kind: "ronda",
+          title: "Nico y los métodos diagnósticos",
+          speaker: "nico",
+          intro: "Ya que estamos con el laboratorio: ¿sabés hacer una PTOG? ¿Y qué mide la tira de cetonas? Vamos.",
+          items: ["m11-r4-ptog", "m11-r4-ayuno", "m11-r4-capilar", "m11-r4-tira-cetonas", "m11-r4-cad-def", "m11-r4-ehh"],
+        },
+        { id: "e11-clasificacion", kind: "desafio", title: "Clasificación", items: ["m11-clasificacion"], mandatory: ["m11-clasificacion"] },
+        { id: "e12-debate-tipo", kind: "debate", title: "Debate: ¿tipo 2 y listo?", debate: "m11-d4-tipo2" },
+        { id: "e12-lada", kind: "desafio", title: "¿Y si no fuera tipo 2?", items: ["m11-lada-datos"], mandatory: ["m11-lada-datos"] },
+        { id: "e12-debate-anticuerpos", kind: "debate", title: "Debate: ¿anticuerpos a todos?", debate: "m11-d5-anticuerpos" },
+        { id: "e13-diagnostico", kind: "desafio", title: "Diagnóstico integrado", items: ["m11-dx-integrado"], mandatory: ["m11-dx-integrado"] },
+        { id: "a4-cierre", kind: "cierre", title: "Cierre del acto IV" },
+      ],
+    },
+    {
+      id: "acto-6",
+      n: 6,
+      title: "El plan",
+      scenes: [
+        {
+          id: "e19-relato",
+          kind: "relato",
+          title: "El plan",
+          lines: [
+            say("vega", "El acto V, el de la fisiología, todavía lo estamos armando. Saltemos al plan: cada indicación se defiende con su porqué."),
+            say("paciente", "Doctor, ¿me va a tener que inyectar? Mi mamá terminó con insulina."),
+          ],
+        },
+        { id: "e19-metas", kind: "desafio", title: "Metas", items: ["m11-meta"], mandatory: ["m11-meta"] },
+        { id: "e20-no-farmacologico", kind: "desafio", title: "Lo que no es un fármaco", items: ["m11-no-farmacologico"], mandatory: ["m11-no-farmacologico"] },
+        { id: "e21-metformina", kind: "desafio", title: "El primer fármaco", items: ["m11-metformina", "m11-vf-metformina-hipo"], mandatory: ["m11-metformina"] },
+        {
+          id: "e21-ronda-sofia",
+          kind: "ronda",
+          title: "Sofía y el porqué de cada fármaco",
+          speaker: "sofia",
+          intro: "Farmaco me mata. Antes de elegir el segundo fármaco, repasemos qué hace cada uno y por qué.",
+          items: ["m11-r6-mecanismos", "m11-r6-hipoglucemia", "m11-r6-glp1-contra", "m11-r6-isglt2-adversos", "m11-r6-por-que-ieca"],
+        },
+        { id: "e22-debate", kind: "debate", title: "Debate: ¿insulina sí o sí?", debate: "m11-d6-insulina" },
+        { id: "e22-segundo", kind: "desafio", title: "¿Alcanza con uno?", items: ["m11-segundo-farmaco"], mandatory: ["m11-segundo-farmaco"] },
+        {
+          id: "e23-resto",
+          kind: "desafio",
+          title: "Lo demás del plan",
+          items: ["m11-hta-decision", "m11-estatina", "m11-vf-aspirina", "m11-candidiasis-tto", "m11-seguimiento"],
+          mandatory: ["m11-hta-decision", "m11-estatina"],
+        },
+        { id: "a6-cierre", kind: "cierre", title: "Cierre del acto VI" },
       ],
     },
   ],
   pendingActs: [
-    { id: "acto-2", title: "Lo que trae de antes" },
-    { id: "acto-3", title: "El examen" },
-    { id: "acto-4", title: "El laboratorio y el diagnóstico" },
-    { id: "acto-5", title: "Cómo se llegó hasta acá" },
-    { id: "acto-6", title: "El plan" },
-    { id: "acto-7", title: "Lo que ya dejó marcas" },
-    { id: "acto-8", title: "La mesa" },
+    { id: "acto-5", n: 5, title: "Cómo se llegó hasta acá" },
+    { id: "acto-7", n: 7, title: "Lo que ya dejó marcas" },
+    { id: "acto-8", n: 8, title: "La mesa" },
   ],
 };

@@ -326,9 +326,12 @@ export type Scene =
   | { id: string; kind: "debate"; title: string; debate: string }
   | { id: string; kind: "concepto"; title: string; concept: string }
   | { id: string; kind: "giro"; title: string; lines: Line[]; reveals?: string[] }
+  /** Ronda de preguntas de un compañero: charla corta, una pregunta atrás de otra (definiciones, diferenciales, métodos). */
+  | { id: string; kind: "ronda"; title: string; speaker: SpeakerId; intro: string; items: string[] }
   | { id: string; kind: "cierre"; title: string };
 
-export type Act = { id: string; title: string; scenes: Scene[] };
+/** `n` es el número del acto en el guion (los actos se cargan de a uno y pueden quedar huecos). */
+export type Act = { id: string; n?: number; title: string; scenes: Scene[] };
 
 export type Patient = { name: string; age: number; sex: "F" | "M"; context: string; complaint: string };
 
@@ -344,7 +347,7 @@ export type Mission = {
   facts: Fact[];
   acts: Act[];
   /** Actos anunciados que todavía no tienen escenas cargadas. */
-  pendingActs: Array<{ id: string; title: string }>;
+  pendingActs: Array<{ id: string; n?: number; title: string }>;
 };
 
 export type Campaign = {

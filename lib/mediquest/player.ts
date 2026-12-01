@@ -50,7 +50,26 @@ export function startMission(mission: Mission, now: Date = new Date()): MissionS
 }
 
 export function currentScene(mission: Mission, st: MissionState): Scene {
-  return mission.acts[st.act].scenes[st.scene];
+  return mission.acts[st.act]?.scenes[st.scene] ?? mission.acts[0].scenes[0];
+}
+
+/**
+ * Repara un estado guardado si el contenido cambió (se agregaron o quitaron escenas): si la posición ya no existe,
+ * lo lleva a la primera escena pendiente.
+ */
+export function normalizeState(mission: Mission, st: MissionState): MissionState {
+  if (mission.acts[st.act]?.scenes[st.scene]) return st;
+  const all = flatScenes(mission);
+  const first = all.find((s) => !st.done.includes(s.data.id)) ?? all[all.length - 1];
+  return { ...st, act: first.act, scene: first.scene };
+}
+
+/** Datos que se suman a la historia clínica al llegar a una escena (resultados que llegan en un giro). */
+function arrive(mission: Mission, st: MissionState): MissionState {
+  const scene = currentScene(mission, st);
+  if (scene.kind !== "giro" || !scene.reveals?.length) return st;
+  const add = scene.reveals.filter((f) => !st.facts.includes(f));
+  return add.length ? { ...st, facts: [...st.facts, ...add] } : st;
 }
 
 /** Todas las escenas en orden, con su posición. */
@@ -65,6 +84,7 @@ export function flatScenes(mission: Mission): Array<{ act: number; scene: number
 /** Desafíos obligatorios de una escena (incluye los escalones obligatorios de sus escaleras). */
 export function mandatoryItems(scene: Scene, ladders: Record<string, WhyLadder>): string[] {
   if (scene.kind === "desafio") return scene.mandatory;
+  if (scene.kind === "ronda") return scene.items;
   if (scene.kind === "porque") return scene.ladders.flatMap((id) => ladders[id]?.rungs.filter((r) => r.mandatory).map((r) => r.item) ?? []);
   return [];
 }
@@ -88,8 +108,8 @@ export function advance(mission: Mission, st: MissionState, ladders: Record<stri
   const scene = currentScene(mission, st);
   const done = st.done.includes(scene.id) ? st.done : [...st.done, scene.id];
   const acts = mission.acts;
-  if (st.scene + 1 < acts[st.act].scenes.length) return { ...st, done, scene: st.scene + 1 };
-  if (st.act + 1 < acts.length) return { ...st, done, act: st.act + 1, scene: 0 };
+  if (st.scene + 1 < acts[st.act].scenes.length) return arrive(mission, { ...st, done, scene: st.scene + 1 });
+  if (st.act + 1 < acts.length) return arrive(mission, { ...st, done, act: st.act + 1, scene: 0 });
   return { ...st, done };
 }
 

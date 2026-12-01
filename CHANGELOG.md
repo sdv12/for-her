@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.31.0 — 2026-12-01
+
+- MediQuest: la misión de María crece de 1 a 5 actos jugables (I, II, III, IV y VI; 39 escenas). El V, el VII y el VIII siguen en preparación.
+  - Acto II, «Lo que trae de antes»: porqués de la tiazida, del hijo de 4.300 g (Pedersen) y de los antecedentes familiares; factores de riesgo; definición de diabetes; debate con Sofía sobre la tiazida.
+  - Acto III, «El examen»: examen físico para elegir (con maniobras que no aportan), IMC y obesidad central, porqués de la acantosis, la candidiasis y los pies, y debate con Nico sobre el monofilamento.
+  - Acto IV, «El laboratorio y el diagnóstico»: pedir estudios (cada uno con su porqué, y los que sobran), llegada de los resultados a la historia clínica, criterios, tabla de cortes, HbA1c y cuándo no es confiable, cetonas, síndrome metabólico, clasificación, LADA, dos debates y diagnóstico integrado.
+  - Acto VI, «El plan»: metas, tratamiento no farmacológico, metformina, segundo fármaco según comorbilidades, hipertensión, estatina, aspirina, candidiasis y seguimiento, y debate sobre insulinizar.
+- Charlas con los compañeros: rondas de preguntas cortas de Nico o Sofía en medio de cada acto, con su reacción a cada respuesta. Cubren las enfermedades del camino (diabetes insípida, polidipsia primaria, diabetes gestacional, macrosomía, neuropatía, pie diabético, candidiasis, cetoacidosis, estado hiperosmolar), los métodos diagnósticos (PTOG, ayuno, glucemia capilar, tiras de cetonas) y el porqué de cada fármaco.
+- 59 desafíos, 5 debates y 37 conceptos nuevos. Los actos del encabezado se pueden tocar para volver a uno ya jugado; «¿Qué querés hacer?» y la biblioteca muestran solo el acto actual. Cada acto termina con su cierre.
+- Si ya habías jugado el acto I, la misión retoma en la charla nueva con Nico sin perder lo hecho.
+
 ## v0.30.0 — 2026-11-30
 
 - MediQuest: la sección de casos ahora es un juego de historias clínicas largas. Primera misión jugable: «María, 52 años: sed, poliuria y pérdida de peso» (acto I de VIII, campaña Diabetes).
