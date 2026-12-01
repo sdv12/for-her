@@ -69,6 +69,11 @@ const SECTION_LABEL: Record<FactSection, string> = {
 
 export { STATUS_LABEL, statusTone } from "./MissionLayout";
 
+/** Vuelve el caso al principio (historia clínica vacía). Lo aprendido y la experiencia se conservan. */
+export function confirmReset(missionId: string) {
+  if (window.confirm("¿Reiniciar el caso? Se borra la historia clínica y volvés al principio. Lo aprendido y la experiencia se conservan.")) resetMission(missionId);
+}
+
 export function MissionPlayer({ id }: { id: string }) {
   const db = useDB();
   const mission = MISSIONS[id];
@@ -139,7 +144,7 @@ export function MissionPlayer({ id }: { id: string }) {
 
   return (
     <GameShell>
-      <MissionHeader mission={mission} st={st} xp={progressData.xp} onGo={go} />
+      <MissionHeader mission={mission} st={st} xp={progressData.xp} onGo={go} onReset={() => confirmReset(id)} />
 
       <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start">
         <div className="flex min-w-0 flex-col gap-4">
@@ -741,7 +746,7 @@ function ClosingScene(p: SceneProps) {
           type="button"
           className={btn("ghost")}
           onClick={() => {
-            if (window.confirm("¿Volver a empezar la misión? Lo aprendido se conserva.")) resetMission(mission.id);
+            confirmReset(mission.id);
           }}
         >
           <RotateCcw aria-hidden className="size-4" /> Volver a jugarla

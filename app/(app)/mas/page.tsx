@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MoreList } from "@/components/features/mas/MoreList";
 import { PageHeader } from "@/components/shell/PageHeader";
+import { UpdateAppButton } from "@/components/shell/InstallApp";
 import { VersionTag } from "@/components/shell/VersionTag";
 
 export const metadata: Metadata = { title: "Más" };
@@ -11,7 +12,10 @@ export default function MasPage() {
     <>
       <PageHeader kicker="Todo lo demás" title="Más" />
       <MoreList />
-      <VersionTag className="mt-6 text-center" />
+      <div className="mt-6 flex flex-col items-center gap-1">
+        <UpdateAppButton />
+        <VersionTag className="text-center" />
+      </div>
     </>
   );
 }

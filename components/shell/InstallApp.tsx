@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
-import { Download, MonitorSmartphone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Download, MonitorSmartphone, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
-import { initPwa, promptInstall, useInstall } from "@/lib/install";
+import { initPwa, promptInstall, updateApp, useInstall } from "@/lib/install";
 
 /** Se monta una vez en el layout: registra el service worker y escucha el aviso de instalación. */
 export function PwaRuntime() {
@@ -32,6 +32,24 @@ export function InstallButton({ className }: { className?: string }) {
       )}
     >
       <Download aria-hidden className="size-5" /> Instalar la app
+    </button>
+  );
+}
+
+/** Botón para traer la última versión publicada (borra la copia guardada y recarga; los datos quedan). */
+export function UpdateAppButton({ className }: { className?: string }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      onClick={() => {
+        setBusy(true);
+        void updateApp();
+      }}
+      className={cn("inline-flex min-h-11 items-center gap-2 rounded-btn px-3 text-sm font-semibold text-ink hover:bg-sunken disabled:opacity-60", className)}
+    >
+      <RefreshCw aria-hidden className={cn("size-5", busy && "animate-spin")} /> {busy ? "Actualizando…" : "Actualizar la app"}
     </button>
   );
 }

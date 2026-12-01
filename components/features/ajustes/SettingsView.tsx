@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTheme } from "next-themes";
 import { Download, RotateCcw, Sparkles, Upload } from "lucide-react";
-import { InstallCard } from "@/components/shell/InstallApp";
+import { InstallCard, UpdateAppButton } from "@/components/shell/InstallApp";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { VersionTag } from "@/components/shell/VersionTag";
 import { Button } from "@/components/ui/Button";
@@ -135,9 +135,12 @@ export function SettingsView() {
           </div>
         </Card>
 
-        <p className="text-center text-sm text-muted">
-          For her · <VersionTag inline />
-        </p>
+        <div className="flex flex-col items-center gap-1">
+          <UpdateAppButton />
+          <p className="text-center text-sm text-muted">
+            For her · <VersionTag inline />
+          </p>
+        </div>
       </div>
 
       {confirm && (

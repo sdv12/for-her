@@ -71,3 +71,22 @@ export function useInstall(): InstallState | null {
     () => null,
   );
 }
+
+/**
+ * Trae la última versión publicada: borra la copia guardada de la app (cachés del service worker),
+ * lo da de baja y recarga desde internet. Los datos viven en localStorage y no se tocan.
+ */
+export async function updateApp() {
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    if ("caches" in window) {
+      for (const key of await caches.keys()) if (key.startsWith("forher-")) await caches.delete(key);
+    }
+  } catch {}
+  const url = new URL(window.location.href);
+  url.searchParams.set("actualizado", String(Date.now()));
+  window.location.replace(url.toString());
+}

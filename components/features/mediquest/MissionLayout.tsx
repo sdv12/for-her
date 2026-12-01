@@ -7,7 +7,7 @@
  */
 
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, Lightbulb, Lock, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, Lightbulb, Lock, RotateCcw, Sparkles, Target, Trophy } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { CAMPAIGNS, CONCEPTS, DEBATES, ITEMS, LADDERS, SOURCES } from "@/lib/mediquest/index";
 import { conceptStatus, type ConceptStatus, type MasteryState } from "@/lib/mediquest/mastery";
@@ -53,7 +53,7 @@ function reachLimit(mission: Mission, st: MissionState) {
 /* Encabezado                                                          */
 /* ------------------------------------------------------------------ */
 
-export function MissionHeader({ mission, st, xp, onGo }: { mission: Mission; st: MissionState; xp: number; onGo: (sceneId: string) => void }) {
+export function MissionHeader({ mission, st, xp, onGo, onReset }: { mission: Mission; st: MissionState; xp: number; onGo: (sceneId: string) => void; onReset: () => void }) {
   const campaign = CAMPAIGNS.find((c) => c.id === mission.campaign);
   const all = flatScenes(mission);
   const limit = reachLimit(mission, st);
@@ -121,6 +121,15 @@ export function MissionHeader({ mission, st, xp, onGo }: { mission: Mission; st:
         })}
       </ol>
       <div className="flex items-center gap-4 desk:ml-auto">
+        <button
+          type="button"
+          onClick={onReset}
+          aria-label="Reiniciar caso"
+          title="Borra la historia clínica y vuelve al principio del caso. Lo aprendido y la experiencia se conservan."
+          className="inline-flex min-h-11 items-center gap-2 rounded-[14px] border border-[#24407a] bg-[#12234a] px-3 text-sm font-semibold whitespace-nowrap text-[#dbe6fb] hover:bg-[#17306a]"
+        >
+          <RotateCcw aria-hidden className="size-4" /> Reiniciar<span className="hidden desk:inline"> caso</span>
+        </button>
         <div className="flex items-center gap-2">
           <Sparkles aria-hidden className="size-6 text-[#ffd166]" />
           <div className="flex flex-col leading-tight">

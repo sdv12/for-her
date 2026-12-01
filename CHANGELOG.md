@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.34.0 — 2026-12-01
+
+- Botón «Actualizar la app» (en el menú lateral, en «Más» y en Ajustes): borra la copia guardada de la app y la recarga con la última versión publicada. Los datos no se tocan.
+- Botón «Reiniciar caso» en la cabecera de la misión y en la tarjeta del caso en MediQuest: borra la historia clínica y vuelve al principio. Lo aprendido y la experiencia se conservan.
+
 ## v0.33.0 — 2026-12-01
 
 - MediQuest con el diseño de la imagen de referencia:

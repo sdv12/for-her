@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Lock, Repeat, Stethoscope } from "lucide-react";
+import { ArrowRight, Lock, Repeat, RotateCcw, Stethoscope } from "lucide-react";
 import { CASES } from "@/lib/cases";
 import { CAMPAIGNS, MISSIONS, missionConcepts } from "@/lib/mediquest/index";
 import { masteryRatio, reviewQueue } from "@/lib/mediquest/mastery";
@@ -9,6 +9,7 @@ import { flatScenes, isFinished } from "@/lib/mediquest/player";
 import { useDB } from "@/lib/mock/store";
 import { progressOf } from "@/lib/mock/actions/mediquest";
 import { ConceptMap } from "./MissionLayout";
+import { confirmReset } from "./MissionPlayer";
 import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, Portrait } from "./ui";
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
@@ -90,9 +91,16 @@ export function MediquestHome() {
                           {m.pendingActs.length > 0 ? ` · ${m.pendingActs.length} en preparación` : ""}
                         </p>
                         <Bar value={done / total} label={`Progreso de ${m.title}`} />
-                        <Link href={`/casos/mision/${mid}`} className={btn("primary", "mt-1 self-start")}>
-                          {!st ? "Empezar" : finished ? "Ver el cierre" : "Continuar"} <ArrowRight aria-hidden className="size-4" />
-                        </Link>
+                        <div className="mt-1 flex flex-wrap gap-2">
+                          <Link href={`/casos/mision/${mid}`} className={btn("primary")}>
+                            {!st ? "Empezar" : finished ? "Ver el cierre" : "Continuar"} <ArrowRight aria-hidden className="size-4" />
+                          </Link>
+                          {st && (
+                            <button type="button" className={btn("secondary")} onClick={() => confirmReset(mid)}>
+                              <RotateCcw aria-hidden className="size-4" /> Reiniciar caso
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </article>
                   );
