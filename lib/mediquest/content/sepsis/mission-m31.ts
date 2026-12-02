@@ -320,7 +320,7 @@ export const M31: Mission = {
   dx: { pattern: "seps|urosepsis|pielonefritis|infeccion urinaria|\\bitu\\b|shock septico", name: "La sepsis de foco urinario", miss: "Volvé al motivo: confusión aguda con fiebre en una persona mayor es una infección grave hasta que se demuestre lo contrario." },
   title: "Elsa, 76 años: confusa y con fiebre",
   status: "completa",
-  patient: { name: "Elsa", age: 76, sex: "F", context: "Jubilada, vive sola en el Gran Córdoba. Es la mamá de María (caso 1.1).", complaint: "Confusión de hoy, fiebre y tres días de ardor al orinar.", look: "mayor" },
+  patient: { name: "Elsa", age: 76, sex: "F", context: "Jubilada, vive sola en el Gran Córdoba. Es la mamá de María (caso 1.1).", complaint: "Confusión de hoy, fiebre y tres días de ardor al orinar.", look: "mayor", avatar: "elena-79" },
   prereqs: [],
   facts: FACTS,
   acts: [

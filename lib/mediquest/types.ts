@@ -334,7 +334,7 @@ export type Scene =
 export type Act = { id: string; n?: number; title: string; scenes: Scene[] };
 
 /** `look` elige la ilustración: mujer adulta, hombre adulto o persona mayor (pelo canoso). */
-export type Patient = { name: string; age: number; sex: "F" | "M"; context: string; complaint: string; look?: "mujer" | "hombre" | "mayor" };
+export type Patient = { name: string; age: number; sex: "F" | "M"; context: string; complaint: string; look?: "mujer" | "hombre" | "mayor"; /** Retrato de la galería de pacientes (public/pacientes/<avatar>.webp). */ avatar?: string };
 
 /** Diagnóstico principal, para calibrar las hipótesis iniciales del jugador. `pattern` es una expresión sin barras (sin tildes, en minúsculas). */
 export type MissionDx = { pattern: string; name: string; miss: string };

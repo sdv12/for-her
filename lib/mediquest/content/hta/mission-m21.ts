@@ -286,7 +286,7 @@ export const M21: Mission = {
   dx: { pattern: "hipertens|\\bhta\\b|presion alta|presion elevada", name: "La hipertensión arterial", miss: "Volvé al motivo: una presión alta en un control, sin síntomas, es la forma más común de presentación." },
   title: "Raúl, 48 años: presión alta en el examen laboral",
   status: "completa",
-  patient: { name: "Raúl", age: 48, sex: "M", context: "Chofer de colectivo interurbano en Córdoba. Casado, dos hijos.", complaint: "Presión alta en el examen de la licencia profesional; se siente bien.", look: "hombre" },
+  patient: { name: "Raúl", age: 48, sex: "M", context: "Chofer de colectivo interurbano en Córdoba. Casado, dos hijos.", complaint: "Presión alta en el examen de la licencia profesional; se siente bien.", look: "hombre", avatar: "ignacio-46" },
   prereqs: [],
   facts: FACTS,
   acts: [

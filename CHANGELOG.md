@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.36.0 — 2026-12-02
+
+- MediQuest usa todo el ancho de la pantalla, con 40 px a cada lado (antes quedaba centrado con márgenes muy grandes en pantallas anchas); el resto de la app no cambia.
+- En pantallas anchas, columnas internas más grandes: paciente, concepto clave, historia clínica y columna derecha.
+- Los pacientes usan los retratos de la galería de pacientes en lugar de los dibujos: María (Marta), Raúl (Ignacio) y Elsa (Elena). Los 40 retratos quedan en public/pacientes para las próximas campañas.
+
 ## v0.35.0 — 2026-12-02
 
 - MediQuest suma dos campañas completas con el mismo molde que María (8 actos, charlas, debates, escaleras del porqué y mesa final):

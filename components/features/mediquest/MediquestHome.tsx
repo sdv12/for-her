@@ -78,7 +78,7 @@ export function MediquestHome() {
                   return (
                     <article key={mid} className="flex flex-col gap-4 rounded-[18px] border border-[#d8e3f1] p-3 desk:flex-row">
                       <div className="w-full shrink-0 overflow-hidden rounded-xl desk:w-36">
-                        <PatientIllustration look={m.patient.look} label={`${m.patient.name}, ${m.patient.age} años`} />
+                        <PatientIllustration look={m.patient.look} avatar={m.patient.avatar} label={`${m.patient.name}, ${m.patient.age} años`} />
                       </div>
                       <div className="flex flex-1 flex-col gap-2">
                         <span className="text-xs font-extrabold tracking-wide text-[#4a5f7e] uppercase">Caso {m.code}</span>

@@ -36,7 +36,7 @@ export function btn(kind: "primary" | "secondary" | "ghost" | "violet" = "primar
 /** Contenedor oscuro de toda la experiencia. */
 export function GameShell({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("-mx-4 min-h-[calc(100dvh-2rem)] bg-[#0a1530] px-3 pt-4 pb-10 text-[#eef5ff] desk:mx-0 desk:rounded-[28px] desk:px-6 desk:pt-6", className)}>
+    <div className={cn("-mx-4 min-h-[calc(100dvh-2rem)] bg-[#0a1530] px-3 pt-4 pb-10 text-[#eef5ff] desk:mx-0 desk:rounded-[28px] desk:px-6 desk:pt-6 wide:px-8 wide:pt-7", className)}>
       {children}
     </div>
   );
@@ -190,7 +190,14 @@ export function Portrait({ who, size = 56 }: { who: SpeakerId; size?: number }) 
 }
 
 /** Ilustración del paciente. `look`: mujer adulta (María), hombre adulto o persona mayor. */
-export function PatientIllustration({ label, look = "mujer" }: { label: string; look?: "mujer" | "hombre" | "mayor" }) {
+export function PatientIllustration({ label, look = "mujer", avatar }: { label: string; look?: "mujer" | "hombre" | "mayor"; avatar?: string }) {
+  if (avatar)
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#cfe0f5] p-3">
+        <Image src={`/pacientes/${avatar}.webp`} alt={label} width={256} height={256} className="aspect-square w-full max-w-[220px] rounded-full shadow-[0_6px_18px_rgba(14,28,51,0.25)]" />
+        <span className="rounded-full bg-[#ffffff] px-3 py-1 text-center text-sm font-bold text-[#0e1c33]">{label}</span>
+      </div>
+    );
   if (look === "hombre")
     return (
       <svg role="img" aria-label={label} viewBox="0 0 220 260" className="block h-auto w-full">

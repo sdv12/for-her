@@ -343,7 +343,7 @@ export const M11: Mission = {
   dx: { pattern: "diabet|\\bdbt\\b|\\bdm\\b", name: "La diabetes", miss: "Volvé a la tríada clásica: qué la produce y por qué." },
   title: "María, 52 años: sed, poliuria y pérdida de peso",
   status: "completa",
-  patient: { name: "María", age: 52, sex: "F", context: "Empleada administrativa en el Gran Córdoba. Tres hijos.", complaint: "Sed, poliuria y pérdida de peso de tres meses.", look: "mujer" },
+  patient: { name: "María", age: 52, sex: "F", context: "Empleada administrativa en el Gran Córdoba. Tres hijos.", complaint: "Sed, poliuria y pérdida de peso de tres meses.", look: "mujer", avatar: "marta-51" },
   prereqs: [],
   facts: FACTS,
   acts: [

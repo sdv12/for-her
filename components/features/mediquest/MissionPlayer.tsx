@@ -142,16 +142,16 @@ export function MissionPlayer({ id }: { id: string }) {
     <GameShell>
       <MissionHeader mission={mission} st={st} xp={progressData.xp} player={db.profile.display_name?.trim() || "Vos"} onGo={go} onReset={() => confirmReset(id)} />
 
-      <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start">
+      <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start wide:grid-cols-[minmax(0,1fr)_360px] wide:gap-5">
         <div className="flex min-w-0 flex-col gap-4">
           {/* El caso en un solo bloque claro (en la compu): franja, paciente, historia clínica y equipo.
               En celular el bloque se disuelve y la historia y el equipo van después del desafío. */}
           <div className="contents desk:flex desk:flex-col desk:gap-3 desk:rounded-[22px] desk:bg-[#e3ebfb] desk:p-3 desk:shadow-[0_10px_30px_rgba(5,12,30,0.35)]">
             <CaseBanner mission={mission} st={st} />
 
-            <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)] desk:gap-3">
+            <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)] desk:gap-3 wide:grid-cols-[240px_minmax(0,1.3fr)_minmax(0,1fr)]">
               <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
-                <PatientIllustration look={mission.patient.look} label={`${mission.patient.name}, ${mission.patient.age} años`} />
+                <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${mission.patient.age} años`} />
               </div>
               <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
               <TeamPanel team={teamTexts(scene, st)} />
@@ -159,7 +159,7 @@ export function MissionPlayer({ id }: { id: string }) {
           </div>
 
           {/* Desafío y concepto clave, lado a lado en la compu. */}
-          <div className="order-1 grid gap-4 desk:order-none desk:grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] desk:items-start">
+          <div className="order-1 grid gap-4 desk:order-none desk:grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] wide:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] wide:gap-5 desk:items-start">
             <ScenePanel
               key={`${scene.id}-${st.act}-${st.scene}`}
               mission={mission}
@@ -222,7 +222,7 @@ function MissionIntro({ mission }: { mission: Mission }) {
         </Link>
         <div className="flex flex-col gap-5 desk:flex-row">
           <div className="w-44 shrink-0 overflow-hidden rounded-[18px]">
-            <PatientIllustration look={mission.patient.look} label={`${mission.patient.name}, ${mission.patient.age} años`} />
+            <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${mission.patient.age} años`} />
           </div>
           <div className="flex flex-col gap-3">
             {campaign && <Chip tone="violet">Campaña: {campaign.title}</Chip>}
@@ -246,7 +246,7 @@ function ClinicalHistory({ mission, st, onWhy }: { mission: Mission; st: Mission
   const facts = visibleFacts(mission, st);
   const sections = Object.keys(SECTION_LABEL) as FactSection[];
   return (
-    <LightPanel label="Historia clínica" className="flex max-h-[360px] min-w-0 flex-col gap-2 overflow-y-auto">
+    <LightPanel label="Historia clínica" className="flex max-h-[360px] min-w-0 flex-col gap-2 overflow-y-auto wide:max-h-[420px]">
       <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
         <ClipboardList aria-hidden className="size-5 text-[#4a2fb8]" />
         Historia clínica
