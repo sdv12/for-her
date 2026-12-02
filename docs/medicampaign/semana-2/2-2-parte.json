@@ -1,4 +1,3 @@
-
 {
   "version": 2,
   "parte": {
@@ -13,645 +12,1621 @@
   },
   "nodos": [
     {
-      "slug": "retinopatia-diabetica",
+      "slug": "e1-retinopatia-diabetica",
       "tipo": "patologia",
       "titulo": "Retinopatía diabética",
-      "prioridad": "rojo",
-      "materia": "Oftalmología",
-      "patologias": ["Retinopatía diabética"],
       "dfdct": {
-        "definicion": "Complicación microvascular de la diabetes caracterizada por alteraciones progresivas de los vasos retinianos. Puede evolucionar desde lesiones no proliferativas hasta neovascularización y pérdida visual.",
-        "fisiopatologia": "La hiperglucemia crónica produce daño microvascular, pérdida de pericitos, alteración de la membrana basal y aumento de la permeabilidad capilar. Aparecen microaneurismas, hemorragias, exudados y áreas de isquemia. La isquemia estimula la producción de VEGF y la neovascularización en la forma proliferativa.",
-        "diagnostico": "Fondo de ojo con dilatación pupilar y evaluación por oftalmología. La fotografía de fondo de ojo puede utilizarse para pesquisa. La tomografía de coherencia óptica permite evaluar edema macular. La angiografía fluoresceínica se reserva para situaciones seleccionadas.",
-        "clinica": "Puede ser asintomática durante etapas iniciales. En fases avanzadas puede producir visión borrosa, miodesopsias, pérdida visual y ceguera. El edema macular puede comprometer la visión central.",
-        "tratamiento": "Control individualizado de glucemia, presión arterial y lípidos. Según el estadio: seguimiento oftalmológico, anti-VEGF intravítreos para edema macular o enfermedad proliferativa seleccionada, fotocoagulación panretiniana y vitrectomía ante complicaciones como hemorragia vítrea persistente o desprendimiento traccional.",
-        "complicaciones": "Edema macular diabético, hemorragia vítrea, desprendimiento de retina traccional, glaucoma neovascular y pérdida visual irreversible.",
-        "prevencion": "Control metabólico y cardiovascular, pesquisa oftalmológica periódica desde el momento recomendado según tipo de diabetes y situación clínica, y seguimiento más frecuente cuando ya existe retinopatía.",
-        "integracion": "La hiperglucemia crónica daña la microcirculación retiniana. La isquemia induce VEGF, que favorece neovascularización patológica. La detección temprana permite intervenir antes de la pérdida visual."
+        "definicion": {
+          "contenido": "Complicación microvascular de la diabetes caracterizada por alteraciones progresivas de los vasos retinianos. Puede evolucionar desde lesiones no proliferativas hasta neovascularización y pérdida visual.",
+          "pregunta_guia": "Definí retinopatía diabética y explicá por qué se considera una complicación microvascular."
+        },
+        "fisiopatologia": {
+          "contenido": "La hiperglucemia crónica produce daño microvascular, pérdida de pericitos, alteración de la membrana basal y aumento de la permeabilidad capilar. Aparecen microaneurismas, hemorragias, exudados y áreas de isquemia. La isquemia estimula la producción de VEGF y la neovascularización en la forma proliferativa.",
+          "pregunta_guia": "¿Por qué la isquemia retiniana favorece la neovascularización?"
+        },
+        "diagnostico": {
+          "contenido": "Fondo de ojo con dilatación pupilar y evaluación por oftalmología. La fotografía de fondo de ojo puede utilizarse para pesquisa. La tomografía de coherencia óptica permite evaluar edema macular. La angiografía fluoresceínica se reserva para situaciones seleccionadas.",
+          "pregunta_guia": "¿Cómo se diagnostica y qué estudios complementarios pueden utilizarse?"
+        },
+        "clinica": {
+          "contenido": "Puede ser asintomática durante etapas iniciales. En fases avanzadas puede producir visión borrosa, miodesopsias, pérdida visual y ceguera. El edema macular puede comprometer la visión central.",
+          "pregunta_guia": "¿Cómo explicarías la clínica de retinopatía diabética?"
+        },
+        "tratamiento": {
+          "contenido": "Control individualizado de glucemia, presión arterial y lípidos. Según el estadio: seguimiento oftalmológico, anti-VEGF intravítreos para edema macular o enfermedad proliferativa seleccionada, fotocoagulación panretiniana y vitrectomía ante complicaciones como hemorragia vítrea persistente o desprendimiento traccional.",
+          "pregunta_guia": "¿Qué opciones terapéuticas existen en la retinopatía diabética avanzada?"
+        },
+        "complicaciones": {
+          "contenido": "Edema macular diabético, hemorragia vítrea, desprendimiento de retina traccional, glaucoma neovascular y pérdida visual irreversible.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de retinopatía diabética?"
+        },
+        "prevencion": {
+          "contenido": "Control metabólico y cardiovascular, pesquisa oftalmológica periódica desde el momento recomendado según tipo de diabetes y situación clínica, y seguimiento más frecuente cuando ya existe retinopatía.",
+          "pregunta_guia": "¿Cómo explicarías la prevención de retinopatía diabética?"
+        },
+        "integracion": {
+          "contenido": "La hiperglucemia crónica daña la microcirculación retiniana. La isquemia induce VEGF, que favorece neovascularización patológica. La detección temprana permite intervenir antes de la pérdida visual.\n\nBibliografía:\n• Kanski: Oftalmología clínica.\n• Robbins y Cotran: Patología estructural y funcional.\n• Plan Maestro Integrado: SEM 2, complicaciones microvasculares.",
+          "pregunta_guia": "¿Cómo diferenciás retinopatía diabética no proliferativa de proliferativa?"
+        }
       },
+      "requiere": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "anatomia-vascular-organos-blanco"
+      ],
+      "integra": [
+        "e1-nefropatia-diabetica",
+        "e1-neuropatia-diabetica"
+      ],
       "preguntas": [
         {
+          "id": "e1-retinopatia-diabetica-q1",
+          "tronco": "Oftalmología",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Definí retinopatía diabética y explicá por qué se considera una complicación microvascular.",
-          "respuesta": "Es una complicación ocular de la diabetes producida por el daño progresivo de los pequeños vasos de la retina. La hiperglucemia sostenida altera la pared capilar, aumenta su permeabilidad y puede obstruir la microcirculación. Esto genera hemorragias, exudados e isquemia, que en etapas avanzadas estimula la formación de vasos anormales."
+          "enunciado": "Definí retinopatía diabética y explicá por qué se considera una complicación microvascular.",
+          "respuesta_modelo": "Es una complicación ocular de la diabetes producida por el daño progresivo de los pequeños vasos de la retina. La hiperglucemia sostenida altera la pared capilar, aumenta su permeabilidad y puede obstruir la microcirculación. Esto genera hemorragias, exudados e isquemia, que en etapas avanzadas estimula la formación de vasos anormales.",
+          "puntos_clave": [
+            "Es una complicación ocular de la diabetes producida por el daño progresivo de los pequeños vasos de la retina.",
+            "La hiperglucemia sostenida altera la pared capilar, aumenta su permeabilidad y puede obstruir la microcirculación.",
+            "Esto genera hemorragias, exudados e isquemia, que en etapas avanzadas estimula la formación de vasos anormales."
+          ]
         },
         {
+          "id": "e1-retinopatia-diabetica-q2",
+          "tronco": "Oftalmología",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo diferenciás retinopatía diabética no proliferativa de proliferativa?",
-          "respuesta": "En la no proliferativa encontramos lesiones como microaneurismas, hemorragias, exudados y alteraciones venosas, sin neovascularización. En la proliferativa aparece formación de nuevos vasos por isquemia retiniana. Estos vasos son frágiles y pueden sangrar, producir fibrosis y tracción sobre la retina."
+          "enunciado": "¿Cómo diferenciás retinopatía diabética no proliferativa de proliferativa?",
+          "respuesta_modelo": "En la no proliferativa encontramos lesiones como microaneurismas, hemorragias, exudados y alteraciones venosas, sin neovascularización. En la proliferativa aparece formación de nuevos vasos por isquemia retiniana. Estos vasos son frágiles y pueden sangrar, producir fibrosis y tracción sobre la retina.",
+          "puntos_clave": [
+            "En la no proliferativa encontramos lesiones como microaneurismas, hemorragias, exudados y alteraciones venosas, sin neovascularización.",
+            "En la proliferativa aparece formación de nuevos vasos por isquemia retiniana.",
+            "Estos vasos son frágiles y pueden sangrar, producir fibrosis y tracción sobre la retina."
+          ]
         },
         {
+          "id": "e1-retinopatia-diabetica-q3",
+          "tronco": "Oftalmología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Por qué la isquemia retiniana favorece la neovascularización?",
-          "respuesta": "La falta de oxígeno en la retina estimula la producción de factores angiogénicos, especialmente VEGF. Este factor promueve la formación de nuevos vasos, pero son vasos anormales y frágiles, con riesgo de hemorragia y complicaciones traccionales."
+          "enunciado": "¿Por qué la isquemia retiniana favorece la neovascularización?",
+          "respuesta_modelo": "La falta de oxígeno en la retina estimula la producción de factores angiogénicos, especialmente VEGF. Este factor promueve la formación de nuevos vasos, pero son vasos anormales y frágiles, con riesgo de hemorragia y complicaciones traccionales.",
+          "puntos_clave": [
+            "La falta de oxígeno en la retina estimula la producción de factores angiogénicos, especialmente VEGF.",
+            "Este factor promueve la formación de nuevos vasos, pero son vasos anormales y frágiles, con riesgo de hemorragia y complicaciones traccionales."
+          ]
         },
         {
+          "id": "e1-retinopatia-diabetica-q4",
+          "tronco": "Oftalmología",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo se diagnostica y qué estudios complementarios pueden utilizarse?",
-          "respuesta": "La evaluación principal es el fondo de ojo con pupila dilatada. Puede complementarse con fotografía retiniana para pesquisa y OCT para evaluar edema macular. La angiografía fluoresceínica permite estudiar perfusión y neovascularización en casos seleccionados."
+          "enunciado": "¿Cómo se diagnostica y qué estudios complementarios pueden utilizarse?",
+          "respuesta_modelo": "La evaluación principal es el fondo de ojo con pupila dilatada. Puede complementarse con fotografía retiniana para pesquisa y OCT para evaluar edema macular. La angiografía fluoresceínica permite estudiar perfusión y neovascularización en casos seleccionados.",
+          "puntos_clave": [
+            "La evaluación principal es el fondo de ojo con pupila dilatada.",
+            "Puede complementarse con fotografía retiniana para pesquisa y OCT para evaluar edema macular.",
+            "La angiografía fluoresceínica permite estudiar perfusión y neovascularización en casos seleccionados."
+          ]
         },
         {
+          "id": "e1-retinopatia-diabetica-q5",
+          "tronco": "Oftalmología",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué opciones terapéuticas existen en la retinopatía diabética avanzada?",
-          "respuesta": "Depende de la lesión. Los anti-VEGF intravítreos se utilizan especialmente en edema macular y determinadas formas proliferativas. La fotocoagulación panretiniana es importante en retinopatía proliferativa. La vitrectomía puede indicarse ante hemorragia vítrea persistente o desprendimiento de retina traccional."
+          "enunciado": "¿Qué opciones terapéuticas existen en la retinopatía diabética avanzada?",
+          "respuesta_modelo": "Depende de la lesión. Los anti-VEGF intravítreos se utilizan especialmente en edema macular y determinadas formas proliferativas. La fotocoagulación panretiniana es importante en retinopatía proliferativa. La vitrectomía puede indicarse ante hemorragia vítrea persistente o desprendimiento de retina traccional.",
+          "puntos_clave": [
+            "Depende de la lesión.",
+            "Los anti-VEGF intravítreos se utilizan especialmente en edema macular y determinadas formas proliferativas.",
+            "La fotocoagulación panretiniana es importante en retinopatía proliferativa.",
+            "La vitrectomía puede indicarse ante hemorragia vítrea persistente o desprendimiento de retina traccional."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Cuál es el hallazgo que define la retinopatía diabética proliferativa?",
+          "id": "e1-retinopatia-diabetica-q6",
+          "tronco": "Oftalmología",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es el hallazgo que define la retinopatía diabética proliferativa?",
           "opciones": [
-            "Microaneurismas aislados",
-            "Neovascularización retiniana o del disco óptico",
-            "Exudados duros aislados",
-            "Engrosamiento de la córnea"
+            {
+              "texto": "Microaneurismas aislados",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Neovascularización retiniana o del disco óptico",
+              "correcta": true,
+              "explicacion": "La proliferación de vasos anormales es el elemento que caracteriza la forma proliferativa."
+            },
+            {
+              "texto": "Exudados duros aislados",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Engrosamiento de la córnea",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Neovascularización retiniana o del disco óptico",
           "explicacion": "La proliferación de vasos anormales es el elemento que caracteriza la forma proliferativa."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "La ausencia de síntomas visuales descarta retinopatía diabética.",
-          "respuesta": false,
+          "id": "e1-retinopatia-diabetica-q7",
+          "tronco": "Oftalmología",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La ausencia de síntomas visuales descarta retinopatía diabética.",
+          "correcta": false,
           "explicacion": "Las etapas iniciales pueden ser asintomáticas. Por eso es necesaria la pesquisa oftalmológica."
         },
         {
+          "id": "e1-retinopatia-diabetica-q8",
+          "tronco": "Oftalmología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "El factor angiogénico especialmente relacionado con la neovascularización retiniana es el ________.",
-          "respuesta": "VEGF"
+          "enunciado": "El factor angiogénico especialmente relacionado con la neovascularización retiniana es el ___.",
+          "respuestas_aceptadas": [
+            "VEGF"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "e1-retinopatia-diabetica-q9",
+          "tronco": "Oftalmología",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada hallazgo con su significado.",
+          "enunciado": "Relacioná cada hallazgo con su significado.",
           "pares": [
-            {
-              "concepto": "Microaneurismas",
-              "asociacion": "Dilataciones focales de capilares retinianos."
-            },
-            {
-              "concepto": "Exudados duros",
-              "asociacion": "Depósitos lipídicos asociados a aumento de permeabilidad vascular."
-            },
-            {
-              "concepto": "Neovascularización",
-              "asociacion": "Formación de vasos anormales por isquemia."
-            },
-            {
-              "concepto": "Edema macular",
-              "asociacion": "Engrosamiento de la región macular que puede afectar visión central."
-            }
-          ]
+            [
+              "Microaneurismas",
+              "Dilataciones focales de capilares retinianos."
+            ],
+            [
+              "Exudados duros",
+              "Depósitos lipídicos asociados a aumento de permeabilidad vascular."
+            ],
+            [
+              "Neovascularización",
+              "Formación de vasos anormales por isquemia."
+            ],
+            [
+              "Edema macular",
+              "Engrosamiento de la región macular que puede afectar visión central."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "requiere": ["patologia-dano-microvascular", "bioquimica-hiperglucemia-cronica", "anatomia-vascular-organos-blanco"],
-      "integra": ["nefropatia-diabetica", "neuropatia-diabetica"],
-      "bibliografia": ["Kanski: Oftalmología clínica.", "Robbins y Cotran: Patología estructural y funcional.", "Plan Maestro Integrado: SEM 2, complicaciones microvasculares."]
+      ]
     },
     {
-      "slug": "nefropatia-diabetica",
+      "slug": "e1-nefropatia-diabetica",
       "tipo": "patologia",
       "titulo": "Nefropatía diabética",
-      "prioridad": "rojo",
-      "materia": "Patología / Clínica Médica",
-      "patologias": ["Nefropatía diabética", "Enfermedad renal crónica asociada a diabetes"],
       "dfdct": {
-        "definicion": "Complicación renal de la diabetes caracterizada por alteraciones estructurales y funcionales del riñón. Se manifiesta clínicamente por albuminuria y/o disminución del filtrado glomerular, luego de considerar otras causas de enfermedad renal.",
-        "fisiopatologia": "La hiperglucemia y los cambios hemodinámicos glomerulares producen hiperfiltración inicial, estrés oxidativo, activación de vías inflamatorias y acumulación de matriz extracelular. Se desarrolla engrosamiento de membrana basal, expansión mesangial y glomeruloesclerosis. La hipertensión intraglomerular y la albuminuria contribuyen a la progresión.",
-        "diagnostico": "Relación albúmina/creatinina urinaria y estimación del filtrado glomerular mediante creatinina sérica. La albuminuria debe confirmarse porque puede variar transitoriamente. Se evalúan sedimento urinario, presión arterial y evolución temporal. La biopsia renal se reserva para presentaciones atípicas o sospecha de otra enfermedad.",
-        "clinica": "En etapas iniciales suele ser asintomática. Puede presentar albuminuria persistente, hipertensión y deterioro progresivo del filtrado glomerular. En enfermedad avanzada aparecen edemas, alteraciones hidroelectrolíticas, anemia y manifestaciones urémicas.",
-        "tratamiento": "Control individualizado de glucemia y presión arterial. IECA o ARA II cuando existe hipertensión y albuminuria, con control de creatinina y potasio. Inhibidores SGLT2 en pacientes elegibles por su beneficio renal y cardiovascular. Finerenona puede considerarse en determinados pacientes con diabetes tipo 2 y enfermedad renal crónica albuminúrica. Ajustar fármacos a función renal y derivar según gravedad.",
-        "complicaciones": "Enfermedad renal crónica progresiva, insuficiencia renal avanzada, hiperpotasemia, anemia, sobrecarga de volumen y mayor riesgo cardiovascular.",
-        "prevencion": "Control de glucemia, presión arterial y factores cardiovasculares, evitar nefrotóxicos, realizar pesquisa periódica con albuminuria y filtrado glomerular y sostener seguimiento longitudinal.",
-        "integracion": "La lesión microvascular glomerular altera la barrera de filtración y produce albuminuria. La progresión del daño reduce el filtrado glomerular. La detección precoz permite implementar medidas nefroprotectoras."
+        "definicion": {
+          "contenido": "Complicación renal de la diabetes caracterizada por alteraciones estructurales y funcionales del riñón. Se manifiesta clínicamente por albuminuria y/o disminución del filtrado glomerular, luego de considerar otras causas de enfermedad renal.",
+          "pregunta_guia": "Definí nefropatía diabética y explicá qué parámetros permiten sospecharla."
+        },
+        "fisiopatologia": {
+          "contenido": "La hiperglucemia y los cambios hemodinámicos glomerulares producen hiperfiltración inicial, estrés oxidativo, activación de vías inflamatorias y acumulación de matriz extracelular. Se desarrolla engrosamiento de membrana basal, expansión mesangial y glomeruloesclerosis. La hipertensión intraglomerular y la albuminuria contribuyen a la progresión.",
+          "pregunta_guia": "Explicá la progresión desde la hiperfiltración inicial hasta la enfermedad renal crónica."
+        },
+        "diagnostico": {
+          "contenido": "Relación albúmina/creatinina urinaria y estimación del filtrado glomerular mediante creatinina sérica. La albuminuria debe confirmarse porque puede variar transitoriamente. Se evalúan sedimento urinario, presión arterial y evolución temporal. La biopsia renal se reserva para presentaciones atípicas o sospecha de otra enfermedad.",
+          "pregunta_guia": "¿Cómo explicarías el diagnóstico de nefropatía diabética?"
+        },
+        "clinica": {
+          "contenido": "En etapas iniciales suele ser asintomática. Puede presentar albuminuria persistente, hipertensión y deterioro progresivo del filtrado glomerular. En enfermedad avanzada aparecen edemas, alteraciones hidroelectrolíticas, anemia y manifestaciones urémicas.",
+          "pregunta_guia": "¿Cómo explicarías la clínica de nefropatía diabética?"
+        },
+        "tratamiento": {
+          "contenido": "Control individualizado de glucemia y presión arterial. IECA o ARA II cuando existe hipertensión y albuminuria, con control de creatinina y potasio. Inhibidores SGLT2 en pacientes elegibles por su beneficio renal y cardiovascular. Finerenona puede considerarse en determinados pacientes con diabetes tipo 2 y enfermedad renal crónica albuminúrica. Ajustar fármacos a función renal y derivar según gravedad.",
+          "pregunta_guia": "¿Qué medidas terapéuticas pueden retrasar la progresión del daño renal?"
+        },
+        "complicaciones": {
+          "contenido": "Enfermedad renal crónica progresiva, insuficiencia renal avanzada, hiperpotasemia, anemia, sobrecarga de volumen y mayor riesgo cardiovascular.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de nefropatía diabética?"
+        },
+        "prevencion": {
+          "contenido": "Control de glucemia, presión arterial y factores cardiovasculares, evitar nefrotóxicos, realizar pesquisa periódica con albuminuria y filtrado glomerular y sostener seguimiento longitudinal.",
+          "pregunta_guia": "¿Cómo se pesquisa y se realiza el seguimiento de la nefropatía diabética?"
+        },
+        "integracion": {
+          "contenido": "La lesión microvascular glomerular altera la barrera de filtración y produce albuminuria. La progresión del daño reduce el filtrado glomerular. La detección precoz permite implementar medidas nefroprotectoras.\n\nBibliografía:\n• Robbins y Cotran: Patología estructural y funcional.\n• Farreras-Rozman: Medicina Interna.\n• Harrison: Principios de Medicina Interna.\n• Plan Maestro Integrado: SEM 2, nefropatía diabética.",
+          "pregunta_guia": "¿Qué datos te harían sospechar una enfermedad renal distinta de la nefropatía diabética típica?"
+        }
       },
+      "requiere": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "anatomia-vascular-organos-blanco"
+      ],
+      "integra": [
+        "e1-retinopatia-diabetica",
+        "e1-neuropatia-diabetica",
+        "tratamiento-farmacologico-dm2"
+      ],
       "preguntas": [
         {
+          "id": "e1-nefropatia-diabetica-q1",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Definí nefropatía diabética y explicá qué parámetros permiten sospecharla.",
-          "respuesta": "Es el compromiso renal asociado a diabetes. Se sospecha ante albuminuria persistente y/o disminución del filtrado glomerular estimado. No alcanza con una medición aislada: hay que confirmar la alteración, evaluar su persistencia y considerar otras causas de enfermedad renal."
+          "enunciado": "Definí nefropatía diabética y explicá qué parámetros permiten sospecharla.",
+          "respuesta_modelo": "Es el compromiso renal asociado a diabetes. Se sospecha ante albuminuria persistente y/o disminución del filtrado glomerular estimado. No alcanza con una medición aislada: hay que confirmar la alteración, evaluar su persistencia y considerar otras causas de enfermedad renal.",
+          "puntos_clave": [
+            "Es el compromiso renal asociado a diabetes.",
+            "Se sospecha ante albuminuria persistente y/o disminución del filtrado glomerular estimado.",
+            "No alcanza con una medición aislada: hay que confirmar la alteración, evaluar su persistencia y considerar otras causas de enfermedad renal."
+          ]
         },
         {
+          "id": "e1-nefropatia-diabetica-q2",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Explicá la progresión desde la hiperfiltración inicial hasta la enfermedad renal crónica.",
-          "respuesta": "Al inicio pueden aumentar el flujo y la presión dentro del glomérulo. Con el tiempo, la hiperglucemia, el estrés oxidativo y los cambios hemodinámicos dañan la barrera de filtración. Aparecen albuminuria, expansión mesangial y glomeruloesclerosis. La pérdida progresiva de nefronas reduce el filtrado glomerular."
+          "enunciado": "Explicá la progresión desde la hiperfiltración inicial hasta la enfermedad renal crónica.",
+          "respuesta_modelo": "Al inicio pueden aumentar el flujo y la presión dentro del glomérulo. Con el tiempo, la hiperglucemia, el estrés oxidativo y los cambios hemodinámicos dañan la barrera de filtración. Aparecen albuminuria, expansión mesangial y glomeruloesclerosis. La pérdida progresiva de nefronas reduce el filtrado glomerular.",
+          "puntos_clave": [
+            "Al inicio pueden aumentar el flujo y la presión dentro del glomérulo.",
+            "Con el tiempo, la hiperglucemia, el estrés oxidativo y los cambios hemodinámicos dañan la barrera de filtración.",
+            "Aparecen albuminuria, expansión mesangial y glomeruloesclerosis.",
+            "La pérdida progresiva de nefronas reduce el filtrado glomerular."
+          ]
         },
         {
+          "id": "e1-nefropatia-diabetica-q3",
+          "tronco": "Clínica médica",
+          "faceta": "prevencion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo se pesquisa y se realiza el seguimiento de la nefropatía diabética?",
-          "respuesta": "Con relación albúmina/creatinina urinaria y filtrado glomerular estimado a partir de creatinina sérica. Se controlan presión arterial, potasio y evolución de los parámetros. La periodicidad depende del tipo de diabetes, duración, resultados y situación clínica."
+          "enunciado": "¿Cómo se pesquisa y se realiza el seguimiento de la nefropatía diabética?",
+          "respuesta_modelo": "Con relación albúmina/creatinina urinaria y filtrado glomerular estimado a partir de creatinina sérica. Se controlan presión arterial, potasio y evolución de los parámetros. La periodicidad depende del tipo de diabetes, duración, resultados y situación clínica.",
+          "puntos_clave": [
+            "Con relación albúmina/creatinina urinaria y filtrado glomerular estimado a partir de creatinina sérica.",
+            "Se controlan presión arterial, potasio y evolución de los parámetros.",
+            "La periodicidad depende del tipo de diabetes, duración, resultados y situación clínica."
+          ]
         },
         {
+          "id": "e1-nefropatia-diabetica-q4",
+          "tronco": "Clínica médica",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué medidas terapéuticas pueden retrasar la progresión del daño renal?",
-          "respuesta": "Control glucémico y tensional individualizado, bloqueo del sistema renina-angiotensina con IECA o ARA II cuando corresponde, e inhibidores SGLT2 en pacientes elegibles. En algunos pacientes con diabetes tipo 2 y enfermedad renal crónica albuminúrica puede considerarse finerenona. También se deben evitar nefrotóxicos y ajustar dosis según función renal."
+          "enunciado": "¿Qué medidas terapéuticas pueden retrasar la progresión del daño renal?",
+          "respuesta_modelo": "Control glucémico y tensional individualizado, bloqueo del sistema renina-angiotensina con IECA o ARA II cuando corresponde, e inhibidores SGLT2 en pacientes elegibles. En algunos pacientes con diabetes tipo 2 y enfermedad renal crónica albuminúrica puede considerarse finerenona. También se deben evitar nefrotóxicos y ajustar dosis según función renal.",
+          "puntos_clave": [
+            "Control glucémico y tensional individualizado, bloqueo del sistema renina-angiotensina con IECA o ARA II cuando corresponde, e inhibidores SGLT2 en pacientes elegibles.",
+            "En algunos pacientes con diabetes tipo 2 y enfermedad renal crónica albuminúrica puede considerarse finerenona.",
+            "También se deben evitar nefrotóxicos y ajustar dosis según función renal."
+          ]
         },
         {
+          "id": "e1-nefropatia-diabetica-q5",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué datos te harían sospechar una enfermedad renal distinta de la nefropatía diabética típica?",
-          "respuesta": "Hematuria glomerular significativa, sedimento activo, deterioro muy rápido del filtrado, ausencia de otros signos de daño microvascular cuando la presentación resulta discordante, o características clínicas atípicas. En esos casos se debe investigar otra etiología y valorar derivación a nefrología."
+          "enunciado": "¿Qué datos te harían sospechar una enfermedad renal distinta de la nefropatía diabética típica?",
+          "respuesta_modelo": "Hematuria glomerular significativa, sedimento activo, deterioro muy rápido del filtrado, ausencia de otros signos de daño microvascular cuando la presentación resulta discordante, o características clínicas atípicas. En esos casos se debe investigar otra etiología y valorar derivación a nefrología.",
+          "puntos_clave": [
+            "Hematuria glomerular significativa, sedimento activo, deterioro muy rápido del filtrado, ausencia de otros signos de daño microvascular cuando la presentación resulta discordante, o características clínicas atípicas.",
+            "En esos casos se debe investigar otra etiología y valorar derivación a nefrología."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Qué combinación permite evaluar de manera central el daño renal en una persona con diabetes?",
+          "id": "e1-nefropatia-diabetica-q6",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué combinación permite evaluar de manera central el daño renal en una persona con diabetes?",
           "opciones": [
-            "Urea y ecografía renal exclusivamente",
-            "Albuminuria y filtrado glomerular estimado",
-            "Glucemia y hemograma",
-            "Proteinograma y hepatograma"
+            {
+              "texto": "Urea y ecografía renal exclusivamente",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Albuminuria y filtrado glomerular estimado",
+              "correcta": true,
+              "explicacion": "Ambos parámetros permiten detectar y clasificar alteraciones renales."
+            },
+            {
+              "texto": "Glucemia y hemograma",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Proteinograma y hepatograma",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Albuminuria y filtrado glomerular estimado",
           "explicacion": "Ambos parámetros permiten detectar y clasificar alteraciones renales."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "Una albuminuria aislada confirma por sí sola enfermedad renal crónica.",
-          "respuesta": false,
+          "id": "e1-nefropatia-diabetica-q7",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Una albuminuria aislada confirma por sí sola enfermedad renal crónica.",
+          "correcta": false,
           "explicacion": "Debe confirmarse persistencia y descartar causas transitorias."
         },
         {
+          "id": "e1-nefropatia-diabetica-q8",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La estimación del filtrado glomerular se realiza habitualmente a partir de la creatinina ________.",
-          "respuesta": "sérica"
+          "enunciado": "La estimación del filtrado glomerular se realiza habitualmente a partir de la creatinina ___.",
+          "respuestas_aceptadas": [
+            "sérica"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "e1-nefropatia-diabetica-q9",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada parámetro con lo que evalúa.",
+          "enunciado": "Relacioná cada parámetro con lo que evalúa.",
           "pares": [
-            {
-              "concepto": "Relación albúmina/creatinina urinaria",
-              "asociacion": "Daño de la barrera de filtración glomerular."
-            },
-            {
-              "concepto": "Filtrado glomerular estimado",
-              "asociacion": "Capacidad funcional de filtración renal."
-            },
-            {
-              "concepto": "Potasio sérico",
-              "asociacion": "Alteración electrolítica relevante en enfermedad renal y tratamiento nefroprotector."
-            },
-            {
-              "concepto": "Creatinina sérica",
-              "asociacion": "Marcador utilizado para estimar función renal."
-            }
-          ]
+            [
+              "Relación albúmina/creatinina urinaria",
+              "Daño de la barrera de filtración glomerular."
+            ],
+            [
+              "Filtrado glomerular estimado",
+              "Capacidad funcional de filtración renal."
+            ],
+            [
+              "Potasio sérico",
+              "Alteración electrolítica relevante en enfermedad renal y tratamiento nefroprotector."
+            ],
+            [
+              "Creatinina sérica",
+              "Marcador utilizado para estimar función renal."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "requiere": ["patologia-dano-microvascular", "bioquimica-hiperglucemia-cronica", "anatomia-vascular-organos-blanco"],
-      "integra": ["retinopatia-diabetica", "neuropatia-diabetica", "tratamiento-farmacologico-dm2"],
-      "bibliografia": ["Robbins y Cotran: Patología estructural y funcional.", "Farreras-Rozman: Medicina Interna.", "Harrison: Principios de Medicina Interna.", "Plan Maestro Integrado: SEM 2, nefropatía diabética."]
+      ]
     },
     {
-      "slug": "neuropatia-diabetica",
+      "slug": "e1-neuropatia-diabetica",
       "tipo": "patologia",
       "titulo": "Neuropatía diabética",
-      "prioridad": "rojo",
-      "materia": "Clínica Médica",
-      "patologias": ["Neuropatía diabética"],
       "dfdct": {
-        "definicion": "Conjunto heterogéneo de trastornos del sistema nervioso periférico asociados a diabetes, luego de excluir otras causas. La forma más frecuente es la polineuropatía distal simétrica.",
-        "fisiopatologia": "La hiperglucemia crónica genera estrés oxidativo, alteraciones metabólicas neuronales y daño microvascular de los vasos que nutren los nervios. Se altera la función axonal y puede afectarse la mielina. El compromiso suele comenzar distalmente y avanzar en distribución de guante y calcetín.",
-        "diagnostico": "Evaluación clínica de síntomas y examen neurológico: sensibilidad al monofilamento de 10 g, vibración con diapasón de 128 Hz, reflejos aquíleos, sensibilidad térmica y dolorosa. Considerar estudios electrofisiológicos ante presentación atípica o dudas diagnósticas.",
-        "clinica": "Parestesias, ardor, dolor urente, alodinia, pérdida de sensibilidad y disminución de reflejos. Puede ser asintomática y detectarse por pérdida de sensibilidad protectora. La neuropatía autonómica puede producir hipotensión ortostática, gastroparesia, alteraciones vesicales y disfunción sexual.",
-        "tratamiento": "Optimizar control metabólico y factores de riesgo. Para dolor neuropático pueden utilizarse duloxetina, pregabalina o gabapentina según perfil clínico, contraindicaciones y disponibilidad. Se debe evaluar respuesta, efectos adversos, sueño, funcionalidad y salud emocional. La pérdida de sensibilidad requiere prevención de lesiones del pie.",
-        "complicaciones": "Úlceras, infecciones, pie de Charcot, caídas, lesiones inadvertidas, dolor crónico y deterioro de calidad de vida.",
-        "prevencion": "Control metabólico y cardiovascular, examen periódico de pies, educación sobre calzado y autocuidado, evitar caminar descalzo y tratar lesiones tempranamente.",
-        "integracion": "La neuropatía sensitiva elimina mecanismos de protección frente al trauma. Si se combina con deformidades y enfermedad arterial periférica, aumenta el riesgo de úlcera y pie diabético."
+        "definicion": {
+          "contenido": "Conjunto heterogéneo de trastornos del sistema nervioso periférico asociados a diabetes, luego de excluir otras causas. La forma más frecuente es la polineuropatía distal simétrica.",
+          "pregunta_guia": "Definí neuropatía diabética y nombrá su presentación periférica más frecuente."
+        },
+        "fisiopatologia": {
+          "contenido": "La hiperglucemia crónica genera estrés oxidativo, alteraciones metabólicas neuronales y daño microvascular de los vasos que nutren los nervios. Se altera la función axonal y puede afectarse la mielina. El compromiso suele comenzar distalmente y avanzar en distribución de guante y calcetín.",
+          "pregunta_guia": "¿Por qué la neuropatía diabética suele comenzar en los pies?"
+        },
+        "diagnostico": {
+          "contenido": "Evaluación clínica de síntomas y examen neurológico: sensibilidad al monofilamento de 10 g, vibración con diapasón de 128 Hz, reflejos aquíleos, sensibilidad térmica y dolorosa. Considerar estudios electrofisiológicos ante presentación atípica o dudas diagnósticas.",
+          "pregunta_guia": "¿Cómo explicarías el diagnóstico de neuropatía diabética?"
+        },
+        "clinica": {
+          "contenido": "Parestesias, ardor, dolor urente, alodinia, pérdida de sensibilidad y disminución de reflejos. Puede ser asintomática y detectarse por pérdida de sensibilidad protectora. La neuropatía autonómica puede producir hipotensión ortostática, gastroparesia, alteraciones vesicales y disfunción sexual.",
+          "pregunta_guia": "¿Cómo explicarías la clínica de neuropatía diabética?"
+        },
+        "tratamiento": {
+          "contenido": "Optimizar control metabólico y factores de riesgo. Para dolor neuropático pueden utilizarse duloxetina, pregabalina o gabapentina según perfil clínico, contraindicaciones y disponibilidad. Se debe evaluar respuesta, efectos adversos, sueño, funcionalidad y salud emocional. La pérdida de sensibilidad requiere prevención de lesiones del pie.",
+          "pregunta_guia": "¿Cómo explicarías el tratamiento de neuropatía diabética?"
+        },
+        "complicaciones": {
+          "contenido": "Úlceras, infecciones, pie de Charcot, caídas, lesiones inadvertidas, dolor crónico y deterioro de calidad de vida.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de neuropatía diabética?"
+        },
+        "prevencion": {
+          "contenido": "Control metabólico y cardiovascular, examen periódico de pies, educación sobre calzado y autocuidado, evitar caminar descalzo y tratar lesiones tempranamente.",
+          "pregunta_guia": "¿Cómo explicarías la prevención de neuropatía diabética?"
+        },
+        "integracion": {
+          "contenido": "La neuropatía sensitiva elimina mecanismos de protección frente al trauma. Si se combina con deformidades y enfermedad arterial periférica, aumenta el riesgo de úlcera y pie diabético.\n\nBibliografía:\n• Farreras-Rozman: Medicina Interna.\n• Harrison: Principios de Medicina Interna.\n• Robbins y Cotran: Patología estructural y funcional.\n• Plan Maestro Integrado: SEM 2, neuropatía diabética.",
+          "pregunta_guia": "¿Cómo examinás la sensibilidad protectora en una persona con diabetes?"
+        }
       },
+      "requiere": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "anatomia-vascular-organos-blanco"
+      ],
+      "integra": [
+        "e1-pie-diabetico",
+        "e1-nefropatia-diabetica"
+      ],
       "preguntas": [
         {
+          "id": "e1-neuropatia-diabetica-q1",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Definí neuropatía diabética y nombrá su presentación periférica más frecuente.",
-          "respuesta": "Es el daño del sistema nervioso periférico asociado a diabetes, después de descartar otras causas. La presentación más frecuente es la polineuropatía distal simétrica, que suele comenzar en los pies y puede progresar hacia proximal."
+          "enunciado": "Definí neuropatía diabética y nombrá su presentación periférica más frecuente.",
+          "respuesta_modelo": "Es el daño del sistema nervioso periférico asociado a diabetes, después de descartar otras causas. La presentación más frecuente es la polineuropatía distal simétrica, que suele comenzar en los pies y puede progresar hacia proximal.",
+          "puntos_clave": [
+            "Es el daño del sistema nervioso periférico asociado a diabetes, después de descartar otras causas.",
+            "La presentación más frecuente es la polineuropatía distal simétrica, que suele comenzar en los pies y puede progresar hacia proximal."
+          ]
         },
         {
+          "id": "e1-neuropatia-diabetica-q2",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Por qué la neuropatía diabética suele comenzar en los pies?",
-          "respuesta": "El patrón habitual es una neuropatía dependiente de la longitud del axón. Las fibras más largas son vulnerables y por eso los síntomas aparecen primero en las regiones distales, especialmente los pies."
+          "enunciado": "¿Por qué la neuropatía diabética suele comenzar en los pies?",
+          "respuesta_modelo": "El patrón habitual es una neuropatía dependiente de la longitud del axón. Las fibras más largas son vulnerables y por eso los síntomas aparecen primero en las regiones distales, especialmente los pies.",
+          "puntos_clave": [
+            "El patrón habitual es una neuropatía dependiente de la longitud del axón.",
+            "Las fibras más largas son vulnerables y por eso los síntomas aparecen primero en las regiones distales, especialmente los pies."
+          ]
         },
         {
+          "id": "e1-neuropatia-diabetica-q3",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo examinás la sensibilidad protectora en una persona con diabetes?",
-          "respuesta": "Utilizo monofilamento de 10 gramos en puntos plantares estandarizados y lo complemento con vibración, sensibilidad térmica o dolorosa y reflejos. El examen permite identificar pérdida de sensibilidad protectora y riesgo de lesiones inadvertidas."
+          "enunciado": "¿Cómo examinás la sensibilidad protectora en una persona con diabetes?",
+          "respuesta_modelo": "Utilizo monofilamento de 10 gramos en puntos plantares estandarizados y lo complemento con vibración, sensibilidad térmica o dolorosa y reflejos. El examen permite identificar pérdida de sensibilidad protectora y riesgo de lesiones inadvertidas.",
+          "puntos_clave": [
+            "Utilizo monofilamento de 10 gramos en puntos plantares estandarizados y lo complemento con vibración, sensibilidad térmica o dolorosa y reflejos.",
+            "El examen permite identificar pérdida de sensibilidad protectora y riesgo de lesiones inadvertidas."
+          ]
         },
         {
+          "id": "e1-neuropatia-diabetica-q4",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué diferencia existe entre neuropatía periférica sensitiva y neuropatía autonómica?",
-          "respuesta": "La sensitiva afecta la percepción de estímulos y puede producir dolor, parestesias o pérdida de sensibilidad. La autonómica compromete funciones involuntarias y puede manifestarse con hipotensión ortostática, gastroparesia, alteraciones vesicales o disfunción sexual."
+          "enunciado": "¿Qué diferencia existe entre neuropatía periférica sensitiva y neuropatía autonómica?",
+          "respuesta_modelo": "La sensitiva afecta la percepción de estímulos y puede producir dolor, parestesias o pérdida de sensibilidad. La autonómica compromete funciones involuntarias y puede manifestarse con hipotensión ortostática, gastroparesia, alteraciones vesicales o disfunción sexual.",
+          "puntos_clave": [
+            "La sensitiva afecta la percepción de estímulos y puede producir dolor, parestesias o pérdida de sensibilidad.",
+            "La autonómica compromete funciones involuntarias y puede manifestarse con hipotensión ortostática, gastroparesia, alteraciones vesicales o disfunción sexual."
+          ]
         },
         {
+          "id": "e1-neuropatia-diabetica-q5",
+          "tronco": "Clínica médica",
+          "faceta": "complicaciones",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo se relaciona la neuropatía con la aparición de pie diabético?",
-          "respuesta": "Al perder sensibilidad protectora, la persona puede no advertir traumatismos, presión o quemaduras. La repetición de lesiones, junto con deformidades y posible enfermedad arterial periférica, favorece úlceras e infecciones."
+          "enunciado": "¿Cómo se relaciona la neuropatía con la aparición de pie diabético?",
+          "respuesta_modelo": "Al perder sensibilidad protectora, la persona puede no advertir traumatismos, presión o quemaduras. La repetición de lesiones, junto con deformidades y posible enfermedad arterial periférica, favorece úlceras e infecciones.",
+          "puntos_clave": [
+            "Al perder sensibilidad protectora, la persona puede no advertir traumatismos, presión o quemaduras.",
+            "La repetición de lesiones, junto con deformidades y posible enfermedad arterial periférica, favorece úlceras e infecciones."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Qué instrumento permite evaluar la sensibilidad protectora del pie?",
+          "id": "e1-neuropatia-diabetica-q6",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué instrumento permite evaluar la sensibilidad protectora del pie?",
           "opciones": [
-            "Martillo de reflejos exclusivamente",
-            "Monofilamento de 10 gramos",
-            "Tensiómetro",
-            "Oftalmoscopio"
+            {
+              "texto": "Martillo de reflejos exclusivamente",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Monofilamento de 10 gramos",
+              "correcta": true,
+              "explicacion": "Permite identificar pérdida de sensibilidad protectora."
+            },
+            {
+              "texto": "Tensiómetro",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Oftalmoscopio",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Monofilamento de 10 gramos",
           "explicacion": "Permite identificar pérdida de sensibilidad protectora."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "La ausencia de dolor descarta neuropatía diabética.",
-          "respuesta": false,
+          "id": "e1-neuropatia-diabetica-q7",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La ausencia de dolor descarta neuropatía diabética.",
+          "correcta": false,
           "explicacion": "Puede existir neuropatía con pérdida de sensibilidad sin dolor."
         },
         {
+          "id": "e1-neuropatia-diabetica-q8",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La forma periférica más frecuente es la polineuropatía distal ________.",
-          "respuesta": "simétrica"
+          "enunciado": "La forma periférica más frecuente es la polineuropatía distal ___.",
+          "respuestas_aceptadas": [
+            "simétrica"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "e1-neuropatia-diabetica-q9",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada manifestación con el tipo de compromiso.",
+          "enunciado": "Relacioná cada manifestación con el tipo de compromiso.",
           "pares": [
-            {
-              "concepto": "Parestesias distales",
-              "asociacion": "Neuropatía sensitiva periférica."
-            },
-            {
-              "concepto": "Hipotensión ortostática",
-              "asociacion": "Neuropatía autonómica."
-            },
-            {
-              "concepto": "Gastroparesia",
-              "asociacion": "Compromiso autonómico gastrointestinal."
-            },
-            {
-              "concepto": "Pérdida de sensibilidad protectora",
-              "asociacion": "Mayor riesgo de lesiones inadvertidas del pie."
-            }
-          ]
+            [
+              "Parestesias distales",
+              "Neuropatía sensitiva periférica."
+            ],
+            [
+              "Hipotensión ortostática",
+              "Neuropatía autonómica."
+            ],
+            [
+              "Gastroparesia",
+              "Compromiso autonómico gastrointestinal."
+            ],
+            [
+              "Pérdida de sensibilidad protectora",
+              "Mayor riesgo de lesiones inadvertidas del pie."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "requiere": ["patologia-dano-microvascular", "bioquimica-hiperglucemia-cronica", "anatomia-vascular-organos-blanco"],
-      "integra": ["pie-diabetico", "nefropatia-diabetica"],
-      "bibliografia": ["Farreras-Rozman: Medicina Interna.", "Harrison: Principios de Medicina Interna.", "Robbins y Cotran: Patología estructural y funcional.", "Plan Maestro Integrado: SEM 2, neuropatía diabética."]
+      ]
     },
     {
       "slug": "enfermedad-vascular-aterosclerotica-diabetes",
-      "tipo": "patologia",
+      "tipo": "habilidad",
       "titulo": "Complicaciones macrovasculares: EAC, ECV y EAP",
-      "prioridad": "rojo",
-      "materia": "Clínica Médica",
-      "patologias": ["Enfermedad arterial coronaria", "Enfermedad cerebrovascular", "Enfermedad arterial periférica"],
-      "dfdct": {
+      "tronco": "Clínica médica",
+      "patologias": [],
+      "requiere": [
+        "patologia-aterosclerosis",
+        "patologia-dano-microvascular",
+        "anatomia-vascular-organos-blanco",
+        "fisiologia-perfusion-vascular"
+      ],
+      "integra": [
+        "e1-pie-diabetico",
+        "e1-nefropatia-diabetica"
+      ],
+      "ficha": {
         "definicion": "La diabetes aumenta el riesgo de enfermedad cardiovascular aterosclerótica. Sus principales expresiones clínicas incluyen enfermedad arterial coronaria, enfermedad cerebrovascular y enfermedad arterial periférica.",
-        "fisiopatologia": "La resistencia a la insulina, hiperglucemia, dislipidemia, inflamación y disfunción endotelial favorecen la retención de lipoproteínas ApoB en la íntima arterial, formación de células espumosas y placa aterosclerótica. La rotura o erosión de la placa puede desencadenar trombosis y eventos isquémicos.",
-        "diagnostico": "Evaluación clínica según territorio afectado. Coronario: ECG, troponinas y estudios complementarios según sospecha de síndrome coronario. Cerebrovascular: evaluación neurológica urgente e imágenes cerebrales. Periférico: pulsos, índice tobillo-brazo y Doppler arterial cuando corresponda. Evaluar riesgo cardiovascular global.",
-        "clinica": "EAC: angina, disnea o síndrome coronario agudo; en diabetes puede haber síntomas atípicos o isquemia silente. ECV: déficit neurológico focal súbito, alteración del habla o visión. EAP: claudicación intermitente, dolor en reposo, lesiones tróficas o isquemia crítica.",
-        "tratamiento": "Control intensivo e individualizado de factores de riesgo. Estatinas según riesgo cardiovascular, abandono del tabaco, control de presión y glucemia. Antiagregación cuando existe indicación clínica. En enfermedad coronaria o cerebrovascular aguda, tratamiento específico urgente. En EAP puede requerirse ejercicio supervisado, tratamiento médico y revascularización según gravedad.",
-        "complicaciones": "Infarto agudo de miocardio, accidente cerebrovascular, isquemia aguda de miembros, úlceras, gangrena, amputación y muerte cardiovascular.",
-        "prevencion": "Control de factores de riesgo, actividad física, alimentación, abandono del tabaco, tratamiento hipolipemiante y seguimiento. En personas con diabetes, la prevención debe individualizarse según riesgo y enfermedad cardiovascular o renal establecida.",
-        "integracion": "La diabetes acelera la aterosclerosis y aumenta el riesgo de eventos en distintos territorios. El mismo paciente puede presentar compromiso coronario, cerebral y periférico."
+        "cadena": [
+          "La resistencia a la insulina, hiperglucemia, dislipidemia, inflamación y disfunción endotelial favorecen la retención de lipoproteínas ApoB en la íntima arterial, formación de células espumosas y placa aterosclerótica.",
+          "La rotura o erosión de la placa puede desencadenar trombosis y eventos isquémicos."
+        ],
+        "puntos_clave": [
+          "El diagnóstico: Evaluación clínica según territorio afectado. Coronario: ECG, troponinas y estudios complementarios según sospecha de síndrome coronario. Cerebrovascular: evaluación neurológica urgente e imágenes cerebrales. Periférico: pulsos, índice tobillo-brazo y Doppler arterial cuando corresponda. Evaluar riesgo cardiovascular global.",
+          "La clínica: EAC: angina, disnea o síndrome coronario agudo; en diabetes puede haber síntomas atípicos o isquemia silente. ECV: déficit neurológico focal súbito, alteración del habla o visión. EAP: claudicación intermitente, dolor en reposo, lesiones tróficas o isquemia crítica.",
+          "El tratamiento: Control intensivo e individualizado de factores de riesgo. Estatinas según riesgo cardiovascular, abandono del tabaco, control de presión y glucemia. Antiagregación cuando existe indicación clínica. En enfermedad coronaria o cerebrovascular aguda, tratamiento específico urgente. En EAP puede requerirse ejercicio supervisado, tratamiento médico y revascularización según gravedad.",
+          "Las complicaciones: Infarto agudo de miocardio, accidente cerebrovascular, isquemia aguda de miembros, úlceras, gangrena, amputación y muerte cardiovascular.",
+          "La prevención: Control de factores de riesgo, actividad física, alimentación, abandono del tabaco, tratamiento hipolipemiante y seguimiento. En personas con diabetes, la prevención debe individualizarse según riesgo y enfermedad cardiovascular o renal establecida."
+        ],
+        "perla_oral": "La diabetes acelera la aterosclerosis y aumenta el riesgo de eventos en distintos territorios. El mismo paciente puede presentar compromiso coronario, cerebral y periférico.",
+        "error_frecuente": "",
+        "bibliografia": [
+          "Robbins y Cotran: Patología estructural y funcional.",
+          "Harrison: Principios de Medicina Interna.",
+          "Farreras-Rozman: Medicina Interna.",
+          "Plan Maestro Integrado: SEM 2, complicaciones macrovasculares."
+        ]
       },
       "preguntas": [
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q1",
+          "tronco": "Clínica médica",
+          "faceta": "complicaciones",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué se entiende por complicaciones macrovasculares de la diabetes?",
-          "respuesta": "Son manifestaciones de enfermedad arterial aterosclerótica en vasos de mediano y gran calibre. Las principales son enfermedad coronaria, enfermedad cerebrovascular y enfermedad arterial periférica. La diabetes aumenta su riesgo y puede favorecer presentaciones más extensas o atípicas."
+          "enunciado": "¿Qué se entiende por complicaciones macrovasculares de la diabetes?",
+          "respuesta_modelo": "Son manifestaciones de enfermedad arterial aterosclerótica en vasos de mediano y gran calibre. Las principales son enfermedad coronaria, enfermedad cerebrovascular y enfermedad arterial periférica. La diabetes aumenta su riesgo y puede favorecer presentaciones más extensas o atípicas.",
+          "puntos_clave": [
+            "Son manifestaciones de enfermedad arterial aterosclerótica en vasos de mediano y gran calibre.",
+            "Las principales son enfermedad coronaria, enfermedad cerebrovascular y enfermedad arterial periférica.",
+            "La diabetes aumenta su riesgo y puede favorecer presentaciones más extensas o atípicas."
+          ]
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q2",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Explicá cómo se forma una placa aterosclerótica.",
-          "respuesta": "La disfunción endotelial y la retención de lipoproteínas ApoB en la íntima favorecen una respuesta inflamatoria. Los monocitos ingresan, se transforman en macrófagos y captan lípidos, formando células espumosas. Se desarrolla una placa con núcleo lipídico y cubierta fibrosa. Su rotura o erosión puede desencadenar trombosis."
+          "enunciado": "Explicá cómo se forma una placa aterosclerótica.",
+          "respuesta_modelo": "La disfunción endotelial y la retención de lipoproteínas ApoB en la íntima favorecen una respuesta inflamatoria. Los monocitos ingresan, se transforman en macrófagos y captan lípidos, formando células espumosas. Se desarrolla una placa con núcleo lipídico y cubierta fibrosa. Su rotura o erosión puede desencadenar trombosis.",
+          "puntos_clave": [
+            "La disfunción endotelial y la retención de lipoproteínas ApoB en la íntima favorecen una respuesta inflamatoria.",
+            "Los monocitos ingresan, se transforman en macrófagos y captan lípidos, formando células espumosas.",
+            "Se desarrolla una placa con núcleo lipídico y cubierta fibrosa.",
+            "Su rotura o erosión puede desencadenar trombosis."
+          ]
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q3",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo se manifiesta la enfermedad arterial coronaria en una persona con diabetes?",
-          "respuesta": "Puede presentarse como angina, disnea o síndrome coronario agudo. También puede existir isquemia silente o síntomas menos típicos, por lo que no debemos descartar enfermedad coronaria solamente porque no exista dolor torácico clásico."
+          "enunciado": "¿Cómo se manifiesta la enfermedad arterial coronaria en una persona con diabetes?",
+          "respuesta_modelo": "Puede presentarse como angina, disnea o síndrome coronario agudo. También puede existir isquemia silente o síntomas menos típicos, por lo que no debemos descartar enfermedad coronaria solamente porque no exista dolor torácico clásico.",
+          "puntos_clave": [
+            "Puede presentarse como angina, disnea o síndrome coronario agudo.",
+            "También puede existir isquemia silente o síntomas menos típicos, por lo que no debemos descartar enfermedad coronaria solamente porque no exista dolor torácico clásico."
+          ]
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q4",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué hallazgos orientan a enfermedad arterial periférica?",
-          "respuesta": "Claudicación intermitente, disminución o ausencia de pulsos, cambios tróficos, lesiones que no cicatrizan y dolor en reposo en enfermedad avanzada. El índice tobillo-brazo ayuda a evaluar la enfermedad, aunque puede ser falsamente elevado por calcificación arterial en personas con diabetes."
+          "enunciado": "¿Qué hallazgos orientan a enfermedad arterial periférica?",
+          "respuesta_modelo": "Claudicación intermitente, disminución o ausencia de pulsos, cambios tróficos, lesiones que no cicatrizan y dolor en reposo en enfermedad avanzada. El índice tobillo-brazo ayuda a evaluar la enfermedad, aunque puede ser falsamente elevado por calcificación arterial en personas con diabetes.",
+          "puntos_clave": [
+            "Claudicación intermitente, disminución o ausencia de pulsos, cambios tróficos, lesiones que no cicatrizan y dolor en reposo en enfermedad avanzada.",
+            "El índice tobillo-brazo ayuda a evaluar la enfermedad, aunque puede ser falsamente elevado por calcificación arterial en personas con diabetes."
+          ]
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q5",
+          "tronco": "Clínica médica",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué conducta inicial requiere una sospecha de accidente cerebrovascular?",
-          "respuesta": "Es una urgencia tiempo-dependiente. Hay que determinar hora de inicio o última vez visto bien, evaluar vía aérea y estado neurológico, medir glucemia y activar el circuito de ACV. Se requieren neuroimágenes urgentes para diferenciar isquemia de hemorragia y definir tratamiento."
+          "enunciado": "¿Qué conducta inicial requiere una sospecha de accidente cerebrovascular?",
+          "respuesta_modelo": "Es una urgencia tiempo-dependiente. Hay que determinar hora de inicio o última vez visto bien, evaluar vía aérea y estado neurológico, medir glucemia y activar el circuito de ACV. Se requieren neuroimágenes urgentes para diferenciar isquemia de hemorragia y definir tratamiento.",
+          "puntos_clave": [
+            "Es una urgencia tiempo-dependiente.",
+            "Hay que determinar hora de inicio o última vez visto bien, evaluar vía aérea y estado neurológico, medir glucemia y activar el circuito de ACV.",
+            "Se requieren neuroimágenes urgentes para diferenciar isquemia de hemorragia y definir tratamiento."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Cuál es un estudio inicial útil para evaluar enfermedad arterial periférica en un paciente con síntomas compatibles?",
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q6",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es un estudio inicial útil para evaluar enfermedad arterial periférica en un paciente con síntomas compatibles?",
           "opciones": [
-            "Índice tobillo-brazo",
-            "Espirometría",
-            "Electroencefalograma",
-            "Ecografía tiroidea"
+            {
+              "texto": "Índice tobillo-brazo",
+              "correcta": true,
+              "explicacion": "Compara la presión sistólica del tobillo con la del brazo y ayuda a detectar enfermedad arterial periférica."
+            },
+            {
+              "texto": "Espirometría",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Electroencefalograma",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Ecografía tiroidea",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Índice tobillo-brazo",
           "explicacion": "Compara la presión sistólica del tobillo con la del brazo y ayuda a detectar enfermedad arterial periférica."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "En una persona con diabetes, la ausencia de dolor torácico típico descarta un síndrome coronario agudo.",
-          "respuesta": false,
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q7",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "En una persona con diabetes, la ausencia de dolor torácico típico descarta un síndrome coronario agudo.",
+          "correcta": false,
           "explicacion": "Puede haber presentaciones atípicas o isquemia silente."
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q8",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La enfermedad arterial periférica puede evaluarse inicialmente mediante el índice ________-________.",
-          "respuesta": "tobillo-brazo"
+          "enunciado": "La enfermedad arterial periférica puede evaluarse inicialmente mediante el índice ___-___.",
+          "respuestas_aceptadas": [
+            "tobillo-brazo"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "enfermedad-vascular-aterosclerotica-diabetes-q9",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada territorio vascular con su manifestación típica.",
+          "enunciado": "Relacioná cada territorio vascular con su manifestación típica.",
           "pares": [
-            {
-              "concepto": "Coronario",
-              "asociacion": "Angina o síndrome coronario agudo."
-            },
-            {
-              "concepto": "Cerebral",
-              "asociacion": "Déficit neurológico focal súbito."
-            },
-            {
-              "concepto": "Periférico",
-              "asociacion": "Claudicación, dolor en reposo o lesiones tróficas."
-            }
-          ]
+            [
+              "Coronario",
+              "Angina o síndrome coronario agudo."
+            ],
+            [
+              "Cerebral",
+              "Déficit neurológico focal súbito."
+            ],
+            [
+              "Periférico",
+              "Claudicación, dolor en reposo o lesiones tróficas."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "requiere": ["patologia-aterosclerosis", "patologia-dano-microvascular", "anatomia-vascular-organos-blanco", "fisiologia-perfusion-vascular"],
-      "integra": ["pie-diabetico", "nefropatia-diabetica"],
-      "bibliografia": ["Robbins y Cotran: Patología estructural y funcional.", "Harrison: Principios de Medicina Interna.", "Farreras-Rozman: Medicina Interna.", "Plan Maestro Integrado: SEM 2, complicaciones macrovasculares."]
+      ]
     },
     {
-      "slug": "pie-diabetico",
+      "slug": "e1-pie-diabetico",
       "tipo": "patologia",
       "titulo": "Pie diabético: neuropático, isquémico e infectado",
-      "prioridad": "amarillo",
-      "materia": "Dermatología / Traumatología / Infectología / Cirugía",
-      "patologias": ["Pie diabético"],
       "dfdct": {
-        "definicion": "Infección, ulceración o destrucción de tejidos del pie asociada a neuropatía y/o enfermedad arterial periférica en una persona con diabetes. Puede comprometer piel, tejido celular subcutáneo, tendones, articulaciones y hueso.",
-        "fisiopatologia": "La neuropatía sensitiva reduce la percepción del trauma; la neuropatía motora favorece deformidades y puntos de presión; la neuropatía autonómica puede producir piel seca y fisuras. La enfermedad arterial periférica reduce la perfusión y la capacidad de cicatrización. La solución de continuidad facilita infección, que puede progresar a tejidos profundos y hueso.",
-        "diagnostico": "Inspección de ambos pies, evaluación de pulsos y perfusión, sensibilidad protectora con monofilamento, características de la úlcera y signos de infección. Radiografía si se sospecha compromiso óseo o cuerpo extraño. Doppler arterial e índice tobillo-brazo según contexto; recordar que la calcificación puede falsear el índice. La resonancia puede ayudar ante sospecha de osteomielitis no resuelta.",
-        "clinica": "Úlcera plantar en zonas de presión, callosidad, deformidad, piel seca, fisuras, necrosis, frialdad, ausencia de pulsos, eritema, calor, edema, secreción o mal olor. La neuropatía puede hacer que una lesión extensa sea poco dolorosa.",
-        "tratamiento": "Descarga de presión, curación y cuidado local, control metabólico y evaluación vascular. Si existe infección, antibióticos según gravedad, cultivos cuando corresponda y control del foco. Desbridamiento o drenaje ante tejido necrótico, absceso o infección profunda. Revascularización si existe isquemia susceptible de intervención. Cirugía o amputación solo cuando la gravedad y viabilidad tisular lo justifican.",
-        "complicaciones": "Celulitis, absceso, osteomielitis, artritis séptica, gangrena, sepsis y amputación.",
-        "prevencion": "Inspección diaria de los pies, higiene y secado cuidadoso, hidratación evitando espacios interdigitales, calzado adecuado, no caminar descalzo, corte seguro de uñas, control de callosidades por personal capacitado y consulta temprana ante lesiones.",
-        "integracion": "El pie diabético resulta de la interacción entre neuropatía, isquemia, presión mecánica e infección. El tratamiento exige clasificar la lesión, valorar perfusión, controlar infección y descargar el área."
+        "definicion": {
+          "contenido": "Infección, ulceración o destrucción de tejidos del pie asociada a neuropatía y/o enfermedad arterial periférica en una persona con diabetes. Puede comprometer piel, tejido celular subcutáneo, tendones, articulaciones y hueso.",
+          "pregunta_guia": "Definí pie diabético y explicá por qué es un problema multifactorial."
+        },
+        "fisiopatologia": {
+          "contenido": "La neuropatía sensitiva reduce la percepción del trauma; la neuropatía motora favorece deformidades y puntos de presión; la neuropatía autonómica puede producir piel seca y fisuras. La enfermedad arterial periférica reduce la perfusión y la capacidad de cicatrización. La solución de continuidad facilita infección, que puede progresar a tejidos profundos y hueso.",
+          "pregunta_guia": "¿Cómo explicarías la fisiopatología de pie diabético: neuropático, isquémico e infectado?"
+        },
+        "diagnostico": {
+          "contenido": "Inspección de ambos pies, evaluación de pulsos y perfusión, sensibilidad protectora con monofilamento, características de la úlcera y signos de infección. Radiografía si se sospecha compromiso óseo o cuerpo extraño. Doppler arterial e índice tobillo-brazo según contexto; recordar que la calcificación puede falsear el índice. La resonancia puede ayudar ante sospecha de osteomielitis no resuelta.",
+          "pregunta_guia": "¿Cómo explicarías el diagnóstico de pie diabético: neuropático, isquémico e infectado?"
+        },
+        "clinica": {
+          "contenido": "Úlcera plantar en zonas de presión, callosidad, deformidad, piel seca, fisuras, necrosis, frialdad, ausencia de pulsos, eritema, calor, edema, secreción o mal olor. La neuropatía puede hacer que una lesión extensa sea poco dolorosa.",
+          "pregunta_guia": "¿Cómo diferenciás clínicamente un pie predominantemente neuropático de uno isquémico?"
+        },
+        "tratamiento": {
+          "contenido": "Descarga de presión, curación y cuidado local, control metabólico y evaluación vascular. Si existe infección, antibióticos según gravedad, cultivos cuando corresponda y control del foco. Desbridamiento o drenaje ante tejido necrótico, absceso o infección profunda. Revascularización si existe isquemia susceptible de intervención. Cirugía o amputación solo cuando la gravedad y viabilidad tisular lo justifican.",
+          "pregunta_guia": "¿Cuáles son las prioridades terapéuticas ante un pie diabético infectado?"
+        },
+        "complicaciones": {
+          "contenido": "Celulitis, absceso, osteomielitis, artritis séptica, gangrena, sepsis y amputación.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de pie diabético: neuropático, isquémico e infectado?"
+        },
+        "prevencion": {
+          "contenido": "Inspección diaria de los pies, higiene y secado cuidadoso, hidratación evitando espacios interdigitales, calzado adecuado, no caminar descalzo, corte seguro de uñas, control de callosidades por personal capacitado y consulta temprana ante lesiones.",
+          "pregunta_guia": "¿Cómo explicarías la prevención de pie diabético: neuropático, isquémico e infectado?"
+        },
+        "integracion": {
+          "contenido": "El pie diabético resulta de la interacción entre neuropatía, isquemia, presión mecánica e infección. El tratamiento exige clasificar la lesión, valorar perfusión, controlar infección y descargar el área.\n\nBibliografía:\n• Farreras-Rozman: Medicina Interna.\n• Harrison: Principios de Medicina Interna.\n• Robbins y Cotran: Patología estructural y funcional.\n• Plan Maestro Integrado: SEM 2, pie diabético.",
+          "pregunta_guia": "¿Cómo evaluás si una úlcera está infectada?"
+        }
       },
+      "requiere": [
+        "e1-neuropatia-diabetica",
+        "anatomia-pie-y-circulacion-miembro-inferior"
+      ],
+      "integra": [
+        "e1-nefropatia-diabetica",
+        "tratamiento-farmacologico-dm2"
+      ],
       "preguntas": [
         {
+          "id": "e1-pie-diabetico-q1",
+          "tronco": "Cirugía",
+          "faceta": "definicion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Definí pie diabético y explicá por qué es un problema multifactorial.",
-          "respuesta": "Es una lesión, ulceración, infección o destrucción de tejidos del pie en una persona con diabetes, asociada a neuropatía y/o enfermedad arterial periférica. Es multifactorial porque intervienen pérdida de sensibilidad, deformidades, presión repetida, mala perfusión e infección."
+          "enunciado": "Definí pie diabético y explicá por qué es un problema multifactorial.",
+          "respuesta_modelo": "Es una lesión, ulceración, infección o destrucción de tejidos del pie en una persona con diabetes, asociada a neuropatía y/o enfermedad arterial periférica. Es multifactorial porque intervienen pérdida de sensibilidad, deformidades, presión repetida, mala perfusión e infección.",
+          "puntos_clave": [
+            "Es una lesión, ulceración, infección o destrucción de tejidos del pie en una persona con diabetes, asociada a neuropatía y/o enfermedad arterial periférica.",
+            "Es multifactorial porque intervienen pérdida de sensibilidad, deformidades, presión repetida, mala perfusión e infección."
+          ]
         },
         {
+          "id": "e1-pie-diabetico-q2",
+          "tronco": "Cirugía",
+          "faceta": "clinica",
+          "prioridad": "amarilla",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo diferenciás clínicamente un pie predominantemente neuropático de uno isquémico?",
-          "respuesta": "En el neuropático suele haber pérdida de sensibilidad, piel seca, deformidades, callosidades y úlceras en zonas de presión; los pulsos pueden estar conservados. En el isquémico puede haber piel fría, pulsos disminuidos, cambios de color, dolor en reposo o lesiones distales. Ambos mecanismos pueden coexistir."
+          "enunciado": "¿Cómo diferenciás clínicamente un pie predominantemente neuropático de uno isquémico?",
+          "respuesta_modelo": "En el neuropático suele haber pérdida de sensibilidad, piel seca, deformidades, callosidades y úlceras en zonas de presión; los pulsos pueden estar conservados. En el isquémico puede haber piel fría, pulsos disminuidos, cambios de color, dolor en reposo o lesiones distales. Ambos mecanismos pueden coexistir.",
+          "puntos_clave": [
+            "En el neuropático suele haber pérdida de sensibilidad, piel seca, deformidades, callosidades y úlceras en zonas de presión;",
+            "los pulsos pueden estar conservados.",
+            "En el isquémico puede haber piel fría, pulsos disminuidos, cambios de color, dolor en reposo o lesiones distales.",
+            "Ambos mecanismos pueden coexistir."
+          ]
         },
         {
+          "id": "e1-pie-diabetico-q3",
+          "tronco": "Cirugía",
+          "faceta": "complicaciones",
+          "prioridad": "amarilla",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo evaluás si una úlcera está infectada?",
-          "respuesta": "Busco signos clínicos como eritema, calor, edema, dolor o secreción purulenta. La infección puede extenderse a tejidos profundos y el dolor puede faltar por neuropatía. Evalúo gravedad, extensión, compromiso sistémico y posible afectación ósea. Una herida colonizada no equivale necesariamente a infección."
+          "enunciado": "¿Cómo evaluás si una úlcera está infectada?",
+          "respuesta_modelo": "Busco signos clínicos como eritema, calor, edema, dolor o secreción purulenta. La infección puede extenderse a tejidos profundos y el dolor puede faltar por neuropatía. Evalúo gravedad, extensión, compromiso sistémico y posible afectación ósea. Una herida colonizada no equivale necesariamente a infección.",
+          "puntos_clave": [
+            "Busco signos clínicos como eritema, calor, edema, dolor o secreción purulenta.",
+            "La infección puede extenderse a tejidos profundos y el dolor puede faltar por neuropatía.",
+            "Evalúo gravedad, extensión, compromiso sistémico y posible afectación ósea.",
+            "Una herida colonizada no equivale necesariamente a infección."
+          ]
         },
         {
+          "id": "e1-pie-diabetico-q4",
+          "tronco": "Cirugía",
+          "faceta": "diagnostico",
+          "prioridad": "amarilla",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué estudios solicitarías ante sospecha de osteomielitis?",
-          "respuesta": "La evaluación comienza con examen de la lesión, profundidad, prueba sonda-hueso cuando está indicada y radiografía simple. Si persiste la sospecha o se necesita definir extensión, la resonancia es útil. Los cultivos de tejido profundo o hueso pueden orientar el tratamiento cuando corresponda."
+          "enunciado": "¿Qué estudios solicitarías ante sospecha de osteomielitis?",
+          "respuesta_modelo": "La evaluación comienza con examen de la lesión, profundidad, prueba sonda-hueso cuando está indicada y radiografía simple. Si persiste la sospecha o se necesita definir extensión, la resonancia es útil. Los cultivos de tejido profundo o hueso pueden orientar el tratamiento cuando corresponda.",
+          "puntos_clave": [
+            "La evaluación comienza con examen de la lesión, profundidad, prueba sonda-hueso cuando está indicada y radiografía simple.",
+            "Si persiste la sospecha o se necesita definir extensión, la resonancia es útil.",
+            "Los cultivos de tejido profundo o hueso pueden orientar el tratamiento cuando corresponda."
+          ]
         },
         {
+          "id": "e1-pie-diabetico-q5",
+          "tronco": "Cirugía",
+          "faceta": "tratamiento",
+          "prioridad": "amarilla",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cuáles son las prioridades terapéuticas ante un pie diabético infectado?",
-          "respuesta": "Primero determinar gravedad y necesidad de internación. Evaluar perfusión, controlar infección con antibióticos adecuados, obtener muestras profundas cuando corresponda, drenar abscesos y desbridar tejido necrótico si está indicado. También descargar la zona y valorar revascularización si hay isquemia. No se debe retrasar el control quirúrgico de una infección profunda o rápidamente progresiva."
+          "enunciado": "¿Cuáles son las prioridades terapéuticas ante un pie diabético infectado?",
+          "respuesta_modelo": "Primero determinar gravedad y necesidad de internación. Evaluar perfusión, controlar infección con antibióticos adecuados, obtener muestras profundas cuando corresponda, drenar abscesos y desbridar tejido necrótico si está indicado. También descargar la zona y valorar revascularización si hay isquemia. No se debe retrasar el control quirúrgico de una infección profunda o rápidamente progresiva.",
+          "puntos_clave": [
+            "Primero determinar gravedad y necesidad de internación.",
+            "Evaluar perfusión, controlar infección con antibióticos adecuados, obtener muestras profundas cuando corresponda, drenar abscesos y desbridar tejido necrótico si está indicado.",
+            "También descargar la zona y valorar revascularización si hay isquemia.",
+            "No se debe retrasar el control quirúrgico de una infección profunda o rápidamente progresiva."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "Una persona con diabetes presenta úlcera plantar, callosidad y pérdida de sensibilidad protectora. ¿Qué mecanismo predomina?",
+          "id": "e1-pie-diabetico-q6",
+          "tronco": "Cirugía",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "Una persona con diabetes presenta úlcera plantar, callosidad y pérdida de sensibilidad protectora. ¿Qué mecanismo predomina?",
           "opciones": [
-            "Neuropatía con aumento de presión plantar",
-            "Insuficiencia venosa aislada",
-            "Dermatitis alérgica",
-            "Trombosis venosa profunda"
+            {
+              "texto": "Neuropatía con aumento de presión plantar",
+              "correcta": true,
+              "explicacion": "La pérdida de sensibilidad y los puntos de presión favorecen lesiones plantares."
+            },
+            {
+              "texto": "Insuficiencia venosa aislada",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Dermatitis alérgica",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Trombosis venosa profunda",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Neuropatía con aumento de presión plantar",
           "explicacion": "La pérdida de sensibilidad y los puntos de presión favorecen lesiones plantares."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "Toda úlcera de pie diabético requiere antibióticos aunque no presente signos clínicos de infección.",
-          "respuesta": false,
+          "id": "e1-pie-diabetico-q7",
+          "tronco": "Cirugía",
+          "faceta": "clinica",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Toda úlcera de pie diabético requiere antibióticos aunque no presente signos clínicos de infección.",
+          "correcta": false,
           "explicacion": "No se indican antibióticos para una úlcera clínicamente no infectada."
         },
         {
+          "id": "e1-pie-diabetico-q8",
+          "tronco": "Cirugía",
+          "faceta": "tratamiento",
+          "prioridad": "amarilla",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La medida destinada a reducir la presión mecánica sobre una úlcera plantar se denomina ________.",
-          "respuesta": "descarga"
+          "enunciado": "La medida destinada a reducir la presión mecánica sobre una úlcera plantar se denomina ___.",
+          "respuestas_aceptadas": [
+            "descarga"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "e1-pie-diabetico-q9",
+          "tronco": "Cirugía",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada mecanismo con su consecuencia.",
+          "enunciado": "Relacioná cada mecanismo con su consecuencia.",
           "pares": [
-            {
-              "concepto": "Neuropatía sensitiva",
-              "asociacion": "Pérdida de sensibilidad protectora."
-            },
-            {
-              "concepto": "Neuropatía motora",
-              "asociacion": "Deformidades y alteración de puntos de apoyo."
-            },
-            {
-              "concepto": "Enfermedad arterial periférica",
-              "asociacion": "Disminución de perfusión y cicatrización."
-            },
-            {
-              "concepto": "Infección profunda",
-              "asociacion": "Riesgo de absceso, osteomielitis y sepsis."
-            }
-          ]
+            [
+              "Neuropatía sensitiva",
+              "Pérdida de sensibilidad protectora."
+            ],
+            [
+              "Neuropatía motora",
+              "Deformidades y alteración de puntos de apoyo."
+            ],
+            [
+              "Enfermedad arterial periférica",
+              "Disminución de perfusión y cicatrización."
+            ],
+            [
+              "Infección profunda",
+              "Riesgo de absceso, osteomielitis y sepsis."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "requiere": ["neuropatia-diabetica", "enfermedad-vascular-aterosclerotica-diabetes", "anatomia-pie-y-circulacion-miembro-inferior"],
-      "integra": ["nefropatia-diabetica", "tratamiento-farmacologico-dm2"],
-      "bibliografia": ["Farreras-Rozman: Medicina Interna.", "Harrison: Principios de Medicina Interna.", "Robbins y Cotran: Patología estructural y funcional.", "Plan Maestro Integrado: SEM 2, pie diabético."]
+      ]
     },
     {
-      "slug": "obesidad-y-sindrome-metabolico",
+      "slug": "e1-obesidad",
       "tipo": "patologia",
       "titulo": "Obesidad y síndrome metabólico",
-      "prioridad": "verde",
-      "materia": "Clínica Médica / Salud Comunitaria",
-      "patologias": ["Obesidad", "Síndrome metabólico"],
       "dfdct": {
-        "definicion": "La obesidad es una enfermedad crónica y multifactorial caracterizada por exceso de adiposidad que puede afectar la salud. El síndrome metabólico es un conjunto de alteraciones cardiometabólicas que aumentan el riesgo de diabetes tipo 2 y enfermedad cardiovascular.",
-        "fisiopatologia": "El tejido adiposo disfuncional presenta hipertrofia adipocitaria, inflamación de bajo grado y alteración de adipocinas. Aumentan la resistencia a la insulina, la liberación de ácidos grasos libres y la producción hepática de glucosa. Se asocia con hipertensión, hipertrigliceridemia, HDL bajo y alteraciones de la glucemia.",
-        "diagnostico": "Evaluación clínica y antropométrica: IMC, perímetro de cintura y distribución adiposa. Evaluación de presión arterial, glucemia o HbA1c y perfil lipídico. El diagnóstico de síndrome metabólico utiliza criterios clínicos que combinan adiposidad central, triglicéridos elevados, HDL bajo, presión arterial elevada y glucemia alterada.",
-        "clinica": "Puede ser asintomática. Se pueden observar adiposidad central, hipertensión, acantosis nigricans y alteraciones de laboratorio. Deben buscarse comorbilidades como diabetes tipo 2, enfermedad cardiovascular, apnea obstructiva del sueño y enfermedad hepática esteatósica asociada a disfunción metabólica.",
-        "tratamiento": "Abordaje individualizado y sostenido: alimentación, actividad física, sueño, intervenciones conductuales y tratamiento de comorbilidades. En pacientes seleccionados pueden considerarse fármacos para obesidad, incluidos agonistas GLP-1 o terapias relacionadas según indicación, contraindicaciones y disponibilidad. La cirugía metabólica puede evaluarse según criterios clínicos vigentes.",
-        "complicaciones": "Diabetes tipo 2, hipertensión, dislipidemia, enfermedad cardiovascular, apnea del sueño, enfermedad hepática metabólica, osteoartrosis y deterioro de calidad de vida.",
-        "prevencion": "Políticas y entornos que faciliten alimentación saludable, actividad física, sueño adecuado y acceso a atención. Evitar enfoques estigmatizantes y sostener seguimiento a largo plazo.",
-        "integracion": "La adiposidad disfuncional contribuye a resistencia a la insulina y alteraciones cardiometabólicas. La intervención debe abordar tanto factores individuales como determinantes sociales."
+        "definicion": {
+          "contenido": "La obesidad es una enfermedad crónica y multifactorial caracterizada por exceso de adiposidad que puede afectar la salud. El síndrome metabólico es un conjunto de alteraciones cardiometabólicas que aumentan el riesgo de diabetes tipo 2 y enfermedad cardiovascular.",
+          "pregunta_guia": "¿Cómo explicarías la definición de obesidad y síndrome metabólico?"
+        },
+        "fisiopatologia": {
+          "contenido": "El tejido adiposo disfuncional presenta hipertrofia adipocitaria, inflamación de bajo grado y alteración de adipocinas. Aumentan la resistencia a la insulina, la liberación de ácidos grasos libres y la producción hepática de glucosa. Se asocia con hipertensión, hipertrigliceridemia, HDL bajo y alteraciones de la glucemia.",
+          "pregunta_guia": "¿Cómo explicarías la fisiopatología de obesidad y síndrome metabólico?"
+        },
+        "diagnostico": {
+          "contenido": "Evaluación clínica y antropométrica: IMC, perímetro de cintura y distribución adiposa. Evaluación de presión arterial, glucemia o HbA1c y perfil lipídico. El diagnóstico de síndrome metabólico utiliza criterios clínicos que combinan adiposidad central, triglicéridos elevados, HDL bajo, presión arterial elevada y glucemia alterada.",
+          "pregunta_guia": "¿Cómo explicarías el diagnóstico de obesidad y síndrome metabólico?"
+        },
+        "clinica": {
+          "contenido": "Puede ser asintomática. Se pueden observar adiposidad central, hipertensión, acantosis nigricans y alteraciones de laboratorio. Deben buscarse comorbilidades como diabetes tipo 2, enfermedad cardiovascular, apnea obstructiva del sueño y enfermedad hepática esteatósica asociada a disfunción metabólica.",
+          "pregunta_guia": "¿Cómo explicarías la clínica de obesidad y síndrome metabólico?"
+        },
+        "tratamiento": {
+          "contenido": "Abordaje individualizado y sostenido: alimentación, actividad física, sueño, intervenciones conductuales y tratamiento de comorbilidades. En pacientes seleccionados pueden considerarse fármacos para obesidad, incluidos agonistas GLP-1 o terapias relacionadas según indicación, contraindicaciones y disponibilidad. La cirugía metabólica puede evaluarse según criterios clínicos vigentes.",
+          "pregunta_guia": "Explicá cómo el tejido adiposo disfuncional favorece resistencia a la insulina."
+        },
+        "complicaciones": {
+          "contenido": "Diabetes tipo 2, hipertensión, dislipidemia, enfermedad cardiovascular, apnea del sueño, enfermedad hepática metabólica, osteoartrosis y deterioro de calidad de vida.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de obesidad y síndrome metabólico?"
+        },
+        "prevencion": {
+          "contenido": "Políticas y entornos que faciliten alimentación saludable, actividad física, sueño adecuado y acceso a atención. Evitar enfoques estigmatizantes y sostener seguimiento a largo plazo.",
+          "pregunta_guia": "¿Cómo explicarías la prevención de obesidad y síndrome metabólico?"
+        },
+        "integracion": {
+          "contenido": "La adiposidad disfuncional contribuye a resistencia a la insulina y alteraciones cardiometabólicas. La intervención debe abordar tanto factores individuales como determinantes sociales.\n\nBibliografía:\n• Harrison: Principios de Medicina Interna.\n• Farreras-Rozman: Medicina Interna.\n• Plan Maestro Integrado: SEM 2, obesidad y síndrome metabólico.",
+          "pregunta_guia": "¿Qué diferencia existe entre obesidad y síndrome metabólico?"
+        }
       },
+      "requiere": [
+        "bioquimica-hiperglucemia-cronica",
+        "fisiologia-perfusion-vascular"
+      ],
+      "integra": [
+        "tratamiento-farmacologico-dm2",
+        "enfermedad-vascular-aterosclerotica-diabetes"
+      ],
       "preguntas": [
         {
+          "id": "e1-obesidad-q1",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué diferencia existe entre obesidad y síndrome metabólico?",
-          "respuesta": "La obesidad es una enfermedad relacionada con exceso de adiposidad que afecta la salud. El síndrome metabólico reúne factores de riesgo cardiometabólico como adiposidad central, presión elevada, alteración de glucemia, triglicéridos altos y HDL bajo. Pueden coexistir, pero no son sinónimos."
+          "enunciado": "¿Qué diferencia existe entre obesidad y síndrome metabólico?",
+          "respuesta_modelo": "La obesidad es una enfermedad relacionada con exceso de adiposidad que afecta la salud. El síndrome metabólico reúne factores de riesgo cardiometabólico como adiposidad central, presión elevada, alteración de glucemia, triglicéridos altos y HDL bajo. Pueden coexistir, pero no son sinónimos.",
+          "puntos_clave": [
+            "La obesidad es una enfermedad relacionada con exceso de adiposidad que afecta la salud.",
+            "El síndrome metabólico reúne factores de riesgo cardiometabólico como adiposidad central, presión elevada, alteración de glucemia, triglicéridos altos y HDL bajo.",
+            "Pueden coexistir, pero no son sinónimos."
+          ]
         },
         {
+          "id": "e1-obesidad-q2",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Explicá cómo el tejido adiposo disfuncional favorece resistencia a la insulina.",
-          "respuesta": "Cuando el tejido adiposo aumenta y se vuelve disfuncional, aparecen inflamación de bajo grado y cambios en la secreción de adipocinas. Aumenta la liberación de ácidos grasos libres y se altera la señalización de insulina en hígado, músculo y otros tejidos. Esto favorece hiperglucemia y dislipidemia."
+          "enunciado": "Explicá cómo el tejido adiposo disfuncional favorece resistencia a la insulina.",
+          "respuesta_modelo": "Cuando el tejido adiposo aumenta y se vuelve disfuncional, aparecen inflamación de bajo grado y cambios en la secreción de adipocinas. Aumenta la liberación de ácidos grasos libres y se altera la señalización de insulina en hígado, músculo y otros tejidos. Esto favorece hiperglucemia y dislipidemia.",
+          "puntos_clave": [
+            "Cuando el tejido adiposo aumenta y se vuelve disfuncional, aparecen inflamación de bajo grado y cambios en la secreción de adipocinas.",
+            "Aumenta la liberación de ácidos grasos libres y se altera la señalización de insulina en hígado, músculo y otros tejidos.",
+            "Esto favorece hiperglucemia y dislipidemia."
+          ]
         },
         {
+          "id": "e1-obesidad-q3",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Qué parámetros evaluarías para identificar síndrome metabólico?",
-          "respuesta": "Perímetro de cintura, presión arterial, triglicéridos, HDL y glucemia en ayunas. Se aplican los criterios diagnósticos elegidos, que requieren una combinación de componentes y consideran puntos de corte específicos."
+          "enunciado": "¿Qué parámetros evaluarías para identificar síndrome metabólico?",
+          "respuesta_modelo": "Perímetro de cintura, presión arterial, triglicéridos, HDL y glucemia en ayunas. Se aplican los criterios diagnósticos elegidos, que requieren una combinación de componentes y consideran puntos de corte específicos.",
+          "puntos_clave": [
+            "Perímetro de cintura, presión arterial, triglicéridos, HDL y glucemia en ayunas.",
+            "Se aplican los criterios diagnósticos elegidos, que requieren una combinación de componentes y consideran puntos de corte específicos."
+          ]
         },
         {
+          "id": "e1-obesidad-q4",
+          "tronco": "Clínica médica",
+          "faceta": "tratamiento",
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo abordarías la obesidad sin reducir el tratamiento a indicar que el paciente coma menos?",
-          "respuesta": "La abordaría como una enfermedad crónica multifactorial. Evaluaría alimentación, actividad física, sueño, medicación, comorbilidades, salud mental y contexto socioeconómico. A partir de eso se acuerdan objetivos realistas, intervenciones conductuales y, cuando corresponde, tratamiento farmacológico o quirúrgico."
+          "enunciado": "¿Cómo abordarías la obesidad sin reducir el tratamiento a indicar que el paciente coma menos?",
+          "respuesta_modelo": "La abordaría como una enfermedad crónica multifactorial. Evaluaría alimentación, actividad física, sueño, medicación, comorbilidades, salud mental y contexto socioeconómico. A partir de eso se acuerdan objetivos realistas, intervenciones conductuales y, cuando corresponde, tratamiento farmacológico o quirúrgico.",
+          "puntos_clave": [
+            "La abordaría como una enfermedad crónica multifactorial.",
+            "Evaluaría alimentación, actividad física, sueño, medicación, comorbilidades, salud mental y contexto socioeconómico.",
+            "A partir de eso se acuerdan objetivos realistas, intervenciones conductuales y, cuando corresponde, tratamiento farmacológico o quirúrgico."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Cuál de los siguientes conjuntos incluye componentes clásicos del síndrome metabólico?",
+          "id": "e1-obesidad-q5",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál de los siguientes conjuntos incluye componentes clásicos del síndrome metabólico?",
           "opciones": [
-            "Hipotensión, HDL alto y glucemia baja",
-            "Adiposidad central, triglicéridos elevados, HDL bajo y presión arterial elevada",
-            "Anemia, leucopenia y trombocitopenia",
-            "Hipertiroidismo, hipercalcemia y bradicardia"
+            {
+              "texto": "Hipotensión, HDL alto y glucemia baja",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Adiposidad central, triglicéridos elevados, HDL bajo y presión arterial elevada",
+              "correcta": true,
+              "explicacion": "Son componentes clásicos del síndrome metabólico, junto con alteración de glucemia."
+            },
+            {
+              "texto": "Anemia, leucopenia y trombocitopenia",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Hipertiroidismo, hipercalcemia y bradicardia",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Adiposidad central, triglicéridos elevados, HDL bajo y presión arterial elevada",
           "explicacion": "Son componentes clásicos del síndrome metabólico, junto con alteración de glucemia."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "La obesidad es exclusivamente consecuencia de decisiones individuales.",
-          "respuesta": false,
+          "id": "e1-obesidad-q6",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La obesidad es exclusivamente consecuencia de decisiones individuales.",
+          "correcta": false,
           "explicacion": "Intervienen factores biológicos, ambientales, sociales, económicos y conductuales."
         },
         {
+          "id": "e1-obesidad-q7",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La alteración de la respuesta de los tejidos a la insulina se denomina resistencia a la ________.",
-          "respuesta": "insulina"
+          "enunciado": "La alteración de la respuesta de los tejidos a la insulina se denomina resistencia a la ___.",
+          "respuestas_aceptadas": [
+            "insulina"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "e1-obesidad-q8",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "verde",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada componente con su alteración característica.",
+          "enunciado": "Relacioná cada componente con su alteración característica.",
           "pares": [
-            {
-              "concepto": "Triglicéridos",
-              "asociacion": "Elevados."
-            },
-            {
-              "concepto": "HDL",
-              "asociacion": "Disminuido."
-            },
-            {
-              "concepto": "Presión arterial",
-              "asociacion": "Elevada."
-            },
-            {
-              "concepto": "Glucemia",
-              "asociacion": "Elevada o alterada."
-            }
-          ]
+            [
+              "Triglicéridos",
+              "Elevados."
+            ],
+            [
+              "HDL",
+              "Disminuido."
+            ],
+            [
+              "Presión arterial",
+              "Elevada."
+            ],
+            [
+              "Glucemia",
+              "Elevada o alterada."
+            ]
+          ],
+          "explicacion": ""
         }
+      ]
+    },
+    {
+      "slug": "e1-sindrome-metabolico",
+      "tipo": "patologia",
+      "titulo": "Síndrome metabólico (junto con obesidad)",
+      "dfdct": {
+        "definicion": {
+          "contenido": "La obesidad es una enfermedad crónica y multifactorial caracterizada por exceso de adiposidad que puede afectar la salud. El síndrome metabólico es un conjunto de alteraciones cardiometabólicas que aumentan el riesgo de diabetes tipo 2 y enfermedad cardiovascular.",
+          "pregunta_guia": "¿Cómo explicarías la definición de síndrome metabólico (junto con obesidad)?"
+        },
+        "fisiopatologia": {
+          "contenido": "El tejido adiposo disfuncional presenta hipertrofia adipocitaria, inflamación de bajo grado y alteración de adipocinas. Aumentan la resistencia a la insulina, la liberación de ácidos grasos libres y la producción hepática de glucosa. Se asocia con hipertensión, hipertrigliceridemia, HDL bajo y alteraciones de la glucemia.",
+          "pregunta_guia": "¿Cómo explicarías la fisiopatología de síndrome metabólico (junto con obesidad)?"
+        },
+        "diagnostico": {
+          "contenido": "Evaluación clínica y antropométrica: IMC, perímetro de cintura y distribución adiposa. Evaluación de presión arterial, glucemia o HbA1c y perfil lipídico. El diagnóstico de síndrome metabólico utiliza criterios clínicos que combinan adiposidad central, triglicéridos elevados, HDL bajo, presión arterial elevada y glucemia alterada.",
+          "pregunta_guia": "¿Cómo explicarías el diagnóstico de síndrome metabólico (junto con obesidad)?"
+        },
+        "clinica": {
+          "contenido": "Puede ser asintomática. Se pueden observar adiposidad central, hipertensión, acantosis nigricans y alteraciones de laboratorio. Deben buscarse comorbilidades como diabetes tipo 2, enfermedad cardiovascular, apnea obstructiva del sueño y enfermedad hepática esteatósica asociada a disfunción metabólica.",
+          "pregunta_guia": "¿Cómo explicarías la clínica de síndrome metabólico (junto con obesidad)?"
+        },
+        "tratamiento": {
+          "contenido": "Abordaje individualizado y sostenido: alimentación, actividad física, sueño, intervenciones conductuales y tratamiento de comorbilidades. En pacientes seleccionados pueden considerarse fármacos para obesidad, incluidos agonistas GLP-1 o terapias relacionadas según indicación, contraindicaciones y disponibilidad. La cirugía metabólica puede evaluarse según criterios clínicos vigentes.",
+          "pregunta_guia": "Explicá cómo el tejido adiposo disfuncional favorece resistencia a la insulina."
+        },
+        "complicaciones": {
+          "contenido": "Diabetes tipo 2, hipertensión, dislipidemia, enfermedad cardiovascular, apnea del sueño, enfermedad hepática metabólica, osteoartrosis y deterioro de calidad de vida.",
+          "pregunta_guia": "¿Cómo explicarías las complicaciones de síndrome metabólico (junto con obesidad)?"
+        },
+        "prevencion": {
+          "contenido": "Políticas y entornos que faciliten alimentación saludable, actividad física, sueño adecuado y acceso a atención. Evitar enfoques estigmatizantes y sostener seguimiento a largo plazo.",
+          "pregunta_guia": "¿Cómo explicarías la prevención de síndrome metabólico (junto con obesidad)?"
+        },
+        "integracion": {
+          "contenido": "La adiposidad disfuncional contribuye a resistencia a la insulina y alteraciones cardiometabólicas. La intervención debe abordar tanto factores individuales como determinantes sociales.\n\nBibliografía:\n• Harrison: Principios de Medicina Interna.\n• Farreras-Rozman: Medicina Interna.\n• Plan Maestro Integrado: SEM 2, obesidad y síndrome metabólico.",
+          "pregunta_guia": "¿Qué diferencia existe entre obesidad y síndrome metabólico?"
+        }
+      },
+      "requiere": [
+        "bioquimica-hiperglucemia-cronica",
+        "fisiologia-perfusion-vascular"
       ],
-      "requiere": ["bioquimica-hiperglucemia-cronica", "fisiologia-perfusion-vascular"],
-      "integra": ["tratamiento-farmacologico-dm2", "enfermedad-vascular-aterosclerotica-diabetes"],
-      "bibliografia": ["Harrison: Principios de Medicina Interna.", "Farreras-Rozman: Medicina Interna.", "Plan Maestro Integrado: SEM 2, obesidad y síndrome metabólico."]
+      "integra": [
+        "tratamiento-farmacologico-dm2",
+        "enfermedad-vascular-aterosclerotica-diabetes"
+      ],
+      "preguntas": [
+        {
+          "id": "e1-sindrome-metabolico-q1",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué diferencia existe entre obesidad y síndrome metabólico?",
+          "respuesta_modelo": "La obesidad es una enfermedad relacionada con exceso de adiposidad que afecta la salud. El síndrome metabólico reúne factores de riesgo cardiometabólico como adiposidad central, presión elevada, alteración de glucemia, triglicéridos altos y HDL bajo. Pueden coexistir, pero no son sinónimos.",
+          "puntos_clave": [
+            "La obesidad es una enfermedad relacionada con exceso de adiposidad que afecta la salud.",
+            "El síndrome metabólico reúne factores de riesgo cardiometabólico como adiposidad central, presión elevada, alteración de glucemia, triglicéridos altos y HDL bajo.",
+            "Pueden coexistir, pero no son sinónimos."
+          ]
+        },
+        {
+          "id": "e1-sindrome-metabolico-q2",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá cómo el tejido adiposo disfuncional favorece resistencia a la insulina.",
+          "respuesta_modelo": "Cuando el tejido adiposo aumenta y se vuelve disfuncional, aparecen inflamación de bajo grado y cambios en la secreción de adipocinas. Aumenta la liberación de ácidos grasos libres y se altera la señalización de insulina en hígado, músculo y otros tejidos. Esto favorece hiperglucemia y dislipidemia.",
+          "puntos_clave": [
+            "Cuando el tejido adiposo aumenta y se vuelve disfuncional, aparecen inflamación de bajo grado y cambios en la secreción de adipocinas.",
+            "Aumenta la liberación de ácidos grasos libres y se altera la señalización de insulina en hígado, músculo y otros tejidos.",
+            "Esto favorece hiperglucemia y dislipidemia."
+          ]
+        },
+        {
+          "id": "e1-sindrome-metabolico-q3",
+          "tronco": "Clínica médica",
+          "faceta": "diagnostico",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué parámetros evaluarías para identificar síndrome metabólico?",
+          "respuesta_modelo": "Perímetro de cintura, presión arterial, triglicéridos, HDL y glucemia en ayunas. Se aplican los criterios diagnósticos elegidos, que requieren una combinación de componentes y consideran puntos de corte específicos.",
+          "puntos_clave": [
+            "Perímetro de cintura, presión arterial, triglicéridos, HDL y glucemia en ayunas.",
+            "Se aplican los criterios diagnósticos elegidos, que requieren una combinación de componentes y consideran puntos de corte específicos."
+          ]
+        },
+        {
+          "id": "e1-sindrome-metabolico-q4",
+          "tronco": "Clínica médica",
+          "faceta": "tratamiento",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo abordarías la obesidad sin reducir el tratamiento a indicar que el paciente coma menos?",
+          "respuesta_modelo": "La abordaría como una enfermedad crónica multifactorial. Evaluaría alimentación, actividad física, sueño, medicación, comorbilidades, salud mental y contexto socioeconómico. A partir de eso se acuerdan objetivos realistas, intervenciones conductuales y, cuando corresponde, tratamiento farmacológico o quirúrgico.",
+          "puntos_clave": [
+            "La abordaría como una enfermedad crónica multifactorial.",
+            "Evaluaría alimentación, actividad física, sueño, medicación, comorbilidades, salud mental y contexto socioeconómico.",
+            "A partir de eso se acuerdan objetivos realistas, intervenciones conductuales y, cuando corresponde, tratamiento farmacológico o quirúrgico."
+          ]
+        },
+        {
+          "id": "e1-sindrome-metabolico-q5",
+          "tronco": "Clínica médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál de los siguientes conjuntos incluye componentes clásicos del síndrome metabólico?",
+          "opciones": [
+            {
+              "texto": "Hipotensión, HDL alto y glucemia baja",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Adiposidad central, triglicéridos elevados, HDL bajo y presión arterial elevada",
+              "correcta": true,
+              "explicacion": "Son componentes clásicos del síndrome metabólico, junto con alteración de glucemia."
+            },
+            {
+              "texto": "Anemia, leucopenia y trombocitopenia",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Hipertiroidismo, hipercalcemia y bradicardia",
+              "correcta": false,
+              "explicacion": ""
+            }
+          ],
+          "explicacion": "Son componentes clásicos del síndrome metabólico, junto con alteración de glucemia."
+        },
+        {
+          "id": "e1-sindrome-metabolico-q6",
+          "tronco": "Clínica médica",
+          "faceta": "integracion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La obesidad es exclusivamente consecuencia de decisiones individuales.",
+          "correcta": false,
+          "explicacion": "Intervienen factores biológicos, ambientales, sociales, económicos y conductuales."
+        },
+        {
+          "id": "e1-sindrome-metabolico-q7",
+          "tronco": "Clínica médica",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "completar",
+          "enunciado": "La alteración de la respuesta de los tejidos a la insulina se denomina resistencia a la ___.",
+          "respuestas_aceptadas": [
+            "insulina"
+          ],
+          "explicacion": ""
+        },
+        {
+          "id": "e1-sindrome-metabolico-q8",
+          "tronco": "Clínica médica",
+          "faceta": "clinica",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada componente con su alteración característica.",
+          "pares": [
+            [
+              "Triglicéridos",
+              "Elevados."
+            ],
+            [
+              "HDL",
+              "Disminuido."
+            ],
+            [
+              "Presión arterial",
+              "Elevada."
+            ],
+            [
+              "Glucemia",
+              "Elevada o alterada."
+            ]
+          ],
+          "explicacion": ""
+        }
+      ]
     },
     {
       "slug": "tratamiento-farmacologico-dm2",
       "tipo": "habilidad",
       "titulo": "Farmacología aplicada: tratamiento de la diabetes tipo 2",
-      "prioridad": "verde",
-      "materia": "Farmacología Aplicada I",
-      "objetivo": "Comparar los principales grupos farmacológicos utilizados en diabetes tipo 2 según mecanismo, indicaciones, beneficios, riesgos y contexto clínico.",
-      "contenidos": [
-        "Metformina: disminución de producción hepática de glucosa y mejora de sensibilidad a insulina.",
-        "Inhibidores SGLT2: glucosuria por inhibición de reabsorción renal de glucosa.",
-        "Agonistas del receptor GLP-1: efecto incretina, secreción de insulina dependiente de glucosa, reducción de glucagón, saciedad y enlentecimiento del vaciamiento gástrico.",
-        "Insulina: indicaciones, esquemas y riesgo de hipoglucemia.",
-        "Selección terapéutica según enfermedad cardiovascular, insuficiencia cardíaca, enfermedad renal, peso, riesgo de hipoglucemia y preferencias.",
-        "Efectos adversos, contraindicaciones, precauciones y educación del paciente.",
-        "Individualización de objetivos glucémicos y seguimiento."
+      "tronco": "Farmacología I",
+      "patologias": [],
+      "requiere": [
+        "bioquimica-hiperglucemia-cronica",
+        "fisiologia-perfusion-vascular"
       ],
+      "integra": [
+        "e1-nefropatia-diabetica",
+        "e1-obesidad",
+        "enfermedad-vascular-aterosclerotica-diabetes"
+      ],
+      "ficha": {
+        "definicion": "Comparar los principales grupos farmacológicos utilizados en diabetes tipo 2 según mecanismo, indicaciones, beneficios, riesgos y contexto clínico.",
+        "cadena": [
+          "Metformina",
+          "Inhibidores SGLT2",
+          "Agonistas del receptor GLP-1",
+          "Insulina",
+          "Selección terapéutica según enfermedad cardiovascular, insuficiencia cardíaca, enfermedad renal, peso, riesgo de hipoglucemia y preferencias.",
+          "Efectos adversos, contraindicaciones, precauciones y educación del paciente.",
+          "Individualización de objetivos glucémicos y seguimiento."
+        ],
+        "puntos_clave": [
+          "Metformina: disminución de producción hepática de glucosa y mejora de sensibilidad a insulina.",
+          "Inhibidores SGLT2: glucosuria por inhibición de reabsorción renal de glucosa.",
+          "Agonistas del receptor GLP-1: efecto incretina, secreción de insulina dependiente de glucosa, reducción de glucagón, saciedad y enlentecimiento del vaciamiento gástrico.",
+          "Insulina: indicaciones, esquemas y riesgo de hipoglucemia.",
+          "Selección terapéutica según enfermedad cardiovascular, insuficiencia cardíaca, enfermedad renal, peso, riesgo de hipoglucemia y preferencias.",
+          "Efectos adversos, contraindicaciones, precauciones y educación del paciente.",
+          "Individualización de objetivos glucémicos y seguimiento."
+        ],
+        "perla_oral": "La metformina disminuye principalmente la producción hepática de glucosa y mejora la sensibilidad a la insulina. Puede producir síntomas gastrointestinales y, en tratamientos prolongados, asociarse a déficit de vitamina B12. Debe considerarse la función renal y evitarse en situaciones de contraindicación, especialmente insuficiencia renal avanzada o cuadros agudos con riesgo de hipoxia o hipoperfusión.",
+        "error_frecuente": "",
+        "bibliografia": [
+          "Goodman & Gilman: Las bases farmacológicas de la terapéutica.",
+          "Katzung: Farmacología básica y clínica.",
+          "Harrison: Principios de Medicina Interna.",
+          "Plan Maestro Integrado: SEM 2, tratamiento farmacológico de DM2."
+        ]
+      },
       "preguntas": [
         {
+          "id": "tratamiento-farmacologico-dm2-q1",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Explicá el mecanismo de acción de la metformina y sus principales precauciones.",
-          "respuesta": "La metformina disminuye principalmente la producción hepática de glucosa y mejora la sensibilidad a la insulina. Puede producir síntomas gastrointestinales y, en tratamientos prolongados, asociarse a déficit de vitamina B12. Debe considerarse la función renal y evitarse en situaciones de contraindicación, especialmente insuficiencia renal avanzada o cuadros agudos con riesgo de hipoxia o hipoperfusión."
+          "enunciado": "Explicá el mecanismo de acción de la metformina y sus principales precauciones.",
+          "respuesta_modelo": "La metformina disminuye principalmente la producción hepática de glucosa y mejora la sensibilidad a la insulina. Puede producir síntomas gastrointestinales y, en tratamientos prolongados, asociarse a déficit de vitamina B12. Debe considerarse la función renal y evitarse en situaciones de contraindicación, especialmente insuficiencia renal avanzada o cuadros agudos con riesgo de hipoxia o hipoperfusión.",
+          "puntos_clave": [
+            "La metformina disminuye principalmente la producción hepática de glucosa y mejora la sensibilidad a la insulina.",
+            "Puede producir síntomas gastrointestinales y, en tratamientos prolongados, asociarse a déficit de vitamina B12.",
+            "Debe considerarse la función renal y evitarse en situaciones de contraindicación, especialmente insuficiencia renal avanzada o cuadros agudos con riesgo de hipoxia o hipoperfusión."
+          ]
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q2",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo actúan los inhibidores SGLT2 y qué beneficios clínicos tienen?",
-          "respuesta": "Bloquean el cotransportador sodio-glucosa tipo 2 en el túbulo proximal renal, aumentando la eliminación urinaria de glucosa. Además de reducir glucemia, determinados fármacos de este grupo reducen hospitalización por insuficiencia cardíaca y progresión de enfermedad renal en poblaciones indicadas. Deben considerarse función renal, volumen y riesgo de infecciones genitales y cetoacidosis euglucémica."
+          "enunciado": "¿Cómo actúan los inhibidores SGLT2 y qué beneficios clínicos tienen?",
+          "respuesta_modelo": "Bloquean el cotransportador sodio-glucosa tipo 2 en el túbulo proximal renal, aumentando la eliminación urinaria de glucosa. Además de reducir glucemia, determinados fármacos de este grupo reducen hospitalización por insuficiencia cardíaca y progresión de enfermedad renal en poblaciones indicadas. Deben considerarse función renal, volumen y riesgo de infecciones genitales y cetoacidosis euglucémica.",
+          "puntos_clave": [
+            "Bloquean el cotransportador sodio-glucosa tipo 2 en el túbulo proximal renal, aumentando la eliminación urinaria de glucosa.",
+            "Además de reducir glucemia, determinados fármacos de este grupo reducen hospitalización por insuficiencia cardíaca y progresión de enfermedad renal en poblaciones indicadas.",
+            "Deben considerarse función renal, volumen y riesgo de infecciones genitales y cetoacidosis euglucémica."
+          ]
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q3",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "Explicá el mecanismo de los agonistas del receptor GLP-1 y sus efectos.",
-          "respuesta": "Imitan la acción de GLP-1: aumentan la secreción de insulina dependiente de glucosa, reducen la secreción de glucagón, enlentecen el vaciamiento gástrico y aumentan saciedad. Pueden mejorar el control glucémico y favorecer pérdida de peso. Sus efectos adversos frecuentes son gastrointestinales."
+          "enunciado": "Explicá el mecanismo de los agonistas del receptor GLP-1 y sus efectos.",
+          "respuesta_modelo": "Imitan la acción de GLP-1: aumentan la secreción de insulina dependiente de glucosa, reducen la secreción de glucagón, enlentecen el vaciamiento gástrico y aumentan saciedad. Pueden mejorar el control glucémico y favorecer pérdida de peso. Sus efectos adversos frecuentes son gastrointestinales.",
+          "puntos_clave": [
+            "Imitan la acción de GLP-1: aumentan la secreción de insulina dependiente de glucosa, reducen la secreción de glucagón, enlentecen el vaciamiento gástrico y aumentan saciedad.",
+            "Pueden mejorar el control glucémico y favorecer pérdida de peso.",
+            "Sus efectos adversos frecuentes son gastrointestinales."
+          ]
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q4",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿En qué situaciones considerarías insulina en una persona con diabetes tipo 2?",
-          "respuesta": "Puede indicarse ante hiperglucemia marcada o síntomas catabólicos, descompensación metabólica, fracaso de otras estrategias o cuando el contexto clínico requiere un control más rápido. La elección del esquema depende de glucemias, HbA1c, comorbilidades, alimentación, función renal y capacidad de autocuidado."
+          "enunciado": "¿En qué situaciones considerarías insulina en una persona con diabetes tipo 2?",
+          "respuesta_modelo": "Puede indicarse ante hiperglucemia marcada o síntomas catabólicos, descompensación metabólica, fracaso de otras estrategias o cuando el contexto clínico requiere un control más rápido. La elección del esquema depende de glucemias, HbA1c, comorbilidades, alimentación, función renal y capacidad de autocuidado.",
+          "puntos_clave": [
+            "Puede indicarse ante hiperglucemia marcada o síntomas catabólicos, descompensación metabólica, fracaso de otras estrategias o cuando el contexto clínico requiere un control más rápido.",
+            "La elección del esquema depende de glucemias, HbA1c, comorbilidades, alimentación, función renal y capacidad de autocuidado."
+          ]
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q5",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 2,
           "tipo": "oral",
-          "pregunta": "¿Cómo elegirías entre un inhibidor SGLT2 y un agonista GLP-1 en una persona con diabetes tipo 2 y enfermedad cardiovascular o renal?",
-          "respuesta": "No elegiría solo por la HbA1c. Evaluaría si predomina insuficiencia cardíaca o enfermedad renal crónica, donde los SGLT2 tienen beneficios relevantes, o enfermedad aterosclerótica y necesidad de reducción de peso, donde determinados agonistas GLP-1 pueden ser especialmente útiles. También revisaría filtrado glomerular, tolerancia, contraindicaciones, costos y preferencias."
+          "enunciado": "¿Cómo elegirías entre un inhibidor SGLT2 y un agonista GLP-1 en una persona con diabetes tipo 2 y enfermedad cardiovascular o renal?",
+          "respuesta_modelo": "No elegiría solo por la HbA1c. Evaluaría si predomina insuficiencia cardíaca o enfermedad renal crónica, donde los SGLT2 tienen beneficios relevantes, o enfermedad aterosclerótica y necesidad de reducción de peso, donde determinados agonistas GLP-1 pueden ser especialmente útiles. También revisaría filtrado glomerular, tolerancia, contraindicaciones, costos y preferencias.",
+          "puntos_clave": [
+            "No elegiría solo por la HbA1c.",
+            "Evaluaría si predomina insuficiencia cardíaca o enfermedad renal crónica, donde los SGLT2 tienen beneficios relevantes, o enfermedad aterosclerótica y necesidad de reducción de peso, donde determinados agonistas GLP-1 pueden ser especialmente útiles.",
+            "También revisaría filtrado glomerular, tolerancia, contraindicaciones, costos y preferencias."
+          ]
         },
         {
-          "tipo": "multiple_choice",
-          "pregunta": "¿Qué grupo farmacológico aumenta la eliminación urinaria de glucosa mediante bloqueo de SGLT2?",
+          "id": "tratamiento-farmacologico-dm2-q6",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué grupo farmacológico aumenta la eliminación urinaria de glucosa mediante bloqueo de SGLT2?",
           "opciones": [
-            "Biguanidas",
-            "Inhibidores SGLT2",
-            "Sulfonilureas",
-            "Agonistas GLP-1"
+            {
+              "texto": "Biguanidas",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Inhibidores SGLT2",
+              "correcta": true,
+              "explicacion": "Actúan en el túbulo proximal renal y aumentan la glucosuria."
+            },
+            {
+              "texto": "Sulfonilureas",
+              "correcta": false,
+              "explicacion": ""
+            },
+            {
+              "texto": "Agonistas GLP-1",
+              "correcta": false,
+              "explicacion": ""
+            }
           ],
-          "respuesta": "Inhibidores SGLT2",
           "explicacion": "Actúan en el túbulo proximal renal y aumentan la glucosuria."
         },
         {
-          "tipo": "verdadero_falso",
-          "pregunta": "Los agonistas GLP-1 estimulan la secreción de insulina independientemente de la concentración de glucosa.",
-          "respuesta": false,
+          "id": "tratamiento-farmacologico-dm2-q7",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Los agonistas GLP-1 estimulan la secreción de insulina independientemente de la concentración de glucosa.",
+          "correcta": false,
           "explicacion": "Su efecto insulinotrópico es dependiente de glucosa."
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q8",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 1,
           "tipo": "completar",
-          "pregunta": "La metformina disminuye principalmente la producción hepática de ________.",
-          "respuesta": "glucosa"
+          "enunciado": "La metformina disminuye principalmente la producción hepática de ___.",
+          "respuestas_aceptadas": [
+            "glucosa"
+          ],
+          "explicacion": ""
         },
         {
+          "id": "tratamiento-farmacologico-dm2-q9",
+          "tronco": "Farmacología I",
+          "faceta": null,
+          "prioridad": "verde",
+          "dificultad": 1,
           "tipo": "asociar",
-          "pregunta": "Relacioná cada grupo farmacológico con su mecanismo principal.",
+          "enunciado": "Relacioná cada grupo farmacológico con su mecanismo principal.",
           "pares": [
-            {
-              "concepto": "Metformina",
-              "asociacion": "Disminuye producción hepática de glucosa."
-            },
-            {
-              "concepto": "Inhibidores SGLT2",
-              "asociacion": "Aumentan eliminación urinaria de glucosa."
-            },
-            {
-              "concepto": "Agonistas GLP-1",
-              "asociacion": "Potencian efecto incretina y aumentan saciedad."
-            },
-            {
-              "concepto": "Insulina",
-              "asociacion": "Aporta hormona para favorecer captación y almacenamiento de nutrientes y reducir producción hepática de glucosa."
-            }
-          ]
+            [
+              "Metformina",
+              "Disminuye producción hepática de glucosa."
+            ],
+            [
+              "Inhibidores SGLT2",
+              "Aumentan eliminación urinaria de glucosa."
+            ],
+            [
+              "Agonistas GLP-1",
+              "Potencian efecto incretina y aumentan saciedad."
+            ],
+            [
+              "Insulina",
+              "Aporta hormona para favorecer captación y almacenamiento de nutrientes y reducir producción hepática de glucosa."
+            ]
+          ],
+          "explicacion": ""
         }
-      ],
-      "bibliografia": ["Goodman & Gilman: Las bases farmacológicas de la terapéutica.", "Katzung: Farmacología básica y clínica.", "Harrison: Principios de Medicina Interna.", "Plan Maestro Integrado: SEM 2, tratamiento farmacológico de DM2."],
-      "requiere": ["bioquimica-hiperglucemia-cronica", "fisiologia-perfusion-vascular"],
-      "integra": ["nefropatia-diabetica", "obesidad-y-sindrome-metabolico", "enfermedad-vascular-aterosclerotica-diabetes"]
+      ]
     }
   ]
 }

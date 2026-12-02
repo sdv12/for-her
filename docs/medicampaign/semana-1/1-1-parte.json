@@ -758,7 +758,7 @@
       "integra": [
         "bioquimica-metabolismo-glucosa",
         "patologia-diabetes-mellitus",
-        "patologia-cetoacidosis-diabetica"
+        "e1-cad"
       ],
       "ficha": {
         "definicion": "El metabolismo energético es el conjunto de procesos mediante los cuales el organismo obtiene, utiliza y almacena energía. Su regulación cambia según exista disponibilidad de nutrientes después de comer o un período de ayuno.",
@@ -1062,7 +1062,7 @@
         "fisiologia-insulina-glucagon"
       ],
       "integra": [
-        "patologia-cetoacidosis-diabetica",
+        "e1-cad",
         "patologia-diabetes-mellitus"
       ],
       "ficha": {
@@ -1214,7 +1214,7 @@
       ],
       "integra": [
         "patologia-diabetes-mellitus",
-        "patologia-cetoacidosis-diabetica"
+        "e1-cad"
       ],
       "ficha": {
         "definicion": "La lesión celular es la respuesta de la célula ante estímulos que superan su capacidad de adaptación. Cuando el daño es reversible, la célula puede recuperarse. Cuando se vuelve irreversible, puede morir por necrosis o apoptosis. La tumefacción celular representa un cambio frecuente de lesión reversible; el edema también puede describir acumulación de líquido en el espacio intersticial.",
