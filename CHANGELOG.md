@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.37.0 — 2026-12-02
+
+- **MediCampaign** (nuevo, en Estudiar): juego de rol con árbol de habilidades que sigue el Plan Maestro de 24 semanas.
+  - Árbol de la semana: Bases por materia, patologías con anillo DFDCT, Clínica y Terapéutica, Salud Comunitaria; nodos bloqueados, disponibles, abiertos y dominados con metal (bronce, plata, oro, diamante). Las semanas futuras están en niebla y se pueden adelantar por 3 puntos.
+  - Puntos de habilidad para abrir nodos (1, o 2 por atajo), XP y niveles con rango, racha con comodín los domingos. Animación de líneas que se encienden y aviso de ramas nuevas.
+  - Briefing del lunes: temas troncales, patologías, materias, plantilla DFDCT y misión secundaria; copia los datos para ChatGPT e importa su JSON (por partes, con reparación de errores comunes, errores exactos y vista previa). Suma preguntas reales del banco como orales con XP doble.
+  - Ficha de cada nodo (definición, cadena causa → mecanismo → consecuencia, puntos clave, perla para el oral, error frecuente) y de cada patología (8 facetas DFDCT con pregunta guía). Todo se puede pasar a Tarjetas.
+  - Encuentros: verdadero/falso (con deslizar en el celular), opción múltiple, completar, ordenar, asociar, orales con checklist y autoevaluación, y diferenciales. Lo flojo de las orales va a Errores.
+  - Desafío del nodo (4 de 5 lo domina; en patologías, por faceta) y repaso espaciado 24 h → 7 → 21 → 30 días, que también aparece en Hoy.
+  - Contenido de prueba de la Semana 4 (SCA, arritmias y valvulopatías) para probar sin ChatGPT.
+- Errores suma el origen MediCampaign con enlace al nodo.
+
 ## v0.36.0 — 2026-12-02
 
 - MediQuest usa todo el ancho de la pantalla, con 40 px a cada lado (antes quedaba centrado con márgenes muy grandes en pantallas anchas); el resto de la app no cambia.

@@ -1,0 +1,6720 @@
+{
+ "phases": [
+  {
+   "num": 1,
+   "name": "Bases",
+   "week_from": 1,
+   "week_to": 4,
+   "outcome": "Explicar por qué aparece la enfermedad antes de memorizar tratamientos"
+  },
+  {
+   "num": 2,
+   "name": "Grandes síndromes",
+   "week_from": 5,
+   "week_to": 14,
+   "outcome": "Partir de un síntoma y construir diagnósticos diferenciales"
+  },
+  {
+   "num": 3,
+   "name": "Especialidades",
+   "week_from": 15,
+   "week_to": 20,
+   "outcome": "Reconocer cambios de presentación según órgano, edad y contexto"
+  },
+  {
+   "num": 4,
+   "name": "Integración",
+   "week_from": 21,
+   "week_to": 24,
+   "outcome": "Resolver un caso sin pensar primero a qué materia pertenece"
+  }
+ ],
+ "weeks": [
+  {
+   "num": 1,
+   "date_from": "2026-11-09",
+   "date_to": "2026-11-13",
+   "phase_num": 1,
+   "eje_codes": [
+    "E1"
+   ],
+   "priority": "P1",
+   "title": "Bases metabólicas",
+   "troncales": [
+    {
+     "texto": "Anatomía del páncreas endocrino, riñón, retina, nervios periféricos y pie",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Lesión celular: necrosis, apoptosis, edema",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fisiología insulina, glucagón y metabolismo glucosa",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Fisiopatología DM tipo 1 y DM tipo 2",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Complicaciones agudas: CAD, EHH, hipoglucemia",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "DM: Def→Fisio (glucotoxicidad)→Dx (glucemia, HbA1c)→Clínica (poliuria, polidipsia, polifagia)→Tto (insulina, metformina)",
+   "tip": "Comenzar por diabetes: conecta 8 materias en un solo caso clínico. Seed ForHer con Eje 1.",
+   "patologias": [
+    "e1-dm1",
+    "e1-dm2",
+    "e1-cad",
+    "e1-ehh",
+    "e1-hipoglucemia"
+   ],
+   "materias_activas": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I"
+   ]
+  },
+  {
+   "num": 2,
+   "date_from": "2026-11-16",
+   "date_to": "2026-11-20",
+   "phase_num": 1,
+   "eje_codes": [
+    "E1"
+   ],
+   "priority": "P1",
+   "title": "Complicaciones crónicas",
+   "troncales": [
+    {
+     "texto": "Complicaciones microvasculares: retinopatía (estadios), nefropatía (microalbuminuria → ESRD), neuropatía",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Complicaciones macrovasculares: EAC, ECV, EAP",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Pie diabético: neuropático vs isquémico vs infectado",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Obesidad y síndrome metabólico",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Tratamiento farmacológico DM2: metformina, iSGLT2, GLP-1, insulina",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Pie diabético: Def→Fisio (neuropatía+isquemia+infección)→Dx (eco Doppler, Rx pie)→Clínica→Tto (descarga, AMB, cirugía)",
+   "tip": "Flashcard set: complicaciones DM. 1 flashcard por complicación con mecanismo patogénico.",
+   "patologias": [
+    "e1-retinopatia-diabetica",
+    "e1-nefropatia-diabetica",
+    "e1-neuropatia-diabetica",
+    "e1-pie-diabetico",
+    "e1-obesidad",
+    "e1-sindrome-metabolico"
+   ],
+   "materias_activas": [
+    "Farmacología I",
+    "Dermatología",
+    "Oftalmología",
+    "Traumatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 3,
+   "date_from": "2026-11-23",
+   "date_to": "2026-11-27",
+   "phase_num": 1,
+   "eje_codes": [
+    "E2"
+   ],
+   "priority": "P1",
+   "title": "Cardiovascular bases",
+   "troncales": [
+    {
+     "texto": "Anatomía del corazón, coronarias, sistema de conducción, polígono de Willis",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fisiopatología aterosclerosis: placa, rotura, trombosis",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "HTA: clasificación, daño de órgano blanco, urgencia vs emergencia",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Farmacología antihipertensiva: IECA, ARA II, beta-bloq, BCC, tiazidas, furosemida",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Fisiopatología IC: Frank-Starling, remodelado, BNP",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "HTA: Def→Fisio (SRAA, SNS)→Dx (MAPA)→Clínica (órgano blanco: corazón, riñón, retina, cerebro)→Tto (AHA/JNC: escalonado)",
+   "tip": "Integrar Eje E2 en ForHer. Crear tarjeta 'órgano blanco': corazón/riñón/retina/cerebro.",
+   "patologias": [
+    "e2-hta",
+    "e2-crisis-hipertensiva",
+    "e2-aterosclerosis",
+    "e2-insuficiencia-cardiaca"
+   ],
+   "materias_activas": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II"
+   ]
+  },
+  {
+   "num": 4,
+   "date_from": "2026-11-30",
+   "date_to": "2026-12-04",
+   "phase_num": 1,
+   "eje_codes": [
+    "E2"
+   ],
+   "priority": "P1",
+   "title": "SCA / Arritmias / Valvulopatías",
+   "troncales": [
+    {
+     "texto": "SCA: angina estable/inestable/IAM, troponina, ECG evolutivo (cara anterior/inferior/lateral)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Reperfusión: angioplastia vs fibrinólisis, ventanas",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Arritmias: FA (CHA2DS2-VASc, cardioversión, NACOs), bloqueos AV, TSV, TV/FV",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Valvulopatías: EA (mecanismo, clínica, cirugía), IM, EM, IA",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Shock: hipovolémico, cardiogénico, distributivo, obstructivo — clasificación y manejo",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "IAM: Def→Fisio (rotura placa→oclusión coronaria→necrosis)→Dx (troponina, ECG)→Clínica (dolor precordial irradiado)→Tto (AAS+ticagrelor+ACTP)",
+   "tip": "Mapa de ECG en ForHer: cara anterior (V1-V4), inferior (II,III,aVF), lateral (I,aVL,V5-V6).",
+   "patologias": [
+    "e2-iam",
+    "e2-angina",
+    "e2-arritmias",
+    "e2-valvulopatias",
+    "e2-shock"
+   ],
+   "materias_activas": [
+    "Clínica médica",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía"
+   ]
+  },
+  {
+   "num": 5,
+   "date_from": "2026-12-07",
+   "date_to": "2026-12-11",
+   "phase_num": 2,
+   "eje_codes": [
+    "E3"
+   ],
+   "priority": "P1",
+   "title": "Sepsis y shock infeccioso",
+   "troncales": [
+    {
+     "texto": "Definición Sepsis-3: SOFA, qSOFA",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fisiopatología: LPS → cascada inflamatoria → disfunción orgánica",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Bundle 1 hora: lactato, hemocultivos, fluidos, AMB, vasopresores",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Focos de sepsis: pulmonar, urinario, abdominal, piel y partes blandas, catéter",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Gérmenes por foco, empirismo inicial, desescalada",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Sepsis: Def→Fisio (respuesta inflamatoria desregulada)→Dx (qSOFA ≥2, SOFA ≥2, lactato)→Clínica (fiebre/hipotermia, taquicardia, hipotensión)→Tto (bundle 1h)",
+   "tip": "En ForHer: agregar módulo 'Urgencias' — tarjeta de sepsis con bundle 1h como checklist.",
+   "patologias": [
+    "e3-sepsis"
+   ],
+   "materias_activas": [
+    "Infectología",
+    "Farmacología I",
+    "Cirugía",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 6,
+   "date_from": "2026-12-14",
+   "date_to": "2026-12-18",
+   "phase_num": 2,
+   "eje_codes": [
+    "E3"
+   ],
+   "priority": "P1",
+   "title": "VIH/TBC/ETS",
+   "troncales": [
+    {
+     "texto": "VIH: estadios, CD4, carga viral, infecciones oportunistas (PCP, CMV, Toxo, Criptococo, MAC)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "TARV de primera línea en Argentina (DOLUTEGRAVIR-based)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "TBC: PPD, IGRA, esquema HRZE, TBC extrapulmonar, TBC-VIH",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Sífilis: fases, diagnóstico serológico (VDRL, FTA-abs), tratamiento",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "ITS: gonorrea, Chlamydia, herpes genital, HPV (serotipos)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "EIP: criterios diagnósticos, tratamiento",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "VIH: Def→Fisio (destrucción CD4)→Dx (ELISA + Western blot, CD4, CV)→Clínica (por estadio)→Tto (TARV: 2 ITRN + 1 INSTI)",
+   "tip": "Tablero Jira ForHer: semana 6 — tarjetas VIH por estadio, con lista de oportunistas según CD4.",
+   "patologias": [
+    "e3-vih",
+    "e3-tbc",
+    "e3-sifilis",
+    "e3-gonorrea-chlamydia-eip-hpv"
+   ],
+   "materias_activas": [
+    "Infectología",
+    "Ginecología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 7,
+   "date_from": "2027-01-04",
+   "date_to": "2027-01-08",
+   "phase_num": 2,
+   "eje_codes": [
+    "E3"
+   ],
+   "priority": "P1",
+   "title": "Infecciones regionales + emergentes",
+   "troncales": [
+    {
+     "texto": "Hepatitis A/B/C: transmisión, serología, cronicidad, cirrosis",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Dengue: signos de alarma, manejo ambulatorio vs internado",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Chagas: vector, fases, miocardiopatía, megavísceras",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Leptospirosis, Hantavirosis, Tétanos: epidemiología, presentación, tratamiento",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Celulitis vs erisipela vs fascitis necrotizante: diferencias y urgencia",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Osteomielitis/artritis séptica: gérmenes, diagnóstico, tratamiento",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Resistencia AMB: SAMR, BLEE, Clostridium difficile",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Hepatitis B: Def→Fisio (inmunopatología)→Dx (HBsAg, HBeAg, Anti-HBc)→Clínica→Tto (tenofovir si indicado)",
+   "tip": "Crear en ForHer: módulo 'Enfermedades endémicas Argentina': Chagas, dengue, hantavirus, hidatidosis.",
+   "patologias": [
+    "e3-hepatitis-b-c",
+    "e3-dengue",
+    "e3-chagas",
+    "e3-leptospirosis-hantavirosis-tetanos",
+    "e3-celulitis-erisipela-abscesos-cutaneos",
+    "e3-osteomielitis-artritis-septica-isq",
+    "e3-c-difficile-candidiasis-invasiva"
+   ],
+   "materias_activas": [
+    "Infectología",
+    "Dermatología",
+    "Traumatología"
+   ]
+  },
+  {
+   "num": 8,
+   "date_from": "2027-01-11",
+   "date_to": "2027-01-15",
+   "phase_num": 2,
+   "eje_codes": [
+    "E8"
+   ],
+   "priority": "P1",
+   "title": "Respiratorio",
+   "troncales": [
+    {
+     "texto": "EPOC: criterios GOLD, espirometría, VEF1/CVF \\< 0.7, exacerbación (CURB-65 adaptado)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Asma: GINA escalonado, crisis, status asmático, cuando intubar",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "NAC: CURB-65, gérmenes (S. pneumoniae, atípicos, Legionella), tratamiento",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "TEP: Wells, dímero-D, angioTC, tratamiento (anticoagulación, trombólisis)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "SDRA: criterios de Berlín, ventilación protectora (Vt 6 ml/kg)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "IR tipo I vs II: diferenciación por gasometría",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "EPOC exacerbación: Def→Fisio (atrapamiento aéreo, hiperinsuflación)→Dx (espirometría, Rx)→Clínica (disnea, wheezing, uso músculos accesorios)→Tto (SABA, corticoides, O2 controlado, ATB si infeccioso)",
+   "tip": "Tabla de diferenciación EPOC/Asma en ForHer: espirometría, reversibilidad, edad, tabaquismo.",
+   "patologias": [
+    "e8-epoc",
+    "e8-asma-bronquial",
+    "e3-nac",
+    "e2-tvp-tep",
+    "e8-sdra",
+    "e8-insuficiencia-respiratoria-aguda"
+   ],
+   "materias_activas": [
+    "Clínica médica",
+    "Farmacología I",
+    "Cirugía",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 9,
+   "date_from": "2027-01-18",
+   "date_to": "2027-01-22",
+   "phase_num": 2,
+   "eje_codes": [
+    "E7"
+   ],
+   "priority": "P1",
+   "title": "Renal y ácido-base",
+   "troncales": [
+    {
+     "texto": "IRA: prerrenal (FENa \\< 1%, BUN/Cr \\> 20), NTA (FENa \\> 2%), postrenal",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Criterios KDIGO para IRA (creatinina y diuresis)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "ERC: estadios 1-5, TFG, complicaciones (anemia, hiperP, osteodistrofia, acidosis)",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Interpretación sistemática de gasometría: pH, pCO2, HCO3-, compensación",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Anión gap: fórmula, causas de AG elevado (MUDPILES), fórmula de Winter",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "SIADH: diagnóstico, causas, tratamiento (corrección lenta, 8-10 mEq/día max)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hiperpotasemia: ECG (onda T picuda, QRS ancho), tratamiento de urgencia",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "IRA prerrenal: Def→Fisio (hipoperfusión renal)→Dx (FENa\\<1%, BUN:Cr\\>20, orina concentrada)→Clínica (oliguria, edemas)→Tto (fluidos, causa subyacente)",
+   "tip": "Algoritmo de gasometría en ForHer: 4 pasos (pH, primario, compensación, AG) como árbol de decisión.",
+   "patologias": [
+    "e7-ira-erc-estadios-kdigo",
+    "e7-acidosis-metabolica",
+    "e1-diabetes-insipida-siadh-disturbios"
+   ],
+   "materias_activas": [
+    "Clínica médica",
+    "Farmacología I",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 10,
+   "date_from": "2027-01-25",
+   "date_to": "2027-01-29",
+   "phase_num": 2,
+   "eje_codes": [
+    "E4"
+   ],
+   "priority": "P1",
+   "title": "Oncología y hemato",
+   "troncales": [
+    {
+     "texto": "Neoplasias: fisiopatología (displasia→LIE→carcinoma in situ→invasor→metástasis)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Ca. cuello uterino: HPV (16/18), PAP, colposcopía, vacuna",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Ca. mama: factores de riesgo, mamografía, receptores, estadificación",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Ca. colorrectal: factores de riesgo, colonoscopía, sangre oculta en materia fecal",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Anemias: microcítica (ferropénica), macrocítica (megaloblástica), hemolítica",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Leucemias: LMA, LMC, LLC — diferencias en leucocitos y clínica",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Linfomas Hodgkin (células RS) vs no Hodgkin",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Mieloma múltiple: dolor óseo, proteinuria Bence-Jones, hipercalcemia, anemia",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Ca. cervical: Def→Fisio (HPV integración genoma→displasia→carcinoma)→Dx (PAP, colposcopía, biopsia)→Clínica (sangrado postcoital tardío)→Tto (cirugía ± RQT por estadio)",
+   "tip": "Módulo oncológico ForHer: tarjeta por tumor con ABCDE diagnóstico (Anatom, Biopsias, Clínica, Dx, Estadificación).",
+   "patologias": [
+    "e5-ca-cuello-uterino-lie",
+    "e4-cancer-colorrectal-cancer-gastrico",
+    "e3-anemia-ferropenica-megaloblastica-hemolitica",
+    "e4-leucemias-agudas-cronicas-linfomas"
+   ],
+   "materias_activas": [
+    "Ginecología",
+    "Clínica médica",
+    "Patología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 11,
+   "date_from": "2027-02-01",
+   "date_to": "2027-02-05",
+   "phase_num": 2,
+   "eje_codes": [
+    "E5"
+   ],
+   "priority": "P1",
+   "title": "Obstetricia",
+   "troncales": [
+    {
+     "texto": "Control prenatal normal: semanas clave, laboratorios, ecografías (12, 20, 32 sem)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Embarazo ectópico: factores de riesgo, beta-hCG, ecografía transvaginal, tratamiento (metotrexato vs cirugía)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Aborto espontáneo: tipos (amenaza→inevitable→incompleto→completo), aborto séptico",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Preeclampsia: criterios diagnósticos, fisiopatología (placentación anormal→disfunción endotelial)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Eclampsia: convulsión en preeclámptica, sulfato de magnesio",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "HELLP: trombocitopenia + enzimas hepáticas + hemólisis",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hemorragia obstétrica: PP (sangrado indoloro), DPPNI (sangrado doloroso), atonía (HPP)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Amenaza de PP + RPM: corticoides para madurez pulmonar fetal, antibióticos",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "DBT gestacional: O'Sullivan, curva, tratamiento",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Preeclampsia: Def(≥20sem, PA\\>140/90 + proteinuria)→Fisio(placenta→FT→disfunción endotelial sistémica)→Dx(PA, laboratorio)→Clínica(cefalea, escotomas, epigastralgia)→Tto(único definitivo: PARTO)",
+   "tip": "En ForHer: cronograma de embarazo semana a semana como timeline visual (hito clínico + lab esperado).",
+   "patologias": [
+    "e5-embarazo-normal-control-prenatal",
+    "e5-embarazo-ectopico",
+    "e5-aborto-espontaneo",
+    "e5-preeclampsia-eclampsia-hellp",
+    "e5-hemorragia-obstetrica",
+    "e5-amenaza-pp-rpm-isoinmunizacion",
+    "e5-diabetes-gestacional"
+   ],
+   "materias_activas": [
+    "Ginecología",
+    "Farmacología II",
+    "Infectología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 12,
+   "date_from": "2027-02-08",
+   "date_to": "2027-02-12",
+   "phase_num": 2,
+   "eje_codes": [
+    "E5"
+   ],
+   "priority": "P1",
+   "title": "Ginecología y Pediatría",
+   "troncales": [
+    {
+     "texto": "SOP: criterios Rotterdam (2 de 3: oligo-ovulación, hiperandrogenismo, SOP ecográfico)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Endometriosis: dolor pélvico crónico, dismenorrea, infertilidad, diagnóstico laparoscópico",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Anticoncepción: tipos, eficacia, contraindicaciones (estrógenos en trombofilias)",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Cardiopatías congénitas: acianóticas (CIV, CIA, PCA) vs cianóticas (Fallot, TGA)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hitos del desarrollo psicomotor: 1, 3, 6, 12 meses",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Convulsiones febriles: simple vs compleja, cuando estudiar",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Meningitis pediátrica: gérmenes por edad, antibióticos, corticoides",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Sepsis neonatal precoz vs tardía: factores de riesgo, gérmenes",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "SOP: Def→Fisio(resistencia insulínica→hiperandrogenismo→anovulación)→Dx(Rotterdam)→Clínica(irregularidad menstrual, hirsutismo, acné)→Tto(cambio estilo vida, ACO, metformina)",
+   "tip": "En ForHer: módulo Pediatría — línea temporal de vida (neonato→lactante→preescolar→escolar) con patologías propias de cada etapa.",
+   "patologias": [
+    "e5-sop-endometriosis-miomatosis-anticoncepcion",
+    "e2-cardiopatias-congenitas",
+    "e9-convulsiones-febriles",
+    "e5-sindrome-nefrotico-infantil-itu",
+    "e5-sepsis-neonatal-prematurez-bajo"
+   ],
+   "materias_activas": [
+    "Ginecología",
+    "Pediatría",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 13,
+   "date_from": "2027-02-15",
+   "date_to": "2027-02-19",
+   "phase_num": 2,
+   "eje_codes": [
+    "E9"
+   ],
+   "priority": "P2",
+   "title": "Sistema nervioso",
+   "troncales": [
+    {
+     "texto": "ACV isquémico: polígono Willis, territorios vasculares, ventana 4.5h para r-tPA, contraindicaciones",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "ACV hemorrágico: HSA (peor cefalea de la vida, xantocromía), HIC (Rx vs RM)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "AIT: emergencia, ABCD2, estudio etiológico urgente",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Epilepsia: clasificación, status epiléptico (diazepam→fenitoína→fenobarbital→anestesia)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Parkinson: 4 síntomas cardinales, dopamina, levodopa+carbidopa",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Delirium vs demencia: diferencias clave (inicio, fluctuación, atención)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Meningitis: LCR bacteriana vs viral vs TBC (tabla comparativa)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Guillain-Barré: debilidad ascendente, albuminocitológica disociación",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "ACV isquémico: Def→Fisio(oclusión arterial→penumbra isquémica)→Dx(TC s/contraste urgente)→Clínica(FAST: Face, Arm, Speech, Time)→Tto(r-tPA si \\<4.5h, ACTP si disponible)",
+   "tip": "En ForHer: mapa de territorios vasculares cerebrales con déficit esperado por arteria comprometida.",
+   "patologias": [
+    "e9-acv-isquemico-hemorragico-ait",
+    "e9-epilepsia-status-epileptico",
+    "e9-parkinson-alzheimer-demencias-delirium",
+    "e3-meningitis",
+    "e9-esclerosis-multiple-neuropatias-guillain"
+   ],
+   "materias_activas": [
+    "Neurología",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 14,
+   "date_from": "2027-02-22",
+   "date_to": "2027-02-26",
+   "phase_num": 2,
+   "eje_codes": [
+    "E6"
+   ],
+   "priority": "P1",
+   "title": "Cirugía y abdomen agudo",
+   "troncales": [
+    {
+     "texto": "Abdomen agudo: anamnesis, signo de Blumberg, Psoas, Murphy, McBurney",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Apendicitis: Alvarado, TC/ecografía, tratamiento laparoscópico vs abierto",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Colecistitis: Murphy, ecografía, antibióticos, colecistectomía laparoscópica",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Colangitis: triada/pentada, CPRE como urgencia",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Pancreatitis: Ranson, Balthazar (TC), manejo conservador vs ICU",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Obstrucción intestinal: mecánico (bridas, hernia, tumor) vs paralítico, Rx abdomen",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hernias: inguinal directa vs indirecta, incarcerada, estrangulada — urgencias",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "HDA: Forrest, endoscopía urgente, PPI IV",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Peritonitis primaria vs secundaria",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Apendicitis: Def→Fisio(obstrucción apéndice→distensión→isquemia→perforación)→Dx(Alvarado, TC)→Clínica(dolor McBurney, Blumberg, fiebre)→Tto(laparoscopia urgente)",
+   "tip": "En ForHer: flujograma 'abdomen agudo': 3 ramas (inflamatorio/obstructivo/perforación) con clínica y conducta.",
+   "patologias": [
+    "e6-abdomen-agudo-apendicitis-aguda",
+    "e6-colelitiasis-colecistitis-coledocolitiasis-colangitis",
+    "e6-pancreatitis-aguda",
+    "e6-obstruccion-intestinal-perforacion-viscera",
+    "e6-hda-hemorragia-digestiva"
+   ],
+   "materias_activas": [
+    "Cirugía",
+    "Infectología",
+    "Farmacología I",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 15,
+   "date_from": "2027-03-01",
+   "date_to": "2027-03-05",
+   "phase_num": 3,
+   "eje_codes": [
+    "E1",
+    "E2"
+   ],
+   "priority": "P2",
+   "title": "Endócrino avanzado",
+   "troncales": [
+    {
+     "texto": "Hipotiroidismo: Hashimoto, clínica, TSH elevada, T4 baja, levotiroxina",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Hipertiroidismo: Graves (oftalmopatía, pretibial, TSH suprimida), tormenta tiroidea",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Bocio nodular: nódulo frío vs caliente, PAAF, cáncer de tiroides (papilar \\> 90%)",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Insuficiencia suprarrenal: Addison (hiperpigmentación), crisis adrenal (manejo de urgencia)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Cushing: cortisol 24h, prueba de supresión con dexametasona, etiología",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Feocromocitoma: HTA paroxística, metanefrinas en orina/plasma",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hiperaldosteronismo primario (Conn): HTA + hipoK + aldo elevada + renina baja",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Cushing: Def→Fisio(hipercortisolismo)→Dx(cortisol libre urinario, supresión 1mg)→Clínica(fascies luna llena, estrías violáceas, hiperglucemia)→Tto(según etiología: cirugía/radioterapia/adrenalectomía)",
+   "tip": "En ForHer: árbol diagnóstico del nódulo tiroideo (ecografía TI-RADS, PAAF, decisión quirúrgica).",
+   "patologias": [
+    "e1-hipotiroidismo",
+    "e1-hipertiroidismo",
+    "e1-bocio-nodulo-tiroideo",
+    "e1-insuficiencia-suprarrenal",
+    "e1-sindrome-cushing",
+    "e1-hiperparatiroidismo-hipoparatiroidismo-hiperaldosteronismo-primario"
+   ],
+   "materias_activas": [
+    "Clínica médica",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía"
+   ]
+  },
+  {
+   "num": 16,
+   "date_from": "2027-03-08",
+   "date_to": "2027-03-12",
+   "phase_num": 3,
+   "eje_codes": [
+    "E10"
+   ],
+   "priority": "P2",
+   "title": "Dermatología y Oftalmología",
+   "troncales": [
+    {
+     "texto": "Lesiones elementales de la piel: primarias y secundarias (semiología dermatológica)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Melanoma: ABCDE, Breslow, ganglión centinela",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Carcinoma basocelular (perlado, telangiectásico) vs espinocelular (queratinizado)",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Psoriasis: placas eritematoescamosas, afectación ungueal y articular, tratamiento",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Anafilaxia: adrenalina 0.3mg IM (vasto externo), diferencia con angioedema",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Stevens-Johnson/NET: mucosas + piel + porcentaje BSA, causa fármacos",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Glaucoma: agudo de ángulo cerrado (ojo rojo, duro, nauseas, halos) vs crónico",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Retinopatías: diabética y hipertensiva (estadios en fondoscopía)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Trauma ocular: contuso vs penetrante, escudo ocular",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Anafilaxia: Def→Fisio(IgE→degranulación mastocito→histamina→vasodilatación)→Dx(clínico: urticaria+hipotensión+broncoespasmo)→Clínica→Tto(adrenalina 0.3mg IM INMEDIATO)",
+   "tip": "En ForHer: galería visual de lesiones elementales de la piel y morfología diagnóstica por enfermedad.",
+   "patologias": [
+    "e10-melanoma-carcinoma-basocelular-espinocelular",
+    "e10-dermatitis-atopica-contacto-psoriasis",
+    "e10-anafilaxia-penfigo-sjs-net",
+    "e10-glaucoma-cataratas-desprendimiento-retina",
+    "e1-retinopatia-diabetica-hipertensiva"
+   ],
+   "materias_activas": [
+    "Dermatología",
+    "Oftalmología",
+    "Farmacología I",
+    "Farmacología II"
+   ]
+  },
+  {
+   "num": 17,
+   "date_from": "2027-03-15",
+   "date_to": "2027-03-19",
+   "phase_num": 3,
+   "eje_codes": [
+    "E6"
+   ],
+   "priority": "P2",
+   "title": "Traumatología avanzada",
+   "troncales": [
+    {
+     "texto": "Fracturas: clasificación (AO), complicaciones (embolia grasa, osteomielitis, retardo de consolidación)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fractura de cadera (trocantérea vs subcapital): Gold estándar → cirugía precoz",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fractura de columna: triaje, estabilización, déficit neurológico",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Síndrome compartimental: 5P, fasciotomía de urgencia",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Politraumatizado: protocolo ATLS (ABCDE), piso de trauma",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Lumbalgia: aguda vs crónica, banderas rojas (tumor/fractura/cauda equina)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Artritis reumatoidea: FR, anti-CCP, daño articular, DMARD (metotrexato)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Gota: hiperuricemia, cristales de urato, agudo (colchicina), crónico (alopurinol)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Osteoporosis: DEXA, T-score, fracturas de fragilidad, bisfosfonatos",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Artritis reumatoidea: Def→Fisio(sinovitis+erosión ósea)→Dx(FR, anti-CCP, Rx articular)→Clínica(matinal, simétrica, pequeñas articulaciones)→Tto(metotrexato+folato, escala DMARD)",
+   "tip": "En ForHer: módulo de urgencias traumatológicas — guía rápida por zona anatómica.",
+   "patologias": [
+    "e6-fracturas",
+    "e6-sindrome-compartimental",
+    "e6-trauma-abdominal-toracico-tce",
+    "e6-osteoporosis-artrosis-artritis-reumatoidea",
+    "e6-tunel-carpiano-tendinopatias-bursitis"
+   ],
+   "materias_activas": [
+    "Traumatología",
+    "Cirugía",
+    "Farmacología I",
+    "Farmacología II",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 18,
+   "date_from": "2027-03-22",
+   "date_to": "2027-03-26",
+   "phase_num": 3,
+   "eje_codes": [
+    "E3",
+    "E10"
+   ],
+   "priority": "P2",
+   "title": "Infecciones especiales + Inmunología",
+   "troncales": [
+    {
+     "texto": "LES: ANA, anti-dsDNA, anti-Smith, criterios SLICC, compromiso renal (nefritis lúpica)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Vasculitis: pequeño (ANCA: GPA, MPA), mediano (PAN, Kawasaki), grande (Takayasu, ACG)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Artritis gotosa séptica: diferencial con gota (punción articular)",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Toxoplasmosis: inmunodeprimidos, SNC, embarazo",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Hidatidosis: quiste hepático, Casoni, cirugía/PAIR/albendazol",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "C. difficile: pseudomembranas, vancomicina/fidaxomicina, fecal microbiota transplant",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "SAF: trombosis recurrente + abortos + anticuerpos antifosfolípidos",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Sarcoidosis: adenopatías hiliares simétricas, granulomas no caseificantes, ECA",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "LES: Def→Fisio(autoAc→depósito inmunocomplejos→inflamación)→Dx(ANA+ + anti-dsDNA + criterios SLICC)→Clínica(mariposa facial, artritis, fotosens, serositis)→Tto(HCQ + corticoides + inmunomoduladores)",
+   "tip": "En ForHer: tabla de autoanticuerpos y su enfermedad asociada (ANA, anti-dsDNA, anti-CCP, ANCA, APS, etc.).",
+   "patologias": [
+    "e10-lupus-eritematoso-sistemico",
+    "e10-vasculitis",
+    "e3-malaria-leishmaniasis-toxoplasmosis-hidatidosis",
+    "e3-c-difficile-candidiasis-invasiva",
+    "s18-saf",
+    "e10-sarcoidosis"
+   ],
+   "materias_activas": [
+    "Infectología",
+    "Clínica médica",
+    "Farmacología II"
+   ]
+  },
+  {
+   "num": 19,
+   "date_from": "2027-03-29",
+   "date_to": "2027-04-02",
+   "phase_num": 3,
+   "eje_codes": [
+    "E2",
+    "E6"
+   ],
+   "priority": "P2",
+   "title": "Digestivo avanzado",
+   "troncales": [
+    {
+     "texto": "Cirrosis: Child-Pugh, complicaciones (HTP, varices, ascitis, PBS, EH, SHR, CHC)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "PBS: PMN \\>250 en líquido ascítico, cefotaxima",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Encefalopatía hepática: amonio, lactulosa, rifaximina",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "HDA variceal: octeótride, vasopresin, ligadura endoscópica, TIPS",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Ca. hepatocelular: cirrosis + AFP + ecografía seriada",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "ERGE y esófago de Barrett: escalonado, IBP, vigilancia",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "EII: Crohn (transmural, granulomas, saltado) vs CU (continua, superficial, sangrado)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Pancreatitis crónica: alcohol + tabaco, dolor crónico, insuficiencia exocrina",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Ca. páncreas: CA 19-9, masa cefálica, signo de Courvoisier-Terrier",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Cirrosis: Def→Fisio(fibrosis+nódulos de regeneración→HTP)→Dx(Child-Pugh, biopsia, Fibroscan)→Clínica(hepatoesplenomegalia, ascitis, estrella vascular)→Tto(causa+complicaciones+trasplante si indicado)",
+   "tip": "En ForHer: árbol de complicaciones de la cirrosis: cada rama con diagnóstico y tratamiento.",
+   "patologias": [
+    "e3-cirrosis-htp-ascitis-pbs",
+    "e6-hda-hemorragia-digestiva",
+    "e4-cancer-colorrectal-cancer-gastrico",
+    "e6-eii-sii-enfermedad-celiaca"
+   ],
+   "materias_activas": [
+    "Clínica médica",
+    "Cirugía",
+    "Infectología",
+    "Farmacología II"
+   ]
+  },
+  {
+   "num": 20,
+   "date_from": "2027-04-05",
+   "date_to": "2027-04-09",
+   "phase_num": 3,
+   "eje_codes": [],
+   "priority": "P2",
+   "title": "Salud Mental + Salud Pública",
+   "troncales": [
+    {
+     "texto": "Depresión mayor: criterios DSM-5 (SIGECAPS), tratamiento (ISRS: latencia 2-4 sem)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Trastorno bipolar: manía vs hipomanía, litio (monitoreo, intoxicación)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Esquizofrenia: positivos vs negativos, típicos vs atípicos, discinesia tardía, SNM",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Abstinencia alcohólica: inicio 24-72h, delirium tremens, benzodiazepinas, tiamina (Wernicke)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Delirium vs demencia (tabla diferencial)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Epidemiología: RR, OR, sensibilidad, especificidad, VPP, VPN, NNT",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Mortalidad: TMI, mortalidad materna, transición epidemiológica en Argentina",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Determinantes sociales OMS: Marmot, gradiente social",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Screening: criterios Wilson-Jungner, cáncer cervical, mama, colorrectal",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Uso racional de medicamentos: prescripción, farmacovigilancia",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Depresión: Def(DSM-5: ≥5 síntomas ≥2 semanas con ánimo deprimido o anhedonia)→Fisio(monoaminas)→Dx(clínico, escala PHQ-9)→Clínica(SIGECAPS)→Tto(ISRS+psicoterapia)",
+   "tip": "En ForHer: módulo Salud Pública — calculadora de indicadores epidemiológicos (RR, OR, Se, Sp, VPP, VPN).",
+   "patologias": [
+    "s20-depresion-mayor",
+    "s20-trastorno-bipolar",
+    "s20-esquizofrenia",
+    "s20-abstinencia-alcoholica",
+    "e9-parkinson-alzheimer-demencias-delirium"
+   ],
+   "materias_activas": [
+    "Salud mental",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III",
+    "Farmacología II"
+   ]
+  },
+  {
+   "num": 21,
+   "date_from": "2027-04-12",
+   "date_to": "2027-04-16",
+   "phase_num": 4,
+   "eje_codes": [],
+   "priority": "P1",
+   "title": "Integración: Casos clínicos multimaterias",
+   "troncales": [
+    {
+     "texto": "Caso 1: Paciente de 60 años, obeso, hipertenso, diabético → SCA + ERC + retinopatía (3 especialidades)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Caso 2: Mujer de 35 años, fiebre, náuseas, dolor lumbar → pielonefritis vs sepsis urinaria → cultura, antibióticos",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Caso 3: Paciente de 25 años, VIH+ CD4=90 → fiebre + cefalea → meningitis por Criptococo",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Caso 4: Embarazada de 32 semanas, PA 160/110, epigastralgia → preeclampsia → HELLP → conducta",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Repaso de preguntas troncales banco de preguntas por eje",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "DFDCT integrado: Definición → Fisiopatología (conexión entre ejes) → Diagnóstico diferencial (3 hipótesis) → Clínica (signos de alarma) → Tratamiento (escalonado)",
+   "tip": "En ForHer: activar modo 'Caso clínico integrador' — el sistema presenta un paciente y el usuario debe responder DFDCT.",
+   "patologias": [
+    "s21-integracion-e1-e2-e7",
+    "s21-integracion-e3-e7",
+    "s21-integracion-e3-e9",
+    "s21-integracion-e5"
+   ],
+   "materias_activas": [
+    "Anatomía",
+    "Fisiología",
+    "Histología",
+    "Bioquímica",
+    "Patología",
+    "Clínica médica",
+    "Semiología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía",
+    "Traumatología",
+    "Pediatría",
+    "Ginecología",
+    "Dermatología",
+    "Oftalmología",
+    "Neurología",
+    "Salud mental",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 22,
+   "date_from": "2027-04-19",
+   "date_to": "2027-04-23",
+   "phase_num": 4,
+   "eje_codes": [],
+   "priority": "P1",
+   "title": "Integración: Farmacología aplicada",
+   "troncales": [
+    {
+     "texto": "Repaso farmacológico por sistema: cardiovascular (IECA, ARA II, beta-bloq, estatinas, NACOs)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Antimicrobianos: beta-lactámicos, aminoglucósidos, fluoroquinolonas, macrólidos, vancomicina",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Fármacos en el embarazo: categorías FDA, contraindicados vs seguros",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Interacciones clave: warfarina + AINEs, ISRS + tramadol (ss serotoninérgico), estatinas + fibratos",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Intoxicaciones: paracetamol (NAC), salicilatos (alcalosis→acidosis), opioides (naloxona), BZD (flumazenil)",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Prescripción racional: indicación, dosis, forma, duración, monitoreo, educación al paciente",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Fármaco: Mecanismo→Indicación→Contraindicación→Efectos adversos→Interacciones→Monitoreo",
+   "tip": "En ForHer: flashcards de fármacos con plantilla 6 ítems. Prioridad 🔴 para los 20 más preguntados en el examen oral.",
+   "patologias": [
+    "s22-farmacologia-cardiovascular",
+    "s22-antimicrobianos",
+    "s22-farmacos-en-embarazo",
+    "s22-intoxicaciones"
+   ],
+   "materias_activas": [
+    "Farmacología I",
+    "Farmacología II",
+    "Infectología",
+    "Ginecología"
+   ]
+  },
+  {
+   "num": 23,
+   "date_from": "2027-04-26",
+   "date_to": "2027-04-30",
+   "phase_num": 4,
+   "eje_codes": [],
+   "priority": "P1",
+   "title": "Integración: Simulacros orales",
+   "troncales": [
+    {
+     "texto": "Simulacro 1: sorteo de tema y defensa oral en 15 min (ejes E1, E2, E3)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Simulacro 2: presentación de caso clínico, diagnóstico diferencial, tratamiento (eje E5, E8)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Simulacro 3: preguntas del banco ordenadas por prioridad 🔴",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Repaso de errores de las semanas anteriores",
+     "prioridad": "verde"
+    },
+    {
+     "texto": "Auto-evaluación final: 7 preguntas del PDF (fisiopatología, anatomía, diagnóstico diferencial, etc.)",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Checklist pre-examen: ¿Puedo explicar fisiopatología sin apuntes? ¿Puedo hacer 3 diferenciales? ¿Puedo justificar tratamiento?",
+   "tip": "En ForHer: activar 'modo examen' — cronómetro 15min, sorteo de tema, registro de errores para repaso espaciado.",
+   "patologias": [
+    "s23-repaso-global-p1",
+    "s23-repaso-errores-identificados"
+   ],
+   "materias_activas": [
+    "Anatomía",
+    "Fisiología",
+    "Histología",
+    "Bioquímica",
+    "Patología",
+    "Clínica médica",
+    "Semiología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía",
+    "Traumatología",
+    "Pediatría",
+    "Ginecología",
+    "Dermatología",
+    "Oftalmología",
+    "Neurología",
+    "Salud mental",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  },
+  {
+   "num": 24,
+   "date_from": "2027-05-03",
+   "date_to": "2027-05-07",
+   "phase_num": 4,
+   "eje_codes": [],
+   "priority": "P1",
+   "title": "Integración: Repaso final y cierre",
+   "troncales": [
+    {
+     "texto": "Repaso espaciado: 20 núcleos del PDF (diabetes, HTA, aterosclerosis, IC, sepsis, neumonía, asma, VIH, TBC, ITU, meningitis, embarazo, preeclampsia, hemorragia obstétrica, abdomen agudo, colecistitis, neoplasias, fracturas, anemias, neonatal)",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Lectura del Plan de Estudio Integrado: sección 'Criterio para avanzar'",
+     "prioridad": "roja"
+    },
+    {
+     "texto": "Cierre de banco de preguntas: todas las 🔴",
+     "prioridad": "amarilla"
+    },
+    {
+     "texto": "Descanso y preparación mental para el examen",
+     "prioridad": "verde"
+    }
+   ],
+   "dfdct_example": "Criterio final: puedo tomar un caso clínico de cualquiera de los 10 ejes, construir la fisiopatología, el diferencial y defender la conducta terapéutica.",
+   "tip": "En ForHer: marcar todas las tarjetas completadas, generar reporte de progreso por eje y por materia.",
+   "patologias": [
+    "s24-los-20-nucleos-del-pdf-integrado"
+   ],
+   "materias_activas": [
+    "Anatomía",
+    "Fisiología",
+    "Histología",
+    "Bioquímica",
+    "Patología",
+    "Clínica médica",
+    "Semiología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Cirugía",
+    "Traumatología",
+    "Pediatría",
+    "Ginecología",
+    "Dermatología",
+    "Oftalmología",
+    "Neurología",
+    "Salud mental",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ]
+  }
+ ],
+ "ejes": [
+  {
+   "code": "E1",
+   "name": "Diabetes, metabolismo y complicaciones",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II",
+    "Infectología",
+    "Dermatología",
+    "Oftalmología",
+    "Cirugía",
+    "Pediatría",
+    "Ginecología",
+    "Traumatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Hiperglucemia crónica → daño endotelial → microvasculatura (retina, riñón, nervios) + pie diabético (neuropatía + isquemia + infección)",
+   "nivel1": [
+    "e1-dm1",
+    "e1-dm2",
+    "e1-cad",
+    "e1-ehh",
+    "e1-hipoglucemia",
+    "e1-retinopatia-diabetica",
+    "e1-nefropatia-diabetica",
+    "e1-neuropatia-diabetica",
+    "e1-pie-diabetico",
+    "e1-obesidad",
+    "e1-sindrome-metabolico"
+   ]
+  },
+  {
+   "code": "E2",
+   "name": "Hipertensión y enfermedad cardiovascular",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II",
+    "Oftalmología",
+    "Cirugía",
+    "Traumatología",
+    "Pediatría",
+    "Ginecología",
+    "Infectología",
+    "Dermatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "HTA sostenida → remodelado vascular → daño de órgano blanco (corazón, cerebro, riñón, retina)",
+   "nivel1": [
+    "e2-hta",
+    "e2-crisis-hipertensiva",
+    "e2-aterosclerosis",
+    "e2-cardiopatia-isquemica",
+    "e2-angina",
+    "e2-iam",
+    "e2-insuficiencia-cardiaca",
+    "e2-arritmias",
+    "e2-valvulopatias",
+    "e2-endocarditis-infecciosa",
+    "e2-pericarditis-derrame-pericardico",
+    "e2-tvp-tep",
+    "e2-shock"
+   ]
+  },
+  {
+   "code": "E3",
+   "name": "Infecciones, inflamación y sepsis",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Dermatología",
+    "Oftalmología",
+    "Pediatría",
+    "Ginecología",
+    "Cirugía",
+    "Traumatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Puerta de entrada → agente → respuesta inflamatoria → lesión local o diseminación → sepsis/disfunción orgánica",
+   "nivel1": [
+    "e3-sepsis",
+    "e3-nac",
+    "e3-tbc",
+    "e3-itu",
+    "e3-meningitis",
+    "e3-vih",
+    "e3-sifilis",
+    "e3-gonorrea-chlamydia-eip-hpv",
+    "e3-hepatitis-b-c",
+    "e3-dengue",
+    "e3-chagas",
+    "e3-celulitis-erisipela-abscesos-cutaneos",
+    "e3-osteomielitis-artritis-septica-isq"
+   ]
+  },
+  {
+   "code": "E4",
+   "name": "Neoplasias y lesiones premalignas",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II",
+    "Dermatología",
+    "Oftalmología",
+    "Ginecología",
+    "Cirugía",
+    "Pediatría",
+    "Infectología",
+    "Traumatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Alteración genética → proliferación desregulada → displasia → invasión → metástasis",
+   "nivel1": [
+    "e5-ca-cuello-uterino-lie",
+    "e10-melanoma-carcinoma-basocelular-espinocelular",
+    "e4-cancer-colorrectal-cancer-gastrico",
+    "e8-cancer-pulmon",
+    "e4-leucemias-agudas-cronicas-linfomas",
+    "e4-tumores-oseos-primarios"
+   ]
+  },
+  {
+   "code": "E5",
+   "name": "Embarazo, salud sexual y reproductiva",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II",
+    "Ginecología",
+    "Pediatría",
+    "Infectología",
+    "Cirugía",
+    "Oftalmología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Embarazo → cambios fisiológicos → desviaciones patológicas → riesgo materno-fetal → prevención",
+   "nivel1": [
+    "e5-embarazo-normal-control-prenatal",
+    "e5-embarazo-ectopico",
+    "e5-aborto-espontaneo",
+    "e5-preeclampsia-eclampsia-hellp",
+    "e5-diabetes-gestacional",
+    "e5-hemorragia-obstetrica",
+    "e5-amenaza-pp-rpm-isoinmunizacion",
+    "e5-sop-endometriosis-miomatosis-anticoncepcion"
+   ]
+  },
+  {
+   "code": "E6",
+   "name": "Trauma, locomotor y urgencias quirúrgicas",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Traumatología",
+    "Cirugía",
+    "Farmacología I",
+    "Farmacología II",
+    "Infectología",
+    "Pediatría",
+    "Dermatología",
+    "Oftalmología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Mecanismo de lesión → estructura afectada → evaluación neurovascular → estabilización → tratamiento / complicaciones",
+   "nivel1": [
+    "e6-fracturas",
+    "e6-luxaciones-esguinces-lesiones-meniscales",
+    "e6-sindrome-compartimental",
+    "e6-abdomen-agudo-apendicitis-aguda",
+    "e6-colelitiasis-colecistitis-coledocolitiasis-colangitis",
+    "e6-pancreatitis-aguda",
+    "e6-obstruccion-intestinal-perforacion-viscera",
+    "e6-trauma-abdominal-toracico-tce"
+   ]
+  },
+  {
+   "code": "E7",
+   "name": "Enfermedad renal, urinaria y ácido-base",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Farmacología I",
+    "Farmacología II",
+    "Infectología",
+    "Cirugía",
+    "Pediatría",
+    "Ginecología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Alteración de filtración → cambios en electrolitos y volumen → manifestaciones → evaluación → ajuste terapéutico",
+   "nivel1": [
+    "e7-ira-erc-estadios-kdigo",
+    "e7-sindrome-nefritico-nefrotico-glomerulonefritis",
+    "e1-nefropatia-diabetica",
+    "e7-litiasis-renal-colico-renal",
+    "e7-acidosis-metabolica",
+    "e7-alcalosis-metabolica",
+    "e1-diabetes-insipida-siadh-disturbios"
+   ]
+  },
+  {
+   "code": "E8",
+   "name": "Enfermedades respiratorias y oxigenación",
+   "priority": "P1",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Pediatría",
+    "Cirugía",
+    "Traumatología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Alteración de vía aérea o parénquima → trastorno ventilatorio/intercambio gaseoso → signos de dificultad → tratamiento",
+   "nivel1": [
+    "e8-asma-bronquial",
+    "e8-epoc",
+    "e8-bronquiolitis-aguda",
+    "e8-insuficiencia-respiratoria-aguda",
+    "e8-derrame-pleural-empiema-neumotorax",
+    "e8-sdra",
+    "e3-nac",
+    "e3-tbc",
+    "e2-tvp-tep"
+   ]
+  },
+  {
+   "code": "E9",
+   "name": "Sistema nervioso, convulsiones y daño neurológico",
+   "priority": "P2",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Infectología",
+    "Farmacología I",
+    "Farmacología II",
+    "Pediatría",
+    "Oftalmología",
+    "Traumatología",
+    "Cirugía",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Localización anatómica → mecanismo fisiopatológico → manifestación neurológica → diferencial → tratamiento urgente",
+   "nivel1": [
+    "e9-acv-isquemico-hemorragico-ait",
+    "e9-epilepsia-status-epileptico",
+    "e3-meningitis",
+    "e9-parkinson-alzheimer-demencias-delirium",
+    "e9-esclerosis-multiple-neuropatias-guillain",
+    "e9-tce",
+    "e9-lesion-medular"
+   ]
+  },
+  {
+   "code": "E10",
+   "name": "Piel, inmunidad e hipersensibilidad",
+   "priority": "P2",
+   "materias_clave": [
+    "Anatomía",
+    "Patología",
+    "Dermatología",
+    "Farmacología I",
+    "Farmacología II",
+    "Infectología",
+    "Pediatría",
+    "Oftalmología",
+    "Salud Comunitaria I",
+    "Salud Comunitaria II",
+    "Salud Comunitaria III"
+   ],
+   "conexion": "Barrera cutánea alterada o inmunidad anormal → inflamación/lesión → patrón clínico → diferencial infeccioso, inflamatorio, autoinmune, neoplásico",
+   "nivel1": [
+    "e10-dermatitis-atopica-contacto-psoriasis",
+    "e10-anafilaxia-penfigo-sjs-net",
+    "e10-melanoma-carcinoma-basocelular-espinocelular",
+    "e10-acne",
+    "e10-micosis-superficiales-escabiosis-pediculosis",
+    "e10-rosacea-vitiligo-alopecia-areata",
+    "e10-lupus-eritematoso-sistemico",
+    "e10-vasculitis",
+    "e10-sarcoidosis"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "slug": "e1-dm1",
+   "kind": "patologia",
+   "title": "Diabetes mellitus tipo 1",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular",
+    "Renal",
+    "Neurológico",
+    "Oftalmológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-dm2",
+   "kind": "patologia",
+   "title": "Diabetes mellitus tipo 2",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular",
+    "Renal",
+    "Neurológico",
+    "Oftalmológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-cad",
+   "kind": "patologia",
+   "title": "Cetoacidosis diabética",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Renal",
+    "Metabólico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-ehh",
+   "kind": "patologia",
+   "title": "Estado hiperglucémico hiperosmolar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Renal",
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-hipoglucemia",
+   "kind": "patologia",
+   "title": "Hipoglucemia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-retinopatia-diabetica",
+   "kind": "patologia",
+   "title": "Retinopatía diabética",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Oftalmológico",
+    "Endócrino"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-nefropatia-diabetica",
+   "kind": "patologia",
+   "title": "Nefropatía diabética",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Renal",
+    "Endócrino"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-neuropatia-diabetica",
+   "kind": "patologia",
+   "title": "Neuropatía diabética",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Neurológico",
+    "Endócrino"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-pie-diabetico",
+   "kind": "patologia",
+   "title": "Pie diabético",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular",
+    "Infectológico",
+    "Traumatológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-obesidad",
+   "kind": "patologia",
+   "title": "Obesidad",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-sindrome-metabolico",
+   "kind": "patologia",
+   "title": "Síndrome metabólico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular",
+    "Renal"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-hipotiroidismo",
+   "kind": "patologia",
+   "title": "Hipotiroidismo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-hipertiroidismo",
+   "kind": "patologia",
+   "title": "Hipertiroidismo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-bocio-nodulo-tiroideo",
+   "kind": "patologia",
+   "title": "Bocio y nódulo tiroideo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-tiroiditis",
+   "kind": "patologia",
+   "title": "Tiroiditis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Inmunológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-insuficiencia-suprarrenal",
+   "kind": "patologia",
+   "title": "Insuficiencia suprarrenal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e1-sindrome-cushing",
+   "kind": "patologia",
+   "title": "Síndrome de Cushing",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Endócrino/Metabólico",
+   "sistemas": [
+    "Endócrino",
+    "Cardiovascular",
+    "Metabólico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-hta",
+   "kind": "patologia",
+   "title": "Hipertensión arterial",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Renal",
+    "Neurológico",
+    "Oftalmológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-crisis-hipertensiva",
+   "kind": "patologia",
+   "title": "Crisis hipertensiva (urgencia/emergencia)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-aterosclerosis",
+   "kind": "patologia",
+   "title": "Aterosclerosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-cardiopatia-isquemica",
+   "kind": "patologia",
+   "title": "Cardiopatía isquémica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-angina",
+   "kind": "patologia",
+   "title": "Angina estable e inestable",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-iam",
+   "kind": "patologia",
+   "title": "Infarto agudo de miocardio (SCACEST/SCASEST)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-insuficiencia-cardiaca",
+   "kind": "patologia",
+   "title": "Insuficiencia cardíaca (FEr/FEp, aguda/crónica)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Respiratorio",
+    "Renal"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-arritmias",
+   "kind": "patologia",
+   "title": "Arritmias: FA, flutter, TSV, TV, FV, bloqueos AV",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-valvulopatias",
+   "kind": "patologia",
+   "title": "Valvulopatías (EA, IA, EM, IM)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-endocarditis-infecciosa",
+   "kind": "patologia",
+   "title": "Endocarditis infecciosa",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-pericarditis-derrame-pericardico",
+   "kind": "patologia",
+   "title": "Pericarditis y derrame pericárdico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-taponamiento-cardiaco",
+   "kind": "patologia",
+   "title": "Taponamiento cardíaco",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-enfermedad-arterial-periferica",
+   "kind": "patologia",
+   "title": "Enfermedad arterial periférica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-isquemia-arterial-aguda",
+   "kind": "patologia",
+   "title": "Isquemia arterial aguda",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Quirúrgico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-tvp-tep",
+   "kind": "patologia",
+   "title": "TVP / TEP",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Respiratorio"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e2-shock",
+   "kind": "patologia",
+   "title": "Shock (hipovolémico, cardiogénico, distributivo, obstructivo)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Sistémico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-sepsis",
+   "kind": "patologia",
+   "title": "Sepsis y shock séptico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-nac",
+   "kind": "patologia",
+   "title": "NAC y neumonía intrahospitalaria",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Respiratorio",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-tbc",
+   "kind": "patologia",
+   "title": "TBC pulmonar y extrapulmonar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Respiratorio",
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-itu",
+   "kind": "patologia",
+   "title": "ITU (cistitis, pielonefritis, complicada)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Renal",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-meningitis",
+   "kind": "patologia",
+   "title": "Meningitis (bacteriana, viral, TBC)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 13,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Neurológico",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-vih",
+   "kind": "patologia",
+   "title": "VIH/SIDA + infecciones oportunistas",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico",
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-sifilis",
+   "kind": "patologia",
+   "title": "Sífilis (I-IV, neurosífilis, congénita)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Gineco-obstétrico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-gonorrea-chlamydia-eip-hpv",
+   "kind": "patologia",
+   "title": "Gonorrea / Chlamydia / EIP / HPV / Herpes genital",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Gineco-obstétrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-hepatitis-b-c",
+   "kind": "patologia",
+   "title": "Hepatitis A, B y C",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Digestivo",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-dengue",
+   "kind": "patologia",
+   "title": "Dengue (sin/con alarma/grave)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-chagas",
+   "kind": "patologia",
+   "title": "Chagas (agudo, crónico, cardíaco, digestivo)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Cardiovascular",
+    "Digestivo"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-leptospirosis-hantavirosis-tetanos",
+   "kind": "patologia",
+   "title": "Leptospirosis / Hantavirosis / Tétanos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-celulitis-erisipela-abscesos-cutaneos",
+   "kind": "patologia",
+   "title": "Celulitis, erisipela, abscesos cutáneos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Tegumentario",
+    "Infectológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-osteomielitis-artritis-septica-isq",
+   "kind": "patologia",
+   "title": "Osteomielitis / Artritis séptica / ISQ / Peritonitis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Osteoarticular",
+    "Infectológico",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e8-asma-bronquial",
+   "kind": "patologia",
+   "title": "Asma bronquial (crisis, estado asmático)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e8-epoc",
+   "kind": "patologia",
+   "title": "EPOC (bronquitis crónica, enfisema, exacerbación)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e8-bronquiolitis-aguda",
+   "kind": "patologia",
+   "title": "Bronquiolitis aguda (pediátrica)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio",
+    "Pediátrico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e8-insuficiencia-respiratoria-aguda",
+   "kind": "patologia",
+   "title": "Insuficiencia respiratoria aguda (I y II)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e8-derrame-pleural-empiema-neumotorax",
+   "kind": "patologia",
+   "title": "Derrame pleural / Empiema / Neumotórax",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e8-sdra",
+   "kind": "patologia",
+   "title": "SDRA (criterios de Berlín)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio",
+    "Sistémico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-embarazo-normal-control-prenatal",
+   "kind": "patologia",
+   "title": "Embarazo normal y control prenatal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-embarazo-ectopico",
+   "kind": "patologia",
+   "title": "Embarazo ectópico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Quirúrgico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-aborto-espontaneo",
+   "kind": "patologia",
+   "title": "Aborto espontáneo (todos los tipos)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-preeclampsia-eclampsia-hellp",
+   "kind": "patologia",
+   "title": "Preeclampsia / Eclampsia / HELLP",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Cardiovascular",
+    "Renal",
+    "Hematológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-diabetes-gestacional",
+   "kind": "patologia",
+   "title": "Diabetes gestacional",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Endócrino"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-hemorragia-obstetrica",
+   "kind": "patologia",
+   "title": "Hemorragia obstétrica (PP, DPPNI, atonía, HPP)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Hematológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-amenaza-pp-rpm-isoinmunizacion",
+   "kind": "patologia",
+   "title": "Amenaza de PP / RPM / Isoinmunización Rh",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Pediátrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-ca-cuello-uterino-lie",
+   "kind": "patologia",
+   "title": "Ca. cuello uterino + LIE / Ca. mama",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 10,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-sop-endometriosis-miomatosis-anticoncepcion",
+   "kind": "patologia",
+   "title": "SOP / Endometriosis / Miomatosis / Anticoncepción",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Gineco-obstétrico",
+   "sistemas": [
+    "Gineco-obstétrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-sepsis-neonatal-prematurez-bajo",
+   "kind": "patologia",
+   "title": "Sepsis neonatal / Prematurez / Bajo peso",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Infectológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-ictericia-neonatal",
+   "kind": "patologia",
+   "title": "Ictericia neonatal (fisiológica, ABO/Rh)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Hematológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e3-deshidratacion-aguda-gastroenteritis-desnutricion",
+   "kind": "patologia",
+   "title": "Deshidratación aguda / Gastroenteritis / Desnutrición infantil",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Digestivo"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e9-convulsiones-febriles",
+   "kind": "patologia",
+   "title": "Convulsiones febriles (simple/compleja)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 12,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-cardiopatias-congenitas",
+   "kind": "patologia",
+   "title": "Cardiopatías congénitas (CIV, CIA, PCA, Fallot, coartación)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 12,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e6-abdomen-agudo-apendicitis-aguda",
+   "kind": "patologia",
+   "title": "Abdomen agudo / Apendicitis aguda / Peritonitis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Quirúrgico",
+   "sistemas": [
+    "Digestivo",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-colelitiasis-colecistitis-coledocolitiasis-colangitis",
+   "kind": "patologia",
+   "title": "Colelitiasis / Colecistitis / Coledocolitiasis / Colangitis (Charcot, Reynolds)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Quirúrgico",
+   "sistemas": [
+    "Digestivo",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-pancreatitis-aguda",
+   "kind": "patologia",
+   "title": "Pancreatitis aguda (Ranson)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Quirúrgico",
+   "sistemas": [
+    "Digestivo",
+    "Quirúrgico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e6-obstruccion-intestinal-perforacion-viscera",
+   "kind": "patologia",
+   "title": "Obstrucción intestinal / Perforación de víscera / Hernias",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Quirúrgico",
+   "sistemas": [
+    "Digestivo",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-fracturas",
+   "kind": "patologia",
+   "title": "Fracturas (cerradas, expuestas, patológicas, por fragilidad)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e6-luxaciones-esguinces-lesiones-meniscales",
+   "kind": "patologia",
+   "title": "Luxaciones / Esguinces / Lesiones meniscales / Manguito",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-sindrome-compartimental",
+   "kind": "patologia",
+   "title": "Síndrome compartimental",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular",
+    "Vascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e6-lumbalgia-lumbociatalgia-hernia-disco",
+   "kind": "patologia",
+   "title": "Lumbalgia / Lumbociatalgia / Hernia de disco",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular",
+    "Neurológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-osteoporosis-artrosis-artritis-reumatoidea",
+   "kind": "patologia",
+   "title": "Osteoporosis / Artrosis / Artritis reumatoidea",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular",
+    "Metabólico",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e2-miocardiopatias",
+   "kind": "patologia",
+   "title": "Miocardiopatías (dilatada, hipertrófica, restrictiva)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e2-miocarditis-cardiopatia-reumatica",
+   "kind": "patologia",
+   "title": "Miocarditis / Cardiopatía reumática",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Infectológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e2-aneurisma-diseccion-aortica-enfermedad",
+   "kind": "patologia",
+   "title": "Aneurisma/disección aórtica / Enfermedad carotídea",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e2-insuficiencia-venosa-cronica-varices",
+   "kind": "patologia",
+   "title": "Insuficiencia venosa crónica / Várices / Úlceras",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Tegumentario"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e2-htp-cor-pulmonale",
+   "kind": "patologia",
+   "title": "HTP / Cor pulmonale",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Cardiovascular",
+   "sistemas": [
+    "Cardiovascular",
+    "Respiratorio"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e8-saos-bronquiectasias-epi-fibrosis",
+   "kind": "patologia",
+   "title": "SAOS / Bronquiectasias / EPI / Fibrosis pulmonar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e8-absceso-pulmonar-hemoptisis-atelectasia",
+   "kind": "patologia",
+   "title": "Absceso pulmonar / Hemoptisis / Atelectasia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio",
+    "Infectológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e8-cancer-pulmon",
+   "kind": "patologia",
+   "title": "Cáncer de pulmón (tipos histológicos, síndrome VCS)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Respiratorio",
+   "sistemas": [
+    "Respiratorio",
+    "Oncológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e6-erge-gastritis-h-pylori",
+   "kind": "patologia",
+   "title": "ERGE / Gastritis / H. pylori / Úlcera péptica (Forrest)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-eii-sii-enfermedad-celiaca",
+   "kind": "patologia",
+   "title": "EII (Crohn vs. CU) / SII / Enfermedad celíaca",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 19,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-cirrosis-htp-ascitis-pbs",
+   "kind": "patologia",
+   "title": "Cirrosis / HTP / Ascitis / PBS / Encefalopatía hepática / SHR",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 19,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo",
+    "Renal"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-hepatitis-alcoholica-esteatosis-hepatica",
+   "kind": "patologia",
+   "title": "Hepatitis alcohólica / Esteatosis hepática metabólica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo",
+    "Metabólico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-hda-hemorragia-digestiva",
+   "kind": "patologia",
+   "title": "HDA / Hemorragia digestiva (Forrest, Blatchford)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e4-cancer-colorrectal-cancer-gastrico",
+   "kind": "patologia",
+   "title": "Cáncer colorrectal / Cáncer gástrico / Ca. páncreas / Ca. hígado",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Digestivo",
+   "sistemas": [
+    "Digestivo",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e7-ira-erc-estadios-kdigo",
+   "kind": "patologia",
+   "title": "IRA (prerrenal, NTA, contraste) / ERC / Estadios KDIGO",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Renal",
+   "sistemas": [
+    "Renal"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e7-sindrome-nefritico-nefrotico-glomerulonefritis",
+   "kind": "patologia",
+   "title": "Síndrome nefrítico / Nefrótico / Glomerulonefritis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Renal",
+   "sistemas": [
+    "Renal",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e7-litiasis-renal-colico-renal",
+   "kind": "patologia",
+   "title": "Litiasis renal / Cólico renal / HBP / Ca. próstata / Ca. vejiga",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Renal",
+   "sistemas": [
+    "Renal",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e9-acv-isquemico-hemorragico-ait",
+   "kind": "patologia",
+   "title": "ACV isquémico/hemorrágico / AIT (ventana, contraindicaciones)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Neurológico",
+   "sistemas": [
+    "Neurológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e9-epilepsia-status-epileptico",
+   "kind": "patologia",
+   "title": "Epilepsia / Status epiléptico (manejo urgente)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Neurológico",
+   "sistemas": [
+    "Neurológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e9-cefaleas-primarias",
+   "kind": "patologia",
+   "title": "Cefaleas primarias (migraña, tensional, racimos)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Neurológico",
+   "sistemas": [
+    "Neurológico"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e9-parkinson-alzheimer-demencias-delirium",
+   "kind": "patologia",
+   "title": "Parkinson / Alzheimer / Demencias / Delirium",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Neurológico",
+   "sistemas": [
+    "Neurológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e9-esclerosis-multiple-neuropatias-guillain",
+   "kind": "patologia",
+   "title": "Esclerosis múltiple / Neuropatías / Guillain-Barré / Miastenia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Neurológico",
+   "sistemas": [
+    "Neurológico",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-anemia-ferropenica-megaloblastica-hemolitica",
+   "kind": "patologia",
+   "title": "Anemia ferropénica / Megaloblástica / Hemolítica / Enfermedad crónica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 10,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Hematológico",
+   "sistemas": [
+    "Hematológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e4-leucemias-agudas-cronicas-linfomas",
+   "kind": "patologia",
+   "title": "Leucemias agudas y crónicas / Linfomas / Mieloma múltiple",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Hematológico",
+   "sistemas": [
+    "Hematológico",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-cid-pti-hemofilia-von",
+   "kind": "patologia",
+   "title": "CID / PTI / Hemofilia / Von Willebrand / Neutropenia febril",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Hematológico",
+   "sistemas": [
+    "Hematológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-dermatitis-atopica-contacto-psoriasis",
+   "kind": "patologia",
+   "title": "Dermatitis atópica/contacto / Psoriasis / Urticaria",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Dermatológico",
+   "sistemas": [
+    "Tegumentario",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-anafilaxia-penfigo-sjs-net",
+   "kind": "patologia",
+   "title": "Anafilaxia / Pénfigo / SJS / NET",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Dermatológico",
+   "sistemas": [
+    "Tegumentario",
+    "Inmunológico",
+    "Sistémico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-melanoma-carcinoma-basocelular-espinocelular",
+   "kind": "patologia",
+   "title": "Melanoma / Carcinoma basocelular y espinocelular",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Dermatológico",
+   "sistemas": [
+    "Tegumentario",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-micosis-superficiales-escabiosis-pediculosis",
+   "kind": "patologia",
+   "title": "Micosis superficiales / Escabiosis / Pediculosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Dermatológico",
+   "sistemas": [
+    "Tegumentario",
+    "Infectológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-conjuntivitis-queratitis-uveitis",
+   "kind": "patologia",
+   "title": "Conjuntivitis (viral/bacteriana/alérgica) / Queratitis / Uveítis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Oftalmológico",
+   "sistemas": [
+    "Oftalmológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-glaucoma-cataratas-desprendimiento-retina",
+   "kind": "patologia",
+   "title": "Glaucoma (abierto/cerrado) / Cataratas / Desprendimiento retina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Oftalmológico",
+   "sistemas": [
+    "Oftalmológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e1-retinopatia-diabetica-hipertensiva",
+   "kind": "patologia",
+   "title": "Retinopatía diabética e hipertensiva (estadios)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 16,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Oftalmológico",
+   "sistemas": [
+    "Oftalmológico",
+    "Endócrino",
+    "Cardiovascular"
+   ],
+   "is_block": false
+  },
+  {
+   "slug": "e5-ca-endometrio-ca-ovario",
+   "kind": "patologia",
+   "title": "Ca. endometrio / Ca. ovario / Quistes ováricos / Torsión ovárica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": true,
+   "group": "Ginecológico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-infertilidad-climaterio-osteoporosis-posmenopausica",
+   "kind": "patologia",
+   "title": "Infertilidad / Climaterio / Osteoporosis posmenopáusica / Prolapso",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Ginecológico",
+   "sistemas": [
+    "Gineco-obstétrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-enfermedad-respiratoria-aguda-baja",
+   "kind": "patologia",
+   "title": "Enfermedad respiratoria aguda baja / Laringitis / Neumonía / Asma infantil",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Respiratorio"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-sindrome-nefrotico-infantil-itu",
+   "kind": "patologia",
+   "title": "Síndrome nefrótico infantil / ITU infantil / Sepsis/meningitis pediátrica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico",
+    "Renal",
+    "Infectológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-tunel-carpiano-tendinopatias-bursitis",
+   "kind": "patologia",
+   "title": "Túnel carpiano / Tendinopatías / Bursitis / Fascitis / Gota / Artritis reumatoidea",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-quemaduras-heridas-complicaciones-posoperatorias",
+   "kind": "patologia",
+   "title": "Quemaduras / Heridas / Complicaciones posoperatorias / Trauma abdominal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": 2,
+   "priority": "amarilla",
+   "is_nucleo": false,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Tegumentario",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e1-hiperparatiroidismo-hipoparatiroidismo-hiperaldosteronismo-primario",
+   "kind": "patologia",
+   "title": "Hiperparatiroidismo / Hipoparatiroidismo / Hiperaldosteronismo primario / Feocromocitoma",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Endócrino",
+   "sistemas": [
+    "Endócrino",
+    "Metabólico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e1-diabetes-insipida-siadh-disturbios",
+   "kind": "patologia",
+   "title": "Diabetes insípida / SIADH / Disturbios Na/K",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 9,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Endócrino",
+   "sistemas": [
+    "Endócrino",
+    "Renal",
+    "Metabólico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-malaria-leishmaniasis-toxoplasmosis-hidatidosis",
+   "kind": "patologia",
+   "title": "Malaria / Leishmaniasis / Toxoplasmosis / Hidatidosis / Parasitosis intestinales",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-c-difficile-candidiasis-invasiva",
+   "kind": "patologia",
+   "title": "C. difficile / Candidiasis invasiva / Aspergilosis / Criptococosis / Mononucleosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Sistémico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-sarampion-rubeola-varicela-tos",
+   "kind": "patologia",
+   "title": "Sarampión / Rubéola / Varicela / Tos convulsa / Escarlatina / Fiebre tifoidea / SUH",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Infectológico",
+   "sistemas": [
+    "Infectológico",
+    "Pediátrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-rosacea-vitiligo-alopecia-areata",
+   "kind": "patologia",
+   "title": "Rosácea / Vitiligo / Alopecia areata/androgenética / Liquen plano / Eritema nodoso",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Dermatológico",
+   "sistemas": [
+    "Tegumentario"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e10-blefaritis-orzuelo-chalazion-ojo",
+   "kind": "patologia",
+   "title": "Blefaritis / Orzuelo / Chalazión / Ojo seco / DMAE / Retinopatías vasculares / Celulitis orbitaria",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Oftalmológico",
+   "sistemas": [
+    "Oftalmológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-dismenorrea-spm-hiperprolactinemia-iop",
+   "kind": "patologia",
+   "title": "Dismenorrea / SPM / Hiperprolactinemia / IOP / Adenomiosis / Hiperplasia endometrial",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Ginecológico",
+   "sistemas": [
+    "Gineco-obstétrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-placenta-acreta-vasa-previa",
+   "kind": "patologia",
+   "title": "Placenta acreta/vasa previa / Distocia hombros / Prolapso cordón / Endometritis puerperal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Ginecológico",
+   "sistemas": [
+    "Gineco-obstétrico",
+    "Quirúrgico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-emh-ttrn-aspiracion-meconio",
+   "kind": "patologia",
+   "title": "EMH / TTRN / Aspiración meconio / NEC / DBP / PCA / Hipoglucemia neonatal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": true,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e5-hipotiroidismo-congenito-fenilcetonuria-fibrosis",
+   "kind": "patologia",
+   "title": "Hipotiroidismo congénito / Fenilcetonuria / Fibrosis quística / Invaginación / EHP / Hirschsprung",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Pediátrico",
+   "sistemas": [
+    "Pediátrico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e6-espondilitis-anquilosante-les-articular",
+   "kind": "patologia",
+   "title": "Espondilitis anquilosante / LES articular / Polimialgia / Espondilosis / Escoliosis / Osteonecrosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Traumatológico",
+   "sistemas": [
+    "Osteoarticular",
+    "Inmunológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e4-ca-esofago-tumores-intestino",
+   "kind": "patologia",
+   "title": "Ca. esófago / Tumores intestino delgado / TNE / Ca. renal / Tumores testiculares / Ca. tiroides / Síndromes paraneoplásicos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Oncológico",
+   "sistemas": [
+    "Oncológico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-ram-interacciones-intoxicacion-paracetamol",
+   "kind": "patologia",
+   "title": "RAM / Interacciones / Intoxicación paracetamol / Salicilatos / Opioides / BZD / Ss serotoninérgico / SNM / Resistencia AMB",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Farmacológico",
+   "sistemas": [
+    "Farmacológico",
+    "Sistémico"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e3-violencia-genero-trauma-prevenible",
+   "kind": "patologia",
+   "title": "Violencia de género / Trauma prevenible / Determinantes sociales / Epidemiología brotes / Tamizaje cáncer / Salud maternoinfantil / URM",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": 3,
+   "priority": "verde",
+   "is_nucleo": false,
+   "group": "Salud Pública",
+   "sistemas": [
+    "Salud Pública"
+   ],
+   "is_block": true
+  },
+  {
+   "slug": "e4-tumores-oseos-primarios",
+   "kind": "patologia",
+   "title": "Tumores óseos primarios",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": true,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e6-trauma-abdominal-toracico-tce",
+   "kind": "patologia",
+   "title": "Trauma abdominal / torácico / TCE",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": true
+  },
+  {
+   "slug": "e7-acidosis-metabolica",
+   "kind": "patologia",
+   "title": "Acidosis metabólica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e7-alcalosis-metabolica",
+   "kind": "patologia",
+   "title": "Alcalosis metabólica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e9-tce",
+   "kind": "patologia",
+   "title": "TCE",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e9-lesion-medular",
+   "kind": "patologia",
+   "title": "Lesión medular",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e10-acne",
+   "kind": "patologia",
+   "title": "Acné",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e10-lupus-eritematoso-sistemico",
+   "kind": "patologia",
+   "title": "Lupus eritematoso sistémico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 18,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e10-vasculitis",
+   "kind": "patologia",
+   "title": "Vasculitis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 18,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "e10-sarcoidosis",
+   "kind": "patologia",
+   "title": "Sarcoidosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 18,
+   "level": 1,
+   "priority": "roja",
+   "is_nucleo": false,
+   "group": "Fuera del mapa",
+   "sistemas": [],
+   "is_block": false
+  },
+  {
+   "slug": "eje-e1",
+   "kind": "eje",
+   "title": "E1 · Diabetes, metabolismo y complicaciones",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e2",
+   "kind": "eje",
+   "title": "E2 · Hipertensión y enfermedad cardiovascular",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e3",
+   "kind": "eje",
+   "title": "E3 · Infecciones, inflamación y sepsis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e4",
+   "kind": "eje",
+   "title": "E4 · Neoplasias y lesiones premalignas",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e5",
+   "kind": "eje",
+   "title": "E5 · Embarazo, salud sexual y reproductiva",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e6",
+   "kind": "eje",
+   "title": "E6 · Trauma, locomotor y urgencias quirúrgicas",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e7",
+   "kind": "eje",
+   "title": "E7 · Enfermedad renal, urinaria y ácido-base",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e8",
+   "kind": "eje",
+   "title": "E8 · Enfermedades respiratorias y oxigenación",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e9",
+   "kind": "eje",
+   "title": "E9 · Sistema nervioso, convulsiones y daño neurológico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "eje-e10",
+   "kind": "eje",
+   "title": "E10 · Piel, inmunidad e hipersensibilidad",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": null,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s1-troncal-1",
+   "kind": "troncal",
+   "title": "Anatomía del páncreas endocrino, riñón, retina, nervios periféricos y pie",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s1-troncal-2",
+   "kind": "troncal",
+   "title": "Lesión celular: necrosis, apoptosis, edema",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s1-troncal-3",
+   "kind": "troncal",
+   "title": "Fisiología insulina, glucagón y metabolismo glucosa",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s1-troncal-4",
+   "kind": "troncal",
+   "title": "Fisiopatología DM tipo 1 y DM tipo 2",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s1-troncal-5",
+   "kind": "troncal",
+   "title": "Complicaciones agudas: CAD, EHH, hipoglucemia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 1,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s2-troncal-1",
+   "kind": "troncal",
+   "title": "Complicaciones microvasculares: retinopatía (estadios), nefropatía (microalbuminuria → ESRD), neuropatía",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s2-troncal-2",
+   "kind": "troncal",
+   "title": "Complicaciones macrovasculares: EAC, ECV, EAP",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s2-troncal-3",
+   "kind": "troncal",
+   "title": "Pie diabético: neuropático vs isquémico vs infectado",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s2-troncal-4",
+   "kind": "troncal",
+   "title": "Obesidad y síndrome metabólico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s2-troncal-5",
+   "kind": "troncal",
+   "title": "Tratamiento farmacológico DM2: metformina, iSGLT2, GLP-1, insulina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 2,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s3-troncal-1",
+   "kind": "troncal",
+   "title": "Anatomía del corazón, coronarias, sistema de conducción, polígono de Willis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s3-troncal-2",
+   "kind": "troncal",
+   "title": "Fisiopatología aterosclerosis: placa, rotura, trombosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s3-troncal-3",
+   "kind": "troncal",
+   "title": "HTA: clasificación, daño de órgano blanco, urgencia vs emergencia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s3-troncal-4",
+   "kind": "troncal",
+   "title": "Farmacología antihipertensiva: IECA, ARA II, beta-bloq, BCC, tiazidas, furosemida",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s3-troncal-5",
+   "kind": "troncal",
+   "title": "Fisiopatología IC: Frank-Starling, remodelado, BNP",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 3,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s4-troncal-1",
+   "kind": "troncal",
+   "title": "SCA: angina estable/inestable/IAM, troponina, ECG evolutivo (cara anterior/inferior/lateral)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s4-troncal-2",
+   "kind": "troncal",
+   "title": "Reperfusión: angioplastia vs fibrinólisis, ventanas",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s4-troncal-3",
+   "kind": "troncal",
+   "title": "Arritmias: FA (CHA2DS2-VASc, cardioversión, NACOs), bloqueos AV, TSV, TV/FV",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s4-troncal-4",
+   "kind": "troncal",
+   "title": "Valvulopatías: EA (mecanismo, clínica, cirugía), IM, EM, IA",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s4-troncal-5",
+   "kind": "troncal",
+   "title": "Shock: hipovolémico, cardiogénico, distributivo, obstructivo — clasificación y manejo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 4,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s5-troncal-1",
+   "kind": "troncal",
+   "title": "Definición Sepsis-3: SOFA, qSOFA",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s5-troncal-2",
+   "kind": "troncal",
+   "title": "Fisiopatología: LPS → cascada inflamatoria → disfunción orgánica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s5-troncal-3",
+   "kind": "troncal",
+   "title": "Bundle 1 hora: lactato, hemocultivos, fluidos, AMB, vasopresores",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s5-troncal-4",
+   "kind": "troncal",
+   "title": "Focos de sepsis: pulmonar, urinario, abdominal, piel y partes blandas, catéter",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s5-troncal-5",
+   "kind": "troncal",
+   "title": "Gérmenes por foco, empirismo inicial, desescalada",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 5,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-1",
+   "kind": "troncal",
+   "title": "VIH: estadios, CD4, carga viral, infecciones oportunistas (PCP, CMV, Toxo, Criptococo, MAC)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-2",
+   "kind": "troncal",
+   "title": "TARV de primera línea en Argentina (DOLUTEGRAVIR-based)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-3",
+   "kind": "troncal",
+   "title": "TBC: PPD, IGRA, esquema HRZE, TBC extrapulmonar, TBC-VIH",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-4",
+   "kind": "troncal",
+   "title": "Sífilis: fases, diagnóstico serológico (VDRL, FTA-abs), tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-5",
+   "kind": "troncal",
+   "title": "ITS: gonorrea, Chlamydia, herpes genital, HPV (serotipos)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s6-troncal-6",
+   "kind": "troncal",
+   "title": "EIP: criterios diagnósticos, tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 6,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-1",
+   "kind": "troncal",
+   "title": "Hepatitis A/B/C: transmisión, serología, cronicidad, cirrosis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-2",
+   "kind": "troncal",
+   "title": "Dengue: signos de alarma, manejo ambulatorio vs internado",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-3",
+   "kind": "troncal",
+   "title": "Chagas: vector, fases, miocardiopatía, megavísceras",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-4",
+   "kind": "troncal",
+   "title": "Leptospirosis, Hantavirosis, Tétanos: epidemiología, presentación, tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-5",
+   "kind": "troncal",
+   "title": "Celulitis vs erisipela vs fascitis necrotizante: diferencias y urgencia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-6",
+   "kind": "troncal",
+   "title": "Osteomielitis/artritis séptica: gérmenes, diagnóstico, tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s7-troncal-7",
+   "kind": "troncal",
+   "title": "Resistencia AMB: SAMR, BLEE, Clostridium difficile",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 7,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-1",
+   "kind": "troncal",
+   "title": "EPOC: criterios GOLD, espirometría, VEF1/CVF \\< 0.7, exacerbación (CURB-65 adaptado)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-2",
+   "kind": "troncal",
+   "title": "Asma: GINA escalonado, crisis, status asmático, cuando intubar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-3",
+   "kind": "troncal",
+   "title": "NAC: CURB-65, gérmenes (S. pneumoniae, atípicos, Legionella), tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-4",
+   "kind": "troncal",
+   "title": "TEP: Wells, dímero-D, angioTC, tratamiento (anticoagulación, trombólisis)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-5",
+   "kind": "troncal",
+   "title": "SDRA: criterios de Berlín, ventilación protectora (Vt 6 ml/kg)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s8-troncal-6",
+   "kind": "troncal",
+   "title": "IR tipo I vs II: diferenciación por gasometría",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E8",
+   "week_num": 8,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-1",
+   "kind": "troncal",
+   "title": "IRA: prerrenal (FENa \\< 1%, BUN/Cr \\> 20), NTA (FENa \\> 2%), postrenal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-2",
+   "kind": "troncal",
+   "title": "Criterios KDIGO para IRA (creatinina y diuresis)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-3",
+   "kind": "troncal",
+   "title": "ERC: estadios 1-5, TFG, complicaciones (anemia, hiperP, osteodistrofia, acidosis)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-4",
+   "kind": "troncal",
+   "title": "Interpretación sistemática de gasometría: pH, pCO2, HCO3-, compensación",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-5",
+   "kind": "troncal",
+   "title": "Anión gap: fórmula, causas de AG elevado (MUDPILES), fórmula de Winter",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-6",
+   "kind": "troncal",
+   "title": "SIADH: diagnóstico, causas, tratamiento (corrección lenta, 8-10 mEq/día max)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s9-troncal-7",
+   "kind": "troncal",
+   "title": "Hiperpotasemia: ECG (onda T picuda, QRS ancho), tratamiento de urgencia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E7",
+   "week_num": 9,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-1",
+   "kind": "troncal",
+   "title": "Neoplasias: fisiopatología (displasia→LIE→carcinoma in situ→invasor→metástasis)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-2",
+   "kind": "troncal",
+   "title": "Ca. cuello uterino: HPV (16/18), PAP, colposcopía, vacuna",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-3",
+   "kind": "troncal",
+   "title": "Ca. mama: factores de riesgo, mamografía, receptores, estadificación",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-4",
+   "kind": "troncal",
+   "title": "Ca. colorrectal: factores de riesgo, colonoscopía, sangre oculta en materia fecal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-5",
+   "kind": "troncal",
+   "title": "Anemias: microcítica (ferropénica), macrocítica (megaloblástica), hemolítica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-6",
+   "kind": "troncal",
+   "title": "Leucemias: LMA, LMC, LLC — diferencias en leucocitos y clínica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-7",
+   "kind": "troncal",
+   "title": "Linfomas Hodgkin (células RS) vs no Hodgkin",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s10-troncal-8",
+   "kind": "troncal",
+   "title": "Mieloma múltiple: dolor óseo, proteinuria Bence-Jones, hipercalcemia, anemia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E4",
+   "week_num": 10,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-1",
+   "kind": "troncal",
+   "title": "Control prenatal normal: semanas clave, laboratorios, ecografías (12, 20, 32 sem)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-2",
+   "kind": "troncal",
+   "title": "Embarazo ectópico: factores de riesgo, beta-hCG, ecografía transvaginal, tratamiento (metotrexato vs cirugía)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-3",
+   "kind": "troncal",
+   "title": "Aborto espontáneo: tipos (amenaza→inevitable→incompleto→completo), aborto séptico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-4",
+   "kind": "troncal",
+   "title": "Preeclampsia: criterios diagnósticos, fisiopatología (placentación anormal→disfunción endotelial)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-5",
+   "kind": "troncal",
+   "title": "Eclampsia: convulsión en preeclámptica, sulfato de magnesio",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-6",
+   "kind": "troncal",
+   "title": "HELLP: trombocitopenia + enzimas hepáticas + hemólisis",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-7",
+   "kind": "troncal",
+   "title": "Hemorragia obstétrica: PP (sangrado indoloro), DPPNI (sangrado doloroso), atonía (HPP)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-8",
+   "kind": "troncal",
+   "title": "Amenaza de PP + RPM: corticoides para madurez pulmonar fetal, antibióticos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s11-troncal-9",
+   "kind": "troncal",
+   "title": "DBT gestacional: O'Sullivan, curva, tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 11,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-1",
+   "kind": "troncal",
+   "title": "SOP: criterios Rotterdam (2 de 3: oligo-ovulación, hiperandrogenismo, SOP ecográfico)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-2",
+   "kind": "troncal",
+   "title": "Endometriosis: dolor pélvico crónico, dismenorrea, infertilidad, diagnóstico laparoscópico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-3",
+   "kind": "troncal",
+   "title": "Anticoncepción: tipos, eficacia, contraindicaciones (estrógenos en trombofilias)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-4",
+   "kind": "troncal",
+   "title": "Cardiopatías congénitas: acianóticas (CIV, CIA, PCA) vs cianóticas (Fallot, TGA)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-5",
+   "kind": "troncal",
+   "title": "Hitos del desarrollo psicomotor: 1, 3, 6, 12 meses",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-6",
+   "kind": "troncal",
+   "title": "Convulsiones febriles: simple vs compleja, cuando estudiar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-7",
+   "kind": "troncal",
+   "title": "Meningitis pediátrica: gérmenes por edad, antibióticos, corticoides",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s12-troncal-8",
+   "kind": "troncal",
+   "title": "Sepsis neonatal precoz vs tardía: factores de riesgo, gérmenes",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E5",
+   "week_num": 12,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-1",
+   "kind": "troncal",
+   "title": "ACV isquémico: polígono Willis, territorios vasculares, ventana 4.5h para r-tPA, contraindicaciones",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-2",
+   "kind": "troncal",
+   "title": "ACV hemorrágico: HSA (peor cefalea de la vida, xantocromía), HIC (Rx vs RM)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-3",
+   "kind": "troncal",
+   "title": "AIT: emergencia, ABCD2, estudio etiológico urgente",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-4",
+   "kind": "troncal",
+   "title": "Epilepsia: clasificación, status epiléptico (diazepam→fenitoína→fenobarbital→anestesia)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-5",
+   "kind": "troncal",
+   "title": "Parkinson: 4 síntomas cardinales, dopamina, levodopa+carbidopa",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-6",
+   "kind": "troncal",
+   "title": "Delirium vs demencia: diferencias clave (inicio, fluctuación, atención)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-7",
+   "kind": "troncal",
+   "title": "Meningitis: LCR bacteriana vs viral vs TBC (tabla comparativa)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s13-troncal-8",
+   "kind": "troncal",
+   "title": "Guillain-Barré: debilidad ascendente, albuminocitológica disociación",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E9",
+   "week_num": 13,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-1",
+   "kind": "troncal",
+   "title": "Abdomen agudo: anamnesis, signo de Blumberg, Psoas, Murphy, McBurney",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-2",
+   "kind": "troncal",
+   "title": "Apendicitis: Alvarado, TC/ecografía, tratamiento laparoscópico vs abierto",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-3",
+   "kind": "troncal",
+   "title": "Colecistitis: Murphy, ecografía, antibióticos, colecistectomía laparoscópica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-4",
+   "kind": "troncal",
+   "title": "Colangitis: triada/pentada, CPRE como urgencia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-5",
+   "kind": "troncal",
+   "title": "Pancreatitis: Ranson, Balthazar (TC), manejo conservador vs ICU",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-6",
+   "kind": "troncal",
+   "title": "Obstrucción intestinal: mecánico (bridas, hernia, tumor) vs paralítico, Rx abdomen",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-7",
+   "kind": "troncal",
+   "title": "Hernias: inguinal directa vs indirecta, incarcerada, estrangulada — urgencias",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-8",
+   "kind": "troncal",
+   "title": "HDA: Forrest, endoscopía urgente, PPI IV",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s14-troncal-9",
+   "kind": "troncal",
+   "title": "Peritonitis primaria vs secundaria",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 14,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-1",
+   "kind": "troncal",
+   "title": "Hipotiroidismo: Hashimoto, clínica, TSH elevada, T4 baja, levotiroxina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-2",
+   "kind": "troncal",
+   "title": "Hipertiroidismo: Graves (oftalmopatía, pretibial, TSH suprimida), tormenta tiroidea",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-3",
+   "kind": "troncal",
+   "title": "Bocio nodular: nódulo frío vs caliente, PAAF, cáncer de tiroides (papilar \\> 90%)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-4",
+   "kind": "troncal",
+   "title": "Insuficiencia suprarrenal: Addison (hiperpigmentación), crisis adrenal (manejo de urgencia)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-5",
+   "kind": "troncal",
+   "title": "Cushing: cortisol 24h, prueba de supresión con dexametasona, etiología",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-6",
+   "kind": "troncal",
+   "title": "Feocromocitoma: HTA paroxística, metanefrinas en orina/plasma",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s15-troncal-7",
+   "kind": "troncal",
+   "title": "Hiperaldosteronismo primario (Conn): HTA + hipoK + aldo elevada + renina baja",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E1",
+   "week_num": 15,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-1",
+   "kind": "troncal",
+   "title": "Lesiones elementales de la piel: primarias y secundarias (semiología dermatológica)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-2",
+   "kind": "troncal",
+   "title": "Melanoma: ABCDE, Breslow, ganglión centinela",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-3",
+   "kind": "troncal",
+   "title": "Carcinoma basocelular (perlado, telangiectásico) vs espinocelular (queratinizado)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-4",
+   "kind": "troncal",
+   "title": "Psoriasis: placas eritematoescamosas, afectación ungueal y articular, tratamiento",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-5",
+   "kind": "troncal",
+   "title": "Anafilaxia: adrenalina 0.3mg IM (vasto externo), diferencia con angioedema",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-6",
+   "kind": "troncal",
+   "title": "Stevens-Johnson/NET: mucosas + piel + porcentaje BSA, causa fármacos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-7",
+   "kind": "troncal",
+   "title": "Glaucoma: agudo de ángulo cerrado (ojo rojo, duro, nauseas, halos) vs crónico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-8",
+   "kind": "troncal",
+   "title": "Retinopatías: diabética y hipertensiva (estadios en fondoscopía)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s16-troncal-9",
+   "kind": "troncal",
+   "title": "Trauma ocular: contuso vs penetrante, escudo ocular",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 16,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-1",
+   "kind": "troncal",
+   "title": "Fracturas: clasificación (AO), complicaciones (embolia grasa, osteomielitis, retardo de consolidación)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-2",
+   "kind": "troncal",
+   "title": "Fractura de cadera (trocantérea vs subcapital): Gold estándar → cirugía precoz",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-3",
+   "kind": "troncal",
+   "title": "Fractura de columna: triaje, estabilización, déficit neurológico",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-4",
+   "kind": "troncal",
+   "title": "Síndrome compartimental: 5P, fasciotomía de urgencia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-5",
+   "kind": "troncal",
+   "title": "Politraumatizado: protocolo ATLS (ABCDE), piso de trauma",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-6",
+   "kind": "troncal",
+   "title": "Lumbalgia: aguda vs crónica, banderas rojas (tumor/fractura/cauda equina)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-7",
+   "kind": "troncal",
+   "title": "Artritis reumatoidea: FR, anti-CCP, daño articular, DMARD (metotrexato)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-8",
+   "kind": "troncal",
+   "title": "Gota: hiperuricemia, cristales de urato, agudo (colchicina), crónico (alopurinol)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s17-troncal-9",
+   "kind": "troncal",
+   "title": "Osteoporosis: DEXA, T-score, fracturas de fragilidad, bisfosfonatos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E6",
+   "week_num": 17,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-saf",
+   "kind": "patologia",
+   "title": "SAF",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E10",
+   "week_num": 18,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-1",
+   "kind": "troncal",
+   "title": "LES: ANA, anti-dsDNA, anti-Smith, criterios SLICC, compromiso renal (nefritis lúpica)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-2",
+   "kind": "troncal",
+   "title": "Vasculitis: pequeño (ANCA: GPA, MPA), mediano (PAN, Kawasaki), grande (Takayasu, ACG)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-3",
+   "kind": "troncal",
+   "title": "Artritis gotosa séptica: diferencial con gota (punción articular)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-4",
+   "kind": "troncal",
+   "title": "Toxoplasmosis: inmunodeprimidos, SNC, embarazo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-5",
+   "kind": "troncal",
+   "title": "Hidatidosis: quiste hepático, Casoni, cirugía/PAIR/albendazol",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-6",
+   "kind": "troncal",
+   "title": "C. difficile: pseudomembranas, vancomicina/fidaxomicina, fecal microbiota transplant",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-7",
+   "kind": "troncal",
+   "title": "SAF: trombosis recurrente + abortos + anticuerpos antifosfolípidos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s18-troncal-8",
+   "kind": "troncal",
+   "title": "Sarcoidosis: adenopatías hiliares simétricas, granulomas no caseificantes, ECA",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E3",
+   "week_num": 18,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-1",
+   "kind": "troncal",
+   "title": "Cirrosis: Child-Pugh, complicaciones (HTP, varices, ascitis, PBS, EH, SHR, CHC)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-2",
+   "kind": "troncal",
+   "title": "PBS: PMN \\>250 en líquido ascítico, cefotaxima",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-3",
+   "kind": "troncal",
+   "title": "Encefalopatía hepática: amonio, lactulosa, rifaximina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-4",
+   "kind": "troncal",
+   "title": "HDA variceal: octeótride, vasopresin, ligadura endoscópica, TIPS",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-5",
+   "kind": "troncal",
+   "title": "Ca. hepatocelular: cirrosis + AFP + ecografía seriada",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-6",
+   "kind": "troncal",
+   "title": "ERGE y esófago de Barrett: escalonado, IBP, vigilancia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-7",
+   "kind": "troncal",
+   "title": "EII: Crohn (transmural, granulomas, saltado) vs CU (continua, superficial, sangrado)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-8",
+   "kind": "troncal",
+   "title": "Pancreatitis crónica: alcohol + tabaco, dolor crónico, insuficiencia exocrina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s19-troncal-9",
+   "kind": "troncal",
+   "title": "Ca. páncreas: CA 19-9, masa cefálica, signo de Courvoisier-Terrier",
+   "tree": null,
+   "trunk": null,
+   "eje_code": "E2",
+   "week_num": 19,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-depresion-mayor",
+   "kind": "patologia",
+   "title": "Depresión mayor",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-trastorno-bipolar",
+   "kind": "patologia",
+   "title": "Trastorno bipolar",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-esquizofrenia",
+   "kind": "patologia",
+   "title": "Esquizofrenia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-abstinencia-alcoholica",
+   "kind": "patologia",
+   "title": "Abstinencia alcohólica",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-1",
+   "kind": "troncal",
+   "title": "Depresión mayor: criterios DSM-5 (SIGECAPS), tratamiento (ISRS: latencia 2-4 sem)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-2",
+   "kind": "troncal",
+   "title": "Trastorno bipolar: manía vs hipomanía, litio (monitoreo, intoxicación)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-3",
+   "kind": "troncal",
+   "title": "Esquizofrenia: positivos vs negativos, típicos vs atípicos, discinesia tardía, SNM",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-4",
+   "kind": "troncal",
+   "title": "Abstinencia alcohólica: inicio 24-72h, delirium tremens, benzodiazepinas, tiamina (Wernicke)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-5",
+   "kind": "troncal",
+   "title": "Delirium vs demencia (tabla diferencial)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-6",
+   "kind": "troncal",
+   "title": "Epidemiología: RR, OR, sensibilidad, especificidad, VPP, VPN, NNT",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-7",
+   "kind": "troncal",
+   "title": "Mortalidad: TMI, mortalidad materna, transición epidemiológica en Argentina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-8",
+   "kind": "troncal",
+   "title": "Determinantes sociales OMS: Marmot, gradiente social",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-9",
+   "kind": "troncal",
+   "title": "Screening: criterios Wilson-Jungner, cáncer cervical, mama, colorrectal",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s20-troncal-10",
+   "kind": "troncal",
+   "title": "Uso racional de medicamentos: prescripción, farmacovigilancia",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 20,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-integracion-e1-e2-e7",
+   "kind": "patologia",
+   "title": "Integración E1+E2+E7",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-integracion-e3-e7",
+   "kind": "patologia",
+   "title": "Integración E3+E7",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-integracion-e3-e9",
+   "kind": "patologia",
+   "title": "Integración E3+E9",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-integracion-e5",
+   "kind": "patologia",
+   "title": "Integración E5",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-troncal-1",
+   "kind": "troncal",
+   "title": "Caso 1: Paciente de 60 años, obeso, hipertenso, diabético → SCA + ERC + retinopatía (3 especialidades)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-troncal-2",
+   "kind": "troncal",
+   "title": "Caso 2: Mujer de 35 años, fiebre, náuseas, dolor lumbar → pielonefritis vs sepsis urinaria → cultura, antibióticos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-troncal-3",
+   "kind": "troncal",
+   "title": "Caso 3: Paciente de 25 años, VIH+ CD4=90 → fiebre + cefalea → meningitis por Criptococo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-troncal-4",
+   "kind": "troncal",
+   "title": "Caso 4: Embarazada de 32 semanas, PA 160/110, epigastralgia → preeclampsia → HELLP → conducta",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s21-troncal-5",
+   "kind": "troncal",
+   "title": "Repaso de preguntas troncales banco de preguntas por eje",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 21,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-farmacologia-cardiovascular",
+   "kind": "patologia",
+   "title": "Farmacología cardiovascular",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-antimicrobianos",
+   "kind": "patologia",
+   "title": "Antimicrobianos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-farmacos-en-embarazo",
+   "kind": "patologia",
+   "title": "Fármacos en embarazo",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-intoxicaciones",
+   "kind": "patologia",
+   "title": "Intoxicaciones",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-1",
+   "kind": "troncal",
+   "title": "Repaso farmacológico por sistema: cardiovascular (IECA, ARA II, beta-bloq, estatinas, NACOs)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-2",
+   "kind": "troncal",
+   "title": "Antimicrobianos: beta-lactámicos, aminoglucósidos, fluoroquinolonas, macrólidos, vancomicina",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-3",
+   "kind": "troncal",
+   "title": "Fármacos en el embarazo: categorías FDA, contraindicados vs seguros",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-4",
+   "kind": "troncal",
+   "title": "Interacciones clave: warfarina + AINEs, ISRS + tramadol (ss serotoninérgico), estatinas + fibratos",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-5",
+   "kind": "troncal",
+   "title": "Intoxicaciones: paracetamol (NAC), salicilatos (alcalosis→acidosis), opioides (naloxona), BZD (flumazenil)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s22-troncal-6",
+   "kind": "troncal",
+   "title": "Prescripción racional: indicación, dosis, forma, duración, monitoreo, educación al paciente",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 22,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-repaso-global-p1",
+   "kind": "patologia",
+   "title": "Repaso global P1",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-repaso-errores-identificados",
+   "kind": "patologia",
+   "title": "Repaso errores identificados",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-troncal-1",
+   "kind": "troncal",
+   "title": "Simulacro 1: sorteo de tema y defensa oral en 15 min (ejes E1, E2, E3)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-troncal-2",
+   "kind": "troncal",
+   "title": "Simulacro 2: presentación de caso clínico, diagnóstico diferencial, tratamiento (eje E5, E8)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-troncal-3",
+   "kind": "troncal",
+   "title": "Simulacro 3: preguntas del banco ordenadas por prioridad 🔴",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-troncal-4",
+   "kind": "troncal",
+   "title": "Repaso de errores de las semanas anteriores",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s23-troncal-5",
+   "kind": "troncal",
+   "title": "Auto-evaluación final: 7 preguntas del PDF (fisiopatología, anatomía, diagnóstico diferencial, etc.)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 23,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s24-los-20-nucleos-del-pdf-integrado",
+   "kind": "patologia",
+   "title": "Los 20 núcleos del PDF integrado",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 24,
+   "level": null,
+   "priority": null,
+   "is_nucleo": false
+  },
+  {
+   "slug": "s24-troncal-1",
+   "kind": "troncal",
+   "title": "Repaso espaciado: 20 núcleos del PDF (diabetes, HTA, aterosclerosis, IC, sepsis, neumonía, asma, VIH, TBC, ITU, meningitis, embarazo, preeclampsia, hemorragia obstétrica, abdomen agudo, colecistitis, neoplasias, fracturas, anemias, neonatal)",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 24,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s24-troncal-2",
+   "kind": "troncal",
+   "title": "Lectura del Plan de Estudio Integrado: sección 'Criterio para avanzar'",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 24,
+   "level": null,
+   "priority": "roja",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s24-troncal-3",
+   "kind": "troncal",
+   "title": "Cierre de banco de preguntas: todas las 🔴",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 24,
+   "level": null,
+   "priority": "amarilla",
+   "is_nucleo": false
+  },
+  {
+   "slug": "s24-troncal-4",
+   "kind": "troncal",
+   "title": "Descanso y preparación mental para el examen",
+   "tree": null,
+   "trunk": null,
+   "eje_code": null,
+   "week_num": 24,
+   "level": null,
+   "priority": "verde",
+   "is_nucleo": false
+  }
+ ],
+ "nucleos": [
+  {
+   "num": 1,
+   "title": "Diabetes mellitus y sus complicaciones",
+   "slugs": [
+    "e1-dm1",
+    "e1-dm2",
+    "e1-cad",
+    "e1-ehh",
+    "e1-hipoglucemia",
+    "e1-retinopatia-diabetica",
+    "e1-nefropatia-diabetica",
+    "e1-neuropatia-diabetica",
+    "e1-pie-diabetico"
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Hipertensión arterial y daño de órgano blanco",
+   "slugs": [
+    "e2-hta",
+    "e2-crisis-hipertensiva"
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Aterosclerosis y enfermedad cardiovascular",
+   "slugs": [
+    "e2-aterosclerosis",
+    "e2-enfermedad-arterial-periferica"
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Insuficiencia cardíaca y cardiopatía isquémica",
+   "slugs": [
+    "e2-cardiopatia-isquemica",
+    "e2-angina",
+    "e2-iam",
+    "e2-insuficiencia-cardiaca"
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Sepsis y shock séptico",
+   "slugs": [
+    "e3-sepsis"
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Neumonía y síndrome de insuficiencia respiratoria",
+   "slugs": [
+    "e3-nac",
+    "e8-insuficiencia-respiratoria-aguda",
+    "e8-sdra"
+   ]
+  },
+  {
+   "num": 7,
+   "title": "Asma y EPOC",
+   "slugs": [
+    "e8-asma-bronquial",
+    "e8-epoc"
+   ]
+  },
+  {
+   "num": 8,
+   "title": "VIH, sífilis e infecciones de transmisión sexual",
+   "slugs": [
+    "e3-vih",
+    "e3-sifilis",
+    "e3-gonorrea-chlamydia-eip-hpv"
+   ]
+  },
+  {
+   "num": 9,
+   "title": "Tuberculosis",
+   "slugs": [
+    "e3-tbc"
+   ]
+  },
+  {
+   "num": 10,
+   "title": "Infección urinaria y pielonefritis",
+   "slugs": [
+    "e3-itu"
+   ]
+  },
+  {
+   "num": 11,
+   "title": "Meningitis y encefalitis",
+   "slugs": [
+    "e3-meningitis"
+   ]
+  },
+  {
+   "num": 12,
+   "title": "Embarazo, control prenatal y complicaciones obstétricas",
+   "slugs": [
+    "e5-embarazo-normal-control-prenatal",
+    "e5-embarazo-ectopico",
+    "e5-aborto-espontaneo",
+    "e5-diabetes-gestacional",
+    "e5-amenaza-pp-rpm-isoinmunizacion"
+   ]
+  },
+  {
+   "num": 13,
+   "title": "Preeclampsia, eclampsia y HELLP",
+   "slugs": [
+    "e5-preeclampsia-eclampsia-hellp"
+   ]
+  },
+  {
+   "num": 14,
+   "title": "Hemorragias obstétricas",
+   "slugs": [
+    "e5-hemorragia-obstetrica"
+   ]
+  },
+  {
+   "num": 15,
+   "title": "Abdomen agudo y apendicitis",
+   "slugs": [
+    "e6-abdomen-agudo-apendicitis-aguda"
+   ]
+  },
+  {
+   "num": 16,
+   "title": "Colecistitis, pancreatitis y patología biliar",
+   "slugs": [
+    "e6-colelitiasis-colecistitis-coledocolitiasis-colangitis",
+    "e6-pancreatitis-aguda"
+   ]
+  },
+  {
+   "num": 17,
+   "title": "Neoplasias y lesiones precursoras",
+   "slugs": [
+    "e5-ca-cuello-uterino-lie",
+    "e8-cancer-pulmon",
+    "e4-cancer-colorrectal-cancer-gastrico",
+    "e4-leucemias-agudas-cronicas-linfomas",
+    "e10-melanoma-carcinoma-basocelular-espinocelular",
+    "e5-ca-endometrio-ca-ovario",
+    "e4-tumores-oseos-primarios"
+   ]
+  },
+  {
+   "num": 18,
+   "title": "Fracturas, luxaciones y síndrome compartimental",
+   "slugs": [
+    "e6-fracturas",
+    "e6-luxaciones-esguinces-lesiones-meniscales",
+    "e6-sindrome-compartimental"
+   ]
+  },
+  {
+   "num": 19,
+   "title": "Anemias y trastornos de coagulación",
+   "slugs": [
+    "e3-anemia-ferropenica-megaloblastica-hemolitica",
+    "e3-cid-pti-hemofilia-von"
+   ]
+  },
+  {
+   "num": 20,
+   "title": "Patología neonatal: prematurez, ictericia y sepsis",
+   "slugs": [
+    "e5-sepsis-neonatal-prematurez-bajo",
+    "e5-ictericia-neonatal",
+    "e5-emh-ttrn-aspiracion-meconio"
+   ]
+  }
+ ],
+ "daily": [
+  {
+   "day": "Lun",
+   "manana": "Anatomía + fisiopatología del eje",
+   "noche": "Patología del mismo eje"
+  },
+  {
+   "day": "Mar",
+   "manana": "Clínica y manifestaciones",
+   "noche": "Diagnóstico diferencial"
+  },
+  {
+   "day": "Mié",
+   "manana": "Farmacología aplicada al eje",
+   "noche": "Tratamiento y efectos adversos"
+  },
+  {
+   "day": "Jue",
+   "manana": "Infectología o especialidad relacionada",
+   "noche": "Caso clínico integrador"
+  },
+  {
+   "day": "Vie",
+   "manana": "Prevención y Salud Comunitaria",
+   "noche": "Preguntas del banco sin apuntes"
+  },
+  {
+   "day": "Sáb",
+   "manana": "Repaso de errores de la semana",
+   "noche": "Caso clínico acumulativo"
+  },
+  {
+   "day": "Dom",
+   "manana": "Descanso o recuperación liviana",
+   "noche": "Sin obligación de estudio"
+  }
+ ],
+ "dfdct_guide": {
+  "definicion": "¿Qué enfermedad o síndrome estudio? ¿Cuál es su criterio diagnóstico formal?",
+  "fisiopatologia": "¿Qué mecanismo produce la enfermedad? ¿Qué órgano/sistema y por qué?",
+  "diagnostico": "¿Qué estudios confirman o descartan? ¿Cuál es el gold standard?",
+  "clinica": "¿Cómo se presenta? ¿Cuáles son los signos de alarma que no puedo perder?",
+  "tratamiento": "¿Qué fármaco, cirugía o soporte corresponde? ¿Cuánto tiempo? ¿Cuándo es urgente?",
+  "complicaciones": "¿Qué puede pasar si no se trata o se trata mal?",
+  "prevencion": "¿Cómo se evita, detecta precozmente o controla a nivel poblacional?",
+  "integracion": "¿Qué otras materias permiten comprender mejor este caso?"
+ },
+ "criterios": [
+  "Explicar la fisiopatología del eje sin apuntes",
+  "Construir 3 diagnósticos diferenciales ante un caso clínico del eje",
+  "Justificar el tratamiento y por qué no elegirías otro",
+  "Conectar el tema con al menos 3 materias distintas",
+  "Responder las preguntas 🔴 del banco de este eje sin mirar respuesta"
+ ]
+}

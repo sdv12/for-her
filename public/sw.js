@@ -27,6 +27,10 @@ const PAGES = [
   "/programa/materias",
   "/programa/ruta",
   "/programa/metodo",
+  "/campaign",
+  "/campaign/briefing",
+  "/campaign/repaso",
+  ...Array.from({ length: 24 }, (_, i) => `/campaign/semana/${i + 1}`),
   "/mas",
   "/ajustes",
 ];

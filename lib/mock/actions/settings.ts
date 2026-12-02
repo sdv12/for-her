@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { profileInput, type ProfileInput } from "@/lib/data/schemas";
 import type { DB, Profile } from "@/lib/data/types";
+import { emptyCampaign } from "@/lib/medicampaign/types";
 import { BASE_SUBJECT_COLORS } from "@/lib/subjects";
 import { getDB, mutate, newRow, replaceDB, resetDB } from "../store";
 
@@ -59,6 +60,7 @@ const backupSchema = z.object({
   route: z.object({ start: z.string().nullable(), done: z.array(z.string()) }).optional(),
   day_checks: z.array(z.string()).optional(),
   mediquest: z.object({ mastery: z.record(z.string(), z.unknown()), missions: z.record(z.string(), z.unknown()), xp: z.number() }).loose().optional(),
+  medicampaign: z.object({ version: z.literal(1), player: z.object({ xp: z.number() }).loose() }).loose().optional(),
   ...Object.fromEntries(TABLES.map((t) => [t, z.array(z.object({ id: z.string() }).loose())])),
 });
 
@@ -115,6 +117,7 @@ export function startFresh() {
     route: { start: null, done: [] },
     day_checks: [],
     mediquest: { mastery: {}, missions: {}, xp: 0 },
+    medicampaign: emptyCampaign(),
   });
 }
 

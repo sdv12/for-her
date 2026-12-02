@@ -1,4 +1,5 @@
 import { addDays, format, parseISO } from "date-fns";
+import { dueNodes } from "@/lib/medicampaign/srs";
 import { CASES } from "@/lib/cases";
 import { patientLabel } from "@/lib/cases/engine";
 import type { DB, ExamQuestion } from "@/lib/data/types";
@@ -257,6 +258,11 @@ export function selectAgenda(db: DB, now: Date = new Date()): Agenda {
   const reviewedToday = db.card_reviews.some((r) => toISODate(new Date(r.reviewed_at)) === today);
   if (due > 0 || reviewedToday) {
     items.push({ key: "tarjetas", slot: "dia", source: "tarjetas", label: "Repaso espaciado", text: due > 0 ? `Repasar ${due} ${due === 1 ? "tarjeta" : "tarjetas"}` : "Tarjetas al día", done: due === 0, action: { type: "link", href: "/tarjetas/repasar" } });
+  }
+  // MediCampaign: nodos dominados con repaso vencido (mismo repaso espaciado, no uno aparte).
+  const mcDue = dueNodes(db.medicampaign, now).length;
+  if (mcDue > 0) {
+    items.push({ key: "medicampaign-repaso", slot: "dia", source: "espaciado", label: "Repaso espaciado · MediCampaign", text: `Repasar ${mcDue} ${mcDue === 1 ? "nodo" : "nodos"} del árbol`, done: false, action: { type: "link", href: "/campaign/repaso" } });
   }
   if (kind === "habil") {
     const open = db.mistakes.filter((m) => !m.resolved_at).sort((a, b) => b.times - a.times || a.updated_at.localeCompare(b.updated_at));

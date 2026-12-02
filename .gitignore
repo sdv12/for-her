@@ -46,3 +46,6 @@ next-env.d.ts
 # Python (generador de la matriz de MediQuest)
 __pycache__/
 /referencias/
+
+# Prompt de desarrollo de MediCampaign (personal)
+/PROMPT_MEDICAMPAIGN_DEV.md

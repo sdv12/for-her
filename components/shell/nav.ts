@@ -11,6 +11,7 @@ import {
   SquareKanban,
   Stethoscope,
   Sunrise,
+  Swords,
   Timer,
   type LucideIcon,
 } from "lucide-react";
@@ -43,6 +44,7 @@ export const NAV: NavGroup[] = [
     items: [
       { href: "/tarjetas", label: "Tarjetas", icon: Layers, badge: (b) => count(b.tarjetasHoy) },
       { href: "/casos", label: "MediQuest", icon: Stethoscope },
+      { href: "/campaign", label: "MediCampaign", icon: Swords },
       { href: "/simulacro", label: "Simulacro y tribunal", icon: Mic },
       { href: "/foco", label: "Foco", icon: Timer },
     ],
@@ -59,7 +61,7 @@ export const NAV: NavGroup[] = [
 
 /** Pantallas que en el celular se abren desde "Más" (tienen botón ← para volver). */
 export const MORE_ITEMS: NavItem[] = [
-  ...["/programa", "/casos", "/preguntas", "/registros", "/simulacro", "/errores", "/foco", "/temario"].map(
+  ...["/programa", "/casos", "/campaign", "/preguntas", "/registros", "/simulacro", "/errores", "/foco", "/temario"].map(
     (href) => NAV.flatMap((g) => g.items).find((i) => i.href === href)!,
   ),
   { href: "/ajustes", label: "Ajustes", icon: Settings },

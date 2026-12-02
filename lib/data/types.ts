@@ -112,7 +112,8 @@ export type Simulation = Row & {
 export type Mistake = Row & {
   text: string;
   correction: string;
-  origin: "tarjeta" | "simulacro" | "tribunal" | "manual" | "caso";
+  origin: "tarjeta" | "simulacro" | "tribunal" | "manual" | "caso" | "medicampaign";
+  /** En "medicampaign": "slug-del-nodo|id-de-pregunta". */
   origin_ref: string | null;
   times: number;
   resolved_at: Timestamp | null;
@@ -191,6 +192,8 @@ export type DB = {
   day_checks?: string[];
   /** Progreso de MediQuest (dominio por concepto, estado de cada misión). Agregado después de la v1: puede faltar. */
   mediquest?: MediquestProgress;
+  /** MediCampaign: contenido importado y progreso del PJ (lib/medicampaign/types). Agregado después de la v1: puede faltar. */
+  medicampaign?: import("@/lib/medicampaign/types").MedicampaignState;
 };
 
 /** Progreso de MediQuest. Los tipos de adentro viven en lib/mediquest (se guardan tal cual). */

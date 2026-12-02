@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Check, Layers, NotebookPen, Pencil, Plus, Repeat, RotateCcw } from "lucide-react";
 import { CardSheet } from "@/components/features/tarjetas/CardSheet";
 import { PageHeader } from "@/components/shell/PageHeader";
@@ -14,7 +15,7 @@ import { timeAgo } from "@/lib/dates";
 import { createCard } from "@/lib/mock/actions/cards";
 import { createMistake, deleteMistake, reopenMistake, resolveMistake, restoreMistake, updateMistake } from "@/lib/mock/actions/mistakes";
 import { useDB } from "@/lib/mock/store";
-import { mistakeQuestion, mistakeSubjectId, ORIGIN_LABEL, sortOpenMistakes } from "@/lib/mistakes";
+import { mistakeNode, mistakeQuestion, mistakeSubjectId, ORIGIN_LABEL, sortOpenMistakes } from "@/lib/mistakes";
 import { MistakeReview } from "./MistakeReview";
 import { MistakeSheet } from "./MistakeSheet";
 
@@ -27,6 +28,7 @@ const ORIGINS: Array<[Origin, string]> = [
   ["simulacro", "Simulacro"],
   ["tribunal", "Tribunal"],
   ["caso", "Casos"],
+  ["medicampaign", "MediCampaign"],
   ["manual", "Anotados"],
 ];
 
@@ -148,6 +150,11 @@ export function MistakesView({ openNew = false }: { openNew?: boolean }) {
                       <Button variant="ghost" onClick={() => setPanel({ kind: "card", mistake: m })}>
                         <Layers aria-hidden /> Pasar a tarjeta
                       </Button>
+                      {mistakeNode(m) && (
+                        <Link href={`/campaign/nodo/${mistakeNode(m)}`} className="inline-flex h-11 items-center rounded-btn px-3 text-sm font-semibold text-accent-text hover:bg-sunken">
+                          Ir al nodo
+                        </Link>
+                      )}
                       <Button variant="ghost" onClick={() => setPanel({ kind: "edit", id: m.id })}>
                         <Pencil aria-hidden /> Editar
                       </Button>
