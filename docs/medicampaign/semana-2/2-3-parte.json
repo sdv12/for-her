@@ -1,0 +1,706 @@
+
+{
+  "version": 2,
+  "parte": {
+    "numero": 3,
+    "total": 3,
+    "bloque": "Comunitaria e integración"
+  },
+  "semana": {
+    "numero": 2,
+    "eje": "E1",
+    "titulo": "Complicaciones crónicas de la diabetes: prevención, seguimiento e integración clínica"
+  },
+  "nodos": [
+    {
+      "slug": "salud-comunitaria-prevencion-complicaciones-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria I: prevención de complicaciones crónicas de la diabetes",
+      "prioridad": "amarillo",
+      "materia": "Salud Comunitaria I",
+      "objetivo": "Comprender cómo la promoción de la salud y la prevención primaria, secundaria y terciaria pueden reducir la aparición y progresión de las complicaciones crónicas de la diabetes.",
+      "contenidos": [
+        "Factores de riesgo modificables y no modificables para diabetes y enfermedad cardiovascular.",
+        "Promoción de alimentación saludable, actividad física y abandono del tabaco.",
+        "Prevención primaria: reducir factores de riesgo y favorecer hábitos saludables.",
+        "Prevención secundaria: detección temprana de diabetes y pesquisa de complicaciones.",
+        "Prevención terciaria: limitar discapacidad, progresión del daño y complicaciones establecidas.",
+        "Educación diabetológica, autocuidado y participación activa del paciente.",
+        "Determinantes sociales de la salud y barreras de acceso al seguimiento."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cómo explicarías la diferencia entre prevención primaria, secundaria y terciaria aplicada a la diabetes?",
+          "respuesta": "La primaria busca evitar o reducir la aparición de la enfermedad mediante hábitos saludables y reducción de factores de riesgo. La secundaria intenta detectar precozmente la diabetes y sus complicaciones mediante controles y pesquisa. La terciaria actúa cuando ya existe enfermedad o daño, buscando evitar progresión, discapacidad y nuevas complicaciones."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué el control de la presión arterial y del perfil lipídico es tan importante en una persona con diabetes?",
+          "respuesta": "Porque el riesgo cardiovascular no depende solamente de la glucemia. La hipertensión y la dislipidemia contribuyen al daño vascular y aumentan la probabilidad de infarto, ACV y enfermedad arterial periférica. Por eso el abordaje debe ser integral."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué acciones de promoción de la salud implementarías en una comunidad con alta prevalencia de diabetes tipo 2?",
+          "respuesta": "Promovería alimentación saludable accesible, actividad física, reducción del sedentarismo y abandono del tabaco. También trabajaría sobre educación sanitaria, acceso a controles y detección de factores de riesgo, adaptando las intervenciones a las condiciones sociales y culturales de la comunidad."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "La realización periódica de controles de fondo de ojo en una persona con diabetes corresponde principalmente a:",
+          "opciones": [
+            "Prevención primaria",
+            "Prevención secundaria",
+            "Prevención terciaria exclusivamente",
+            "Rehabilitación"
+          ],
+          "respuesta": "Prevención secundaria",
+          "explicacion": "Permite detectar retinopatía antes de que produzca manifestaciones visuales importantes."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La prevención de complicaciones de la diabetes se limita al control de la glucemia.",
+          "respuesta": false,
+          "explicacion": "También requiere abordar presión arterial, lípidos, tabaquismo, alimentación, actividad física y acceso al seguimiento."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La prevención orientada a evitar discapacidad y progresión de complicaciones ya establecidas se denomina prevención ________.",
+          "respuesta": "terciaria"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Relacioná el nivel de prevención con la intervención.",
+          "pares": [
+            {
+              "concepto": "Primaria",
+              "asociacion": "Promoción de actividad física y alimentación saludable."
+            },
+            {
+              "concepto": "Secundaria",
+              "asociacion": "Pesquisa de retinopatía y albuminuria."
+            },
+            {
+              "concepto": "Terciaria",
+              "asociacion": "Tratamiento de úlceras y rehabilitación para evitar discapacidad."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: SEM 2, complicaciones crónicas.",
+        "Material de Salud Comunitaria I de la cátedra correspondiente.",
+        "Ministerio de Salud de la Nación Argentina: materiales de prevención y abordaje de enfermedades no transmisibles."
+      ],
+      "requiere": ["patologia-dano-microvascular", "patologia-aterosclerosis"],
+      "integra": ["retinopatia-diabetica", "nefropatia-diabetica", "neuropatia-diabetica", "enfermedad-vascular-aterosclerotica-diabetes"]
+    },
+    {
+      "slug": "salud-comunitaria-pesquisa-seguimiento-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria II: pesquisa y seguimiento de complicaciones",
+      "prioridad": "amarillo",
+      "materia": "Salud Comunitaria II",
+      "objetivo": "Reconocer la importancia de la pesquisa sistemática, los controles periódicos y el seguimiento longitudinal para detectar complicaciones microvasculares y macrovasculares.",
+      "contenidos": [
+        "Pesquisa de retinopatía mediante evaluación oftalmológica.",
+        "Evaluación renal mediante relación albúmina/creatinina urinaria y filtrado glomerular estimado.",
+        "Evaluación de neuropatía y sensibilidad protectora del pie.",
+        "Evaluación de riesgo cardiovascular y enfermedad arterial periférica.",
+        "Continuidad de cuidados y registro de resultados.",
+        "Adherencia terapéutica y barreras de acceso.",
+        "Identificación de pacientes con mayor riesgo de progresión."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué controles deberían formar parte del seguimiento de una persona con diabetes para detectar complicaciones crónicas?",
+          "respuesta": "Se debe controlar glucemia y HbA1c según indicación, presión arterial y perfil lipídico. También evaluar función renal mediante filtrado glomerular y albuminuria, realizar pesquisa oftalmológica y examinar los pies para detectar neuropatía, lesiones y alteraciones vasculares."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué no alcanza con solicitar creatinina para evaluar el compromiso renal diabético?",
+          "respuesta": "Porque puede existir daño renal con filtrado todavía conservado. La relación albúmina/creatinina urinaria permite detectar albuminuria, mientras que el filtrado glomerular estimado evalúa función renal. Son parámetros complementarios."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué importancia tiene el examen periódico de los pies?",
+          "respuesta": "Permite detectar pérdida de sensibilidad protectora, deformidades, callosidades, lesiones, infección y alteraciones de perfusión antes de que progresen. La detección temprana permite indicar descarga, cuidado local y evaluación vascular o quirúrgica cuando corresponda."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "¿Qué combinación es más adecuada para pesquisar enfermedad renal crónica en una persona con diabetes?",
+          "opciones": [
+            "Creatinina aislada",
+            "Relación albúmina/creatinina urinaria y filtrado glomerular estimado",
+            "Urea y hemograma exclusivamente",
+            "Ecografía renal anual como único control"
+          ],
+          "respuesta": "Relación albúmina/creatinina urinaria y filtrado glomerular estimado",
+          "explicacion": "Permite evaluar daño renal y función de filtración."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "Una persona con diabetes que no presenta síntomas visuales puede omitir la pesquisa oftalmológica.",
+          "respuesta": false,
+          "explicacion": "La retinopatía puede permanecer asintomática durante etapas iniciales."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La evaluación de sensibilidad protectora del pie puede realizarse con un monofilamento de ________ gramos.",
+          "respuesta": "10"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Relacioná el órgano o sistema con la evaluación correspondiente.",
+          "pares": [
+            {
+              "concepto": "Retina",
+              "asociacion": "Fondo de ojo o fotografía retiniana."
+            },
+            {
+              "concepto": "Riñón",
+              "asociacion": "Albuminuria y filtrado glomerular estimado."
+            },
+            {
+              "concepto": "Sistema nervioso periférico",
+              "asociacion": "Monofilamento, vibración y reflejos."
+            },
+            {
+              "concepto": "Circulación periférica",
+              "asociacion": "Pulsos e índice tobillo-brazo según contexto."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: SEM 2, pesquisa de complicaciones.",
+        "Farreras-Rozman: Medicina Interna.",
+        "Ministerio de Salud de la Nación Argentina: recomendaciones de atención de personas con diabetes."
+      ],
+      "requiere": ["patologia-dano-microvascular", "patologia-aterosclerosis"],
+      "integra": ["retinopatia-diabetica", "nefropatia-diabetica", "neuropatia-diabetica", "pie-diabetico"]
+    },
+    {
+      "slug": "salud-comunitaria-atencion-integral-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria III: atención primaria y continuidad de cuidados",
+      "prioridad": "amarillo",
+      "materia": "Salud Comunitaria III",
+      "objetivo": "Integrar el abordaje de la diabetes y sus complicaciones en el primer nivel de atención, reconociendo cuándo resolver, realizar seguimiento o derivar.",
+      "contenidos": [
+        "Atención integral y centrada en la persona.",
+        "Rol del equipo interdisciplinario.",
+        "Seguimiento longitudinal y coordinación entre niveles de atención.",
+        "Criterios de derivación a oftalmología, nefrología, neurología, cardiología y cirugía vascular.",
+        "Educación para el autocuidado y adherencia.",
+        "Identificación de signos de alarma.",
+        "Acceso a medicamentos, controles y estudios.",
+        "Prevención de internaciones y complicaciones evitables."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué rol cumple la atención primaria en una persona con diabetes tipo 2?",
+          "respuesta": "Es fundamental para el seguimiento longitudinal, control de factores de riesgo, educación, adherencia, pesquisa de complicaciones y coordinación con especialistas. También permite identificar signos de alarma y derivar oportunamente."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cuándo derivarías a una persona con diabetes a un nivel de mayor complejidad?",
+          "respuesta": "Cuando presenta complicaciones que requieren evaluación especializada o intervenciones que no pueden resolverse en el primer nivel. Por ejemplo, retinopatía avanzada, deterioro renal progresivo, úlcera infectada profunda, isquemia de miembros, sospecha de síndrome coronario o evento cerebrovascular."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cómo abordarías a un paciente que no cumple los controles ni sostiene el tratamiento?",
+          "respuesta": "Primero intentaría identificar las causas sin culpabilizarlo: dificultades económicas, acceso, efectos adversos, comprensión de la enfermedad, salud mental o barreras familiares y laborales. Después acordaría objetivos posibles, simplificaría el plan cuando corresponda y organizaría seguimiento."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "Una persona con diabetes presenta una úlcera profunda, eritema progresivo y fiebre. ¿Cuál es la conducta más adecuada?",
+          "opciones": [
+            "Continuar controles habituales en varios meses",
+            "Indicar únicamente cambios alimentarios",
+            "Evaluación urgente para determinar gravedad, infección profunda y necesidad de tratamiento hospitalario",
+            "Esperar a que aparezca dolor intenso"
+          ],
+          "respuesta": "Evaluación urgente para determinar gravedad, infección profunda y necesidad de tratamiento hospitalario",
+          "explicacion": "Puede existir una infección grave con riesgo de progresión sistémica y pérdida del miembro."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "El seguimiento de una persona con diabetes debe limitarse a consultas con especialistas.",
+          "respuesta": false,
+          "explicacion": "La atención primaria coordina el seguimiento y la continuidad de cuidados."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La coordinación sostenida entre atención primaria y especialistas favorece la ________ de cuidados.",
+          "respuesta": "continuidad"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Relacioná el problema con la conducta de derivación o seguimiento.",
+          "pares": [
+            {
+              "concepto": "Albuminuria persistente y deterioro del filtrado",
+              "asociacion": "Evaluación y seguimiento nefrológico según gravedad."
+            },
+            {
+              "concepto": "Neovascularización retiniana",
+              "asociacion": "Evaluación oftalmológica especializada."
+            },
+            {
+              "concepto": "Úlcera infectada profunda",
+              "asociacion": "Evaluación urgente multidisciplinaria y posible cirugía."
+            },
+            {
+              "concepto": "Dolor torácico agudo sospechoso",
+              "asociacion": "Activación de atención de emergencia."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: SEM 2, atención integral.",
+        "Material de Salud Comunitaria III de la cátedra correspondiente.",
+        "Farreras-Rozman: Medicina Interna."
+      ],
+      "requiere": ["patologia-dano-microvascular", "patologia-aterosclerosis"],
+      "integra": ["retinopatia-diabetica", "nefropatia-diabetica", "neuropatia-diabetica", "pie-diabetico"]
+    },
+    {
+      "slug": "integracion-complicaciones-microvasculares-diabetes",
+      "tipo": "integracion",
+      "titulo": "Integración: daño microvascular en la diabetes",
+      "prioridad": "rojo",
+      "ejes": [
+        "Hiperglucemia crónica y lesión microvascular",
+        "Retinopatía diabética",
+        "Nefropatía diabética",
+        "Neuropatía diabética",
+        "Pesquisa y prevención de discapacidad"
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "Un paciente con diabetes de larga evolución presenta visión borrosa, albuminuria y pérdida de sensibilidad en ambos pies. Integrá los tres hallazgos desde la fisiopatología.",
+          "respuesta": "Los tres pueden explicarse por daño microvascular y metabólico asociado a hiperglucemia crónica. En retina se altera la microcirculación y puede aparecer retinopatía. En riñón se daña la barrera de filtración y aparece albuminuria. En nervios periféricos se altera la función axonal y microvascular, produciendo neuropatía. No son problemas aislados: comparten factores de riesgo y requieren control metabólico y cardiovascular."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué estudios solicitarías para evaluar los tres territorios comprometidos?",
+          "respuesta": "Evaluación oftalmológica con fondo de ojo, relación albúmina/creatinina urinaria y filtrado glomerular estimado, y examen neurológico periférico con monofilamento, vibración y reflejos. La selección de estudios adicionales depende de los hallazgos."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué es importante detectar estas complicaciones antes de que aparezcan síntomas?",
+          "respuesta": "Porque la retinopatía, la enfermedad renal y la neuropatía pueden progresar de manera silenciosa. La pesquisa permite intervenir antes de que aparezcan pérdida visual, insuficiencia renal avanzada o úlceras y lesiones del pie."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "¿Qué mecanismo comparten las principales complicaciones microvasculares diabéticas?",
+          "opciones": [
+            "Daño metabólico y microvascular asociado a hiperglucemia crónica",
+            "Infección bacteriana primaria de todos los órganos",
+            "Obstrucción exclusiva de grandes arterias",
+            "Déficit aislado de hierro"
+          ],
+          "respuesta": "Daño metabólico y microvascular asociado a hiperglucemia crónica",
+          "explicacion": "La hiperglucemia sostenida contribuye al daño de pequeños vasos y tejidos."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La presencia de una complicación microvascular obliga a buscar y evaluar las otras complicaciones asociadas.",
+          "respuesta": true,
+          "explicacion": "La coexistencia de complicaciones es posible y justifica una evaluación integral."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "Las tres complicaciones microvasculares clásicas son retinopatía, nefropatía y ________.",
+          "respuesta": "neuropatía"
+        }
+      ],
+      "requiere": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "retinopatia-diabetica",
+        "nefropatia-diabetica",
+        "neuropatia-diabetica"
+      ],
+      "integra": [
+        "salud-comunitaria-prevencion-complicaciones-diabetes",
+        "salud-comunitaria-pesquisa-seguimiento-diabetes",
+        "salud-comunitaria-atencion-integral-diabetes"
+      ],
+      "bibliografia": [
+        "Robbins y Cotran: Patología estructural y funcional.",
+        "Farreras-Rozman: Medicina Interna.",
+        "Plan Maestro Integrado: SEM 2, complicaciones microvasculares."
+      ]
+    },
+    {
+      "slug": "integracion-complicaciones-macrovasculares-diabetes",
+      "tipo": "integracion",
+      "titulo": "Integración: diabetes y enfermedad cardiovascular aterosclerótica",
+      "prioridad": "rojo",
+      "ejes": [
+        "Resistencia a la insulina y disfunción endotelial",
+        "Aterosclerosis",
+        "Enfermedad arterial coronaria",
+        "Enfermedad cerebrovascular",
+        "Enfermedad arterial periférica",
+        "Prevención cardiovascular"
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué la diabetes aumenta el riesgo de infarto, ACV y enfermedad arterial periférica?",
+          "respuesta": "Porque favorece disfunción endotelial, inflamación, alteraciones lipídicas y progresión de la aterosclerosis. Esto puede comprometer distintos territorios arteriales y producir eventos isquémicos coronarios, cerebrales o periféricos."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué factores de riesgo deberías evaluar y tratar en una persona con diabetes para reducir eventos cardiovasculares?",
+          "respuesta": "Presión arterial, perfil lipídico, tabaquismo, glucemia, peso, actividad física y función renal. La prevención debe individualizarse según edad, riesgo global y presencia de enfermedad cardiovascular o renal establecida."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cómo cambia la presentación clínica de la enfermedad cardiovascular en personas con diabetes?",
+          "respuesta": "Puede ser atípica o menos evidente. Puede existir isquemia silente, disnea u otros equivalentes anginosos en lugar de dolor torácico típico. También puede coexistir enfermedad arterial en varios territorios."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "¿Cuál de estos cuadros requiere evaluación de emergencia inmediata?",
+          "opciones": [
+            "Claudicación estable de meses de evolución",
+            "Déficit neurológico focal de inicio súbito",
+            "Dislipidemia sin síntomas",
+            "Control ambulatorio de HbA1c"
+          ],
+          "respuesta": "Déficit neurológico focal de inicio súbito",
+          "explicacion": "Debe sospecharse un evento cerebrovascular agudo."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "El riesgo cardiovascular de una persona con diabetes puede evaluarse únicamente a partir de su HbA1c.",
+          "respuesta": false,
+          "explicacion": "Se deben considerar múltiples factores y antecedentes cardiovasculares y renales."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La enfermedad aterosclerótica de miembros inferiores se denomina enfermedad arterial ________.",
+          "respuesta": "periférica"
+        }
+      ],
+      "requiere": [
+        "patologia-aterosclerosis",
+        "fisiologia-perfusion-vascular",
+        "bioquimica-hiperglucemia-cronica",
+        "enfermedad-vascular-aterosclerotica-diabetes"
+      ],
+      "integra": [
+        "salud-comunitaria-prevencion-complicaciones-diabetes",
+        "salud-comunitaria-atencion-integral-diabetes",
+        "pie-diabetico"
+      ],
+      "bibliografia": [
+        "Robbins y Cotran: Patología estructural y funcional.",
+        "Harrison: Principios de Medicina Interna.",
+        "Plan Maestro Integrado: SEM 2, complicaciones macrovasculares."
+      ]
+    },
+    {
+      "slug": "caso-breve-retinopatia-diabetica",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: pérdida visual progresiva en paciente con diabetes",
+      "prioridad": "rojo",
+      "patologia": "Retinopatía diabética",
+      "escenario": "Paciente de 58 años con diabetes tipo 2 de 15 años de evolución y controles irregulares. Consulta por visión borrosa progresiva. No presenta dolor ocular. Tiene hipertensión arterial y HbA1c elevada.",
+      "consignas": [
+        "¿Cuál es tu principal hipótesis diagnóstica?",
+        "¿Qué mecanismo fisiopatológico explica el cuadro?",
+        "¿Qué evaluación oftalmológica solicitarías?",
+        "¿Qué hallazgos permitirían clasificar la retinopatía?",
+        "¿Qué medidas terapéuticas y preventivas indicarías?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Catarata",
+          "fundamento": "Puede producir visión borrosa progresiva y es más frecuente en personas con diabetes."
+        },
+        {
+          "diagnostico": "Glaucoma",
+          "fundamento": "Puede producir daño visual y requiere evaluación oftalmológica; el glaucoma neovascular puede ser una complicación de retinopatía avanzada."
+        },
+        {
+          "diagnostico": "Degeneración macular asociada a la edad",
+          "fundamento": "Puede provocar alteraciones de la visión central en personas mayores."
+        }
+      ],
+      "respuesta_esperada": "La principal sospecha es retinopatía diabética, aunque la visión borrosa no es específica. Se debe realizar evaluación oftalmológica con fondo de ojo dilatado y estudiar la presencia de edema macular u otras causas de pérdida visual. El tratamiento depende del estadio e incluye control de factores de riesgo y tratamiento ocular específico cuando está indicado.",
+      "integracion": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "retinopatia-diabetica",
+        "salud-comunitaria-pesquisa-seguimiento-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-nefropatia-diabetica",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: albuminuria en paciente con diabetes",
+      "prioridad": "rojo",
+      "patologia": "Nefropatía diabética",
+      "escenario": "Paciente de 62 años con diabetes tipo 2 e hipertensión. En controles presenta relación albúmina/creatinina urinaria elevada en mediciones repetidas y filtrado glomerular estimado disminuido. Se encuentra asintomático.",
+      "consignas": [
+        "¿Qué complicación sospechás?",
+        "¿Cómo interpretás albuminuria y filtrado glomerular?",
+        "¿Qué otras causas de enfermedad renal deberías considerar?",
+        "¿Qué medidas nefroprotectoras evaluarías?",
+        "¿Cómo organizarías el seguimiento?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Nefroangioesclerosis hipertensiva",
+          "fundamento": "La hipertensión crónica puede producir daño renal y coexistir con diabetes."
+        },
+        {
+          "diagnostico": "Glomerulopatía primaria",
+          "fundamento": "Debe considerarse especialmente ante sedimento activo, hematuria significativa o deterioro renal atípico."
+        },
+        {
+          "diagnostico": "Enfermedad renal obstructiva",
+          "fundamento": "Puede producir deterioro de función renal y requiere evaluación según clínica y estudios."
+        }
+      ],
+      "respuesta_esperada": "La sospecha principal es enfermedad renal crónica asociada a diabetes, con albuminuria persistente y reducción del filtrado. Se debe confirmar la evolución, revisar sedimento y posibles etiologías alternativas, controlar presión y glucemia, evaluar bloqueo del sistema renina-angiotensina y uso de inhibidores SGLT2 según indicación, además de monitorizar creatinina y potasio.",
+      "integracion": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica",
+        "nefropatia-diabetica",
+        "tratamiento-farmacologico-dm2",
+        "salud-comunitaria-pesquisa-seguimiento-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-neuropatia-diabetica",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: parestesias y pérdida de sensibilidad distal",
+      "prioridad": "rojo",
+      "patologia": "Neuropatía diabética",
+      "escenario": "Paciente de 55 años con diabetes tipo 2 de larga evolución refiere ardor y hormigueo en ambos pies, especialmente por la noche. En el examen presenta disminución de sensibilidad vibratoria y ausencia de percepción en algunos puntos evaluados con monofilamento.",
+      "consignas": [
+        "¿Cuál es tu hipótesis diagnóstica?",
+        "¿Qué patrón de distribución presenta?",
+        "¿Cómo evaluarías sensibilidad protectora y reflejos?",
+        "¿Qué diagnósticos alternativos considerarías?",
+        "¿Qué medidas terapéuticas y preventivas indicarías?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Neuropatía por déficit de vitamina B12",
+          "fundamento": "Puede producir parestesias y alteraciones sensitivas; debe considerarse especialmente en pacientes tratados prolongadamente con metformina."
+        },
+        {
+          "diagnostico": "Radiculopatía lumbosacra",
+          "fundamento": "Puede provocar dolor y alteraciones sensitivas en una distribución dermatomérica."
+        },
+        {
+          "diagnostico": "Polineuropatía alcohólica o tóxica",
+          "fundamento": "Puede generar compromiso distal simétrico y requiere investigar antecedentes y exposiciones."
+        }
+      ],
+      "respuesta_esperada": "El cuadro sugiere polineuropatía distal simétrica diabética. Se debe evaluar sensibilidad protectora, vibración y reflejos, revisar otras causas de neuropatía y valorar riesgo de lesiones del pie. El tratamiento incluye control metabólico, cuidado preventivo del pie y fármacos para dolor neuropático cuando corresponda.",
+      "integracion": [
+        "patologia-dano-microvascular",
+        "neuropatia-diabetica",
+        "pie-diabetico",
+        "salud-comunitaria-pesquisa-seguimiento-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-enfermedad-coronaria-diabetes",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: disnea y sospecha de isquemia miocárdica",
+      "prioridad": "rojo",
+      "patologia": "Enfermedad arterial coronaria",
+      "escenario": "Paciente de 66 años con diabetes tipo 2, hipertensión y dislipidemia consulta por disnea de esfuerzo y sudoración. No refiere dolor torácico típico. El ECG presenta alteraciones que requieren evaluación urgente.",
+      "consignas": [
+        "¿Qué diagnóstico cardiovascular debés descartar de manera prioritaria?",
+        "¿Por qué la diabetes puede asociarse a presentación atípica?",
+        "¿Qué estudios iniciales solicitarías?",
+        "¿Qué diagnósticos diferenciales considerarías?",
+        "¿Cuál es la conducta inicial?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Insuficiencia cardíaca",
+          "fundamento": "Puede producir disnea de esfuerzo y sudoración, y coexistir con enfermedad coronaria."
+        },
+        {
+          "diagnostico": "Tromboembolismo pulmonar",
+          "fundamento": "Puede manifestarse con disnea aguda y requiere evaluación según probabilidad clínica."
+        },
+        {
+          "diagnostico": "Arritmia cardíaca",
+          "fundamento": "Puede provocar disnea, sudoración, palpitaciones o inestabilidad hemodinámica."
+        }
+      ],
+      "respuesta_esperada": "Debe descartarse un síndrome coronario agudo, ya que la diabetes puede asociarse a isquemia silente o síntomas atípicos. La evaluación incluye ECG, troponinas seriadas según protocolo, monitorización y valoración clínica urgente. La conducta posterior depende del riesgo y del diagnóstico.",
+      "integracion": [
+        "patologia-aterosclerosis",
+        "enfermedad-vascular-aterosclerotica-diabetes",
+        "fisiologia-perfusion-vascular",
+        "salud-comunitaria-atencion-integral-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-enfermedad-cerebrovascular-diabetes",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: déficit neurológico focal de inicio súbito",
+      "prioridad": "rojo",
+      "patologia": "Enfermedad cerebrovascular",
+      "escenario": "Paciente de 70 años con diabetes tipo 2 e hipertensión presenta de manera súbita dificultad para hablar y pérdida de fuerza en brazo derecho. La familia informa que estaba asintomático una hora antes.",
+      "consignas": [
+        "¿Cuál es el diagnóstico sindrómico inicial?",
+        "¿Qué datos temporales son fundamentales?",
+        "¿Qué estudios de imágenes necesitás de urgencia?",
+        "¿Qué diagnósticos diferenciales deben considerarse?",
+        "¿Qué conducta inicial corresponde?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Hemorragia intracerebral",
+          "fundamento": "Puede producir déficit neurológico focal súbito y debe diferenciarse mediante neuroimágenes."
+        },
+        {
+          "diagnostico": "Hipoglucemia",
+          "fundamento": "Puede simular un evento cerebrovascular y debe medirse glucemia de inmediato."
+        },
+        {
+          "diagnostico": "Crisis epiléptica con parálisis de Todd",
+          "fundamento": "Puede generar déficit focal transitorio posterior a una convulsión."
+        }
+      ],
+      "respuesta_esperada": "Se debe sospechar un ACV agudo. Es fundamental establecer hora de inicio o última vez visto bien, evaluar estado clínico y glucemia, activar el circuito de ACV y realizar neuroimágenes urgentes para diferenciar isquemia de hemorragia. La elegibilidad para reperfusión depende de criterios clínicos e imagenológicos.",
+      "integracion": [
+        "patologia-aterosclerosis",
+        "enfermedad-vascular-aterosclerotica-diabetes",
+        "fisiologia-perfusion-vascular",
+        "salud-comunitaria-atencion-integral-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-enfermedad-arterial-periferica-diabetes",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: dolor de miembros inferiores y pulsos disminuidos",
+      "prioridad": "rojo",
+      "patologia": "Enfermedad arterial periférica",
+      "escenario": "Paciente de 64 años con diabetes tipo 2 y tabaquismo consulta por dolor en pantorrillas al caminar que mejora con el reposo. Presenta pulsos pedios disminuidos y una lesión distal de cicatrización lenta.",
+      "consignas": [
+        "¿Cuál es la principal sospecha diagnóstica?",
+        "¿Qué mecanismo explica la claudicación intermitente?",
+        "¿Cómo evaluarías la perfusión de miembros inferiores?",
+        "¿Qué diagnósticos diferenciales considerarías?",
+        "¿Qué medidas terapéuticas y preventivas indicarías?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Estenosis lumbar con claudicación neurógena",
+          "fundamento": "Puede producir dolor al caminar, aunque la relación con la postura y otros síntomas ayudan a diferenciarla."
+        },
+        {
+          "diagnostico": "Neuropatía periférica diabética",
+          "fundamento": "Puede producir ardor, parestesias y dolor distal, generalmente sin el patrón típico de claudicación vascular."
+        },
+        {
+          "diagnostico": "Insuficiencia venosa crónica",
+          "fundamento": "Puede generar edema, pesadez y cambios cutáneos, aunque su presentación suele diferir de la isquemia arterial."
+        }
+      ],
+      "respuesta_esperada": "El cuadro orienta a enfermedad arterial periférica aterosclerótica. La claudicación aparece por insuficiente aporte de oxígeno durante el ejercicio. Se evalúan pulsos, piel e índice tobillo-brazo, considerando que la calcificación arterial puede dar valores falsamente elevados. El tratamiento incluye control de factores de riesgo, ejercicio supervisado, tratamiento médico y evaluación vascular según gravedad.",
+      "integracion": [
+        "patologia-aterosclerosis",
+        "enfermedad-vascular-aterosclerotica-diabetes",
+        "anatomia-pie-y-circulacion-miembro-inferior",
+        "pie-diabetico"
+      ]
+    },
+    {
+      "slug": "ronda-preguntas-rojas-semana-2",
+      "tipo": "ronda_preguntas",
+      "titulo": "Ronda de preguntas rojas: complicaciones crónicas de la diabetes",
+      "prioridad": "rojo",
+      "instrucciones": [
+        "Responder sin consultar apuntes.",
+        "Explicar mecanismo fisiopatológico antes de enumerar manifestaciones.",
+        "Justificar qué estudio permite confirmar o evaluar cada complicación.",
+        "Relacionar cada complicación con prevención y tratamiento.",
+        "Ante cada respuesta, intentar defenderla oralmente durante uno o dos minutos."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Por qué la hiperglucemia crónica produce daño microvascular?",
+          "respuesta_clave": "Alteraciones metabólicas y endoteliales, estrés oxidativo, aumento de permeabilidad, engrosamiento de membrana basal y lesión progresiva de pequeños vasos."
+        },
+        {
+          "pregunta": "¿Qué diferencia a la retinopatía diabética no proliferativa de la proliferativa?",
+          "respuesta_clave": "La no proliferativa presenta lesiones microvasculares sin neovascularización. La proliferativa presenta nuevos vasos anormales por isquemia y riesgo de hemorragia y tracción."
+        },
+        {
+          "pregunta": "¿Qué dos parámetros son centrales para evaluar enfermedad renal crónica en diabetes?",
+          "respuesta_clave": "Relación albúmina/creatinina urinaria y filtrado glomerular estimado."
+        },
+        {
+          "pregunta": "¿Por qué una persona con neuropatía diabética puede desarrollar una úlcera sin advertirlo?",
+          "respuesta_clave": "Por pérdida de sensibilidad protectora, que impide percibir traumatismos, presión y lesiones."
+        },
+        {
+          "pregunta": "¿Cuáles son las tres expresiones clínicas principales de enfermedad macrovascular en diabetes?",
+          "respuesta_clave": "Enfermedad arterial coronaria, enfermedad cerebrovascular y enfermedad arterial periférica."
+        },
+        {
+          "pregunta": "Explicá la secuencia fisiopatológica de la aterosclerosis hasta la trombosis.",
+          "respuesta_clave": "Disfunción endotelial y retención de lipoproteínas, inflamación, células espumosas, formación de placa y posible rotura o erosión con trombosis."
+        },
+        {
+          "pregunta": "¿Cómo se evalúa inicialmente la enfermedad arterial periférica?",
+          "respuesta_clave": "Clínica, pulsos e índice tobillo-brazo, con interpretación cuidadosa si existe calcificación arterial."
+        },
+        {
+          "pregunta": "¿Qué elementos del examen físico permiten detectar riesgo de pie diabético?",
+          "respuesta_clave": "Sensibilidad protectora, vibración, deformidades, callosidades, lesiones, temperatura, coloración y pulsos."
+        },
+        {
+          "pregunta": "¿Por qué no se indican antibióticos en toda úlcera diabética?",
+          "respuesta_clave": "Porque la presencia de una úlcera no significa infección. Los antibióticos se indican cuando hay infección clínica."
+        },
+        {
+          "pregunta": "¿Qué beneficios cardiovasculares y renales pueden aportar los inhibidores SGLT2 en pacientes seleccionados?",
+          "respuesta_clave": "Reducen progresión de enfermedad renal y hospitalización por insuficiencia cardíaca en poblaciones indicadas, más allá de su efecto glucémico."
+        },
+        {
+          "pregunta": "¿Qué medidas deben acompañar el tratamiento farmacológico para prevenir complicaciones?",
+          "respuesta_clave": "Control de presión arterial y lípidos, alimentación, actividad física, abandono del tabaco, pesquisa sistemática, educación y seguimiento."
+        },
+        {
+          "pregunta": "Un paciente presenta albuminuria, pérdida de sensibilidad en los pies y visión borrosa. ¿Cómo organizás el abordaje?",
+          "respuesta_clave": "Evaluación renal con albuminuria y filtrado, examen neurológico y del pie, evaluación oftalmológica, control de factores de riesgo y coordinación de seguimiento interdisciplinario."
+        }
+      ],
+      "requiere": [
+        "patologia-dano-microvascular",
+        "patologia-aterosclerosis",
+        "retinopatia-diabetica",
+        "nefropatia-diabetica",
+        "neuropatia-diabetica",
+        "enfermedad-vascular-aterosclerotica-diabetes"
+      ],
+      "integra": [
+        "pie-diabetico",
+        "tratamiento-farmacologico-dm2",
+        "salud-comunitaria-prevencion-complicaciones-diabetes",
+        "salud-comunitaria-pesquisa-seguimiento-diabetes",
+        "salud-comunitaria-atencion-integral-diabetes"
+      ]
+    }
+  ]
+}

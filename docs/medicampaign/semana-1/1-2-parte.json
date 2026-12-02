@@ -1,0 +1,1384 @@
+
+{
+  "version": 2,
+  "parte": {
+    "numero": 2,
+    "total": 3,
+    "bloque": "Clínica y Terapéutica"
+  },
+  "semana": {
+    "numero": 1,
+    "eje": "E1",
+    "titulo": "Bases metabólicas: diabetes mellitus y complicaciones agudas"
+  },
+  "nodos": [
+    {
+      "slug": "diabetes-mellitus-tipo-1",
+      "tipo": "patologia",
+      "titulo": "Diabetes mellitus tipo 1",
+      "prioridad": "verde",
+      "grupo": "Endocrino-metabólico",
+      "sistemas": ["Endócrino", "Metabólico", "Renal", "Cardiovascular", "Neurológico"],
+      "ficha": {
+        "definicion": "La diabetes mellitus tipo 1 es una enfermedad metabólica caracterizada por hiperglucemia crónica debido a una deficiencia absoluta o casi absoluta de insulina. En la mayoría de los casos se produce por destrucción autoinmunitaria de las células beta pancreáticas. Sin insulina suficiente, la glucosa no puede utilizarse ni almacenarse adecuadamente en tejidos sensibles a esta hormona y aumenta la producción hepática de glucosa.",
+        "fisiopatologia": {
+          "explicacion": "En la mayoría de los pacientes existe una respuesta autoinmunitaria contra las células beta de los islotes pancreáticos. La destrucción progresiva de estas células reduce la secreción de insulina hasta que aparece hiperglucemia. Al faltar insulina, disminuye la captación de glucosa en músculo y tejido adiposo, aumenta la producción hepática de glucosa y se activa la lipólisis. Los ácidos grasos liberados llegan al hígado y se transforman en cuerpos cetónicos, por eso una complicación característica es la cetoacidosis diabética.",
+          "mecanismos": [
+            "Predisposición genética, especialmente asociada a determinados haplotipos HLA.",
+            "Desencadenantes ambientales posibles en individuos predispuestos.",
+            "Autoinmunidad contra componentes de las células beta.",
+            "Destrucción progresiva de células beta y disminución de insulina.",
+            "Aumento de gluconeogénesis y glucogenólisis hepática.",
+            "Aumento de lipólisis y cetogénesis por déficit de insulina."
+          ],
+          "cadena": "Autoinmunidad → destrucción de células beta → déficit absoluto de insulina → hiperglucemia + lipólisis → cetogénesis → riesgo de cetoacidosis."
+        },
+        "diagnostico": {
+          "criterios": [
+            "Glucemia plasmática en ayunas ≥126 mg/dL.",
+            "Glucemia ≥200 mg/dL a las 2 horas de una prueba oral de tolerancia a la glucosa con 75 g.",
+            "HbA1c ≥6,5% mediante método estandarizado.",
+            "Glucemia plasmática al azar ≥200 mg/dL en presencia de síntomas clásicos de hiperglucemia o crisis hiperglucémica."
+          ],
+          "confirmacion": "Si no existe hiperglucemia inequívoca con síntomas clásicos o crisis, se requiere confirmar el resultado con una segunda determinación anormal. Para orientar la etiología pueden solicitarse autoanticuerpos contra células beta y péptido C, interpretados según el contexto clínico.",
+          "estudios": [
+            "Glucemia plasmática.",
+            "HbA1c.",
+            "Cetonemia o cetonuria si hay sospecha de déficit importante de insulina o descompensación.",
+            "Autoanticuerpos: anti-GAD, IA-2, ZnT8 y otros según disponibilidad.",
+            "Péptido C como aproximación a la secreción endógena de insulina."
+          ]
+        },
+        "clinica": {
+          "manifestaciones": [
+            "Poliuria por diuresis osmótica.",
+            "Polidipsia secundaria a la pérdida de agua.",
+            "Polifagia por alteración de la utilización energética.",
+            "Pérdida de peso, incluso con aumento del apetito.",
+            "Astenia y cansancio.",
+            "Visión borrosa por cambios osmóticos.",
+            "En algunos pacientes, debut con cetoacidosis diabética."
+          ],
+          "presentacion": "Suele aparecer en niños, adolescentes o adultos jóvenes, pero puede comenzar a cualquier edad. Puede tener una evolución relativamente rápida, con síntomas que se hacen evidentes en días o semanas. La edad por sí sola no permite diferenciarla de la diabetes tipo 2.",
+          "signos_alarma": [
+            "Vómitos y dolor abdominal.",
+            "Deshidratación importante.",
+            "Respiración profunda y rápida.",
+            "Aliento cetónico.",
+            "Alteración del sensorio."
+          ]
+        },
+        "tratamiento": {
+          "objetivos": [
+            "Reemplazar la insulina que el organismo ya no produce en cantidad suficiente.",
+            "Prevenir cetoacidosis e hipoglucemias.",
+            "Mantener un control glucémico individualizado.",
+            "Reducir el riesgo de complicaciones crónicas.",
+            "Promover autonomía y educación para el autocuidado."
+          ],
+          "medidas": [
+            "Insulinoterapia basal-bolo o esquema intensificado equivalente.",
+            "Insulina basal para cubrir necesidades entre comidas y durante la noche.",
+            "Insulina prandial para cubrir hidratos de carbono y corregir hiperglucemias.",
+            "Educación sobre conteo de hidratos de carbono, monitoreo glucémico y ajuste de dosis.",
+            "Alimentación individualizada y actividad física adaptada.",
+            "Monitoreo de glucosa capilar o mediante sensor continuo cuando esté indicado."
+          ],
+          "farmacologia": [
+            "Insulinas basales: análogos de acción prolongada o insulina NPH según el esquema.",
+            "Insulinas prandiales: análogos rápidos o insulina regular según indicación.",
+            "La elección depende de disponibilidad, características del paciente, objetivos y riesgo de hipoglucemia."
+          ],
+          "idea_clave": "La insulina no es un complemento opcional en la diabetes tipo 1: es un tratamiento indispensable para la supervivencia."
+        },
+        "complicaciones": [
+          "Agudas: cetoacidosis diabética e hipoglucemia.",
+          "Crónicas microvasculares: retinopatía, nefropatía y neuropatía.",
+          "Crónicas macrovasculares: enfermedad coronaria, cerebrovascular y arterial periférica.",
+          "Mayor riesgo de infecciones y complicaciones del pie cuando existe daño neurológico o vascular."
+        ],
+        "prevencion": [
+          "No existe actualmente una estrategia general que garantice prevenir la diabetes tipo 1.",
+          "La educación sobre insulinoterapia y reconocimiento de síntomas reduce el riesgo de descompensaciones.",
+          "El seguimiento glucémico y el control de factores cardiovasculares ayudan a prevenir complicaciones.",
+          "Evaluación periódica renal, oftalmológica, neurológica y cardiovascular según edad, evolución y guías."
+        ],
+        "integracion": "La diabetes tipo 1 conecta inmunología, anatomía e histología del páncreas endocrino, fisiología de insulina y glucagón, bioquímica del metabolismo de glucosa y lípidos, patología de la lesión celular, clínica y farmacología de la insulina."
+      },
+      "preguntas": [
+        {
+          "id": "dm1-q1",
+          "tronco": "Clínica Médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "Definí diabetes mellitus tipo 1 y explicá cuál es el problema central de esta enfermedad.",
+          "respuesta_modelo": "La diabetes tipo 1 es una enfermedad metabólica en la que el organismo deja de producir suficiente insulina, generalmente porque el sistema inmunitario destruye las células beta del páncreas. Como la insulina permite que distintos tejidos utilicen y almacenen glucosa, cuando falta aumenta la glucemia. Además, el organismo empieza a utilizar grasas como fuente de energía y puede producir cuerpos cetónicos. Por eso el paciente necesita insulina desde el diagnóstico.",
+          "puntos_clave": [
+            "Hiperglucemia crónica.",
+            "Destrucción de células beta.",
+            "Déficit absoluto o casi absoluto de insulina.",
+            "Riesgo de cetosis y cetoacidosis.",
+            "Necesidad de insulinoterapia."
+          ],
+          "repregunta": "¿Por qué decimos que la insulina es indispensable para la vida en la diabetes tipo 1?"
+        },
+        {
+          "id": "dm1-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá cómo se produce la diabetes tipo 1 desde la autoinmunidad hasta la hiperglucemia.",
+          "respuesta_modelo": "En una persona predispuesta se desarrolla una respuesta inmunitaria contra componentes de las células beta pancreáticas. La destrucción de estas células reduce progresivamente la secreción de insulina. Cuando la cantidad de insulina ya no alcanza, disminuye la utilización periférica de glucosa y aumenta la producción hepática. Al mismo tiempo se activa la lipólisis y puede aumentar la producción de cuerpos cetónicos.",
+          "puntos_clave": [
+            "Predisposición genética.",
+            "Autoinmunidad.",
+            "Destrucción de células beta.",
+            "Déficit de insulina.",
+            "Hiperglucemia y cetogénesis."
+          ],
+          "repregunta": "¿Qué función cumple el péptido C en la evaluación de estos pacientes?"
+        },
+        {
+          "id": "dm1-q3",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo diagnosticás diabetes mellitus y qué estudios pueden orientarte a que sea tipo 1?",
+          "respuesta_modelo": "La diabetes se diagnostica con criterios de hiperglucemia: glucemia en ayunas igual o mayor a 126, HbA1c igual o mayor a 6,5%, glucemia a las dos horas de una sobrecarga oral igual o mayor a 200, o glucemia al azar igual o mayor a 200 con síntomas clásicos. Si no hay hiperglucemia inequívoca, se confirma con una segunda determinación. Para orientar a tipo 1 se pueden estudiar autoanticuerpos contra células beta y péptido C, que ayuda a estimar la secreción endógena de insulina.",
+          "puntos_clave": [
+            "Glucemia en ayunas ≥126 mg/dL.",
+            "HbA1c ≥6,5%.",
+            "Glucemia al azar ≥200 mg/dL con síntomas clásicos.",
+            "Confirmación si no existe hiperglucemia inequívoca.",
+            "Autoanticuerpos y péptido C para orientar la clasificación."
+          ],
+          "repregunta": "¿Una persona joven con obesidad necesariamente tiene diabetes tipo 2?"
+        },
+        {
+          "id": "dm1-q4",
+          "tronco": "Clínica Médica",
+          "faceta": "clinica",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "¿Cuáles son los síntomas clásicos de la diabetes y por qué aparecen?",
+          "respuesta_modelo": "Los síntomas clásicos son poliuria, polidipsia y polifagia. La glucosa elevada supera la capacidad de reabsorción renal y aparece glucosa en orina, que arrastra agua y produce poliuria. La pérdida de agua genera sed. A pesar de tener glucosa elevada en sangre, los tejidos no pueden utilizarla adecuadamente por la falta de insulina, por eso puede aparecer hambre y pérdida de peso.",
+          "puntos_clave": [
+            "Poliuria por diuresis osmótica.",
+            "Polidipsia por pérdida de agua.",
+            "Polifagia por alteración de la utilización energética.",
+            "Pérdida de peso.",
+            "Astenia y visión borrosa."
+          ],
+          "repregunta": "¿Por qué puede bajar de peso un paciente que tiene mucha hambre?"
+        },
+        {
+          "id": "dm1-q5",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá el esquema basal-bolo de insulinoterapia.",
+          "respuesta_modelo": "El esquema basal-bolo intenta imitar la secreción normal del páncreas. Se administra una insulina basal para cubrir las necesidades entre comidas y durante la noche, y una insulina rápida o ultrarrápida antes de las comidas para cubrir el aumento de glucosa que producen los alimentos. También pueden indicarse dosis correctoras según la glucemia. El esquema requiere educación, monitoreo y ajuste individual.",
+          "puntos_clave": [
+            "Insulina basal.",
+            "Insulina prandial.",
+            "Dosis correctoras cuando corresponda.",
+            "Monitoreo glucémico.",
+            "Educación y ajuste individual."
+          ],
+          "repregunta": "¿Qué diferencia existe entre una insulina basal y una prandial?"
+        },
+        {
+          "id": "dm1-q6",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo diferenciás inicialmente diabetes tipo 1 de tipo 2?",
+          "respuesta_modelo": "La diabetes tipo 1 suele tener un déficit marcado de insulina por destrucción de células beta, puede comenzar con síntomas más rápidos y tiene mayor tendencia a la cetosis. La tipo 2 se relaciona principalmente con resistencia a la insulina y deterioro progresivo de la función beta, y suele asociarse con sobrepeso, adiposidad central y otros componentes del síndrome metabólico. Sin embargo, la edad, el peso o la forma de presentación no alcanzan por sí solos para clasificar a todos los pacientes.",
+          "puntos_clave": [
+            "DM1: déficit absoluto o casi absoluto de insulina.",
+            "DM2: resistencia a la insulina y deterioro beta progresivo.",
+            "DM1: mayor tendencia a cetosis.",
+            "La edad y el peso no son criterios definitivos.",
+            "Autoanticuerpos y péptido C pueden ayudar."
+          ],
+          "repregunta": "¿Puede un adulto presentar diabetes tipo 1?"
+        },
+        {
+          "id": "dm1-q7",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Para diagnosticar diabetes tipo 1 es obligatorio que el paciente sea niño o adolescente.",
+          "correcta": false,
+          "explicacion": "La diabetes tipo 1 puede comenzar a cualquier edad. La edad de presentación no define por sí sola el tipo de diabetes."
+        },
+        {
+          "id": "dm1-q8",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es el tratamiento indispensable en una persona con diabetes tipo 1?",
+          "opciones": [
+            {
+              "texto": "Insulinoterapia",
+              "correcta": true,
+              "explicacion": "El paciente presenta déficit absoluto o casi absoluto de insulina."
+            },
+            {
+              "texto": "Metformina como monoterapia",
+              "correcta": false,
+              "explicacion": "No reemplaza la insulina que falta."
+            },
+            {
+              "texto": "Dieta sin hidratos de carbono",
+              "correcta": false,
+              "explicacion": "La alimentación no sustituye la insulinoterapia."
+            },
+            {
+              "texto": "Sulfonilureas como único tratamiento",
+              "correcta": false,
+              "explicacion": "No corrigen el déficit absoluto de insulina."
+            }
+          ]
+        },
+        {
+          "id": "dm1-q9",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "diferencial",
+          "enunciado": "Paciente de 19 años con poliuria, polidipsia, pérdida de peso y glucemia elevada. ¿Qué diagnósticos y estudios considerarías para clasificar su diabetes?",
+          "respuesta_modelo": "La primera posibilidad es diabetes mellitus de reciente diagnóstico. Por la edad, la pérdida de peso y la presentación sintomática, hay que considerar diabetes tipo 1, pero también otras formas de diabetes. Evaluaría cetonas y estado ácido-base si está deshidratado o presenta vómitos, y solicitaría autoanticuerpos y péptido C para orientar la clasificación. La prioridad inicial es descartar una descompensación aguda.",
+          "puntos_clave": [
+            "Confirmar hiperglucemia.",
+            "Evaluar cetosis y acidosis si hay síntomas de alarma.",
+            "Considerar DM1 y otros tipos de diabetes.",
+            "Autoanticuerpos y péptido C según contexto.",
+            "Descartar cetoacidosis."
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Robbins y Cotran: Bases patológicas de la enfermedad, diabetes mellitus.",
+        "Harrison: Principios de medicina interna, diabetes mellitus tipo 1.",
+        "Guyton y Hall: Tratado de fisiología médica, insulina y metabolismo de glucosa.",
+        "ADA: Standards of Care in Diabetes, clasificación y diagnóstico."
+      ]
+    },
+    {
+      "slug": "diabetes-mellitus-tipo-2",
+      "tipo": "patologia",
+      "titulo": "Diabetes mellitus tipo 2",
+      "prioridad": "verde",
+      "grupo": "Endocrino-metabólico",
+      "sistemas": ["Endócrino", "Metabólico", "Cardiovascular", "Renal", "Neurológico"],
+      "ficha": {
+        "definicion": "La diabetes mellitus tipo 2 es una enfermedad metabólica caracterizada por hiperglucemia crónica secundaria a una combinación variable de resistencia a la insulina y deterioro progresivo de la función de las células beta pancreáticas. Al comienzo el páncreas puede compensar la resistencia produciendo más insulina, pero con el tiempo esa respuesta resulta insuficiente.",
+        "fisiopatologia": {
+          "explicacion": "En la diabetes tipo 2, los tejidos responden menos a la insulina. El músculo capta menos glucosa, el hígado continúa produciéndola a pesar de que ya hay suficiente en sangre y el tejido adiposo libera más ácidos grasos. Al principio las células beta intentan compensar aumentando la secreción de insulina, pero progresivamente pierden capacidad funcional. También participan alteraciones de incretinas, glucagón, riñón y sistema nervioso central.",
+          "mecanismos": [
+            "Resistencia a la insulina en músculo, hígado y tejido adiposo.",
+            "Aumento de producción hepática de glucosa.",
+            "Aumento de lipólisis y ácidos grasos libres.",
+            "Hiperinsulinemia compensadora inicial.",
+            "Disfunción progresiva de células beta.",
+            "Alteración de secreción de incretinas y regulación del glucagón."
+          ],
+          "cadena": "Predisposición genética y factores ambientales → resistencia a la insulina → compensación beta inicial → deterioro progresivo de células beta → hiperglucemia sostenida."
+        },
+        "diagnostico": {
+          "criterios": [
+            "Glucemia plasmática en ayunas ≥126 mg/dL.",
+            "Glucemia ≥200 mg/dL a las 2 horas de una prueba oral de tolerancia con 75 g.",
+            "HbA1c ≥6,5% mediante método estandarizado.",
+            "Glucemia al azar ≥200 mg/dL con síntomas clásicos o crisis hiperglucémica."
+          ],
+          "confirmacion": "En ausencia de hiperglucemia inequívoca, confirmar mediante una segunda determinación anormal. La clasificación como tipo 2 se establece integrando presentación, antecedentes, factores de riesgo y, cuando existen dudas, estudios complementarios.",
+          "evaluacion_inicial": [
+            "Glucemia y HbA1c.",
+            "Presión arterial, peso, índice de masa corporal y perímetro abdominal.",
+            "Perfil lipídico.",
+            "Función renal y albuminuria.",
+            "Evaluación de riesgo cardiovascular.",
+            "Evaluación oftalmológica y de pies según el contexto."
+          ]
+        },
+        "clinica": {
+          "manifestaciones": [
+            "Puede ser asintomática durante años.",
+            "Poliuria, polidipsia y polifagia.",
+            "Cansancio y visión borrosa.",
+            "Infecciones recurrentes.",
+            "Heridas de cicatrización lenta.",
+            "Sobrepeso u obesidad abdominal frecuentes, aunque no obligatorios.",
+            "Acantosis nigricans como posible marcador de resistencia a la insulina."
+          ],
+          "presentacion": "Suele desarrollarse de manera gradual. Muchas veces se detecta en un control de rutina o al estudiar una complicación. Puede coexistir con hipertensión, dislipidemia, obesidad y enfermedad cardiovascular.",
+          "signos_alarma": [
+            "Deshidratación intensa.",
+            "Alteración del sensorio.",
+            "Debilidad marcada.",
+            "Hiperglucemia muy elevada.",
+            "Signos de infección o evento cardiovascular agudo."
+          ]
+        },
+        "tratamiento": {
+          "objetivos": [
+            "Alcanzar objetivos glucémicos individualizados.",
+            "Reducir el riesgo cardiovascular y renal.",
+            "Tratar factores de riesgo asociados.",
+            "Prevenir complicaciones microvasculares y macrovasculares.",
+            "Evitar hipoglucemias y efectos adversos."
+          ],
+          "medidas": [
+            "Plan alimentario individualizado y sostenible.",
+            "Actividad física aeróbica y de fuerza adaptada.",
+            "Reducción de peso cuando exista exceso de adiposidad.",
+            "Abordaje del tabaquismo, sueño y factores psicosociales.",
+            "Educación diabetológica y seguimiento periódico."
+          ],
+          "farmacologia": [
+            "Metformina: reduce principalmente la producción hepática de glucosa; puede ser una opción inicial según perfil clínico y función renal.",
+            "Inhibidores SGLT2: aumentan la eliminación urinaria de glucosa y aportan beneficios cardiorrenales en pacientes seleccionados.",
+            "Agonistas del receptor GLP-1: aumentan la secreción de insulina dependiente de glucosa, reducen glucagón, enlentecen vaciamiento gástrico y pueden favorecer pérdida de peso.",
+            "Insulina: indicada ante hiperglucemia marcada, síntomas catabólicos, descompensación o cuando otros tratamientos no alcanzan los objetivos.",
+            "La selección debe considerar enfermedad cardiovascular, insuficiencia cardíaca, enfermedad renal, peso, riesgo de hipoglucemia, tolerancia, costos y preferencias."
+          ],
+          "idea_clave": "El tratamiento de DM2 no consiste solamente en bajar la glucemia. Hay que reducir el riesgo cardiovascular y renal, tratar la obesidad cuando corresponda y elegir los fármacos según las características del paciente."
+        },
+        "complicaciones": [
+          "Retinopatía diabética.",
+          "Nefropatía diabética.",
+          "Neuropatía periférica y autonómica.",
+          "Enfermedad arterial coronaria.",
+          "Enfermedad cerebrovascular.",
+          "Enfermedad arterial periférica y pie diabético.",
+          "Cetoacidosis en determinadas circunstancias y estado hiperglucémico hiperosmolar."
+        ],
+        "prevencion": [
+          "Alimentación saludable y actividad física regular.",
+          "Control del peso y de la adiposidad central.",
+          "Identificación de personas con prediabetes o factores de riesgo.",
+          "Control de presión arterial y lípidos.",
+          "Evitar tabaquismo.",
+          "Seguimiento de función renal, retina, sensibilidad y circulación de miembros inferiores."
+        ],
+        "integracion": "La DM2 integra fisiología de insulina y glucagón, bioquímica de metabolismo energético, anatomía e histología pancreática, patología de resistencia a la insulina y daño vascular, clínica, nutrición y farmacología de antidiabéticos."
+      },
+      "preguntas": [
+        {
+          "id": "dm2-q1",
+          "tronco": "Clínica Médica",
+          "faceta": "definicion",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "Definí diabetes mellitus tipo 2 y explicá cuáles son sus dos mecanismos principales.",
+          "respuesta_modelo": "La diabetes tipo 2 es una enfermedad metabólica con hiperglucemia crónica que aparece por una combinación de resistencia a la insulina y deterioro progresivo de las células beta. Al principio el páncreas produce más insulina para compensar, pero con el tiempo no alcanza. El resultado es que el músculo capta menos glucosa, el hígado sigue liberándola y aumenta la glucemia.",
+          "puntos_clave": [
+            "Hiperglucemia crónica.",
+            "Resistencia a la insulina.",
+            "Deterioro progresivo de células beta.",
+            "Compensación inicial con hiperinsulinemia.",
+            "Aumento de producción hepática de glucosa."
+          ],
+          "repregunta": "¿Por qué puede existir hiperinsulinemia al comienzo de la enfermedad?"
+        },
+        {
+          "id": "dm2-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá qué significa resistencia a la insulina y qué ocurre en músculo, hígado y tejido adiposo.",
+          "respuesta_modelo": "La resistencia a la insulina significa que los tejidos responden menos de lo esperado a una determinada concentración de hormona. En el músculo disminuye la captación de glucosa. En el hígado no se suprime adecuadamente la producción de glucosa. En el tejido adiposo aumenta la lipólisis y se liberan más ácidos grasos, que contribuyen a empeorar la resistencia a la insulina y la alteración metabólica.",
+          "puntos_clave": [
+            "Menor respuesta a insulina.",
+            "Músculo: menor captación de glucosa.",
+            "Hígado: mayor producción de glucosa.",
+            "Tejido adiposo: aumento de lipólisis.",
+            "Ácidos grasos libres y deterioro metabólico."
+          ],
+          "repregunta": "¿Qué relación existe entre grasa visceral y resistencia a la insulina?"
+        },
+        {
+          "id": "dm2-q3",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "verde",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué criterios utilizás para diagnosticar diabetes tipo 2 y qué evaluación inicial completarías?",
+          "respuesta_modelo": "Utilizo los criterios bioquímicos de diabetes: glucemia en ayunas igual o mayor a 126, HbA1c igual o mayor a 6,5%, glucemia a las dos horas de una sobrecarga oral igual o mayor a 200 o glucemia al azar igual o mayor a 200 con síntomas clásicos. Si no hay hiperglucemia inequívoca, confirmo el resultado. Después evalúo presión arterial, peso, perfil lipídico, función renal, albuminuria y riesgo cardiovascular, además de revisar retina y pies según corresponda.",
+          "puntos_clave": [
+            "Criterios diagnósticos de diabetes.",
+            "Confirmación si corresponde.",
+            "Presión arterial y antropometría.",
+            "Perfil lipídico y función renal.",
+            "Albuminuria y evaluación de complicaciones."
+          ],
+          "repregunta": "¿Por qué es importante solicitar albuminuria aunque el paciente no tenga síntomas renales?"
+        },
+        {
+          "id": "dm2-q4",
+          "tronco": "Clínica Médica",
+          "faceta": "clinica",
+          "prioridad": "verde",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "¿Cómo puede presentarse clínicamente un paciente con diabetes tipo 2?",
+          "respuesta_modelo": "Puede estar asintomático durante mucho tiempo y detectarse en un control de laboratorio. Cuando aparecen síntomas, pueden ser poliuria, polidipsia, cansancio, visión borrosa e infecciones recurrentes. Es frecuente que tenga obesidad abdominal, hipertensión o dislipidemia, aunque no son obligatorias. En algunos pacientes el diagnóstico aparece al estudiar una complicación cardiovascular, renal, ocular o neurológica.",
+          "puntos_clave": [
+            "Frecuentemente asintomática al inicio.",
+            "Poliuria y polidipsia.",
+            "Cansancio y visión borrosa.",
+            "Infecciones recurrentes.",
+            "Asociación frecuente con riesgo cardiometabólico."
+          ],
+          "repregunta": "¿Qué es la acantosis nigricans y con qué mecanismo se relaciona?"
+        },
+        {
+          "id": "dm2-q5",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "verde",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Compará metformina, inhibidores SGLT2 y agonistas GLP-1 en el tratamiento de DM2.",
+          "respuesta_modelo": "La metformina reduce principalmente la producción hepática de glucosa y suele tener bajo riesgo de hipoglucemia cuando se utiliza sola. Los inhibidores SGLT2 aumentan la eliminación urinaria de glucosa y tienen beneficios importantes en determinados pacientes con insuficiencia cardíaca o enfermedad renal crónica. Los agonistas GLP-1 aumentan la secreción de insulina dependiente de glucosa, reducen el glucagón y pueden producir pérdida de peso. La elección depende de las comorbilidades, el riesgo cardiovascular y renal, el peso, la función renal, los efectos adversos y el acceso.",
+          "puntos_clave": [
+            "Metformina: disminuye producción hepática de glucosa.",
+            "SGLT2: glucosuria y beneficios cardiorrenales en pacientes seleccionados.",
+            "GLP-1: efecto incretina y reducción de peso.",
+            "Riesgo de hipoglucemia generalmente bajo con estos fármacos solos.",
+            "Tratamiento individualizado."
+          ],
+          "repregunta": "¿Por qué elegirías un inhibidor SGLT2 en un paciente con DM2 e insuficiencia cardíaca?"
+        },
+        {
+          "id": "dm2-q6",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Por qué la diabetes tipo 2 debe tratarse como una enfermedad cardiometabólica y no solamente como una glucemia elevada?",
+          "respuesta_modelo": "Porque la diabetes tipo 2 suele formar parte de un conjunto de alteraciones que aumentan el riesgo cardiovascular y renal. Además de la hiperglucemia pueden coexistir hipertensión, dislipidemia, obesidad y enfermedad vascular. Por eso el tratamiento debe contemplar control glucémico, presión arterial, lípidos, peso, función renal, tabaquismo y prevención cardiovascular.",
+          "puntos_clave": [
+            "Riesgo cardiovascular aumentado.",
+            "Asociación con hipertensión y dislipidemia.",
+            "Relación con obesidad y resistencia a insulina.",
+            "Riesgo renal.",
+            "Abordaje integral."
+          ],
+          "repregunta": "¿Qué beneficios cardiorrenales pueden aportar algunos antidiabéticos más allá de reducir la glucemia?"
+        },
+        {
+          "id": "dm2-q7",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La diabetes tipo 2 puede permanecer asintomática durante años antes de ser diagnosticada.",
+          "correcta": true,
+          "explicacion": "Su evolución suele ser gradual y puede detectarse mediante controles de laboratorio o por la aparición de complicaciones."
+        },
+        {
+          "id": "dm2-q8",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál de las siguientes afirmaciones sobre los inhibidores SGLT2 es correcta?",
+          "opciones": [
+            {
+              "texto": "Aumentan la eliminación urinaria de glucosa",
+              "correcta": true,
+              "explicacion": "Inhiben la reabsorción de glucosa mediada por SGLT2 en el túbulo proximal."
+            },
+            {
+              "texto": "Estimulan directamente la secreción de insulina sin depender de la glucemia",
+              "correcta": false,
+              "explicacion": "No actúan como secretagogos directos de insulina."
+            },
+            {
+              "texto": "Bloquean la absorción intestinal de todos los hidratos de carbono",
+              "correcta": false,
+              "explicacion": "Ese no es su mecanismo de acción."
+            },
+            {
+              "texto": "Reemplazan siempre a la insulina en diabetes tipo 1",
+              "correcta": false,
+              "explicacion": "No reemplazan la insulinoterapia y pueden aumentar el riesgo de cetoacidosis en determinados contextos."
+            }
+          ]
+        },
+        {
+          "id": "dm2-q9",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "diferencial",
+          "enunciado": "Paciente de 52 años con obesidad abdominal, hipertensión, glucemia elevada y acantosis nigricans. ¿Qué mecanismo sospechás y qué otras alteraciones buscarías?",
+          "respuesta_modelo": "Sospecho resistencia a la insulina y diabetes tipo 2, aunque debo confirmar el diagnóstico con laboratorio. Buscaría dislipidemia, hipertensión, enfermedad renal mediante filtrado y albuminuria, y otros componentes del riesgo cardiovascular. También evaluaría hábitos, antecedentes familiares, peso y posibles complicaciones.",
+          "puntos_clave": [
+            "Sospecha de resistencia a insulina.",
+            "Confirmación bioquímica de diabetes.",
+            "Evaluación de lípidos y presión arterial.",
+            "Función renal y albuminuria.",
+            "Evaluación integral del riesgo cardiovascular."
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Robbins y Cotran: Bases patológicas de la enfermedad, diabetes mellitus tipo 2.",
+        "Harrison: Principios de medicina interna, diabetes tipo 2.",
+        "Guyton y Hall: Tratado de fisiología médica, acción de insulina.",
+        "Goodman & Gilman: Las bases farmacológicas de la terapéutica, fármacos antidiabéticos.",
+        "ADA: Standards of Care in Diabetes, diagnóstico y tratamiento de DM2."
+      ]
+    },
+    {
+      "slug": "cetoacidosis-diabetica",
+      "tipo": "patologia",
+      "titulo": "Cetoacidosis diabética",
+      "prioridad": "roja",
+      "grupo": "Endocrino-metabólico",
+      "sistemas": ["Endócrino", "Metabólico", "Renal", "Cardiovascular"],
+      "ficha": {
+        "definicion": "La cetoacidosis diabética es una complicación metabólica aguda y potencialmente mortal, caracterizada por la combinación de cetosis, acidosis metabólica y diabetes o hiperglucemia. Se produce por déficit importante de insulina junto con aumento de hormonas contrarreguladoras. Puede presentarse en diabetes tipo 1 y también en diabetes tipo 2.",
+        "fisiopatologia": {
+          "explicacion": "Cuando falta insulina y aumentan hormonas como glucagón, catecolaminas, cortisol y hormona de crecimiento, el hígado aumenta la producción de glucosa y el tejido adiposo libera ácidos grasos. El hígado transforma esos ácidos grasos en cuerpos cetónicos, especialmente beta-hidroxibutirato y acetoacetato. La acumulación de cetonas produce acidosis metabólica. La hiperglucemia genera diuresis osmótica, pérdida de agua y electrolitos, y deshidratación.",
+          "mecanismos": [
+            "Déficit absoluto o relativo importante de insulina.",
+            "Aumento de hormonas contrarreguladoras.",
+            "Aumento de gluconeogénesis y glucogenólisis.",
+            "Lipólisis y liberación de ácidos grasos.",
+            "Cetogénesis hepática.",
+            "Acidosis metabólica con aumento del anión gap.",
+            "Diuresis osmótica y pérdida de agua y electrolitos."
+          ],
+          "cadena": "Déficit de insulina + hormonas contrarreguladoras → hiperglucemia + lipólisis → cetogénesis → acidosis metabólica + diuresis osmótica → deshidratación y alteraciones electrolíticas."
+        },
+        "diagnostico": {
+          "criterios": [
+            "Diabetes conocida o hiperglucemia, habitualmente glucemia ≥200 mg/dL.",
+            "Cetonemia elevada, especialmente beta-hidroxibutirato ≥3 mmol/L, o cetonuria significativa si no se dispone de medición sanguínea.",
+            "Acidosis metabólica: pH venoso <7,30 o bicarbonato <18 mEq/L."
+          ],
+          "estudios": [
+            "Glucemia plasmática y capilar.",
+            "Cetonemia, preferentemente beta-hidroxibutirato.",
+            "Gasometría venosa para pH y bicarbonato.",
+            "Ionograma, urea y creatinina.",
+            "Anión gap.",
+            "Osmolalidad cuando corresponda.",
+            "ECG y evaluación de potasio.",
+            "Búsqueda del factor desencadenante: infección, omisión de insulina, infarto, fármacos u otros."
+          ],
+          "interpretacion": "La glucemia puede ser menor de 200 mg/dL en algunas formas de cetoacidosis, incluida la asociada a inhibidores SGLT2. Por eso no debe descartarse el diagnóstico solamente porque la glucemia no sea extremadamente elevada."
+        },
+        "clinica": {
+          "manifestaciones": [
+            "Poliuria y polidipsia previas.",
+            "Náuseas y vómitos.",
+            "Dolor abdominal.",
+            "Deshidratación y sequedad de mucosas.",
+            "Taquicardia e hipotensión según gravedad.",
+            "Respiración de Kussmaul.",
+            "Aliento cetónico.",
+            "Compromiso del sensorio en cuadros graves."
+          ],
+          "signos_alarma": [
+            "Hipotensión o shock.",
+            "Alteración del estado de conciencia.",
+            "Vómitos persistentes.",
+            "Respiración profunda y rápida.",
+            "Deshidratación grave.",
+            "Alteraciones importantes del potasio."
+          ]
+        },
+        "tratamiento": {
+          "objetivos": [
+            "Restablecer el volumen circulante.",
+            "Corregir el déficit de insulina.",
+            "Controlar la cetogénesis y la acidosis.",
+            "Corregir alteraciones electrolíticas, especialmente del potasio.",
+            "Identificar y tratar el desencadenante.",
+            "Evitar hipoglucemia, hipopotasemia y complicaciones del tratamiento."
+          ],
+          "medidas": [
+            "Evaluación inicial ABC, estado hemodinámico y nivel de conciencia.",
+            "Reposición de líquidos intravenosos con cristaloides según estado clínico y comorbilidades.",
+            "Insulina regular intravenosa según protocolo.",
+            "Control seriado de glucemia, cetonas, electrolitos, función renal y equilibrio ácido-base.",
+            "Reposición de potasio según concentración plasmática y función renal.",
+            "Agregar dextrosa a los líquidos cuando la glucemia desciende al umbral indicado por el protocolo, para continuar resolviendo la cetosis sin provocar hipoglucemia.",
+            "Bicarbonato solamente en situaciones excepcionales de acidemia muy grave y bajo protocolo."
+          ],
+          "farmacologia": [
+            "Insulina regular intravenosa: detiene lipólisis y cetogénesis y reduce la glucemia.",
+            "Potasio: su reposición depende del valor inicial y de la función renal; si existe hipopotasemia importante, debe corregirse antes de iniciar insulina.",
+            "Cristaloides: restauran volumen y perfusión.",
+            "Dextrosa: permite mantener insulina hasta resolver la cetosis cuando la glucemia ya descendió."
+          ],
+          "idea_clave": "No alcanza con bajar la glucemia. El objetivo es resolver la cetosis y la acidosis, reponer volumen y electrolitos y tratar el desencadenante."
+        },
+        "complicaciones": [
+          "Shock hipovolémico.",
+          "Hipopotasemia durante el tratamiento.",
+          "Hipoglucemia iatrogénica.",
+          "Lesión renal aguda.",
+          "Alteración del sensorio y coma.",
+          "Edema cerebral, infrecuente y especialmente relevante en población pediátrica.",
+          "Arritmias por alteraciones del potasio."
+        ],
+        "prevencion": [
+          "No suspender insulina basal durante enfermedades intercurrentes sin indicación médica.",
+          "Plan de días de enfermedad con controles de glucemia y cetonas según indicación.",
+          "Educación para reconocer signos de alarma.",
+          "Acceso a insulina y material de monitoreo.",
+          "Identificación y tratamiento temprano de infecciones y otros desencadenantes."
+        ],
+        "integracion": "La cetoacidosis integra déficit de insulina, metabolismo de lípidos, cetogénesis hepática, equilibrio ácido-base, fisiología renal, semiología de deshidratación, interpretación de laboratorio y farmacología de insulina y potasio."
+      },
+      "preguntas": [
+        {
+          "id": "cad-q1",
+          "tronco": "Clínica Médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Definí cetoacidosis diabética y nombrá los tres componentes que permiten reconocerla.",
+          "respuesta_modelo": "La cetoacidosis diabética es una complicación aguda grave producida por déficit importante de insulina y aumento de hormonas contrarreguladoras. Se reconoce por la presencia de diabetes o hiperglucemia, cetosis y acidosis metabólica. Además suele acompañarse de deshidratación y alteraciones electrolíticas por diuresis osmótica.",
+          "puntos_clave": [
+            "Déficit de insulina.",
+            "Hiperglucemia o diabetes conocida.",
+            "Cetosis.",
+            "Acidosis metabólica.",
+            "Deshidratación frecuente."
+          ],
+          "repregunta": "¿Puede existir cetoacidosis con glucemia no muy elevada?"
+        },
+        {
+          "id": "cad-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicá paso a paso cómo el déficit de insulina termina produciendo acidosis metabólica.",
+          "respuesta_modelo": "Cuando falta insulina aumentan las hormonas contrarreguladoras y se activa la lipólisis. Los ácidos grasos liberados llegan al hígado, donde se convierten en cuerpos cetónicos, principalmente beta-hidroxibutirato y acetoacetato. Al acumularse, estos ácidos consumen bicarbonato y producen una acidosis metabólica con aumento del anión gap. En paralelo, la hiperglucemia genera diuresis osmótica y agrava la deshidratación.",
+          "puntos_clave": [
+            "Déficit de insulina.",
+            "Aumento de hormonas contrarreguladoras.",
+            "Lipólisis.",
+            "Cetogénesis hepática.",
+            "Acumulación de cuerpos cetónicos.",
+            "Acidosis metabólica con anión gap elevado."
+          ],
+          "repregunta": "¿Cuál es el cuerpo cetónico predominante en la cetoacidosis?"
+        },
+        {
+          "id": "cad-q3",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué criterios y estudios utilizás para diagnosticar cetoacidosis diabética?",
+          "respuesta_modelo": "Busco la combinación de diabetes o hiperglucemia, cetosis y acidosis metabólica. Solicito glucemia, beta-hidroxibutirato o cetonas, gasometría venosa, bicarbonato, ionograma, función renal y anión gap. También evalúo potasio y busco el desencadenante, por ejemplo infección u omisión de insulina. Una glucemia no muy elevada no descarta el cuadro.",
+          "puntos_clave": [
+            "Glucemia o diabetes conocida.",
+            "Beta-hidroxibutirato elevado o cetonuria significativa.",
+            "pH <7,30 o bicarbonato <18 mEq/L.",
+            "Ionograma y función renal.",
+            "Búsqueda del desencadenante."
+          ],
+          "repregunta": "¿Por qué preferimos medir beta-hidroxibutirato en sangre?"
+        },
+        {
+          "id": "cad-q4",
+          "tronco": "Clínica Médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí la presentación clínica típica de una cetoacidosis diabética.",
+          "respuesta_modelo": "El paciente puede comenzar con poliuria, polidipsia y pérdida de peso. Luego aparecen náuseas, vómitos y dolor abdominal, junto con signos de deshidratación como sequedad de mucosas, taquicardia e hipotensión. En los cuadros más avanzados puede presentar respiración de Kussmaul, aliento cetónico y alteración del sensorio.",
+          "puntos_clave": [
+            "Poliuria y polidipsia.",
+            "Náuseas, vómitos y dolor abdominal.",
+            "Deshidratación.",
+            "Respiración de Kussmaul.",
+            "Aliento cetónico y alteración del sensorio."
+          ],
+          "repregunta": "¿Qué significa respiración de Kussmaul y por qué aparece?"
+        },
+        {
+          "id": "cad-q5",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicá los pilares del tratamiento de la cetoacidosis diabética y por qué es importante controlar el potasio.",
+          "respuesta_modelo": "El tratamiento se basa en reposición de líquidos, insulina intravenosa, corrección de electrolitos y tratamiento del desencadenante. El potasio es fundamental porque el déficit corporal total suele existir aunque el valor inicial en sangre sea normal o elevado. Al administrar insulina, el potasio entra a las células y puede caer rápidamente. Si el paciente tiene hipopotasemia importante, se debe corregir antes de iniciar insulina para evitar arritmias graves.",
+          "puntos_clave": [
+            "Reposición de volumen.",
+            "Insulina intravenosa.",
+            "Control y reposición de potasio.",
+            "Monitoreo metabólico seriado.",
+            "Tratamiento del desencadenante."
+          ],
+          "repregunta": "¿Por qué el potasio sérico puede estar elevado al ingreso aunque exista déficit corporal total?"
+        },
+        {
+          "id": "cad-q6",
+          "tronco": "Clínica Médica",
+          "faceta": "complicaciones",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué complicaciones puede presentar el paciente con cetoacidosis durante la enfermedad o su tratamiento?",
+          "respuesta_modelo": "Puede presentar shock por deshidratación, lesión renal aguda, alteraciones del potasio y arritmias. Durante el tratamiento pueden aparecer hipoglucemia e hipopotasemia si no se controla adecuadamente. En niños debe tenerse presente el riesgo de edema cerebral, que es infrecuente pero grave.",
+          "puntos_clave": [
+            "Shock hipovolémico.",
+            "Lesión renal aguda.",
+            "Hipopotasemia y arritmias.",
+            "Hipoglucemia iatrogénica.",
+            "Edema cerebral, especialmente en pediatría."
+          ],
+          "repregunta": "¿Qué alteración electrolítica puede desencadenar arritmias durante el tratamiento?"
+        },
+        {
+          "id": "cad-q7",
+          "tronco": "Clínica Médica",
+          "faceta": "prevencion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo prevenís una nueva cetoacidosis en un paciente con diabetes?",
+          "respuesta_modelo": "La prevención incluye educación sobre adherencia a la insulina, no suspender la insulina basal por cuenta propia, monitorear glucemia y cetonas durante enfermedades intercurrentes según el plan indicado y consultar precozmente ante vómitos, dolor abdominal o cetonas elevadas. También es importante garantizar acceso a insulina y reconocer infecciones u otros factores desencadenantes.",
+          "puntos_clave": [
+            "Adherencia a insulina.",
+            "No suspender basal sin indicación.",
+            "Plan para días de enfermedad.",
+            "Control de glucemia y cetonas.",
+            "Consulta temprana."
+          ],
+          "repregunta": "¿Qué indicaciones generales le darías a un paciente con diabetes tipo 1 que presenta fiebre y vómitos?"
+        },
+        {
+          "id": "cad-q8",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál de las siguientes combinaciones es compatible con cetoacidosis diabética?",
+          "opciones": [
+            {
+              "texto": "Cetonemia elevada y acidosis metabólica",
+              "correcta": true,
+              "explicacion": "La cetosis y la acidosis metabólica son componentes esenciales del cuadro."
+            },
+            {
+              "texto": "Hiperglucemia aislada sin cetosis ni acidosis",
+              "correcta": false,
+              "explicacion": "La hiperglucemia aislada no define cetoacidosis."
+            },
+            {
+              "texto": "Hipoglucemia con alcalosis metabólica",
+              "correcta": false,
+              "explicacion": "No corresponde al patrón diagnóstico."
+            },
+            {
+              "texto": "Hipernatremia aislada con bicarbonato elevado",
+              "correcta": false,
+              "explicacion": "No constituye el patrón característico."
+            }
+          ]
+        },
+        {
+          "id": "cad-q9",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "diferencial",
+          "enunciado": "Paciente con diabetes, vómitos, dolor abdominal, respiración profunda, glucemia elevada y deshidratación. ¿Qué diagnóstico sospechás y qué otros cuadros debés diferenciar?",
+          "respuesta_modelo": "Sospecho cetoacidosis diabética y debo confirmarla con cetonemia y evaluación ácido-base. También considero estado hiperglucémico hiperosmolar, sepsis, abdomen agudo, pancreatitis y otras causas de acidosis metabólica. La evaluación inicial debe determinar estabilidad hemodinámica, estado de conciencia, función renal y potasio, mientras se busca el desencadenante.",
+          "puntos_clave": [
+            "Sospecha de cetoacidosis.",
+            "Confirmar cetosis y acidosis.",
+            "Diferenciar de EHH.",
+            "Considerar sepsis y causas abdominales.",
+            "Evaluar potasio, función renal y estado hemodinámico."
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Harrison: Principios de medicina interna, crisis hiperglucémicas.",
+        "Farreras-Rozman: Medicina interna, cetoacidosis diabética.",
+        "Goodman & Gilman: Las bases farmacológicas de la terapéutica, insulina.",
+        "ADA: Standards of Care in Diabetes, crisis hiperglucémicas."
+      ]
+    },
+    {
+      "slug": "estado-hiperglucemico-hiperosmolar",
+      "tipo": "patologia",
+      "titulo": "Estado hiperglucémico hiperosmolar",
+      "prioridad": "roja",
+      "grupo": "Endocrino-metabólico",
+      "sistemas": ["Endócrino", "Metabólico", "Renal", "Neurológico", "Cardiovascular"],
+      "ficha": {
+        "definicion": "El estado hiperglucémico hiperosmolar es una complicación aguda grave de la diabetes caracterizada por hiperglucemia marcada, hiperosmolalidad y deshidratación profunda, sin cetosis significativa ni acidosis metabólica importante en la mayoría de los casos. Se presenta con mayor frecuencia en personas con diabetes tipo 2 y puede acompañarse de alteraciones neurológicas.",
+        "fisiopatologia": {
+          "explicacion": "Existe insulina suficiente para limitar en parte la lipólisis y la cetogénesis, pero no alcanza para controlar la glucemia. La hiperglucemia intensa produce glucosuria y diuresis osmótica, con pérdida progresiva de agua y electrolitos. Si el paciente no logra compensar esa pérdida mediante la ingesta, aumenta la osmolalidad plasmática y aparece deshidratación severa. La hiperosmolalidad puede alterar el funcionamiento del sistema nervioso central.",
+          "mecanismos": [
+            "Déficit relativo de insulina.",
+            "Aumento de hormonas contrarreguladoras.",
+            "Producción hepática aumentada de glucosa.",
+            "Hiperglucemia intensa y glucosuria.",
+            "Diuresis osmótica y pérdida de agua y electrolitos.",
+            "Aumento de osmolalidad plasmática.",
+            "Alteración neurológica por hiperosmolalidad y deshidratación."
+          ],
+          "cadena": "Déficit relativo de insulina → hiperglucemia marcada → glucosuria y diuresis osmótica → pérdida intensa de agua → hiperosmolalidad → alteración del sensorio."
+        },
+        "diagnostico": {
+          "criterios": [
+            "Glucemia plasmática ≥600 mg/dL.",
+            "Osmolalidad efectiva >300 mOsm/kg o osmolalidad total >320 mOsm/kg, según el criterio utilizado.",
+            "Ausencia de cetosis significativa: beta-hidroxibutirato <3 mmol/L o cetonuria ausente/leve.",
+            "Ausencia de acidosis importante: pH ≥7,30 y bicarbonato ≥15 mEq/L."
+          ],
+          "estudios": [
+            "Glucemia plasmática.",
+            "Ionograma y osmolalidad.",
+            "Urea y creatinina.",
+            "Gasometría venosa.",
+            "Cetonemia o cetonuria.",
+            "Evaluación neurológica.",
+            "ECG y búsqueda de factores precipitantes."
+          ],
+          "formula": "Osmolalidad efectiva aproximada = 2 × sodio medido + glucosa/18, con sodio en mEq/L y glucosa en mg/dL. La osmolalidad total puede incluir urea según la fórmula utilizada."
+        },
+        "clinica": {
+          "manifestaciones": [
+            "Poliuria y polidipsia iniciales, que pueden pasar inadvertidas.",
+            "Deshidratación intensa.",
+            "Hipotensión y taquicardia.",
+            "Debilidad y deterioro del estado general.",
+            "Confusión y letargo.",
+            "Convulsiones o coma en casos graves.",
+            "Signos neurológicos focales en algunos pacientes."
+          ],
+          "presentacion": "Suele desarrollarse durante días o semanas, especialmente en adultos mayores con diabetes tipo 2, enfermedades intercurrentes o dificultades para acceder al agua. La alteración neurológica puede ser una manifestación central.",
+          "signos_alarma": [
+            "Alteración del sensorio.",
+            "Convulsiones.",
+            "Hipotensión o shock.",
+            "Deshidratación profunda.",
+            "Hipernatremia o hiperosmolalidad marcada."
+          ]
+        },
+        "tratamiento": {
+          "objetivos": [
+            "Restituir el volumen circulante y corregir la deshidratación.",
+            "Reducir gradualmente la osmolalidad.",
+            "Corregir alteraciones electrolíticas.",
+            "Reducir la hiperglucemia de forma controlada.",
+            "Tratar el desencadenante.",
+            "Evitar cambios osmóticos demasiado rápidos."
+          ],
+          "medidas": [
+            "Evaluación hemodinámica y neurológica inicial.",
+            "Reposición intravenosa de líquidos con cristaloides, individualizada según edad, función cardíaca y renal.",
+            "Control seriado de glucemia, sodio, potasio, función renal y osmolalidad.",
+            "Insulina intravenosa según protocolo, luego de iniciar la reposición de volumen y valorar el potasio.",
+            "Corrección cuidadosa de sodio y osmolalidad.",
+            "Tratamiento de infecciones, eventos cardiovasculares u otros factores precipitantes."
+          ],
+          "farmacologia": [
+            "Insulina regular intravenosa según protocolo.",
+            "Cristaloides para reposición de volumen.",
+            "Potasio según laboratorio y función renal.",
+            "Dextrosa cuando corresponda al descender la glucemia, evitando descensos excesivamente rápidos."
+          ],
+          "idea_clave": "En el estado hiperosmolar la prioridad es recuperar volumen y corregir la hiperosmolalidad de manera controlada. No se debe bajar la glucemia de forma brusca."
+        },
+        "complicaciones": [
+          "Shock hipovolémico.",
+          "Lesión renal aguda.",
+          "Convulsiones y coma.",
+          "Trombosis venosa o arterial.",
+          "Eventos cardiovasculares asociados.",
+          "Alteraciones electrolíticas.",
+          "Complicaciones neurológicas por cambios osmóticos."
+        ],
+        "prevencion": [
+          "Diagnóstico y seguimiento de diabetes tipo 2.",
+          "Educación sobre hidratación y control durante enfermedades intercurrentes.",
+          "Reconocimiento temprano de poliuria, polidipsia y deterioro general.",
+          "Acceso a líquidos, medicación y atención médica.",
+          "Tratamiento oportuno de infecciones y otros desencadenantes."
+        ],
+        "integracion": "El EHH integra fisiología renal y balance hídrico, metabolismo de glucosa, osmolalidad, sodio y potasio, clínica neurológica, evaluación hemodinámica y tratamiento con fluidos e insulina."
+      },
+      "preguntas": [
+        {
+          "id": "ehh-q1",
+          "tronco": "Clínica Médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Definí estado hiperglucémico hiperosmolar y explicá cuáles son sus características principales.",
+          "respuesta_modelo": "El estado hiperglucémico hiperosmolar es una complicación aguda grave de la diabetes, generalmente tipo 2, caracterizada por hiperglucemia muy marcada, hiperosmolalidad y deshidratación intensa. A diferencia de la cetoacidosis, suele existir suficiente insulina para limitar la producción de cuerpos cetónicos, por lo que no hay cetosis significativa ni acidosis importante. Puede producir alteraciones neurológicas.",
+          "puntos_clave": [
+            "Hiperglucemia marcada.",
+            "Hiperosmolalidad.",
+            "Deshidratación intensa.",
+            "Ausencia habitual de cetosis significativa.",
+            "Compromiso neurológico posible."
+          ],
+          "repregunta": "¿Por qué suele aparecer en personas con diabetes tipo 2?"
+        },
+        {
+          "id": "ehh-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá por qué el estado hiperosmolar produce una deshidratación tan intensa.",
+          "respuesta_modelo": "La hiperglucemia supera la capacidad renal de reabsorber toda la glucosa filtrada. Aparece glucosuria y la glucosa arrastra agua hacia la orina, generando diuresis osmótica. El paciente pierde grandes cantidades de agua y electrolitos. Si no puede compensar esas pérdidas tomando líquidos, aumenta la concentración de solutos en el plasma y aparece hiperosmolalidad.",
+          "puntos_clave": [
+            "Hiperglucemia intensa.",
+            "Glucosuria.",
+            "Diuresis osmótica.",
+            "Pérdida de agua y electrolitos.",
+            "Hiperosmolalidad."
+          ],
+          "repregunta": "¿Qué relación existe entre osmolalidad plasmática y estado de conciencia?"
+        },
+        {
+          "id": "ehh-q3",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué criterios utilizás para diagnosticar estado hiperglucémico hiperosmolar?",
+          "respuesta_modelo": "Busco glucemia igual o mayor a 600 mg/dL, osmolalidad efectiva mayor a 300 o total mayor a 320 mOsm/kg, ausencia de cetosis significativa y ausencia de acidosis importante, habitualmente con pH igual o mayor a 7,30 y bicarbonato igual o mayor a 15. Completo con ionograma, función renal, gasometría, cetonas y evaluación neurológica.",
+          "puntos_clave": [
+            "Glucemia ≥600 mg/dL.",
+            "Osmolalidad efectiva >300 o total >320 mOsm/kg.",
+            "Beta-hidroxibutirato <3 mmol/L o cetosis ausente/leve.",
+            "pH ≥7,30 y bicarbonato ≥15 mEq/L.",
+            "Evaluación renal, electrolítica y neurológica."
+          ],
+          "repregunta": "¿Cómo calculás aproximadamente la osmolalidad efectiva?"
+        },
+        {
+          "id": "ehh-q4",
+          "tronco": "Clínica Médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo se presenta clínicamente un paciente con estado hiperosmolar?",
+          "respuesta_modelo": "Suele ser un paciente con varios días de poliuria y polidipsia, que progresivamente desarrolla deshidratación intensa, hipotensión, taquicardia y debilidad. Cuando aumenta la osmolalidad pueden aparecer confusión, letargo, convulsiones o coma. Muchas veces existe una infección u otra enfermedad intercurrente que desencadenó la descompensación.",
+          "puntos_clave": [
+            "Evolución gradual.",
+            "Deshidratación marcada.",
+            "Hipotensión y taquicardia.",
+            "Confusión y letargo.",
+            "Convulsiones o coma en cuadros graves."
+          ],
+          "repregunta": "¿Qué factores precipitantes buscarías en un adulto mayor?"
+        },
+        {
+          "id": "ehh-q5",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicá los pilares del tratamiento del estado hiperglucémico hiperosmolar.",
+          "respuesta_modelo": "El tratamiento comienza con la evaluación hemodinámica y la reposición cuidadosa de líquidos. Hay que controlar sodio, potasio, función renal, glucemia y osmolalidad. La insulina se administra según protocolo, luego de iniciar la reposición de volumen y valorar el potasio. La corrección debe ser gradual para evitar cambios osmóticos bruscos. También hay que tratar la causa desencadenante.",
+          "puntos_clave": [
+            "Reposición de volumen.",
+            "Control de electrolitos.",
+            "Insulina según protocolo.",
+            "Descenso gradual de osmolalidad.",
+            "Tratamiento del desencadenante."
+          ],
+          "repregunta": "¿Por qué es peligroso corregir demasiado rápido la hiperosmolalidad?"
+        },
+        {
+          "id": "ehh-q6",
+          "tronco": "Clínica Médica",
+          "faceta": "complicaciones",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué complicaciones puede producir el estado hiperglucémico hiperosmolar?",
+          "respuesta_modelo": "Puede producir shock hipovolémico, lesión renal aguda, convulsiones, coma y alteraciones electrolíticas. También existe riesgo de eventos trombóticos y cardiovasculares, especialmente en pacientes mayores con comorbilidades. Durante el tratamiento es importante evitar correcciones osmóticas demasiado rápidas.",
+          "puntos_clave": [
+            "Shock hipovolémico.",
+            "Lesión renal aguda.",
+            "Convulsiones y coma.",
+            "Trombosis.",
+            "Alteraciones electrolíticas."
+          ],
+          "repregunta": "¿Qué órganos pueden sufrir consecuencias de la deshidratación y la hipoperfusión?"
+        },
+        {
+          "id": "ehh-q7",
+          "tronco": "Clínica Médica",
+          "faceta": "prevencion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué medidas ayudan a prevenir el estado hiperglucémico hiperosmolar?",
+          "respuesta_modelo": "Es importante diagnosticar y controlar la diabetes, asegurar acceso a medicación y líquidos, y educar sobre qué hacer durante infecciones o enfermedades que dificulten la alimentación y la hidratación. En personas mayores o dependientes hay que prestar atención a la ingesta de agua, cambios del estado general y síntomas de hiperglucemia. También debe tratarse oportunamente la causa precipitante.",
+          "puntos_clave": [
+            "Control de diabetes.",
+            "Hidratación adecuada.",
+            "Educación durante enfermedades intercurrentes.",
+            "Acceso a medicación y atención.",
+            "Detección precoz de síntomas."
+          ],
+          "repregunta": "¿Por qué una infección puede precipitar un estado hiperosmolar?"
+        },
+        {
+          "id": "ehh-q8",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "vf",
+          "enunciado": "En el estado hiperglucémico hiperosmolar suele existir cetosis intensa y acidosis metabólica marcada.",
+          "correcta": false,
+          "explicacion": "En el EHH suele existir insulina suficiente para limitar la lipólisis y la cetogénesis, por lo que no suele haber cetosis significativa ni acidosis importante."
+        },
+        {
+          "id": "ehh-q9",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "diferencial",
+          "enunciado": "Adulto mayor con diabetes tipo 2, infección respiratoria, deshidratación intensa, glucemia de 780 mg/dL y confusión. ¿Qué diagnóstico sospechás y cómo lo diferenciás de cetoacidosis?",
+          "respuesta_modelo": "Sospecho estado hiperglucémico hiperosmolar. Debo medir osmolalidad, cetonas, pH y bicarbonato. En el EHH predominan la hiperglucemia extrema, la hiperosmolalidad y la deshidratación, sin cetosis significativa ni acidosis importante. En la cetoacidosis hay cetosis y acidosis metabólica. También pueden coexistir características de ambos cuadros, por lo que hay que evaluar cada componente.",
+          "puntos_clave": [
+            "Sospecha de EHH.",
+            "Medir osmolalidad.",
+            "Medir cetonas y evaluar ácido-base.",
+            "Buscar infección precipitante.",
+            "Considerar cuadros mixtos."
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Harrison: Principios de medicina interna, estado hiperglucémico hiperosmolar.",
+        "Farreras-Rozman: Medicina interna, crisis hiperglucémicas.",
+        "Guyton y Hall: Tratado de fisiología médica, balance hídrico y función renal.",
+        "ADA: Standards of Care in Diabetes, crisis hiperglucémicas."
+      ]
+    },
+    {
+      "slug": "hipoglucemia",
+      "tipo": "patologia",
+      "titulo": "Hipoglucemia",
+      "prioridad": "roja",
+      "grupo": "Endocrino-metabólico",
+      "sistemas": ["Endócrino", "Metabólico", "Neurológico", "Cardiovascular"],
+      "ficha": {
+        "definicion": "La hipoglucemia es una concentración de glucosa plasmática anormalmente baja que puede producir síntomas autonómicos y neuroglucopénicos. En personas con diabetes tratadas con insulina o determinados fármacos, el valor de alerta habitual es glucemia menor de 70 mg/dL. Un valor menor de 54 mg/dL representa hipoglucemia clínicamente significativa. Se considera grave cuando el paciente necesita ayuda de otra persona para recuperarse, independientemente del valor medido.",
+        "fisiopatologia": {
+          "explicacion": "El sistema nervioso central depende de un aporte continuo de glucosa. Cuando la glucemia cae, el organismo reduce la secreción de insulina y aumenta hormonas contrarreguladoras, especialmente glucagón y adrenalina. Estas respuestas estimulan la producción y liberación de glucosa. Si la caída continúa o las respuestas son insuficientes, aparecen síntomas autonómicos y luego neuroglucopénicos por falta de combustible para el cerebro.",
+          "mecanismos": [
+            "Exceso relativo de insulina o de fármacos que aumentan su secreción.",
+            "Ingesta insuficiente o retraso de comidas.",
+            "Ejercicio no compensado con alimentación o ajuste de medicación.",
+            "Alcohol, enfermedad intercurrente o insuficiencia renal en determinados contextos.",
+            "Disminución de glucemia y activación de respuestas contrarreguladoras.",
+            "Neuroglucopenia cuando el aporte cerebral resulta insuficiente."
+          ],
+          "cadena": "Insulina excesiva o aporte insuficiente de glucosa → descenso de glucemia → respuesta autonómica contrarreguladora → si persiste, neuroglucopenia → convulsiones o coma."
+        },
+        "diagnostico": {
+          "clasificacion": [
+            "Nivel 1: glucemia <70 mg/dL y ≥54 mg/dL.",
+            "Nivel 2: glucemia <54 mg/dL.",
+            "Nivel 3: evento grave que requiere asistencia de otra persona para la recuperación, sin depender de un valor específico."
+          ],
+          "evaluacion": [
+            "Medición inmediata de glucemia capilar o plasmática.",
+            "Evaluación del estado de conciencia y capacidad para deglutir.",
+            "Revisión de insulina, sulfonilureas y otros fármacos.",
+            "Revisión de comidas, ejercicio, alcohol y enfermedad intercurrente.",
+            "Si no existe diabetes o el cuadro es recurrente e inexplicado, estudiar causas según contexto clínico."
+          ],
+          "triada": "En pacientes sin diabetes conocida, la tríada de Whipple orienta a hipoglucemia verdadera: síntomas compatibles, glucosa plasmática baja durante los síntomas y resolución de los síntomas al corregir la glucemia."
+        },
+        "clinica": {
+          "manifestaciones_autonomicas": [
+            "Sudoración.",
+            "Temblor.",
+            "Palpitaciones.",
+            "Hambre intensa.",
+            "Ansiedad o sensación de alarma.",
+            "Palidez."
+          ],
+          "manifestaciones_neuroglucopenicas": [
+            "Dificultad para concentrarse.",
+            "Confusión.",
+            "Alteraciones visuales o del lenguaje.",
+            "Conducta extraña.",
+            "Convulsiones.",
+            "Pérdida de conciencia y coma."
+          ],
+          "signos_alarma": [
+            "Alteración del sensorio.",
+            "Convulsiones.",
+            "Incapacidad para deglutir.",
+            "Pérdida de conciencia.",
+            "Hipoglucemia recurrente o persistente."
+          ]
+        },
+        "tratamiento": {
+          "objetivos": [
+            "Restablecer rápidamente la glucemia.",
+            "Proteger la vía aérea y evitar aspiración.",
+            "Identificar la causa.",
+            "Prevenir recurrencias.",
+            "Revisar el esquema farmacológico responsable."
+          ],
+          "medidas": [
+            "Si el paciente está consciente y puede tragar: administrar 15-20 g de hidratos de carbono de absorción rápida y volver a medir glucemia aproximadamente a los 15 minutos.",
+            "Si persiste por debajo de 70 mg/dL, repetir el aporte y reevaluar.",
+            "Cuando se resuelve, considerar alimento o colación si falta tiempo para la siguiente comida.",
+            "Si existe alteración de conciencia o no puede deglutir: no administrar alimentos ni líquidos por boca.",
+            "Administrar glucosa intravenosa si hay acceso y está indicado.",
+            "Glucagón por vía apropiada si no hay acceso intravenoso inmediato y está indicado.",
+            "Revisar insulina o fármacos hipoglucemiantes y la causa desencadenante."
+          ],
+          "farmacologia": [
+            "Glucosa oral: primera opción si el paciente está consciente y puede tragar.",
+            "Dextrosa intravenosa: en hipoglucemia grave o imposibilidad de vía oral.",
+            "Glucagón: alternativa de rescate cuando no se dispone de acceso intravenoso inmediato.",
+            "En hipoglucemia por sulfonilureas puede requerirse observación y tratamiento específico por riesgo de recurrencia."
+          ],
+          "idea_clave": "La primera decisión no es solamente cuánto tiene de glucemia: es saber si está consciente y puede tragar. Nunca se debe dar azúcar por boca a una persona inconsciente."
+        },
+        "complicaciones": [
+          "Convulsiones.",
+          "Coma.",
+          "Traumatismos y accidentes.",
+          "Arritmias y eventos cardiovasculares en pacientes susceptibles.",
+          "Lesión neurológica si el episodio es prolongado y grave.",
+          "Miedo a la hipoglucemia y deterioro de la calidad de vida."
+        ],
+        "prevencion": [
+          "Individualizar objetivos glucémicos.",
+          "Revisar dosis y horarios de insulina y secretagogos.",
+          "Coordinar alimentación, ejercicio y medicación.",
+          "Evitar omitir comidas cuando el esquema farmacológico lo hace riesgoso.",
+          "Educar sobre síntomas y tratamiento inicial.",
+          "Disponer de glucosa de rescate y glucagón cuando corresponda.",
+          "Considerar monitoreo continuo en pacientes seleccionados."
+        ],
+        "integracion": "La hipoglucemia integra fisiología de glucagón y catecolaminas, metabolismo cerebral, farmacología de insulina y sulfonilureas, semiología autonómica y neurológica, y educación diabetológica."
+      },
+      "preguntas": [
+        {
+          "id": "hipoglucemia-q1",
+          "tronco": "Clínica Médica",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Definí hipoglucemia y explicá cómo se clasifica en personas con diabetes.",
+          "respuesta_modelo": "La hipoglucemia es un descenso anormal de glucosa que puede comprometer el funcionamiento del sistema nervioso. En personas con diabetes se considera nivel de alerta por debajo de 70 mg/dL, nivel clínicamente significativo por debajo de 54 mg/dL y nivel grave cuando el paciente necesita ayuda de otra persona para recuperarse. La gravedad clínica no depende exclusivamente del número, sino también del estado del paciente.",
+          "puntos_clave": [
+            "Alerta: <70 mg/dL.",
+            "Clínicamente significativa: <54 mg/dL.",
+            "Grave: requiere asistencia de otra persona.",
+            "Puede producir síntomas autonómicos y neurológicos.",
+            "Requiere tratamiento inmediato."
+          ],
+          "repregunta": "¿Por qué una hipoglucemia grave puede definirse aunque no tengamos una glucemia documentada?"
+        },
+        {
+          "id": "hipoglucemia-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicá cómo responde el organismo cuando comienza a bajar la glucemia.",
+          "respuesta_modelo": "Cuando baja la glucemia, el organismo reduce la secreción de insulina y aumenta hormonas contrarreguladoras. Primero participa el glucagón, que estimula la producción hepática de glucosa, y también la adrenalina, que genera síntomas autonómicos y ayuda a recuperar la glucemia. Si la caída persiste, el cerebro recibe menos glucosa y aparecen manifestaciones neuroglucopénicas.",
+          "puntos_clave": [
+            "Disminución de secreción de insulina.",
+            "Aumento de glucagón.",
+            "Aumento de adrenalina.",
+            "Producción hepática de glucosa.",
+            "Neuroglucopenia si persiste."
+          ],
+          "repregunta": "¿Qué diferencia existe entre síntomas autonómicos y neuroglucopénicos?"
+        },
+        {
+          "id": "hipoglucemia-q3",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo reconocés y confirmás una hipoglucemia en un paciente sintomático?",
+          "respuesta_modelo": "Primero evalúo el estado de conciencia y la seguridad de la vía oral, y mido glucemia capilar de inmediato. Los síntomas autonómicos incluyen sudoración, temblor y palpitaciones; los neuroglucopénicos incluyen confusión, alteraciones del comportamiento, convulsiones o coma. En personas sin diabetes conocida, la tríada de Whipple permite orientar el diagnóstico: síntomas, glucosa baja durante el episodio y resolución al corregirla.",
+          "puntos_clave": [
+            "Evaluación clínica inmediata.",
+            "Glucemia capilar o plasmática.",
+            "Síntomas autonómicos.",
+            "Síntomas neuroglucopénicos.",
+            "Tríada de Whipple en contexto apropiado."
+          ],
+          "repregunta": "¿Qué hacés primero si el paciente está inconsciente?"
+        },
+        {
+          "id": "hipoglucemia-q4",
+          "tronco": "Clínica Médica",
+          "faceta": "clinica",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "¿Cuáles son las manifestaciones autonómicas y cuáles las neuroglucopénicas?",
+          "respuesta_modelo": "Las manifestaciones autonómicas aparecen por la activación del sistema nervioso autónomo y las catecolaminas: sudoración, temblor, palpitaciones, hambre y ansiedad. Las neuroglucopénicas aparecen cuando el cerebro recibe poca glucosa: dificultad para concentrarse, confusión, alteraciones del lenguaje, convulsiones y pérdida de conciencia.",
+          "puntos_clave": [
+            "Autonómicas: sudoración y temblor.",
+            "Autonómicas: palpitaciones y hambre.",
+            "Neuroglucopénicas: confusión.",
+            "Neuroglucopénicas: alteraciones neurológicas.",
+            "Convulsiones y coma en cuadros graves."
+          ],
+          "repregunta": "¿Por qué una hipoglucemia puede simular un evento neurológico agudo?"
+        },
+        {
+          "id": "hipoglucemia-q5",
+          "tronco": "Farmacología",
+          "faceta": "tratamiento",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicá cómo tratás una hipoglucemia en un paciente consciente y en uno inconsciente.",
+          "respuesta_modelo": "Si está consciente y puede tragar, administro 15 a 20 gramos de hidratos de carbono de absorción rápida y vuelvo a controlar la glucemia aproximadamente a los 15 minutos. Si sigue baja, repito el tratamiento. Si está inconsciente o no puede tragar, no doy nada por boca: utilizo glucosa intravenosa si tengo acceso o glucagón por una vía apropiada, y controlo la recuperación y la causa.",
+          "puntos_clave": [
+            "Consciente y puede tragar: glucosa oral.",
+            "Recontrol aproximadamente a los 15 minutos.",
+            "Repetir si persiste hipoglucemia.",
+            "Inconsciente: nada por boca.",
+            "Dextrosa IV o glucagón según disponibilidad y contexto."
+          ],
+          "repregunta": "¿Por qué no se debe administrar azúcar por boca a una persona inconsciente?"
+        },
+        {
+          "id": "hipoglucemia-q6",
+          "tronco": "Farmacología",
+          "faceta": "complicaciones",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué medicamentos se asocian con mayor riesgo de hipoglucemia en pacientes con diabetes?",
+          "respuesta_modelo": "Los fármacos con mayor riesgo son la insulina y los secretagogos, especialmente las sulfonilureas. El riesgo aumenta si el paciente come menos de lo habitual, realiza más ejercicio, consume alcohol o tiene deterioro de la función renal. Por eso hay que revisar dosis, horarios, alimentación y función renal cuando aparece un episodio.",
+          "puntos_clave": [
+            "Insulina.",
+            "Sulfonilureas.",
+            "Ingesta insuficiente.",
+            "Ejercicio no compensado.",
+            "Insuficiencia renal y otros factores."
+          ],
+          "repregunta": "¿Por qué puede prolongarse una hipoglucemia provocada por sulfonilureas?"
+        },
+        {
+          "id": "hipoglucemia-q7",
+          "tronco": "Clínica Médica",
+          "faceta": "prevencion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué recomendaciones le darías a una persona con diabetes para prevenir hipoglucemias?",
+          "respuesta_modelo": "Le explicaría cómo reconocer los síntomas y cómo tratarlos. Revisaría horarios y dosis de medicación, alimentación y ejercicio. Le indicaría que tenga disponible una fuente de glucosa rápida y que informe a familiares o convivientes sobre cómo actuar ante un episodio grave. En pacientes con episodios recurrentes, hay que revisar objetivos y tratamiento para reducir el riesgo.",
+          "puntos_clave": [
+            "Educación sobre síntomas.",
+            "Revisión de dosis y horarios.",
+            "Coordinar comidas y actividad física.",
+            "Disponibilidad de glucosa rápida.",
+            "Plan de rescate y revisión del tratamiento."
+          ],
+          "repregunta": "¿Qué elementos debería tener un plan de acción para hipoglucemia?"
+        },
+        {
+          "id": "hipoglucemia-q8",
+          "tronco": "Clínica Médica",
+          "faceta": "diagnostico",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Una persona inconsciente con sospecha de hipoglucemia debe recibir azúcar por vía oral de inmediato.",
+          "correcta": false,
+          "explicacion": "No debe administrarse nada por boca a una persona con alteración de conciencia por riesgo de aspiración. Se utiliza glucosa intravenosa o glucagón según el contexto."
+        },
+        {
+          "id": "hipoglucemia-q9",
+          "tronco": "Clínica Médica",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "diferencial",
+          "enunciado": "Paciente diabético tratado con insulina que presenta sudoración, temblor, palpitaciones y confusión. ¿Cuál es tu primera sospecha y qué diagnósticos diferenciales considerás?",
+          "respuesta_modelo": "La primera sospecha es hipoglucemia por el tratamiento con insulina y la combinación de síntomas autonómicos y neuroglucopénicos. Debo medir glucemia inmediatamente y tratar sin demoras si está baja. Si los síntomas no se explican por la glucemia o persisten luego de corregirla, considero otras causas como ACV, convulsión, sepsis, arritmia o intoxicación.",
+          "puntos_clave": [
+            "Sospechar hipoglucemia.",
+            "Medir glucemia inmediatamente.",
+            "Evaluar conciencia y deglución.",
+            "Tratar según estado clínico.",
+            "Reconsiderar diagnóstico si no mejora."
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Harrison: Principios de medicina interna, hipoglucemia.",
+        "Farreras-Rozman: Medicina interna, trastornos de la glucemia.",
+        "Guyton y Hall: Tratado de fisiología médica, regulación de glucemia y hormonas contrarreguladoras.",
+        "Goodman & Gilman: Las bases farmacológicas de la terapéutica, insulina y secretagogos.",
+        "ADA: Standards of Care in Diabetes, hipoglucemia."
+      ]
+    }
+  ]
+}

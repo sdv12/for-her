@@ -1,0 +1,1514 @@
+
+{
+  "version": 2,
+  "parte": {
+    "numero": 1,
+    "total": 3,
+    "bloque": "Bases"
+  },
+  "semana": {
+    "numero": 1,
+    "eje": "E1",
+    "titulo": "Diabetes mellitus: de la célula beta al metabolismo energético"
+  },
+  "nodos": [
+    {
+      "slug": "anatomia-pancreas-endocrino",
+      "tipo": "habilidad",
+      "titulo": "Anatomía del páncreas endocrino y su relación con la diabetes",
+      "tronco": "Anatomía",
+      "patologias": [],
+      "requiere": [],
+      "integra": [
+        "fisiologia-insulina-glucagon",
+        "histologia-islotes-langerhans"
+      ],
+      "ficha": {
+        "definicion": "El páncreas es una glándula mixta, con función exocrina y endocrina. La función endocrina se realiza principalmente mediante los islotes de Langerhans, distribuidos entre el tejido acinar. Su importancia en diabetes radica en que allí se produce la insulina, hormona fundamental para regular la glucemia.",
+        "cadena": [
+          "Causa: alteración de las células endocrinas pancreáticas.",
+          "Mecanismo: disminución o ausencia de secreción de insulina, o pérdida de la respuesta periférica a ella.",
+          "Consecuencia clínica: alteración de la regulación de la glucemia y desarrollo de diabetes mellitus."
+        ],
+        "puntos_clave": [
+          "Páncreas retroperitoneal, ubicado transversalmente en el abdomen superior.",
+          "Porciones: cabeza, proceso unciforme, cuello, cuerpo y cola.",
+          "La cabeza se relaciona con el marco duodenal.",
+          "La cola llega hacia el hilio esplénico.",
+          "Los islotes de Langerhans constituyen la porción endocrina.",
+          "La irrigación proviene principalmente de ramas de las arterias esplénica y pancreaticoduodenales."
+        ],
+        "perla_oral": "El páncreas es una glándula mixta. Mientras que su componente exocrino produce enzimas digestivas, el endocrino regula el metabolismo mediante hormonas liberadas por los islotes de Langerhans, especialmente insulina y glucagón.",
+        "error_frecuente": "Confundir la función exocrina con la endocrina o afirmar que la insulina se produce en las células alfa. La insulina se produce en las células beta.",
+        "bibliografia": [
+          "Latarjet-Ruiz Liard: Anatomía humana, páncreas, relaciones e irrigación.",
+          "Moore: Anatomía con orientación clínica, abdomen y páncreas.",
+          "Ross: Histología, páncreas endocrino."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "anatomia-pancreas-endocrino-q1",
+          "tronco": "Anatomía",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "Explicame dónde se encuentra el páncreas y cómo se divide anatómicamente.",
+          "respuesta_modelo": "El páncreas es un órgano glandular retroperitoneal, ubicado en el abdomen superior, por detrás del estómago. Se extiende desde el marco duodenal hacia el hilio del bazo. Anatómicamente se divide en cabeza, proceso unciforme, cuello, cuerpo y cola. La cabeza está rodeada por el duodeno, mientras que la cola se dirige hacia el bazo. Es importante porque posee una función exocrina digestiva y una endocrina relacionada con la regulación metabólica.",
+          "puntos_clave": [
+            "Retroperitoneal en su mayor parte.",
+            "Cabeza relacionada con el duodeno.",
+            "Cola dirigida hacia el bazo.",
+            "Glándula mixta."
+          ],
+          "repregunta": "¿Qué porción del páncreas se encuentra próxima al hilio esplénico?"
+        },
+        {
+          "id": "anatomia-pancreas-endocrino-q2",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué diferencia anatómica y funcional existe entre el páncreas endocrino y el exocrino?",
+          "respuesta_modelo": "El páncreas exocrino está formado principalmente por acinos glandulares que producen enzimas digestivas y las liberan mediante conductos hacia el duodeno. El componente endocrino está constituido por los islotes de Langerhans, que liberan hormonas directamente a la sangre. Entre ellas se destacan la insulina, el glucagón y la somatostatina. La diferencia es importante porque la diabetes afecta principalmente la regulación hormonal de la glucosa, no la secreción de enzimas digestivas.",
+          "puntos_clave": [
+            "Acinos: función exocrina.",
+            "Islotes: función endocrina.",
+            "Los conductos pertenecen al sistema exocrino.",
+            "Las hormonas endocrinas llegan a la circulación."
+          ],
+          "repregunta": "¿Por qué la secreción de insulina no necesita un conducto excretor?"
+        },
+        {
+          "id": "anatomia-pancreas-endocrino-q3",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí la irrigación arterial del páncreas y su importancia anatómica.",
+          "respuesta_modelo": "La irrigación del páncreas depende principalmente de dos sistemas. La cabeza recibe ramas de las arterias pancreaticoduodenales superiores, provenientes de la gastroduodenal, y de las pancreaticoduodenales inferiores, provenientes de la mesentérica superior. El cuerpo y la cola reciben ramas pancreáticas de la arteria esplénica. Existe una importante red de anastomosis entre estos territorios.",
+          "puntos_clave": [
+            "Pancreaticoduodenales superiores.",
+            "Pancreaticoduodenales inferiores.",
+            "Arteria esplénica para cuerpo y cola.",
+            "Anastomosis entre territorios."
+          ],
+          "repregunta": "¿Qué arteria aporta ramas a las pancreaticoduodenales inferiores?"
+        },
+        {
+          "id": "anatomia-pancreas-endocrino-q4",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué estructura se relaciona directamente con la cabeza del páncreas?",
+          "opciones": [
+            {
+              "texto": "El marco duodenal",
+              "correcta": true,
+              "explicacion": "La cabeza pancreática se encuentra alojada en la concavidad del marco duodenal."
+            },
+            {
+              "texto": "El hilio renal izquierdo",
+              "correcta": false,
+              "explicacion": "No es su relación anatómica característica."
+            },
+            {
+              "texto": "El fondo gástrico",
+              "correcta": false,
+              "explicacion": "El estómago se encuentra por delante del páncreas, pero el fondo no rodea su cabeza."
+            },
+            {
+              "texto": "La sínfisis del pubis",
+              "correcta": false,
+              "explicacion": "Es una estructura de la pelvis, sin relación directa."
+            }
+          ]
+        },
+        {
+          "id": "anatomia-pancreas-endocrino-q5",
+          "tronco": "Anatomía",
+          "faceta": "definicion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "El páncreas es una glándula exclusivamente endocrina.",
+          "correcta": false,
+          "explicacion": "Es una glándula mixta: tiene una porción exocrina y otra endocrina."
+        },
+        {
+          "id": "anatomia-pancreas-endocrino-q6",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "completar",
+          "enunciado": "La porción endocrina del páncreas está constituida principalmente por los ________.",
+          "respuestas_aceptadas": [
+            "islotes de Langerhans",
+            "islotes pancreáticos"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "anatomia-organos-complicaciones-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Anatomía aplicada: riñón, retina, nervios periféricos y pie",
+      "tronco": "Anatomía",
+      "patologias": [],
+      "requiere": [
+        "anatomia-pancreas-endocrino"
+      ],
+      "integra": [
+        "histologia-lesion-celular",
+        "patologia-necrosis-apoptosis-edema"
+      ],
+      "ficha": {
+        "definicion": "El conocimiento anatómico del riñón, la retina, los nervios periféricos y el pie permite comprender por qué la diabetes puede producir complicaciones microvasculares, neurológicas y vasculares. La anatomía identifica las estructuras afectadas y sus relaciones funcionales.",
+        "cadena": [
+          "Causa: hiperglucemia crónica y alteraciones metabólicas y vasculares.",
+          "Mecanismo: lesión microvascular, daño neuronal, alteración de la perfusión y pérdida de mecanismos protectores.",
+          "Consecuencia clínica: enfermedad renal diabética, retinopatía, neuropatía y pie diabético."
+        ],
+        "puntos_clave": [
+          "Riñón: corteza, médula, pirámides, papilas, cálices y pelvis renal.",
+          "Nefrona: corpúsculo renal, túbulo proximal, asa de Henle, túbulo distal y sistema colector.",
+          "Retina: capa neurosensorial y epitelio pigmentario.",
+          "El nervio periférico posee axones, mielina, endoneuro, perineuro y epineuro.",
+          "Pie: estructuras óseas, articulaciones, tendones, músculos, vasos y nervios.",
+          "La sensibilidad protectora y la perfusión son fundamentales para conservar la integridad del pie."
+        ],
+        "perla_oral": "La diabetes no afecta solamente al páncreas ni a la glucemia. La hiperglucemia sostenida termina lesionando estructuras muy diferentes, como el glomérulo renal, los pequeños vasos de la retina y los nervios periféricos. Por eso hablamos de complicaciones sistémicas.",
+        "error_frecuente": "Estudiar las complicaciones sin identificar primero la estructura anatómica afectada. No es lo mismo una lesión glomerular que una lesión del nervio periférico.",
+        "bibliografia": [
+          "Latarjet-Ruiz Liard: Anatomía del aparato urinario, sistema nervioso periférico y miembro inferior.",
+          "Moore: Anatomía con orientación clínica, riñón y miembro inferior.",
+          "Ross: Histología de riñón, retina y tejido nervioso.",
+          "Netter: Atlas de anatomía humana, correlación anatómica."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q1",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame la organización anatómica del riñón y qué estructura funcional se encuentra principalmente comprometida en la nefropatía diabética.",
+          "respuesta_modelo": "El riñón es un órgano retroperitoneal que presenta una corteza externa y una médula interna. La médula está organizada en pirámides que drenan hacia los cálices y posteriormente hacia la pelvis renal. La unidad funcional es la nefrona. Está formada por el corpúsculo renal, compuesto por el glomérulo y la cápsula de Bowman, y el sistema tubular. En la diabetes, una estructura especialmente importante es el glomérulo, donde se producen alteraciones de la membrana basal, del mesangio y de la barrera de filtración.",
+          "puntos_clave": [
+            "Corteza y médula.",
+            "Nefrona como unidad funcional.",
+            "Glomérulo y cápsula de Bowman.",
+            "Alteración de la barrera de filtración glomerular."
+          ],
+          "repregunta": "¿Dónde se produce la filtración inicial de la sangre?"
+        },
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q2",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí las principales estructuras anatómicas de la retina y explicá su importancia en la retinopatía diabética.",
+          "respuesta_modelo": "La retina es la capa neurosensorial del ojo, ubicada internamente y apoyada sobre el epitelio pigmentario. Contiene fotorreceptores, células bipolares y células ganglionares, entre otras. Su irrigación se relaciona con la circulación retiniana y la coroidea. En la diabetes se lesionan especialmente los pequeños vasos retinianos, con aparición de microaneurismas, hemorragias, exudados y, en fases avanzadas, neovascularización. Esto puede comprometer la visión.",
+          "puntos_clave": [
+            "Retina neurosensorial.",
+            "Epitelio pigmentario.",
+            "Fotorreceptores.",
+            "Microvasculatura retiniana.",
+            "Neovascularización en enfermedad proliferativa."
+          ],
+          "repregunta": "¿Qué diferencia existe entre retinopatía no proliferativa y proliferativa?"
+        },
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q3",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo está organizado anatómicamente un nervio periférico y qué relación tiene con la neuropatía diabética?",
+          "respuesta_modelo": "Un nervio periférico está constituido por axones que pueden estar recubiertos por mielina. Los axones se agrupan en fascículos. El endoneuro rodea cada fibra nerviosa, el perineuro delimita los fascículos y el epineuro envuelve el nervio completo. En la diabetes, el daño metabólico y microvascular puede afectar los axones y las células de Schwann, alterando la conducción nerviosa. Esto explica síntomas como hormigueo, ardor, pérdida de sensibilidad y disminución de la sensibilidad protectora.",
+          "puntos_clave": [
+            "Endoneuro: fibra nerviosa.",
+            "Perineuro: fascículo.",
+            "Epineuro: nervio completo.",
+            "Mielina y células de Schwann.",
+            "Alteración de conducción nerviosa."
+          ],
+          "repregunta": "¿Qué diferencia existe entre una neuropatía sensitiva y una motora?"
+        },
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q4",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué estructura rodea directamente cada fascículo de un nervio periférico?",
+          "opciones": [
+            {
+              "texto": "Perineuro",
+              "correcta": true,
+              "explicacion": "El perineuro delimita y envuelve los fascículos nerviosos."
+            },
+            {
+              "texto": "Epineuro",
+              "correcta": false,
+              "explicacion": "El epineuro envuelve el nervio completo."
+            },
+            {
+              "texto": "Endoneuro",
+              "correcta": false,
+              "explicacion": "El endoneuro rodea cada fibra nerviosa individual."
+            },
+            {
+              "texto": "Periostio",
+              "correcta": false,
+              "explicacion": "El periostio recubre externamente el hueso."
+            }
+          ]
+        },
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q5",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada estructura anatómica con su función o localización.",
+          "pares": [
+            ["Glomérulo", "Filtración inicial de la sangre"],
+            ["Cápsula de Bowman", "Recibe el filtrado glomerular"],
+            ["Endoneuro", "Rodea fibras nerviosas individuales"],
+            ["Perineuro", "Rodea fascículos nerviosos"],
+            ["Epineuro", "Envuelve el nervio completo"]
+          ]
+        },
+        {
+          "id": "anatomia-organos-complicaciones-diabetes-q6",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "completar",
+          "enunciado": "Las tres capas conjuntivas de un nervio periférico son endoneuro, ________ y ________.",
+          "respuestas_aceptadas": [
+            "perineuro y epineuro"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "histologia-islotes-langerhans",
+      "tipo": "habilidad",
+      "titulo": "Histología pancreática: células alfa, beta y delta",
+      "tronco": "Histología",
+      "patologias": [],
+      "requiere": [
+        "anatomia-pancreas-endocrino"
+      ],
+      "integra": [
+        "fisiologia-insulina-glucagon",
+        "bioquimica-metabolismo-glucosa"
+      ],
+      "ficha": {
+        "definicion": "Los islotes de Langerhans son agrupaciones celulares endocrinas distribuidas en el parénquima pancreático. Poseen una rica vascularización que permite que las hormonas lleguen rápidamente a la circulación.",
+        "cadena": [
+          "Causa: alteración de la masa o función de las células endocrinas.",
+          "Mecanismo: reducción de insulina, exceso relativo de glucagón o alteración de su regulación.",
+          "Consecuencia clínica: pérdida de la homeostasis glucémica."
+        ],
+        "puntos_clave": [
+          "Células beta: insulina y amilina.",
+          "Células alfa: glucagón.",
+          "Células delta: somatostatina.",
+          "Células PP: polipéptido pancreático.",
+          "Los islotes poseen capilares fenestrados.",
+          "Las células beta son el blanco de la destrucción autoinmune en DM1."
+        ],
+        "perla_oral": "Si me preguntan qué ocurre en la diabetes tipo 1, tengo que recordar que el problema central es la destrucción de las células beta pancreáticas. Al perder esas células, el paciente pierde la capacidad de producir suficiente insulina.",
+        "error_frecuente": "Decir que las células beta producen glucagón o que la diabetes tipo 1 se debe simplemente a una resistencia periférica a la insulina.",
+        "bibliografia": [
+          "Ross: Histología, texto y atlas, sistema endocrino y páncreas.",
+          "Junqueira: Histología básica, páncreas endocrino.",
+          "Robbins y Cotran: Bases patológicas de la enfermedad, diabetes mellitus."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "histologia-islotes-langerhans-q1",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "oral",
+          "enunciado": "Explicame qué son los islotes de Langerhans y qué células los componen.",
+          "respuesta_modelo": "Los islotes de Langerhans son agrupaciones de células endocrinas dentro del páncreas. Se encuentran distribuidos entre los acinos exocrinos y están muy vascularizados. Las células beta producen insulina, las alfa producen glucagón y las delta producen somatostatina. También existen células PP que producen polipéptido pancreático. Estas hormonas participan en la regulación de la glucemia y del metabolismo.",
+          "puntos_clave": [
+            "Agrupaciones endocrinas.",
+            "Células beta: insulina.",
+            "Células alfa: glucagón.",
+            "Células delta: somatostatina."
+          ],
+          "repregunta": "¿Qué célula es destruida principalmente en la diabetes tipo 1?"
+        },
+        {
+          "id": "histologia-islotes-langerhans-q2",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué sucede histológicamente en los islotes pancreáticos durante la diabetes tipo 1?",
+          "respuesta_modelo": "En la diabetes tipo 1 se produce una destrucción inmunomediada de las células beta. En etapas iniciales puede observarse insulitis, con infiltración inflamatoria de los islotes. A medida que progresa la enfermedad disminuye la masa de células beta y la producción de insulina puede llegar a ser prácticamente nula. Esto genera una deficiencia absoluta o casi absoluta de insulina.",
+          "puntos_clave": [
+            "Proceso autoinmune.",
+            "Insulitis en etapas iniciales.",
+            "Destrucción de células beta.",
+            "Deficiencia marcada de insulina."
+          ],
+          "repregunta": "¿La diabetes tipo 1 se produce por destrucción de las células alfa?"
+        },
+        {
+          "id": "histologia-islotes-langerhans-q3",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué importancia tiene la vascularización de los islotes de Langerhans?",
+          "respuesta_modelo": "Los islotes poseen una vascularización abundante, con capilares fenestrados que facilitan el intercambio entre las células endocrinas y la sangre. Esto permite que hormonas como la insulina y el glucagón ingresen rápidamente a la circulación y actúen sobre sus órganos blanco. La organización vascular también permite que el islote reciba información sobre la concentración de nutrientes circulantes.",
+          "puntos_clave": [
+            "Capilares fenestrados.",
+            "Abundante vascularización.",
+            "Liberación hormonal a la sangre.",
+            "Detección de nutrientes circulantes."
+          ]
+        },
+        {
+          "id": "histologia-islotes-langerhans-q4",
+          "tronco": "Histología",
+          "faceta": "definicion",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué hormona producen principalmente las células beta pancreáticas?",
+          "opciones": [
+            {
+              "texto": "Insulina",
+              "correcta": true,
+              "explicacion": "Las células beta son las principales productoras de insulina."
+            },
+            {
+              "texto": "Glucagón",
+              "correcta": false,
+              "explicacion": "El glucagón es producido por las células alfa."
+            },
+            {
+              "texto": "Somatostatina",
+              "correcta": false,
+              "explicacion": "La somatostatina es producida por las células delta."
+            },
+            {
+              "texto": "Adrenalina",
+              "correcta": false,
+              "explicacion": "La adrenalina se produce principalmente en la médula suprarrenal."
+            }
+          ]
+        },
+        {
+          "id": "histologia-islotes-langerhans-q5",
+          "tronco": "Histología",
+          "faceta": "definicion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Las células alfa de los islotes pancreáticos producen insulina.",
+          "correcta": false,
+          "explicacion": "Las células alfa producen glucagón. Las células beta producen insulina."
+        },
+        {
+          "id": "histologia-islotes-langerhans-q6",
+          "tronco": "Histología",
+          "faceta": "definicion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "completar",
+          "enunciado": "Las células beta producen ________, mientras que las células alfa producen ________.",
+          "respuestas_aceptadas": [
+            "insulina y glucagón"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "histologia-lesion-celular",
+      "tipo": "habilidad",
+      "titulo": "Histología: cambios celulares reversibles e irreversibles",
+      "tronco": "Histología",
+      "patologias": [],
+      "requiere": [],
+      "integra": [
+        "patologia-necrosis-apoptosis-edema"
+      ],
+      "ficha": {
+        "definicion": "La lesión celular es el conjunto de alteraciones estructurales y funcionales que aparecen cuando una célula enfrenta un estímulo dañino. Puede ser reversible, cuando la célula puede recuperarse, o irreversible, cuando se pierde la capacidad de recuperación y se produce muerte celular.",
+        "cadena": [
+          "Causa: hipoxia, isquemia, agentes químicos, infecciones o alteraciones metabólicas.",
+          "Mecanismo: disminución de ATP, alteración de membranas, daño mitocondrial y desequilibrio iónico.",
+          "Consecuencia clínica: disfunción celular, edema, necrosis o apoptosis."
+        ],
+        "puntos_clave": [
+          "Tumefacción celular: aumento de volumen por alteración del equilibrio hidroelectrolítico.",
+          "Esteatosis: acumulación intracelular anormal de triglicéridos.",
+          "Necrosis: muerte celular asociada a daño de membranas e inflamación.",
+          "Apoptosis: muerte celular programada.",
+          "La pérdida de integridad de membrana es un signo importante de lesión irreversible.",
+          "El núcleo puede presentar picnosis, cariorrexis y cariolisis en la necrosis."
+        ],
+        "perla_oral": "Una célula lesionada no necesariamente está muerta. Primero puede sufrir cambios reversibles, como la tumefacción. Si el daño es demasiado intenso o prolongado, se vuelve irreversible y puede terminar en necrosis o apoptosis.",
+        "error_frecuente": "Considerar que cualquier edema celular significa necrosis. La tumefacción puede ser reversible si se recupera la homeostasis.",
+        "bibliografia": [
+          "Robbins y Cotran: Bases patológicas de la enfermedad, respuestas celulares al estrés y lesión celular.",
+          "Ross: Histología, cambios celulares y muerte celular.",
+          "Junqueira: Histología básica, adaptación y lesión celular."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "histologia-lesion-celular-q1",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo diferenciás una lesión celular reversible de una irreversible.",
+          "respuesta_modelo": "La diferencia está en si la célula conserva o no la capacidad de recuperarse. En una lesión reversible todavía puede recuperar su estructura y función cuando desaparece el estímulo dañino. Un ejemplo es la tumefacción celular por alteración de las bombas iónicas. Si el daño persiste, puede producirse una lesión irreversible, con alteración grave de las mitocondrias y de las membranas celulares, pérdida de la homeostasis y muerte celular.",
+          "puntos_clave": [
+            "Reversible: recuperación posible.",
+            "Tumefacción celular.",
+            "Irreversible: pérdida de capacidad de recuperación.",
+            "Daño mitocondrial y de membranas."
+          ],
+          "repregunta": "¿Qué importancia tiene la disminución del ATP en este proceso?"
+        },
+        {
+          "id": "histologia-lesion-celular-q2",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué cambios nucleares podés reconocer en una célula que está sufriendo necrosis?",
+          "respuesta_modelo": "En la necrosis se producen alteraciones características del núcleo. La picnosis es la condensación de la cromatina y la retracción nuclear. La cariorrexis es la fragmentación del núcleo y la cariolisis es la disolución progresiva del material nuclear por degradación del ADN. Son cambios morfológicos que reflejan daño irreversible.",
+          "puntos_clave": [
+            "Picnosis: condensación nuclear.",
+            "Cariorrexis: fragmentación.",
+            "Cariolisis: disolución nuclear.",
+            "Cambios compatibles con necrosis."
+          ],
+          "repregunta": "¿Cuál de estos cambios corresponde a la fragmentación del núcleo?"
+        },
+        {
+          "id": "histologia-lesion-celular-q3",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué es la tumefacción celular y por qué se produce?",
+          "respuesta_modelo": "La tumefacción celular es un aumento del volumen de la célula por acumulación intracelular de agua. Generalmente aparece cuando disminuye el ATP y falla la bomba sodio-potasio. El sodio se acumula dentro de la célula, aumenta la presión osmótica y entra agua. Es uno de los cambios más tempranos de la lesión celular reversible.",
+          "puntos_clave": [
+            "Disminución de ATP.",
+            "Falla de Na+/K+-ATPasa.",
+            "Acumulación intracelular de sodio.",
+            "Entrada de agua."
+          ],
+          "repregunta": "¿Por qué la hipoxia puede producir este fenómeno?"
+        },
+        {
+          "id": "histologia-lesion-celular-q4",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es un cambio característico de la lesión celular reversible?",
+          "opciones": [
+            {
+              "texto": "Tumefacción celular",
+              "correcta": true,
+              "explicacion": "Es una manifestación temprana de lesión reversible, aunque puede progresar si persiste el daño."
+            },
+            {
+              "texto": "Cariolisis",
+              "correcta": false,
+              "explicacion": "Es una alteración nuclear asociada a necrosis."
+            },
+            {
+              "texto": "Rotura extensa de membrana plasmática",
+              "correcta": false,
+              "explicacion": "Indica daño grave e irreversible."
+            },
+            {
+              "texto": "Fragmentación del núcleo",
+              "correcta": false,
+              "explicacion": "La cariorrexis es característica de muerte celular."
+            }
+          ]
+        },
+        {
+          "id": "histologia-lesion-celular-q5",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Toda tumefacción celular representa una muerte celular irreversible.",
+          "correcta": false,
+          "explicacion": "La tumefacción puede ser reversible si se recupera la producción de ATP y el equilibrio iónico."
+        },
+        {
+          "id": "histologia-lesion-celular-q6",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "ordenar",
+          "enunciado": "Ordená los cambios nucleares clásicos de la necrosis según su progresión habitual.",
+          "pasos": [
+            "Picnosis",
+            "Cariorrexis",
+            "Cariolisis"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fisiologia-insulina-glucagon",
+      "tipo": "habilidad",
+      "titulo": "Fisiología endocrina: regulación de insulina y glucagón",
+      "tronco": "Fisiología",
+      "patologias": [],
+      "requiere": [
+        "anatomia-pancreas-endocrino",
+        "histologia-islotes-langerhans"
+      ],
+      "integra": [
+        "bioquimica-metabolismo-glucosa",
+        "patologia-diabetes-mellitus"
+      ],
+      "ficha": {
+        "definicion": "La insulina y el glucagón son hormonas pancreáticas que regulan la concentración de glucosa en sangre. La insulina favorece el almacenamiento y utilización de nutrientes, mientras que el glucagón moviliza reservas energéticas cuando la glucemia disminuye.",
+        "cadena": [
+          "Causa: cambios en la glucemia y disponibilidad de nutrientes.",
+          "Mecanismo: las células beta y alfa modifican la secreción de insulina y glucagón.",
+          "Consecuencia clínica: mantenimiento de la glucemia dentro de un rango fisiológico."
+        ],
+        "puntos_clave": [
+          "Insulina: hormona anabólica e hipoglucemiante.",
+          "Glucagón: hormona contrarreguladora e hiperglucemiante.",
+          "La glucosa estimula la secreción de insulina.",
+          "La disminución de glucosa favorece la secreción de glucagón.",
+          "La insulina aumenta la captación de glucosa en músculo y tejido adiposo mediante GLUT4.",
+          "El hígado regula la producción y almacenamiento de glucosa."
+        ],
+        "perla_oral": "La insulina aparece cuando hay disponibilidad de nutrientes y le indica al organismo que puede utilizar y almacenar energía. El glucagón hace lo contrario: cuando falta glucosa, le pide principalmente al hígado que libere glucosa para mantener la glucemia.",
+        "error_frecuente": "Afirmar que la insulina introduce glucosa en todas las células por igual. Los tejidos utilizan distintos transportadores y no todos dependen de insulina para captar glucosa.",
+        "bibliografia": [
+          "Guyton y Hall: Tratado de fisiología médica, insulina, glucagón y regulación de la glucemia.",
+          "Ganong: Fisiología médica, páncreas endocrino y metabolismo.",
+          "Best & Taylor: Bases fisiológicas de la práctica médica, regulación endocrina."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "fisiologia-insulina-glucagon-q1",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo se produce y regula la secreción de insulina.",
+          "respuesta_modelo": "La insulina se produce en las células beta pancreáticas. Cuando aumenta la glucemia, la glucosa ingresa a la célula beta y es metabolizada, aumentando la relación ATP/ADP. Esto provoca el cierre de los canales de potasio sensibles a ATP, despolarización de la membrana y apertura de canales de calcio dependientes de voltaje. El ingreso de calcio desencadena la exocitosis de los gránulos de insulina. También estimulan su secreción ciertos aminoácidos e incretinas.",
+          "puntos_clave": [
+            "Células beta.",
+            "Aumento de ATP/ADP.",
+            "Cierre de canales KATP.",
+            "Despolarización.",
+            "Ingreso de calcio.",
+            "Exocitosis de insulina."
+          ],
+          "repregunta": "¿Qué papel cumple el calcio en la liberación de insulina?"
+        },
+        {
+          "id": "fisiologia-insulina-glucagon-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué efectos produce la insulina en hígado, músculo y tejido adiposo?",
+          "respuesta_modelo": "La insulina favorece el almacenamiento y la utilización de nutrientes. En el músculo aumenta la translocación de GLUT4, la captación de glucosa y la síntesis de glucógeno y proteínas. En el tejido adiposo aumenta la captación de glucosa y la síntesis de triglicéridos, e inhibe la lipólisis. En el hígado favorece la síntesis de glucógeno y lípidos, e inhibe la gluconeogénesis y la glucogenólisis.",
+          "puntos_clave": [
+            "Músculo: GLUT4 y glucógeno.",
+            "Adipocito: lipogénesis.",
+            "Inhibición de lipólisis.",
+            "Hígado: inhibición de gluconeogénesis.",
+            "Favorece el anabolismo."
+          ],
+          "repregunta": "¿Qué sucede con la lipólisis cuando falta insulina?"
+        },
+        {
+          "id": "fisiologia-insulina-glucagon-q3",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué es el glucagón y cómo actúa durante el ayuno.",
+          "respuesta_modelo": "El glucagón es una hormona producida por las células alfa pancreáticas. Su secreción aumenta cuando disminuye la glucemia. Actúa principalmente sobre el hígado, donde estimula la glucogenólisis y la gluconeogénesis para mantener la glucosa sanguínea. También favorece un metabolismo orientado a movilizar reservas energéticas. Su función es contrarrestar la disminución de glucemia durante el ayuno.",
+          "puntos_clave": [
+            "Células alfa.",
+            "Aumenta durante el ayuno.",
+            "Estimula glucogenólisis.",
+            "Estimula gluconeogénesis.",
+            "Acción hepática predominante."
+          ],
+          "repregunta": "¿Por qué el glucagón contribuye a la hiperglucemia en la diabetes descompensada?"
+        },
+        {
+          "id": "fisiologia-insulina-glucagon-q4",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es el mecanismo que permite a la insulina aumentar la captación de glucosa en el músculo esquelético?",
+          "opciones": [
+            {
+              "texto": "Translocación de transportadores GLUT4 a la membrana plasmática",
+              "correcta": true,
+              "explicacion": "La insulina activa vías de señalización que movilizan GLUT4 hacia la membrana."
+            },
+            {
+              "texto": "Activación de GLUT2 en el músculo",
+              "correcta": false,
+              "explicacion": "GLUT2 no es el transportador característico de captación muscular dependiente de insulina."
+            },
+            {
+              "texto": "Aumento de la filtración glomerular",
+              "correcta": false,
+              "explicacion": "La filtración renal no es el mecanismo de captación muscular."
+            },
+            {
+              "texto": "Activación directa de la glucogenólisis",
+              "correcta": false,
+              "explicacion": "La insulina favorece la síntesis de glucógeno e inhibe su degradación."
+            }
+          ]
+        },
+        {
+          "id": "fisiologia-insulina-glucagon-q5",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "El glucagón estimula principalmente la captación de glucosa por el músculo mediante GLUT4.",
+          "correcta": false,
+          "explicacion": "El glucagón actúa principalmente sobre el hígado para aumentar la disponibilidad de glucosa sanguínea."
+        },
+        {
+          "id": "fisiologia-insulina-glucagon-q6",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada hormona con su principal efecto metabólico.",
+          "pares": [
+            ["Insulina", "Aumenta la síntesis de glucógeno"],
+            ["Insulina", "Inhibe la lipólisis"],
+            ["Glucagón", "Estimula la glucogenólisis hepática"],
+            ["Glucagón", "Estimula la gluconeogénesis"],
+            ["Insulina", "Favorece la captación muscular de glucosa mediante GLUT4"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fisiologia-metabolismo-ayuno-posprandial",
+      "tipo": "habilidad",
+      "titulo": "Fisiología: metabolismo en estado alimentado y ayuno",
+      "tronco": "Fisiología",
+      "patologias": [],
+      "requiere": [
+        "fisiologia-insulina-glucagon"
+      ],
+      "integra": [
+        "bioquimica-metabolismo-glucosa",
+        "patologia-diabetes-mellitus",
+        "patologia-cetoacidosis-diabetica"
+      ],
+      "ficha": {
+        "definicion": "El metabolismo energético es el conjunto de procesos mediante los cuales el organismo obtiene, utiliza y almacena energía. Su regulación cambia según exista disponibilidad de nutrientes después de comer o un período de ayuno.",
+        "cadena": [
+          "Causa: variación en la disponibilidad de nutrientes.",
+          "Mecanismo: cambios en la relación insulina/glucagón y activación de diferentes vías metabólicas.",
+          "Consecuencia clínica: almacenamiento de energía después de comer y movilización de reservas durante el ayuno."
+        ],
+        "puntos_clave": [
+          "Estado posprandial: predomina la insulina.",
+          "Ayuno: disminuye insulina y aumenta la acción relativa del glucagón.",
+          "Glucogenólisis: degradación del glucógeno.",
+          "Gluconeogénesis: formación de glucosa a partir de precursores no glucídicos.",
+          "Lipólisis: liberación de ácidos grasos desde triglicéridos.",
+          "Cetogénesis: producción hepática de cuerpos cetónicos a partir de ácidos grasos."
+        ],
+        "perla_oral": "Después de comer, el organismo almacena energía porque tiene nutrientes disponibles. Durante el ayuno, cambia el equilibrio hormonal y comienza a utilizar sus reservas. En la diabetes descompensada este cambio se vuelve excesivo, porque el organismo se comporta como si estuviera en ayuno incluso cuando hay mucha glucosa en sangre.",
+        "error_frecuente": "Confundir glucogenólisis con gluconeogénesis. Una degrada glucógeno ya almacenado; la otra fabrica glucosa nueva.",
+        "bibliografia": [
+          "Guyton y Hall: Fisiología médica, metabolismo de carbohidratos y ayuno.",
+          "Ganong: Fisiología médica, regulación hormonal del metabolismo.",
+          "Blanco: Química biológica, metabolismo de carbohidratos y lípidos."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q1",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Compará qué sucede metabólicamente después de comer y durante el ayuno.",
+          "respuesta_modelo": "Después de comer aumenta la glucemia y predomina la insulina. El organismo utiliza la glucosa, sintetiza glucógeno en hígado y músculo y almacena energía como triglicéridos. Durante el ayuno disminuye la insulina y aumenta la acción relativa del glucagón. El hígado comienza a producir glucosa mediante glucogenólisis y gluconeogénesis, mientras el tejido adiposo libera ácidos grasos mediante lipólisis. Si el ayuno se prolonga, aumenta la producción hepática de cuerpos cetónicos.",
+          "puntos_clave": [
+            "Posprandial: insulina.",
+            "Ayuno: glucagón.",
+            "Posprandial: almacenamiento.",
+            "Ayuno: movilización de reservas.",
+            "Ayuno prolongado: cetogénesis."
+          ],
+          "repregunta": "¿Por qué el hígado puede liberar glucosa a la sangre y el músculo no?"
+        },
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame la diferencia entre glucogenólisis y gluconeogénesis.",
+          "respuesta_modelo": "La glucogenólisis es la degradación del glucógeno almacenado para obtener glucosa o derivados que pueden utilizarse para mantener la glucemia. La gluconeogénesis es la formación de glucosa nueva a partir de precursores como lactato, glicerol y aminoácidos glucogénicos. Ambas vías permiten sostener el aporte de glucosa durante el ayuno, principalmente a través del hígado.",
+          "puntos_clave": [
+            "Glucogenólisis: utiliza glucógeno.",
+            "Gluconeogénesis: fabrica glucosa nueva.",
+            "Lactato, glicerol y aminoácidos.",
+            "Predominio hepático."
+          ],
+          "repregunta": "¿Qué sucede cuando las reservas hepáticas de glucógeno se agotan?"
+        },
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q3",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Por qué un paciente con diabetes tipo 1 descompensada puede producir cuerpos cetónicos a pesar de tener hiperglucemia?",
+          "respuesta_modelo": "Porque la falta de insulina hace que el organismo se comporte metabólicamente como si estuviera en ayuno. Aunque la glucosa sanguínea está elevada, no puede utilizarse adecuadamente en los tejidos insulinodependientes y se pierde el freno sobre la lipólisis. Se liberan ácidos grasos que llegan al hígado, donde se transforman en acetil-CoA y se utilizan para producir cuerpos cetónicos. Cuando estos se acumulan, generan una acidosis metabólica con anión gap elevado.",
+          "puntos_clave": [
+            "Deficiencia de insulina.",
+            "Aumento de lipólisis.",
+            "Liberación de ácidos grasos.",
+            "Cetogénesis hepática.",
+            "Acidosis metabólica."
+          ],
+          "repregunta": "¿Qué papel cumple el glucagón en la producción de cuerpos cetónicos?"
+        },
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q4",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál de los siguientes procesos consiste en formar glucosa nueva a partir de precursores no glucídicos?",
+          "opciones": [
+            {
+              "texto": "Gluconeogénesis",
+              "correcta": true,
+              "explicacion": "Produce glucosa a partir de lactato, glicerol y aminoácidos glucogénicos."
+            },
+            {
+              "texto": "Glucogenólisis",
+              "correcta": false,
+              "explicacion": "Degrada glucógeno almacenado."
+            },
+            {
+              "texto": "Glucólisis",
+              "correcta": false,
+              "explicacion": "Degrada glucosa para obtener energía."
+            },
+            {
+              "texto": "Lipogénesis",
+              "correcta": false,
+              "explicacion": "Favorece la síntesis de lípidos."
+            }
+          ]
+        },
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q5",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "Durante el estado posprandial predomina la acción de la insulina y se favorece el almacenamiento de nutrientes.",
+          "correcta": true,
+          "explicacion": "La insulina promueve el anabolismo y el almacenamiento de glucosa y lípidos."
+        },
+        {
+          "id": "fisiologia-metabolismo-ayuno-posprandial-q6",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "ordenar",
+          "enunciado": "Ordená la secuencia simplificada de formación de cuerpos cetónicos en la deficiencia marcada de insulina.",
+          "pasos": [
+            "Disminución marcada de la acción de insulina y aumento relativo de glucagón.",
+            "Aumento de la lipólisis en tejido adiposo.",
+            "Liberación de ácidos grasos hacia la circulación.",
+            "Llegada de ácidos grasos al hígado y beta-oxidación.",
+            "Aumento de acetil-CoA y producción de cuerpos cetónicos.",
+            "Acumulación de cuerpos cetónicos y acidosis metabólica."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bioquimica-metabolismo-glucosa",
+      "tipo": "habilidad",
+      "titulo": "Bioquímica: glucólisis, glucógeno y producción de energía",
+      "tronco": "Bioquímica",
+      "patologias": [],
+      "requiere": [
+        "fisiologia-insulina-glucagon"
+      ],
+      "integra": [
+        "fisiologia-metabolismo-ayuno-posprandial",
+        "patologia-diabetes-mellitus"
+      ],
+      "ficha": {
+        "definicion": "El metabolismo de la glucosa comprende las vías bioquímicas que permiten utilizarla para producir ATP, almacenarla o sintetizarla cuando el organismo lo necesita. La regulación hormonal determina qué vías predominan según el estado nutricional.",
+        "cadena": [
+          "Causa: disponibilidad de glucosa y relación insulina/glucagón.",
+          "Mecanismo: regulación de glucólisis, glucogénesis, glucogenólisis y gluconeogénesis.",
+          "Consecuencia clínica: mantenimiento de la energía celular y de la glucemia."
+        ],
+        "puntos_clave": [
+          "Glucólisis: glucosa a piruvato, con producción neta de 2 ATP por glucosa.",
+          "En condiciones aeróbicas, el piruvato puede convertirse en acetil-CoA.",
+          "El acetil-CoA ingresa al ciclo de Krebs.",
+          "La cadena respiratoria permite la mayor parte de la producción de ATP.",
+          "Glucogénesis: almacenamiento de glucosa como glucógeno.",
+          "La insulina favorece glucólisis y glucogénesis e inhibe gluconeogénesis."
+        ],
+        "perla_oral": "La glucosa puede utilizarse directamente para producir energía, almacenarse como glucógeno o transformarse en otros compuestos. Lo importante es que la insulina orienta al organismo hacia el uso y almacenamiento de nutrientes, mientras que el glucagón favorece la producción y disponibilidad de glucosa.",
+        "error_frecuente": "Decir que toda la glucosa necesita insulina para ingresar a las células. El cerebro, los eritrocitos y otros tejidos utilizan transportadores que no dependen directamente de insulina.",
+        "bibliografia": [
+          "Blanco: Química biológica, metabolismo de hidratos de carbono.",
+          "Guyton y Hall: Fisiología médica, utilización y almacenamiento de glucosa.",
+          "Harper: Bioquímica ilustrada, glucólisis, ciclo de Krebs y metabolismo del glucógeno."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "bioquimica-metabolismo-glucosa-q1",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué es la glucólisis y qué productos se obtienen.",
+          "respuesta_modelo": "La glucólisis es una vía metabólica que ocurre en el citoplasma y degrada una molécula de glucosa de seis carbonos en dos moléculas de piruvato de tres carbonos. Durante el proceso se produce ATP y NADH. El rendimiento neto es de dos ATP por molécula de glucosa. Si hay condiciones aeróbicas, el piruvato puede transformarse en acetil-CoA e ingresar al ciclo de Krebs. Si las condiciones son anaeróbicas, puede convertirse en lactato para regenerar NAD+.",
+          "puntos_clave": [
+            "Ocurre en el citoplasma.",
+            "Glucosa a dos piruvatos.",
+            "Ganancia neta de 2 ATP.",
+            "Producción de NADH.",
+            "Piruvato a acetil-CoA en condiciones aeróbicas."
+          ],
+          "repregunta": "¿Qué ocurre con el piruvato cuando la disponibilidad de oxígeno es insuficiente?"
+        },
+        {
+          "id": "bioquimica-metabolismo-glucosa-q2",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Cómo se almacena la glucosa y qué papel tiene la insulina en ese proceso?",
+          "respuesta_modelo": "La glucosa puede almacenarse como glucógeno, principalmente en el hígado y el músculo. Este proceso se denomina glucogénesis. La insulina favorece la captación de glucosa, activa la síntesis de glucógeno e inhibe su degradación. El glucógeno hepático contribuye a mantener la glucemia, mientras que el muscular funciona principalmente como reserva energética para el propio músculo.",
+          "puntos_clave": [
+            "Glucogénesis.",
+            "Hígado y músculo.",
+            "Insulina activa síntesis.",
+            "Glucógeno hepático contribuye a glucemia.",
+            "Glucógeno muscular para uso local."
+          ],
+          "repregunta": "¿Por qué el músculo no puede liberar glucosa libre a la circulación a partir de su glucógeno?"
+        },
+        {
+          "id": "bioquimica-metabolismo-glucosa-q3",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo se relacionan glucólisis, ciclo de Krebs y cadena respiratoria.",
+          "respuesta_modelo": "La glucólisis transforma glucosa en piruvato y genera una pequeña cantidad de ATP y NADH. En condiciones aeróbicas, el piruvato ingresa a la mitocondria y se convierte en acetil-CoA. Este ingresa al ciclo de Krebs, donde se oxida y se generan NADH y FADH2. Estos transportan electrones hacia la cadena respiratoria, ubicada en la membrana mitocondrial interna, donde se genera un gradiente de protones que permite producir ATP mediante fosforilación oxidativa.",
+          "puntos_clave": [
+            "Glucólisis citoplasmática.",
+            "Piruvato a acetil-CoA.",
+            "Ciclo de Krebs mitocondrial.",
+            "NADH y FADH2.",
+            "Cadena respiratoria.",
+            "Fosforilación oxidativa."
+          ],
+          "repregunta": "¿En qué parte de la mitocondria se encuentra la cadena respiratoria?"
+        },
+        {
+          "id": "bioquimica-metabolismo-glucosa-q4",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es el rendimiento neto de ATP de la glucólisis por molécula de glucosa?",
+          "opciones": [
+            {
+              "texto": "2 ATP",
+              "correcta": true,
+              "explicacion": "Se consumen 2 ATP y se producen 4, con una ganancia neta de 2 ATP."
+            },
+            {
+              "texto": "4 ATP",
+              "correcta": false,
+              "explicacion": "Es la cantidad bruta producida, antes de descontar los ATP consumidos."
+            },
+            {
+              "texto": "12 ATP",
+              "correcta": false,
+              "explicacion": "No corresponde al rendimiento neto de la glucólisis."
+            },
+            {
+              "texto": "36 ATP",
+              "correcta": false,
+              "explicacion": "La cifra corresponde a estimaciones antiguas del rendimiento total de la oxidación de glucosa, no a glucólisis aislada."
+            }
+          ]
+        },
+        {
+          "id": "bioquimica-metabolismo-glucosa-q5",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La glucólisis se realiza en el citoplasma celular.",
+          "correcta": true,
+          "explicacion": "Las enzimas de la vía glucolítica se encuentran en el citosol."
+        },
+        {
+          "id": "bioquimica-metabolismo-glucosa-q6",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "ordenar",
+          "enunciado": "Ordená las etapas generales de la utilización aeróbica de la glucosa.",
+          "pasos": [
+            "Glucosa ingresa a la célula.",
+            "Glucólisis y formación de piruvato.",
+            "Conversión del piruvato en acetil-CoA.",
+            "Ciclo de Krebs.",
+            "Producción de NADH y FADH2.",
+            "Cadena respiratoria y fosforilación oxidativa."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bioquimica-metabolismo-lipidico-cetogenesis",
+      "tipo": "habilidad",
+      "titulo": "Bioquímica: lipólisis, beta-oxidación y cuerpos cetónicos",
+      "tronco": "Bioquímica",
+      "patologias": [],
+      "requiere": [
+        "bioquimica-metabolismo-glucosa",
+        "fisiologia-insulina-glucagon"
+      ],
+      "integra": [
+        "patologia-cetoacidosis-diabetica",
+        "patologia-diabetes-mellitus"
+      ],
+      "ficha": {
+        "definicion": "El metabolismo lipídico comprende la síntesis, almacenamiento y degradación de lípidos. En condiciones de deficiencia marcada de insulina, aumenta la movilización de triglicéridos y la oxidación hepática de ácidos grasos, favoreciendo la formación de cuerpos cetónicos.",
+        "cadena": [
+          "Causa: disminución marcada de insulina y aumento relativo de glucagón.",
+          "Mecanismo: activación de lipólisis, beta-oxidación y cetogénesis hepática.",
+          "Consecuencia clínica: acumulación de cuerpos cetónicos y posible cetoacidosis diabética."
+        ],
+        "puntos_clave": [
+          "Lipólisis: triglicéridos a ácidos grasos y glicerol.",
+          "La beta-oxidación ocurre principalmente en la matriz mitocondrial.",
+          "La beta-oxidación produce acetil-CoA, NADH y FADH2.",
+          "La cetogénesis se realiza en las mitocondrias hepáticas.",
+          "Cuerpos cetónicos: acetoacetato, beta-hidroxibutirato y acetona.",
+          "La acumulación de acetoacetato y beta-hidroxibutirato contribuye a la acidosis."
+        ],
+        "perla_oral": "Cuando falta insulina, el organismo empieza a movilizar sus grasas como combustible. El hígado recibe tantos ácidos grasos que aumenta su oxidación y genera cuerpos cetónicos. El problema aparece cuando estos se acumulan y acidifican la sangre.",
+        "error_frecuente": "Decir que la acetona es la principal responsable de la acidosis. Los principales responsables son el acetoacetato y el beta-hidroxibutirato.",
+        "bibliografia": [
+          "Blanco: Química biológica, metabolismo de lípidos y cuerpos cetónicos.",
+          "Harper: Bioquímica ilustrada, beta-oxidación y cetogénesis.",
+          "Robbins y Cotran: Bases patológicas de la enfermedad, cetoacidosis diabética."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q1",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué es la lipólisis y qué sucede con los productos que se liberan?",
+          "respuesta_modelo": "La lipólisis es la degradación de los triglicéridos almacenados en el tejido adiposo. Se liberan ácidos grasos libres y glicerol. Los ácidos grasos viajan unidos a la albúmina y pueden ser utilizados como fuente de energía en distintos tejidos. El glicerol puede llegar al hígado y utilizarse como precursor de la gluconeogénesis. La insulina inhibe este proceso, por lo que su deficiencia favorece la lipólisis.",
+          "puntos_clave": [
+            "Triglicéridos almacenados.",
+            "Ácidos grasos libres.",
+            "Glicerol.",
+            "Albúmina como transportadora.",
+            "Insulina inhibe lipólisis."
+          ],
+          "repregunta": "¿Qué destino metabólico puede tener el glicerol?"
+        },
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q2",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué es la beta-oxidación y dónde ocurre.",
+          "respuesta_modelo": "La beta-oxidación es el proceso mediante el cual los ácidos grasos se degradan progresivamente para producir acetil-CoA. Ocurre principalmente en la matriz mitocondrial. Cada ciclo acorta la cadena del ácido graso y genera acetil-CoA, NADH y FADH2, que pueden utilizarse para producir energía. En la diabetes descompensada aumenta la llegada de ácidos grasos al hígado y su beta-oxidación, lo que favorece la cetogénesis.",
+          "puntos_clave": [
+            "Matriz mitocondrial.",
+            "Acortamiento progresivo del ácido graso.",
+            "Producción de acetil-CoA.",
+            "Producción de NADH y FADH2."
+          ],
+          "repregunta": "¿Qué relación existe entre beta-oxidación y cetogénesis?"
+        },
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q3",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué son los cuerpos cetónicos y por qué pueden producir acidosis en un paciente diabético?",
+          "respuesta_modelo": "Los cuerpos cetónicos son moléculas producidas en las mitocondrias hepáticas a partir del acetil-CoA. Los principales son acetoacetato, beta-hidroxibutirato y acetona. En una deficiencia importante de insulina aumenta la lipólisis y llegan grandes cantidades de ácidos grasos al hígado. La producción de cuerpos cetónicos supera su utilización periférica y se acumulan acetoacetato y beta-hidroxibutirato, que son ácidos y generan una acidosis metabólica con anión gap elevado.",
+          "puntos_clave": [
+            "Acetoacetato.",
+            "Beta-hidroxibutirato.",
+            "Acetona.",
+            "Producción hepática.",
+            "Acumulación de ácidos orgánicos.",
+            "Anión gap elevado."
+          ],
+          "repregunta": "¿Por qué el beta-hidroxibutirato no es químicamente una cetona, aunque se clasifique clínicamente entre los cuerpos cetónicos?"
+        },
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q4",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuáles son los principales cuerpos cetónicos?",
+          "opciones": [
+            {
+              "texto": "Acetoacetato, beta-hidroxibutirato y acetona",
+              "correcta": true,
+              "explicacion": "Son los tres compuestos reconocidos como cuerpos cetónicos."
+            },
+            {
+              "texto": "Lactato, piruvato y glucosa",
+              "correcta": false,
+              "explicacion": "Son metabolitos relacionados con el metabolismo de carbohidratos."
+            },
+            {
+              "texto": "Colesterol, triglicéridos y fosfolípidos",
+              "correcta": false,
+              "explicacion": "Son lípidos, no cuerpos cetónicos."
+            },
+            {
+              "texto": "Urea, creatinina y ácido úrico",
+              "correcta": false,
+              "explicacion": "Son productos relacionados con otros procesos metabólicos y de excreción."
+            }
+          ]
+        },
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q5",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La acetona es el principal cuerpo cetónico responsable de la acidosis metabólica.",
+          "correcta": false,
+          "explicacion": "La acidosis se debe principalmente a la acumulación de acetoacetato y beta-hidroxibutirato. La acetona es volátil y se elimina por vía respiratoria."
+        },
+        {
+          "id": "bioquimica-metabolismo-lipidico-cetogenesis-q6",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada proceso con su producto principal.",
+          "pares": [
+            ["Lipólisis", "Ácidos grasos y glicerol"],
+            ["Beta-oxidación", "Acetil-CoA, NADH y FADH2"],
+            ["Cetogénesis", "Acetoacetato y beta-hidroxibutirato"],
+            ["Gluconeogénesis", "Glucosa nueva"],
+            ["Glucogenólisis", "Degradación del glucógeno"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "patologia-necrosis-apoptosis-edema",
+      "tipo": "habilidad",
+      "titulo": "Patología general: necrosis, apoptosis y edema celular",
+      "tronco": "Patología",
+      "patologias": [],
+      "requiere": [
+        "histologia-lesion-celular"
+      ],
+      "integra": [
+        "patologia-diabetes-mellitus",
+        "patologia-cetoacidosis-diabetica"
+      ],
+      "ficha": {
+        "definicion": "La lesión celular es la respuesta de la célula ante estímulos que superan su capacidad de adaptación. Cuando el daño es reversible, la célula puede recuperarse. Cuando se vuelve irreversible, puede morir por necrosis o apoptosis. La tumefacción celular representa un cambio frecuente de lesión reversible; el edema también puede describir acumulación de líquido en el espacio intersticial.",
+        "cadena": [
+          "Causa: hipoxia, isquemia, estrés oxidativo, toxinas, infecciones o alteraciones metabólicas.",
+          "Mecanismo: agotamiento de ATP, alteración de membranas, sobrecarga de calcio, daño mitocondrial y activación de enzimas lesivas.",
+          "Consecuencia clínica: disfunción tisular, muerte celular e inflamación, según el tipo y extensión del daño."
+        ],
+        "puntos_clave": [
+          "La necrosis suele producirse por daño intenso e irreversible.",
+          "La necrosis implica pérdida de integridad de membrana e inflamación.",
+          "La apoptosis es una muerte celular regulada, dependiente de caspasas.",
+          "La vía intrínseca involucra mitocondrias y citocromo c.",
+          "La vía extrínseca utiliza receptores de muerte.",
+          "El edema celular se relaciona con alteraciones de la homeostasis iónica y osmótica."
+        ],
+        "perla_oral": "La necrosis es una muerte celular generalmente asociada a daño intenso, ruptura de membranas e inflamación. La apoptosis es una muerte programada y ordenada, en la que la célula se fragmenta en cuerpos apoptóticos que son eliminados sin generar habitualmente una respuesta inflamatoria importante.",
+        "error_frecuente": "Usar necrosis y apoptosis como sinónimos. También confundir edema celular con edema intersticial: uno ocurre dentro de la célula y el otro en el espacio entre células.",
+        "bibliografia": [
+          "Robbins y Cotran: Bases patológicas de la enfermedad, lesión celular, muerte celular y adaptaciones.",
+          "Ross: Histología, muerte celular y cambios morfológicos.",
+          "Junqueira: Histología básica, lesión y muerte celular."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q1",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué es la necrosis y cuáles son sus características principales.",
+          "respuesta_modelo": "La necrosis es una forma de muerte celular que aparece cuando un estímulo produce un daño irreversible. Se caracteriza por pérdida de la integridad de la membrana, alteraciones mitocondriales, degradación de componentes celulares y liberación del contenido intracelular. Esto genera una respuesta inflamatoria en el tejido vecino. Morfológicamente pueden observarse cambios citoplasmáticos y nucleares como picnosis, cariorrexis y cariolisis.",
+          "puntos_clave": [
+            "Muerte celular por daño irreversible.",
+            "Pérdida de integridad de membrana.",
+            "Liberación de contenido celular.",
+            "Inflamación.",
+            "Cambios nucleares."
+          ],
+          "repregunta": "¿Por qué la necrosis genera inflamación?"
+        },
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué es la apoptosis y cuáles son sus mecanismos principales?",
+          "respuesta_modelo": "La apoptosis es una forma de muerte celular programada y regulada. Permite eliminar células dañadas o innecesarias sin producir, habitualmente, una respuesta inflamatoria significativa. Se realiza mediante activación de caspasas. La vía intrínseca se relaciona con alteraciones mitocondriales y liberación de citocromo c, mientras que la vía extrínseca se activa mediante receptores de muerte. Ambas terminan activando caspasas ejecutoras que producen fragmentación celular.",
+          "puntos_clave": [
+            "Muerte celular regulada.",
+            "Activación de caspasas.",
+            "Vía intrínseca mitocondrial.",
+            "Vía extrínseca por receptores.",
+            "Cuerpos apoptóticos.",
+            "Fagocitosis sin inflamación importante."
+          ],
+          "repregunta": "¿Qué función cumple el citocromo c en la vía intrínseca?"
+        },
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q3",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Por qué se produce el edema celular durante una lesión reversible?",
+          "respuesta_modelo": "El edema celular se produce por alteración de la homeostasis iónica. Cuando disminuye la producción de ATP, falla la bomba sodio-potasio de la membrana. El sodio se acumula dentro de la célula y aumenta la entrada de agua por ósmosis. Esto genera tumefacción celular. Si se restablece el metabolismo energético, la célula puede recuperar su volumen y función.",
+          "puntos_clave": [
+            "Disminución de ATP.",
+            "Falla de Na+/K+-ATPasa.",
+            "Acumulación de sodio intracelular.",
+            "Entrada osmótica de agua.",
+            "Posibilidad de reversibilidad."
+          ],
+          "repregunta": "¿Qué relación existe entre hipoxia y disminución de ATP?"
+        },
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q4",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es una característica típica de la apoptosis?",
+          "opciones": [
+            {
+              "texto": "Activación de caspasas y formación de cuerpos apoptóticos",
+              "correcta": true,
+              "explicacion": "La apoptosis es una muerte regulada que implica activación de caspasas y fragmentación celular."
+            },
+            {
+              "texto": "Ruptura masiva de membrana con inflamación intensa como mecanismo obligatorio",
+              "correcta": false,
+              "explicacion": "Es más característico de necrosis."
+            },
+            {
+              "texto": "Acumulación exclusiva de sodio en el espacio intersticial",
+              "correcta": false,
+              "explicacion": "No define el mecanismo apoptótico."
+            },
+            {
+              "texto": "Aumento de volumen celular como único cambio",
+              "correcta": false,
+              "explicacion": "La apoptosis se caracteriza por retracción celular y condensación de cromatina."
+            }
+          ]
+        },
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q5",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La apoptosis suele producir una respuesta inflamatoria importante debido a la liberación del contenido celular.",
+          "correcta": false,
+          "explicacion": "En condiciones habituales, los cuerpos apoptóticos son reconocidos y fagocitados sin liberar su contenido al espacio extracelular."
+        },
+        {
+          "id": "patologia-necrosis-apoptosis-edema-q6",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada mecanismo con su característica.",
+          "pares": [
+            ["Necrosis", "Pérdida de integridad de membrana"],
+            ["Apoptosis", "Activación de caspasas"],
+            ["Vía intrínseca", "Participación mitocondrial y citocromo c"],
+            ["Vía extrínseca", "Receptores de muerte"],
+            ["Tumefacción celular", "Entrada de agua por alteración iónica"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "patologia-diabetes-mellitus",
+      "tipo": "habilidad",
+      "titulo": "Patología general: bases fisiopatológicas de DM1 y DM2",
+      "tronco": "Patología",
+      "patologias": [],
+      "requiere": [
+        "fisiologia-insulina-glucagon",
+        "bioquimica-metabolismo-glucosa",
+        "histologia-islotes-langerhans"
+      ],
+      "integra": [
+        "bioquimica-metabolismo-lipidico-cetogenesis",
+        "patologia-necrosis-apoptosis-edema"
+      ],
+      "ficha": {
+        "definicion": "La diabetes mellitus es un grupo de trastornos metabólicos caracterizados por hiperglucemia crónica debida a alteraciones en la secreción de insulina, en su acción o en ambas. La DM1 se caracteriza principalmente por destrucción de células beta y deficiencia absoluta o casi absoluta de insulina. La DM2 combina resistencia a la insulina y deterioro progresivo de la función de las células beta.",
+        "cadena": [
+          "Causa: destrucción autoinmune de células beta en DM1; combinación de susceptibilidad genética, factores ambientales, resistencia a la insulina y disfunción beta en DM2.",
+          "Mecanismo: déficit de insulina o respuesta periférica insuficiente, con aumento de producción hepática de glucosa y alteración de la utilización de nutrientes.",
+          "Consecuencia clínica: hiperglucemia persistente, alteraciones metabólicas y riesgo de complicaciones agudas y crónicas."
+        ],
+        "puntos_clave": [
+          "DM1: mecanismo predominantemente autoinmune.",
+          "DM1: destrucción de células beta y deficiencia marcada de insulina.",
+          "DM2: resistencia periférica a insulina y deterioro progresivo de células beta.",
+          "La resistencia a insulina afecta especialmente hígado, músculo y tejido adiposo.",
+          "La hiperglucemia deriva de menor utilización periférica y mayor producción hepática.",
+          "La HbA1c refleja la exposición glucémica de los últimos 2-3 meses aproximadamente."
+        ],
+        "perla_oral": "La diferencia central es que en la tipo 1 el organismo pierde las células que producen insulina, mientras que en la tipo 2 inicialmente hay insulina, pero los tejidos no responden adecuadamente. Con el tiempo el páncreas también pierde capacidad de compensar esa resistencia.",
+        "error_frecuente": "Reducir la DM2 a un problema de obesidad o afirmar que todos los pacientes con DM2 tienen insulina elevada en todas las etapas. La función beta puede deteriorarse progresivamente.",
+        "bibliografia": [
+          "Robbins y Cotran: Bases patológicas de la enfermedad, diabetes mellitus.",
+          "Harrison: Principios de medicina interna, diabetes mellitus.",
+          "Guyton y Hall: Fisiología médica, fisiopatología de la diabetes.",
+          "Ministerio de Salud de Argentina: Guías y recomendaciones para diagnóstico y tratamiento de diabetes mellitus tipo 2.",
+          "American Diabetes Association: Standards of Care in Diabetes, clasificación y diagnóstico."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "patologia-diabetes-mellitus-q1",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame la diferencia fisiopatológica fundamental entre diabetes tipo 1 y tipo 2.",
+          "respuesta_modelo": "La diabetes tipo 1 se produce principalmente por un mecanismo autoinmune que destruye las células beta pancreáticas, generando una deficiencia marcada de insulina. En cambio, la diabetes tipo 2 comienza principalmente con resistencia a la insulina en tejidos como músculo, hígado y tejido adiposo. Inicialmente el páncreas puede compensar aumentando la secreción, pero con el tiempo aparece deterioro de las células beta. En ambas situaciones se pierde el control adecuado de la glucemia y aparece hiperglucemia crónica.",
+          "puntos_clave": [
+            "DM1: destrucción de células beta.",
+            "DM1: deficiencia marcada de insulina.",
+            "DM2: resistencia periférica.",
+            "DM2: deterioro progresivo de función beta.",
+            "Ambas producen hiperglucemia."
+          ],
+          "repregunta": "¿Por qué un paciente con DM2 puede necesitar insulina aunque inicialmente no la necesitara?"
+        },
+        {
+          "id": "patologia-diabetes-mellitus-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicame los principales mecanismos fisiopatológicos de la diabetes tipo 2.",
+          "respuesta_modelo": "En la diabetes tipo 2 existe una combinación de resistencia a la insulina y disfunción progresiva de las células beta. El músculo capta menos glucosa, el hígado continúa produciendo glucosa incluso cuando no debería y el tejido adiposo presenta alteraciones en el almacenamiento y la liberación de ácidos grasos. Al principio el páncreas intenta compensar aumentando la secreción de insulina, pero con el tiempo esa capacidad disminuye. Esto mantiene la hiperglucemia y favorece alteraciones metabólicas adicionales.",
+          "puntos_clave": [
+            "Resistencia muscular a insulina.",
+            "Aumento de producción hepática de glucosa.",
+            "Alteración del tejido adiposo.",
+            "Compensación inicial con hiperinsulinemia.",
+            "Deterioro progresivo de células beta."
+          ],
+          "repregunta": "¿Por qué el hígado produce glucosa cuando la glucemia ya está elevada?"
+        },
+        {
+          "id": "patologia-diabetes-mellitus-q3",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Cómo explicás que un paciente diabético tenga mucha glucosa en sangre y, al mismo tiempo, alteraciones en el uso de energía?",
+          "respuesta_modelo": "La hiperglucemia no significa que todos los tejidos estén utilizando correctamente la glucosa. En la deficiencia de insulina, los tejidos insulinodependientes, como el músculo y el tejido adiposo, disminuyen la captación de glucosa mediante GLUT4. Además, el hígado aumenta la producción de glucosa por gluconeogénesis y glucogenólisis. El organismo puede empezar a utilizar grasas y proteínas como fuentes de energía, lo que favorece pérdida de peso, lipólisis y, en situaciones graves, cetogénesis.",
+          "puntos_clave": [
+            "Hiperglucemia.",
+            "Menor captación muscular y adiposa.",
+            "Mayor producción hepática.",
+            "Movilización de grasas.",
+            "Catabolismo en déficit importante de insulina."
+          ],
+          "repregunta": "¿Qué tejidos pueden captar glucosa sin depender directamente de insulina?"
+        },
+        {
+          "id": "patologia-diabetes-mellitus-q4",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es el mecanismo característico de la diabetes tipo 1?",
+          "opciones": [
+            {
+              "texto": "Destrucción autoinmune de las células beta pancreáticas",
+              "correcta": true,
+              "explicacion": "La pérdida de células beta genera deficiencia marcada de insulina."
+            },
+            {
+              "texto": "Resistencia a la insulina como único mecanismo",
+              "correcta": false,
+              "explicacion": "Es un mecanismo central de la DM2, no el mecanismo característico de DM1."
+            },
+            {
+              "texto": "Exceso primario de producción de insulina",
+              "correcta": false,
+              "explicacion": "No define la DM1."
+            },
+            {
+              "texto": "Aumento de captación muscular de glucosa",
+              "correcta": false,
+              "explicacion": "La deficiencia de insulina reduce la captación muscular de glucosa."
+            }
+          ]
+        },
+        {
+          "id": "patologia-diabetes-mellitus-q5",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "vf",
+          "enunciado": "La diabetes tipo 2 puede evolucionar hacia un deterioro progresivo de la secreción de insulina.",
+          "correcta": true,
+          "explicacion": "La disfunción progresiva de las células beta puede hacer que el paciente necesite tratamiento con insulina."
+        },
+        {
+          "id": "patologia-diabetes-mellitus-q6",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada tipo de diabetes con su mecanismo predominante.",
+          "pares": [
+            ["DM1", "Destrucción autoinmune de células beta"],
+            ["DM2", "Resistencia a la insulina"],
+            ["DM2", "Deterioro progresivo de la función beta"],
+            ["DM1", "Deficiencia marcada de insulina"],
+            ["Ambas", "Hiperglucemia crónica"]
+          ]
+        }
+      ]
+    }
+  ]
+}

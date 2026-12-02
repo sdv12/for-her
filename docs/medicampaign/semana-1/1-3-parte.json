@@ -1,0 +1,532 @@
+
+{
+  "version": 2,
+  "parte": {
+    "numero": 3,
+    "total": 3,
+    "bloque": "Comunitaria e integración"
+  },
+  "semana": {
+    "numero": 1,
+    "eje": "E1",
+    "titulo": "Bases metabólicas: diabetes mellitus y complicaciones agudas"
+  },
+  "nodos": [
+    {
+      "slug": "salud-comunitaria-prevencion-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria I: promoción y prevención de diabetes mellitus",
+      "materia": "Salud Comunitaria I",
+      "prioridad": "amarillo",
+      "objetivo": "Comprender la prevención de la diabetes desde la promoción de la salud, los niveles de prevención y los determinantes sociales.",
+      "contenidos": [
+        "Promoción de hábitos saludables: alimentación adecuada, actividad física, descanso y reducción del sedentarismo.",
+        "Prevención primaria: reducción de factores de riesgo modificables.",
+        "Prevención secundaria: detección oportuna de diabetes y prediabetes en personas con factores de riesgo.",
+        "Prevención terciaria: seguimiento, control metabólico y prevención de complicaciones.",
+        "Determinantes sociales: ingresos, educación, empleo, entorno alimentario y acceso al sistema de salud.",
+        "Rol del equipo de salud y de la atención primaria en el acompañamiento longitudinal."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cómo explicarías la diferencia entre promoción de la salud y prevención de la diabetes?",
+          "respuesta": "La promoción busca mejorar las condiciones y capacidades de las personas para cuidar su salud, incluso antes de que exista una enfermedad. La prevención se orienta a evitar que aparezca la diabetes, detectarla precozmente o reducir sus complicaciones. En la práctica se complementan: promover actividad física y alimentación saludable contribuye a prevenir la aparición de diabetes tipo 2."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué medidas de prevención primaria propondrías en una comunidad con elevada prevalencia de obesidad y sedentarismo?",
+          "respuesta": "Propondría acciones sostenidas y accesibles: facilitar actividad física comunitaria, promover alimentación saludable, trabajar sobre el entorno alimentario y desarrollar educación para la salud. También involucraría escuelas, centros vecinales y equipos de atención primaria. No alcanza con responsabilizar individualmente a cada persona: hay que considerar las condiciones sociales que facilitan o dificultan esos hábitos."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué determinantes sociales pueden influir en el desarrollo y control de la diabetes?",
+          "respuesta": "El nivel de ingresos, la educación, el acceso a alimentos saludables, las condiciones laborales, la disponibilidad de espacios seguros para realizar actividad física y el acceso a controles y medicamentos. Estos factores pueden aumentar el riesgo de desarrollar diabetes y dificultar su tratamiento una vez diagnosticada."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "Una intervención destinada a evitar la aparición de diabetes tipo 2 en personas con factores de riesgo, mediante alimentación saludable y actividad física, corresponde principalmente a:",
+          "opciones": [
+            "Prevención primaria",
+            "Prevención secundaria",
+            "Prevención terciaria",
+            "Rehabilitación"
+          ],
+          "respuesta": "Prevención primaria",
+          "explicacion": "Busca reducir la probabilidad de aparición de la enfermedad antes de que se desarrolle."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La prevención terciaria busca disminuir las complicaciones y la discapacidad en personas que ya tienen diabetes.",
+          "respuesta": true,
+          "explicacion": "Incluye seguimiento, control de factores de riesgo y detección y tratamiento de complicaciones."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La detección precoz de diabetes en una persona asintomática con factores de riesgo corresponde a prevención ________.",
+          "respuesta": "secundaria"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Asociá cada nivel de prevención con su objetivo.",
+          "pares": [
+            {
+              "concepto": "Primaria",
+              "asociacion": "Evitar la aparición de la enfermedad."
+            },
+            {
+              "concepto": "Secundaria",
+              "asociacion": "Detectar precozmente la enfermedad."
+            },
+            {
+              "concepto": "Terciaria",
+              "asociacion": "Reducir complicaciones y discapacidad."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: Salud Comunitaria I, núcleos de prevención, promoción, determinantes sociales y atención primaria."
+      ],
+      "requiere": [],
+      "integra": [
+        "fisiologia-insulina-glucagon",
+        "bioquimica-metabolismo-glucosa",
+        "patologia-diabetes-mellitus"
+      ]
+    },
+    {
+      "slug": "salud-comunitaria-epidemiologia-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria II: epidemiología y vigilancia de diabetes",
+      "materia": "Salud Comunitaria II",
+      "prioridad": "amarillo",
+      "objetivo": "Interpretar la diabetes como problema de salud pública y reconocer la utilidad de los indicadores epidemiológicos y la vigilancia.",
+      "contenidos": [
+        "Diferencia entre incidencia y prevalencia.",
+        "Factores de riesgo individuales y poblacionales.",
+        "Distribución de la diabetes según edad, sexo, territorio y condiciones socioeconómicas.",
+        "Vigilancia epidemiológica de enfermedades crónicas no transmisibles.",
+        "Indicadores de morbimortalidad y carga de enfermedad.",
+        "Utilidad de los registros y sistemas de información para planificar intervenciones.",
+        "Evaluación de programas de prevención y control."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué diferencia existe entre incidencia y prevalencia? Aplicalo a diabetes mellitus.",
+          "respuesta": "La incidencia mide los casos nuevos que aparecen en una población durante un período determinado. La prevalencia mide la proporción de personas que presentan la enfermedad en un momento o período. En diabetes, la prevalencia permite dimensionar cuántas personas requieren seguimiento y tratamiento, mientras que la incidencia ayuda a evaluar la aparición de nuevos casos y el impacto de las medidas preventivas."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué es importante la vigilancia epidemiológica de la diabetes si no es una enfermedad transmisible?",
+          "respuesta": "Porque permite conocer su frecuencia, distribución, tendencias y complicaciones. Esa información ayuda a identificar poblaciones vulnerables, organizar recursos, planificar estrategias de prevención y evaluar si las intervenciones están funcionando. La vigilancia de enfermedades crónicas también permite reconocer desigualdades en el acceso al diagnóstico y tratamiento."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué información necesitarías para evaluar un programa comunitario de prevención de diabetes?",
+          "respuesta": "Necesitaría conocer la población alcanzada, la participación en las actividades, la presencia de factores de riesgo, la realización de controles, la detección de casos nuevos y la continuidad del seguimiento. También evaluaría si el programa llega a los grupos con mayores barreras de acceso y si logra cambios sostenidos."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "En una población de 10.000 personas se identifican 800 personas con diabetes. ¿Qué indicador permite expresar la proporción de población que presenta la enfermedad?",
+          "opciones": [
+            "Incidencia acumulada",
+            "Prevalencia",
+            "Riesgo relativo",
+            "Tasa de letalidad"
+          ],
+          "respuesta": "Prevalencia",
+          "explicacion": "Los 800 casos existentes sobre la población total permiten estimar la prevalencia, siempre que se especifique el período de referencia."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La incidencia contabiliza tanto los casos nuevos como todos los casos previamente diagnosticados.",
+          "respuesta": false,
+          "explicacion": "La incidencia se refiere a casos nuevos; los casos existentes se consideran para estimar prevalencia."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La proporción de personas que presentan diabetes en una población en un momento determinado se denomina ________.",
+          "respuesta": "prevalencia"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Relacioná cada indicador con la información que aporta.",
+          "pares": [
+            {
+              "concepto": "Incidencia",
+              "asociacion": "Frecuencia de casos nuevos."
+            },
+            {
+              "concepto": "Prevalencia",
+              "asociacion": "Proporción de casos existentes."
+            },
+            {
+              "concepto": "Mortalidad",
+              "asociacion": "Frecuencia de defunciones en una población."
+            },
+            {
+              "concepto": "Letalidad",
+              "asociacion": "Proporción de personas enfermas que fallecen por esa enfermedad."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: epidemiología, vigilancia y programas sanitarios.",
+        "Plan de estudio integrado de Medicina: indicadores epidemiológicos y evaluación de programas."
+      ],
+      "requiere": [],
+      "integra": [
+        "patologia-diabetes-mellitus",
+        "bioquimica-metabolismo-glucosa"
+      ]
+    },
+    {
+      "slug": "salud-comunitaria-atencion-primaria-diabetes",
+      "tipo": "habilidad",
+      "titulo": "Salud Comunitaria III: atención primaria y continuidad del cuidado",
+      "materia": "Salud Comunitaria III",
+      "prioridad": "amarillo",
+      "objetivo": "Integrar la atención primaria, el seguimiento longitudinal y el trabajo interdisciplinario en personas con diabetes.",
+      "contenidos": [
+        "Atención primaria como estrategia de organización del sistema de salud.",
+        "Accesibilidad, longitudinalidad, integralidad y coordinación del cuidado.",
+        "Equipo interdisciplinario: medicina, enfermería, nutrición, trabajo social y otros integrantes según necesidad.",
+        "Educación diabetológica y participación activa de la persona.",
+        "Seguimiento de glucemia, presión arterial, función renal, salud visual y pies.",
+        "Adherencia terapéutica y barreras de acceso a medicamentos y controles.",
+        "Referencia y contrarreferencia ante complicaciones o necesidades de mayor complejidad."
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué papel cumple la atención primaria en el cuidado de una persona con diabetes tipo 2?",
+          "respuesta": "La atención primaria es central porque permite el seguimiento continuo, el control de factores de riesgo, la educación, la detección de complicaciones y la coordinación con otros niveles de atención. No se limita a indicar medicación: acompaña a la persona en el tiempo y adapta el cuidado a su contexto."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Qué controles deberían formar parte del seguimiento integral de una persona con diabetes?",
+          "respuesta": "Se debe controlar el estado glucémico y los factores de riesgo cardiovascular, incluyendo presión arterial y lípidos. También corresponde evaluar función renal, salud ocular y pies, además de revisar tratamiento, adherencia, alimentación, actividad física y barreras de acceso. La frecuencia de cada control depende de la situación clínica y las recomendaciones vigentes."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "Una persona con diabetes abandona los controles porque no puede trasladarse y no consigue regularmente su medicación. ¿Cómo abordarías la situación desde el equipo de salud?",
+          "respuesta": "Primero identificaría las barreras concretas y evitaría interpretar el problema únicamente como falta de adherencia. El equipo puede coordinar turnos accesibles, seguimiento de enfermería, intervención de trabajo social, educación adaptada y articulación con los recursos disponibles para garantizar continuidad del tratamiento. Si existe una complicación aguda, debe priorizarse la atención correspondiente."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "¿Cuál de las siguientes acciones representa mejor la longitudinalidad de la atención?",
+          "opciones": [
+            "Atender exclusivamente episodios agudos en guardia",
+            "Mantener una relación asistencial continua a lo largo del tiempo",
+            "Derivar todos los controles a centros de alta complejidad",
+            "Realizar una única consulta anual sin seguimiento"
+          ],
+          "respuesta": "Mantener una relación asistencial continua a lo largo del tiempo",
+          "explicacion": "La longitudinalidad implica continuidad del vínculo y del cuidado entre la persona y el equipo de salud."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "La educación diabetológica debe limitarse a explicar cómo administrar medicamentos.",
+          "respuesta": false,
+          "explicacion": "Incluye autocuidado, alimentación, actividad física, reconocimiento de signos de alarma, adherencia y toma de decisiones compartidas."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La coordinación entre atención primaria y servicios de mayor complejidad, con retorno de información al equipo de origen, se relaciona con la referencia y la ________.",
+          "respuesta": "contrarreferencia"
+        },
+        {
+          "tipo": "asociar",
+          "pregunta": "Relacioná cada integrante del equipo con una contribución posible al cuidado.",
+          "pares": [
+            {
+              "concepto": "Medicina",
+              "asociacion": "Evaluación clínica, diagnóstico y plan terapéutico."
+            },
+            {
+              "concepto": "Enfermería",
+              "asociacion": "Educación, controles y seguimiento."
+            },
+            {
+              "concepto": "Nutrición",
+              "asociacion": "Plan alimentario individualizado."
+            },
+            {
+              "concepto": "Trabajo social",
+              "asociacion": "Identificación y abordaje de barreras sociales y de acceso."
+            }
+          ]
+        }
+      ],
+      "bibliografia": [
+        "Plan Maestro Integrado: atención primaria, prevención, promoción y determinantes sociales."
+      ],
+      "requiere": [],
+      "integra": [
+        "patologia-diabetes-mellitus",
+        "fisiologia-insulina-glucagon"
+      ]
+    },
+    {
+      "slug": "integracion-diabetes-fisiopatologia-clinica-comunidad",
+      "tipo": "integrador",
+      "titulo": "Integración E1: de la alteración metabólica al problema de salud pública",
+      "prioridad": "rojo",
+      "objetivo": "Explicar la diabetes desde sus mecanismos fisiopatológicos hasta su impacto clínico, familiar y comunitario.",
+      "ejes": [
+        {
+          "materia": "Anatomía",
+          "conexion": "Páncreas endocrino, riñón, retina, nervios periféricos y pie como estructuras relevantes para comprender la enfermedad y sus complicaciones."
+        },
+        {
+          "materia": "Fisiología",
+          "conexion": "Regulación de la glucemia por insulina y glucagón, metabolismo en ayuno y posprandial."
+        },
+        {
+          "materia": "Bioquímica",
+          "conexion": "Metabolismo de glucosa y lípidos, lipólisis y formación de cuerpos cetónicos."
+        },
+        {
+          "materia": "Patología",
+          "conexion": "Lesión celular, alteraciones metabólicas y mecanismos de daño asociados a hiperglucemia."
+        },
+        {
+          "materia": "Clínica",
+          "conexion": "Reconocimiento de síntomas cardinales, criterios diagnósticos y complicaciones agudas."
+        },
+        {
+          "materia": "Farmacología",
+          "conexion": "Insulina y otros fármacos hipoglucemiantes; fundamentos de su indicación y riesgos."
+        },
+        {
+          "materia": "Salud Comunitaria",
+          "conexion": "Prevención, detección, acceso a tratamiento, educación y seguimiento longitudinal."
+        }
+      ],
+      "preguntas": [
+        {
+          "tipo": "oral",
+          "pregunta": "Explicá cómo una alteración de la regulación de la glucemia puede terminar produciendo un problema de salud individual y comunitario.",
+          "respuesta": "Cuando la acción o secreción de insulina es insuficiente, se altera la utilización y regulación de la glucosa. Esto produce hiperglucemia y, si persiste, aumenta el riesgo de complicaciones. A nivel individual puede generar enfermedad renal, ocular, neurológica y cardiovascular. A nivel comunitario implica necesidad de diagnóstico temprano, acceso sostenido a medicación, controles, educación y estrategias de prevención."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Por qué no alcanza con indicar un tratamiento farmacológico para controlar adecuadamente la diabetes?",
+          "respuesta": "Porque el control depende de múltiples factores: comprensión de la enfermedad, alimentación, actividad física, acceso a medicamentos, controles periódicos y condiciones sociales. El tratamiento farmacológico es fundamental cuando está indicado, pero debe formar parte de un plan integral, individualizado y sostenido."
+        },
+        {
+          "tipo": "oral",
+          "pregunta": "¿Cómo conectarías la fisiopatología de la diabetes con la prevención de sus complicaciones?",
+          "respuesta": "La hiperglucemia sostenida produce alteraciones metabólicas y daño progresivo en distintos tejidos. Por eso, el control glucémico y de otros factores de riesgo, junto con la detección periódica de daño renal, ocular, neurológico y cardiovascular, permite reducir el riesgo de complicaciones o reconocerlas antes de que progresen."
+        },
+        {
+          "tipo": "multiple_choice",
+          "pregunta": "¿Cuál es el abordaje que mejor representa una estrategia integral para una persona con diabetes?",
+          "opciones": [
+            "Indicar medicación y controlar solamente la glucemia",
+            "Realizar controles aislados cuando aparecen síntomas",
+            "Combinar tratamiento individualizado, educación, prevención de complicaciones y seguimiento continuo",
+            "Derivar todos los cuidados a un especialista"
+          ],
+          "respuesta": "Combinar tratamiento individualizado, educación, prevención de complicaciones y seguimiento continuo",
+          "explicacion": "La atención integral incluye dimensiones clínicas, terapéuticas, preventivas y sociales."
+        },
+        {
+          "tipo": "verdadero_falso",
+          "pregunta": "El contexto socioeconómico puede modificar la posibilidad de cumplir un tratamiento y realizar controles de diabetes.",
+          "respuesta": true,
+          "explicacion": "El acceso a alimentos, medicación, transporte, turnos y educación influye en la continuidad del cuidado."
+        },
+        {
+          "tipo": "completar",
+          "pregunta": "La estrategia que busca sostener el cuidado de una persona a lo largo del tiempo se denomina seguimiento ________.",
+          "respuesta": "longitudinal"
+        }
+      ],
+      "requiere": [
+        "anatomia-pancreas-endocrino",
+        "fisiologia-insulina-glucagon",
+        "fisiologia-metabolismo-ayuno-posprandial",
+        "bioquimica-metabolismo-glucosa",
+        "bioquimica-metabolismo-lipidico-cetogenesis",
+        "patologia-necrosis-apoptosis-edema",
+        "patologia-diabetes-mellitus"
+      ],
+      "integra": [
+        "salud-comunitaria-prevencion-diabetes",
+        "salud-comunitaria-epidemiologia-diabetes",
+        "salud-comunitaria-atencion-primaria-diabetes"
+      ],
+      "bibliografia": [
+        "Guyton y Hall: fisiología endocrina y regulación de la glucemia.",
+        "Ganong: fisiología de insulina y glucagón.",
+        "Robbins y Cotran: lesión celular y diabetes mellitus.",
+        "Argente-Álvarez: evaluación clínica de la diabetes.",
+        "Plan Maestro Integrado: E1 Bases metabólicas y Salud Comunitaria."
+      ]
+    },
+    {
+      "slug": "caso-breve-cetoacidosis-diabetica",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: paciente joven con vómitos, dolor abdominal y respiración profunda",
+      "patologia": "Cetoacidosis diabética",
+      "prioridad": "rojo",
+      "escenario": "Paciente de 19 años consulta por poliuria, polidipsia, pérdida de peso, vómitos y dolor abdominal de 24 horas de evolución. Presenta deshidratación, taquicardia y respiración profunda. La glucemia está elevada y se detectan cetonas.",
+      "consignas": [
+        "¿Cuál es tu principal hipótesis diagnóstica y qué mecanismo fisiopatológico explica el cuadro?",
+        "¿Qué estudios solicitarías para confirmar el diagnóstico y evaluar gravedad?",
+        "¿Qué diagnósticos diferenciales considerarías?",
+        "¿Qué prioridades terapéuticas iniciales establecerías?",
+        "¿Qué complicaciones debés vigilar durante el tratamiento?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Estado hiperglucémico hiperosmolar",
+          "clave": "Puede presentar hiperglucemia y deshidratación intensas; la cetosis suele ser ausente o menos marcada que en la cetoacidosis."
+        },
+        {
+          "diagnostico": "Gastroenteritis aguda con deshidratación",
+          "clave": "Puede explicar vómitos y deshidratación, pero no explica por sí sola la combinación de hiperglucemia, cetosis y acidosis metabólica."
+        },
+        {
+          "diagnostico": "Abdomen agudo",
+          "clave": "El dolor abdominal obliga a considerar causas quirúrgicas; la evaluación clínica debe evitar atribuir automáticamente todo dolor a la cetoacidosis."
+        }
+      ],
+      "respuesta_esperada": "La principal sospecha es una cetoacidosis diabética. La deficiencia de insulina y el aumento de hormonas contrarreguladoras generan hiperglucemia, lipólisis y producción hepática de cuerpos cetónicos, con acidosis metabólica. Deben evaluarse glucemia, cetonas, gasometría venosa, bicarbonato, anión gap, electrolitos, función renal y estado de hidratación. El tratamiento requiere reposición de volumen, evaluación y corrección del potasio, insulina según protocolo y búsqueda del factor desencadenante. Se debe vigilar especialmente el potasio y la evolución del estado ácido-base.",
+      "integracion": [
+        "fisiologia-insulina-glucagon",
+        "bioquimica-metabolismo-glucosa",
+        "bioquimica-metabolismo-lipidico-cetogenesis",
+        "patologia-diabetes-mellitus",
+        "salud-comunitaria-atencion-primaria-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-estado-hiperglucemico-hiperosmolar",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: adulto mayor con deshidratación y alteración del sensorio",
+      "patologia": "Estado hiperglucémico hiperosmolar",
+      "prioridad": "rojo",
+      "escenario": "Paciente de 76 años con antecedentes de diabetes tipo 2 consulta por varios días de poliuria, sed intensa, debilidad y deterioro progresivo del estado de conciencia. Presenta signos de deshidratación marcada y glucemia muy elevada.",
+      "consignas": [
+        "¿Cuál es tu principal hipótesis diagnóstica?",
+        "¿Qué alteraciones fisiopatológicas explican la deshidratación y el compromiso neurológico?",
+        "¿Qué parámetros permiten evaluar hiperosmolaridad y descartar cetoacidosis significativa?",
+        "¿Qué diagnósticos diferenciales considerarías?",
+        "¿Qué medidas iniciales y complicaciones debés contemplar?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Cetoacidosis diabética",
+          "clave": "Puede producir deshidratación y alteración del sensorio, pero suele acompañarse de cetosis y acidosis metabólica más evidentes."
+        },
+        {
+          "diagnostico": "Accidente cerebrovascular",
+          "clave": "El compromiso neurológico focal o súbito obliga a evaluarlo; la hiperglucemia no excluye un evento cerebrovascular."
+        },
+        {
+          "diagnostico": "Sepsis",
+          "clave": "Puede provocar alteración del sensorio y descompensación metabólica; deben buscarse foco infeccioso y signos de respuesta inflamatoria sistémica."
+        }
+      ],
+      "respuesta_esperada": "La sospecha principal es un estado hiperglucémico hiperosmolar. La hiperglucemia intensa produce diuresis osmótica, pérdida importante de agua y electrolitos e hiperosmolaridad, que puede alterar la función neurológica. Se deben evaluar glucemia, osmolaridad, sodio, potasio, función renal, cetonas y estado ácido-base. El manejo requiere reposición cuidadosa de volumen, control de electrolitos, insulina según protocolo y búsqueda del desencadenante. Hay que vigilar el estado hemodinámico, neurológico y las alteraciones del potasio.",
+      "integracion": [
+        "fisiologia-insulina-glucagon",
+        "fisiologia-metabolismo-ayuno-posprandial",
+        "bioquimica-metabolismo-glucosa",
+        "patologia-diabetes-mellitus",
+        "salud-comunitaria-atencion-primaria-diabetes"
+      ]
+    },
+    {
+      "slug": "caso-breve-hipoglucemia",
+      "tipo": "caso_breve",
+      "titulo": "Caso clínico: paciente tratado por diabetes con sudoración y confusión",
+      "patologia": "Hipoglucemia",
+      "prioridad": "rojo",
+      "escenario": "Paciente de 64 años con diabetes tipo 2 en tratamiento farmacológico es encontrado sudoroso, tembloroso y confuso. Refiere haber salteado una comida. La glucemia capilar es baja.",
+      "consignas": [
+        "¿Cuál es tu hipótesis diagnóstica y cómo clasificarías la gravedad según el estado clínico?",
+        "¿Qué mecanismos explican los síntomas autonómicos y neuroglucopénicos?",
+        "¿Qué diagnósticos diferenciales considerarías?",
+        "¿Cuál es la conducta inmediata según el estado de conciencia y la posibilidad de deglutir?",
+        "¿Qué medidas permitirían prevenir nuevos episodios?"
+      ],
+      "diferenciales": [
+        {
+          "diagnostico": "Accidente cerebrovascular",
+          "clave": "Puede producir déficit neurológico y confusión; la glucemia debe medirse precozmente porque la hipoglucemia puede imitar un evento neurológico."
+        },
+        {
+          "diagnostico": "Crisis epiléptica",
+          "clave": "Puede causar alteración del sensorio o convulsiones; la hipoglucemia puede ser desencadenante y debe descartarse."
+        },
+        {
+          "diagnostico": "Síncope o hipotensión",
+          "clave": "Puede provocar sudoración y alteración transitoria de conciencia; se evalúan contexto, presión arterial, perfusión y glucemia."
+        }
+      ],
+      "respuesta_esperada": "La hipótesis principal es hipoglucemia asociada al tratamiento y a la omisión de una comida. La activación autonómica produce sudoración, temblor y palpitaciones; la falta de glucosa en el sistema nervioso puede causar confusión, convulsiones o coma. Si la persona está consciente y puede deglutir, se administra glucosa oral de acción rápida y se reevalúa. Si presenta alteración de conciencia o no puede deglutir, no se administra nada por boca y requiere tratamiento urgente con glucosa parenteral o glucagón según disponibilidad y contexto. Luego se revisan el esquema terapéutico, la alimentación y los factores precipitantes.",
+      "integracion": [
+        "fisiologia-insulina-glucagon",
+        "fisiologia-metabolismo-ayuno-posprandial",
+        "bioquimica-metabolismo-glucosa",
+        "patologia-diabetes-mellitus",
+        "salud-comunitaria-atencion-primaria-diabetes"
+      ]
+    },
+    {
+      "slug": "ronda-preguntas-rojas-semana-1",
+      "tipo": "ronda_preguntas",
+      "titulo": "Ronda de preguntas rojas: E1 Bases metabólicas",
+      "prioridad": "rojo",
+      "instrucciones": "Responder en voz alta, sin apuntes. En cada respuesta explicar el mecanismo, justificar la conducta y conectar al menos dos materias. No avanzar por reconocimiento: hay que poder defender la respuesta ante repreguntas.",
+      "preguntas": [
+        {
+          "pregunta": "Explicá la diferencia fisiopatológica entre diabetes tipo 1 y tipo 2.",
+          "respuesta_clave": "DM1: destrucción de células beta y déficit absoluto o marcado de insulina, habitualmente por mecanismo autoinmune. DM2: resistencia a la insulina asociada a deterioro progresivo de la función de células beta; participan factores genéticos y ambientales."
+        },
+        {
+          "pregunta": "¿Por qué la falta de insulina favorece la cetogénesis?",
+          "respuesta_clave": "La baja acción insulínica y el predominio de hormonas contrarreguladoras favorecen lipólisis; los ácidos grasos llegan al hígado y se utilizan para producir cuerpos cetónicos. Su acumulación puede generar acidosis metabólica."
+        },
+        {
+          "pregunta": "¿Por qué una persona con cetoacidosis puede presentar potasio sérico normal o elevado pese a tener déficit corporal total de potasio?",
+          "respuesta_clave": "La diuresis osmótica produce pérdidas urinarias de potasio. La acidosis y la falta de insulina pueden favorecer su desplazamiento al espacio extracelular, por lo que la concentración sérica no representa las reservas corporales."
+        },
+        {
+          "pregunta": "¿Cómo diferenciás clínicamente cetoacidosis diabética de estado hiperglucémico hiperosmolar?",
+          "respuesta_clave": "La cetoacidosis se caracteriza por cetosis y acidosis metabólica; el estado hiperosmolar presenta hiperglucemia e hiperosmolaridad marcadas, deshidratación intensa y compromiso neurológico frecuente, con ausencia de cetosis significativa o acidosis importante en su presentación típica."
+        },
+        {
+          "pregunta": "¿Por qué la hipoglucemia puede producir síntomas autonómicos y neurológicos?",
+          "respuesta_clave": "La respuesta contrarreguladora genera síntomas autonómicos como sudoración, temblor y palpitaciones. La disminución de glucosa disponible para el sistema nervioso produce neuroglucopenia, con confusión, convulsiones o coma."
+        },
+        {
+          "pregunta": "¿Qué evaluaciones permiten diagnosticar diabetes y cómo se interpretan en el contexto clínico?",
+          "respuesta_clave": "Glucemia plasmática en ayunas, HbA1c, glucemia al azar con síntomas clásicos y prueba de tolerancia oral a la glucosa. Deben interpretarse con los criterios diagnósticos vigentes y confirmarse cuando corresponda si no hay hiperglucemia inequívoca."
+        },
+        {
+          "pregunta": "¿Qué prioridades terapéuticas tenés ante una sospecha de cetoacidosis diabética?",
+          "respuesta_clave": "Evaluación inicial y monitorización, reposición de volumen, evaluación del potasio y corrección según resultados, insulina según protocolo y búsqueda del desencadenante. No iniciar insulina sin considerar el potasio."
+        },
+        {
+          "pregunta": "¿Qué hacés ante una persona con hipoglucemia grave y alteración de conciencia?",
+          "respuesta_clave": "Es una urgencia. Proteger vía aérea y seguridad, medir glucemia sin demorar el tratamiento, no administrar alimentos ni líquidos por boca y administrar glucosa parenteral o glucagón según el contexto y disponibilidad; reevaluar y buscar la causa."
+        },
+        {
+          "pregunta": "¿Qué acciones de atención primaria reducen el riesgo de complicaciones en una persona con diabetes?",
+          "respuesta_clave": "Seguimiento longitudinal, educación diabetológica, control glucémico y cardiovascular, evaluación renal y ocular, examen periódico de pies, acceso a medicación y abordaje de barreras sociales."
+        },
+        {
+          "pregunta": "¿Cómo explicarías la relación entre determinantes sociales y control metabólico?",
+          "respuesta_clave": "Los ingresos, la educación, el empleo, el entorno alimentario, el transporte y la disponibilidad de servicios condicionan la posibilidad de sostener alimentación, actividad física, controles y tratamiento. El abordaje debe reconocer esas barreras y adaptar el plan de cuidado."
+        }
+      ]
+    }
+  ]
+}

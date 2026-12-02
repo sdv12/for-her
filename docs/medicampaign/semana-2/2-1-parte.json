@@ -1,0 +1,1089 @@
+
+{
+  "version": 2,
+  "parte": {
+    "numero": 1,
+    "total": 3,
+    "bloque": "Bases"
+  },
+  "semana": {
+    "numero": 2,
+    "eje": "E1",
+    "titulo": "Complicaciones crónicas de la diabetes: daño microvascular y macrovascular"
+  },
+  "nodos": [
+    {
+      "slug": "anatomia-vascular-organos-blanco",
+      "tipo": "habilidad",
+      "titulo": "Anatomía vascular: riñón, retina, corazón y cerebro",
+      "tronco": "Anatomía",
+      "patologias": [],
+      "requiere": [],
+      "integra": [
+        "histologia-microvasculatura",
+        "fisiologia-perfusion-vascular",
+        "patologia-dano-microvascular"
+      ],
+      "ficha": {
+        "definicion": "La anatomía vascular estudia la organización de arterias, arteriolas, capilares y venas, y su relación con los órganos. En diabetes es fundamental porque la hiperglucemia crónica puede producir lesiones en vasos pequeños y grandes, comprometiendo la función de distintos órganos.",
+        "cadena": [
+          "Causa: hiperglucemia crónica, disfunción endotelial y factores de riesgo cardiovascular.",
+          "Mecanismo: lesión microvascular, aterosclerosis y alteración de la perfusión.",
+          "Consecuencia: daño renal, retiniano, cardíaco, cerebral y de miembros inferiores."
+        ],
+        "puntos_clave": [
+          "Arterias: conducen sangre desde el corazón hacia los tejidos.",
+          "Arteriolas: regulan gran parte de la resistencia vascular periférica.",
+          "Capilares: permiten el intercambio de gases, nutrientes y productos metabólicos.",
+          "El glomérulo renal posee una red capilar especializada en filtración.",
+          "La retina depende de la circulación retiniana y coroidea.",
+          "El corazón recibe sangre mediante las arterias coronarias.",
+          "El encéfalo recibe sangre principalmente mediante los sistemas carotídeo y vertebrobasilar."
+        ],
+        "perla_oral": "Cuando hablamos de complicaciones de la diabetes, no hablamos de una lesión aislada. La enfermedad puede comprometer vasos pequeños, como los del riñón y la retina, y vasos grandes, como las coronarias, las arterias cerebrales y las de los miembros inferiores.",
+        "error_frecuente": "Confundir microangiopatía con macroangiopatía. La primera compromete principalmente pequeños vasos y capilares; la segunda se relaciona especialmente con aterosclerosis de arterias de mayor calibre.",
+        "bibliografia": [
+          "Latarjet-Ruiz Liard: Anatomía humana, aparato cardiovascular, riñón y sistema nervioso.",
+          "Moore: Anatomía con orientación clínica, vascularización de corazón, encéfalo y riñón.",
+          "Netter: Atlas de anatomía humana, circulación arterial y órganos blanco."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "anatomia-vascular-organos-blanco-q1",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué diferencia existe entre microcirculación y macrocirculación y por qué ambas son importantes en la diabetes.",
+          "respuesta_modelo": "La macrocirculación comprende los grandes vasos, principalmente arterias y venas, que transportan sangre hacia los órganos. La microcirculación está formada por arteriolas, capilares y vénulas, donde se regula el flujo y se produce el intercambio con los tejidos. En la diabetes pueden afectarse ambos sistemas: los pequeños vasos sufren alteraciones microvasculares y las arterias grandes desarrollan aterosclerosis acelerada. Por eso aparecen complicaciones renales, retinianas, neurológicas y cardiovasculares.",
+          "puntos_clave": [
+            "Macrocirculación: grandes vasos.",
+            "Microcirculación: arteriolas, capilares y vénulas.",
+            "Microangiopatía: daño de pequeños vasos.",
+            "Macroangiopatía: aterosclerosis de grandes arterias.",
+            "Ambas comprometen la perfusión tisular."
+          ],
+          "repregunta": "¿La enfermedad coronaria diabética es una complicación microvascular o macrovascular?"
+        },
+        {
+          "id": "anatomia-vascular-organos-blanco-q2",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí brevemente la circulación coronaria y explicá qué importancia tiene en la enfermedad cardiovascular del paciente diabético.",
+          "respuesta_modelo": "La circulación coronaria aporta sangre al músculo cardíaco. Las arterias coronarias derecha e izquierda nacen de la aorta ascendente, en los senos aórticos. La coronaria izquierda se divide habitualmente en descendente anterior y circunfleja. La derecha irriga gran parte de las cavidades derechas y, según la dominancia, parte de la cara inferior del corazón. En la diabetes aumenta el riesgo de aterosclerosis, que puede estrechar estas arterias y producir isquemia miocárdica o infarto.",
+          "puntos_clave": [
+            "Origen en la aorta ascendente.",
+            "Coronaria derecha e izquierda.",
+            "Descendente anterior y circunfleja.",
+            "Aterosclerosis coronaria.",
+            "Isquemia e infarto."
+          ],
+          "repregunta": "¿Qué diferencia existe entre isquemia miocárdica e infarto?"
+        },
+        {
+          "id": "anatomia-vascular-organos-blanco-q3",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo llega la sangre al encéfalo y qué relación tiene con la enfermedad cerebrovascular.",
+          "respuesta_modelo": "La irrigación del encéfalo depende de dos sistemas principales: el carotídeo interno y el vertebrobasilar. Las arterias vertebrales se unen para formar la arteria basilar, mientras que las carótidas internas aportan ramas importantes a la circulación anterior. Ambos sistemas se comunican mediante el polígono de Willis. La aterosclerosis, la trombosis o la embolia pueden interrumpir el flujo sanguíneo y producir un accidente cerebrovascular isquémico.",
+          "puntos_clave": [
+            "Sistema carotídeo interno.",
+            "Sistema vertebrobasilar.",
+            "Arteria basilar.",
+            "Polígono de Willis.",
+            "Isquemia cerebral por obstrucción arterial."
+          ],
+          "repregunta": "¿Qué diferencia existe entre un ACV isquémico y uno hemorrágico?"
+        },
+        {
+          "id": "anatomia-vascular-organos-blanco-q4",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es la principal función de las arteriolas dentro de la circulación?",
+          "opciones": [
+            {
+              "texto": "Regular la resistencia vascular y distribuir el flujo hacia los capilares",
+              "correcta": true,
+              "explicacion": "Su calibre regula la resistencia vascular periférica y el flujo hacia los lechos capilares."
+            },
+            {
+              "texto": "Realizar el intercambio gaseoso principal con los tejidos",
+              "correcta": false,
+              "explicacion": "El intercambio se produce principalmente a nivel capilar."
+            },
+            {
+              "texto": "Almacenar la mayor parte del volumen sanguíneo",
+              "correcta": false,
+              "explicacion": "Las venas y vénulas funcionan como vasos de capacitancia."
+            },
+            {
+              "texto": "Producir eritrocitos",
+              "correcta": false,
+              "explicacion": "La eritropoyesis ocurre principalmente en la médula ósea."
+            }
+          ]
+        },
+        {
+          "id": "anatomia-vascular-organos-blanco-q5",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "El intercambio de nutrientes y productos metabólicos entre la sangre y los tejidos ocurre principalmente a nivel capilar.",
+          "correcta": true,
+          "explicacion": "Los capilares poseen paredes delgadas que permiten el intercambio entre el compartimento vascular y el intersticial."
+        },
+        {
+          "id": "anatomia-vascular-organos-blanco-q6",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada territorio vascular con el órgano que irriga principalmente.",
+          "pares": [
+            ["Arterias coronarias", "Miocardio"],
+            ["Sistema carotídeo interno", "Encéfalo, circulación anterior"],
+            ["Sistema vertebrobasilar", "Encéfalo, circulación posterior"],
+            ["Arterias renales", "Riñones"],
+            ["Arterias retinianas", "Retina interna"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "anatomia-pie-y-circulacion-miembro-inferior",
+      "tipo": "habilidad",
+      "titulo": "Anatomía del miembro inferior y del pie: vasos, nervios y zonas de apoyo",
+      "tronco": "Anatomía",
+      "patologias": [],
+      "requiere": [
+        "anatomia-vascular-organos-blanco"
+      ],
+      "integra": [
+        "fisiologia-perfusion-vascular",
+        "patologia-dano-microvascular"
+      ],
+      "ficha": {
+        "definicion": "El pie es una estructura anatómica compleja que soporta el peso corporal y permite la marcha. Su integridad depende de la relación entre estructuras óseas, articulares, musculotendinosas, vasculares y nerviosas. En diabetes, la alteración de la sensibilidad y de la perfusión aumenta el riesgo de lesiones y ulceraciones.",
+        "cadena": [
+          "Causa: neuropatía periférica, enfermedad arterial periférica y factores mecánicos.",
+          "Mecanismo: pérdida de sensibilidad protectora, reducción de perfusión, deformidades y traumatismos repetidos.",
+          "Consecuencia: úlceras, infección, necrosis y riesgo de amputación."
+        ],
+        "puntos_clave": [
+          "El pie se divide en tarso, metatarso y falanges.",
+          "El tarso incluye astrágalo, calcáneo, navicular, cuboides y tres cuneiformes.",
+          "La arteria tibial anterior continúa como arteria dorsal del pie.",
+          "La arteria tibial posterior se divide en arterias plantares medial y lateral.",
+          "Los nervios tibial y fibular común participan en la inervación del pie.",
+          "La sensibilidad plantar y la sensibilidad protectora son fundamentales para prevenir lesiones.",
+          "Los puntos de apoyo y las deformidades modifican la distribución de presiones."
+        ],
+        "perla_oral": "El pie diabético aparece por la combinación de varios problemas. El paciente puede no sentir una lesión por la neuropatía, tener una mala perfusión por enfermedad arterial y desarrollar una infección que progresa porque los mecanismos de defensa y reparación están alterados.",
+        "error_frecuente": "Considerar que todo pie diabético es exclusivamente infeccioso. Puede existir un componente neuropático, isquémico o una combinación de ambos, incluso antes de que aparezca una infección.",
+        "bibliografia": [
+          "Latarjet-Ruiz Liard: Anatomía humana, miembro inferior y pie.",
+          "Moore: Anatomía con orientación clínica, pie y tobillo.",
+          "Netter: Atlas de anatomía humana, irrigación e inervación del pie."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "anatomia-pie-circulacion-q1",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí la organización ósea del pie y sus tres regiones principales.",
+          "respuesta_modelo": "El pie está formado por 26 huesos y se divide en tres regiones. El tarso está constituido por siete huesos: astrágalo, calcáneo, navicular, cuboides y tres cuneiformes. El metatarso contiene cinco huesos metatarsianos y los dedos están formados por falanges. El primer dedo tiene dos falanges y los demás tienen tres. Esta organización permite distribuir el peso, mantener los arcos plantares y participar en la marcha.",
+          "puntos_clave": [
+            "Tarso: siete huesos.",
+            "Metatarso: cinco metatarsianos.",
+            "Falanges: catorce.",
+            "Total: 26 huesos.",
+            "Arcos plantares y distribución de cargas."
+          ],
+          "repregunta": "¿Qué huesos forman el retropié?"
+        },
+        {
+          "id": "anatomia-pie-circulacion-q2",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame la irrigación arterial del pie.",
+          "respuesta_modelo": "La irrigación del pie depende principalmente de las arterias tibial anterior y tibial posterior. La tibial anterior continúa como arteria dorsal del pie, que participa en la irrigación del dorso. La tibial posterior pasa por detrás del maléolo medial y se divide en las arterias plantares medial y lateral, que irrigan la planta. Estas ramas forman redes y conexiones vasculares que contribuyen a mantener la perfusión del pie.",
+          "puntos_clave": [
+            "Tibial anterior.",
+            "Arteria dorsal del pie.",
+            "Tibial posterior.",
+            "Plantar medial y plantar lateral.",
+            "Redes vasculares del pie."
+          ],
+          "repregunta": "¿Dónde se palpa habitualmente el pulso pedio?"
+        },
+        {
+          "id": "anatomia-pie-circulacion-q3",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Por qué la pérdida de sensibilidad protectora favorece la aparición de úlceras en el pie diabético?",
+          "respuesta_modelo": "La sensibilidad protectora permite reconocer dolor, presión excesiva, calor y traumatismos. Cuando existe neuropatía periférica, el paciente puede no advertir una ampolla, una herida o una lesión por calzado inadecuado. Al continuar caminando sobre esa zona, aumenta el daño mecánico y puede desarrollarse una úlcera. Si además existe enfermedad arterial periférica, la cicatrización se vuelve más difícil.",
+          "puntos_clave": [
+            "Pérdida de sensibilidad protectora.",
+            "Traumatismos inadvertidos.",
+            "Presión repetida.",
+            "Formación de úlceras.",
+            "Peor cicatrización si existe isquemia."
+          ],
+          "repregunta": "¿Qué instrumento se utiliza habitualmente para evaluar sensibilidad protectora?"
+        },
+        {
+          "id": "anatomia-pie-circulacion-q4",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué arteria continúa como arteria dorsal del pie?",
+          "opciones": [
+            {
+              "texto": "Arteria tibial anterior",
+              "correcta": true,
+              "explicacion": "La tibial anterior continúa distalmente como arteria dorsal del pie."
+            },
+            {
+              "texto": "Arteria tibial posterior",
+              "correcta": false,
+              "explicacion": "La tibial posterior se divide en arterias plantares medial y lateral."
+            },
+            {
+              "texto": "Arteria femoral profunda",
+              "correcta": false,
+              "explicacion": "Es una rama de la femoral que irriga principalmente estructuras profundas del muslo."
+            },
+            {
+              "texto": "Arteria poplítea",
+              "correcta": false,
+              "explicacion": "La poplítea se divide en ramas tibiales, entre otras."
+            }
+          ]
+        },
+        {
+          "id": "anatomia-pie-circulacion-q5",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "El primer dedo del pie posee tres falanges.",
+          "correcta": false,
+          "explicacion": "El primer dedo posee dos falanges: proximal y distal."
+        },
+        {
+          "id": "anatomia-pie-circulacion-q6",
+          "tronco": "Anatomía",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada arteria con su territorio principal.",
+          "pares": [
+            ["Tibial anterior", "Continuación como arteria dorsal del pie"],
+            ["Tibial posterior", "División en arterias plantares"],
+            ["Arteria dorsal del pie", "Irrigación del dorso"],
+            ["Plantar medial", "Irrigación plantar medial"],
+            ["Plantar lateral", "Irrigación plantar lateral"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "histologia-microvasculatura",
+      "tipo": "habilidad",
+      "titulo": "Histología vascular: endotelio, capilares y membrana basal",
+      "tronco": "Histología",
+      "patologias": [],
+      "requiere": [
+        "anatomia-vascular-organos-blanco"
+      ],
+      "integra": [
+        "patologia-dano-microvascular",
+        "bioquimica-hiperglucemia-cronica"
+      ],
+      "ficha": {
+        "definicion": "La pared vascular presenta una organización histológica adaptada a su función. El endotelio constituye una capa celular que regula la permeabilidad, la coagulación, la inflamación y el tono vascular. Los capilares permiten el intercambio entre la sangre y los tejidos.",
+        "cadena": [
+          "Causa: exposición crónica a hiperglucemia y factores de riesgo metabólicos.",
+          "Mecanismo: disfunción endotelial, alteraciones de membrana basal y cambios en la permeabilidad vascular.",
+          "Consecuencia: daño de la microcirculación, alteración del intercambio y lesión de órganos."
+        ],
+        "puntos_clave": [
+          "La túnica íntima incluye endotelio y tejido subendotelial.",
+          "La túnica media contiene principalmente músculo liso y componentes elásticos.",
+          "La túnica adventicia es tejido conjuntivo externo.",
+          "Los capilares están formados por endotelio y lámina basal.",
+          "Los capilares continuos tienen uniones estrechas y menor permeabilidad relativa.",
+          "Los capilares fenestrados permiten mayor intercambio.",
+          "La membrana basal y el endotelio son estructuras importantes en la barrera de filtración glomerular."
+        ],
+        "perla_oral": "El endotelio no es solamente un revestimiento. Es una estructura activa que regula cómo circula la sangre, qué sustancias pasan a los tejidos y cómo responde el vaso frente a inflamación o lesión.",
+        "error_frecuente": "Pensar que todos los capilares tienen la misma estructura y permeabilidad. Existen capilares continuos, fenestrados y sinusoidales, adaptados a diferentes funciones.",
+        "bibliografia": [
+          "Ross: Histología, texto y atlas, sistema cardiovascular.",
+          "Junqueira: Histología básica, vasos sanguíneos y microcirculación.",
+          "Robbins y Cotran: Bases patológicas de la enfermedad, alteraciones vasculares."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "histologia-microvasculatura-q1",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Describí las tres túnicas de la pared arterial y explicá qué contiene cada una.",
+          "respuesta_modelo": "La pared arterial está formada por tres túnicas. La íntima es la capa interna y contiene el endotelio y tejido subendotelial. La media está compuesta principalmente por músculo liso y fibras elásticas, y regula el diámetro del vaso. La adventicia es la capa externa, formada por tejido conjuntivo que brinda sostén y contiene vasos y nervios en los vasos de mayor calibre.",
+          "puntos_clave": [
+            "Íntima: endotelio.",
+            "Media: músculo liso y elastina.",
+            "Adventicia: tejido conjuntivo.",
+            "La media regula el calibre arterial."
+          ],
+          "repregunta": "¿Qué túnica suele ser especialmente desarrollada en las arterias musculares?"
+        },
+        {
+          "id": "histologia-microvasculatura-q2",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué características tiene el endotelio y por qué es importante en la diabetes?",
+          "respuesta_modelo": "El endotelio es una capa de células planas que recubre internamente los vasos. Regula la permeabilidad, la coagulación, la adhesión de leucocitos y el tono vascular mediante sustancias como óxido nítrico y endotelina. En la diabetes, la hiperglucemia y el estrés oxidativo pueden alterar su función, favoreciendo inflamación, vasoconstricción, estado protrombótico y daño vascular.",
+          "puntos_clave": [
+            "Capa celular interna.",
+            "Regula permeabilidad.",
+            "Participa en coagulación e inflamación.",
+            "Regula el tono vascular.",
+            "La hiperglucemia favorece disfunción endotelial."
+          ],
+          "repregunta": "¿Qué efecto tiene el óxido nítrico sobre el músculo liso vascular?"
+        },
+        {
+          "id": "histologia-microvasculatura-q3",
+          "tronco": "Histología",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Compará los capilares continuos, fenestrados y sinusoidales.",
+          "respuesta_modelo": "Los capilares continuos presentan un endotelio sin interrupciones y una lámina basal continua, por lo que tienen una permeabilidad relativamente baja. Los fenestrados poseen poros que facilitan el intercambio y aparecen en órganos como el riñón y las glándulas endocrinas. Los sinusoidales tienen grandes espacios y una permeabilidad elevada, permitiendo el paso de moléculas grandes y, en determinados órganos, células. Cada tipo se adapta a las necesidades de intercambio del tejido.",
+          "puntos_clave": [
+            "Continuos: barrera relativamente selectiva.",
+            "Fenestrados: poros endoteliales.",
+            "Sinusoidales: espacios amplios y mayor permeabilidad.",
+            "Riñón: capilares glomerulares fenestrados.",
+            "La estructura depende de la función del órgano."
+          ],
+          "repregunta": "¿Qué tipo de capilar encontramos en el glomérulo renal?"
+        },
+        {
+          "id": "histologia-microvasculatura-q4",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué estructura forma parte de la barrera de filtración glomerular?",
+          "opciones": [
+            {
+              "texto": "Endotelio fenestrado, membrana basal glomerular y podocitos",
+              "correcta": true,
+              "explicacion": "Estos componentes permiten la filtración selectiva del plasma."
+            },
+            {
+              "texto": "Epitelio plano estratificado y cartílago hialino",
+              "correcta": false,
+              "explicacion": "No forman parte de la barrera de filtración renal."
+            },
+            {
+              "texto": "Músculo liso y adventicia",
+              "correcta": false,
+              "explicacion": "Son componentes de paredes vasculares, no de la barrera glomerular."
+            },
+            {
+              "texto": "Endoneuro y perineuro",
+              "correcta": false,
+              "explicacion": "Son cubiertas conjuntivas de nervios periféricos."
+            }
+          ]
+        },
+        {
+          "id": "histologia-microvasculatura-q5",
+          "tronco": "Histología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "El endotelio participa en la regulación de la coagulación y del tono vascular.",
+          "correcta": true,
+          "explicacion": "El endotelio tiene funciones activas en hemostasia, inflamación y regulación vascular."
+        },
+        {
+          "id": "histologia-microvasculatura-q6",
+          "tronco": "Histología",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada tipo de capilar con su característica.",
+          "pares": [
+            ["Continuo", "Endotelio sin fenestraciones"],
+            ["Fenestrado", "Presencia de poros endoteliales"],
+            ["Sinusoidal", "Mayor permeabilidad y espacios amplios"],
+            ["Glomerular", "Capilar fenestrado especializado en filtración"],
+            ["Endotelio", "Regula permeabilidad y tono vascular"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fisiologia-perfusion-vascular",
+      "tipo": "habilidad",
+      "titulo": "Fisiología vascular: perfusión, autorregulación y función endotelial",
+      "tronco": "Fisiología",
+      "patologias": [],
+      "requiere": [
+        "anatomia-vascular-organos-blanco",
+        "histologia-microvasculatura"
+      ],
+      "integra": [
+        "patologia-dano-microvascular",
+        "patologia-aterosclerosis"
+      ],
+      "ficha": {
+        "definicion": "La perfusión tisular es el aporte de sangre que recibe un tejido para cubrir sus necesidades metabólicas. Depende del gasto cardíaco, la presión de perfusión, la resistencia vascular y los mecanismos locales de autorregulación.",
+        "cadena": [
+          "Causa: alteración del flujo sanguíneo, aumento de resistencia vascular o lesión endotelial.",
+          "Mecanismo: disminución del aporte de oxígeno y nutrientes, alteración del intercambio y posible isquemia.",
+          "Consecuencia: disfunción celular, lesión tisular y, si el daño es intenso o prolongado, necrosis."
+        ],
+        "puntos_clave": [
+          "Flujo sanguíneo: volumen de sangre que atraviesa un territorio por unidad de tiempo.",
+          "La diferencia de presión y la resistencia determinan el flujo.",
+          "Las arteriolas regulan la resistencia periférica.",
+          "El endotelio produce óxido nítrico, prostaciclina y endotelina.",
+          "La autorregulación adapta el flujo a las necesidades del tejido.",
+          "La isquemia es una reducción del aporte sanguíneo que compromete el metabolismo tisular.",
+          "La hiperglucemia crónica altera mecanismos vasculares y endoteliales."
+        ],
+        "perla_oral": "La perfusión no depende solamente de que el corazón bombee sangre. También importa que los vasos puedan regular su diámetro y que el endotelio funcione correctamente. Si se altera la circulación, el tejido recibe menos oxígeno y puede sufrir isquemia.",
+        "error_frecuente": "Usar hipoxia e isquemia como sinónimos. La hipoxia es falta de oxígeno a nivel tisular; la isquemia implica disminución del flujo sanguíneo y puede reducir también el aporte de nutrientes y la eliminación de metabolitos.",
+        "bibliografia": [
+          "Guyton y Hall: Tratado de fisiología médica, circulación, flujo sanguíneo y regulación local.",
+          "Ganong: Fisiología médica, función cardiovascular y endotelio.",
+          "Best & Taylor: Bases fisiológicas de la práctica médica, hemodinámica."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "fisiologia-perfusion-vascular-q1",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué es la perfusión tisular y de qué factores depende.",
+          "respuesta_modelo": "La perfusión tisular es el aporte de sangre que recibe un tejido para cubrir sus necesidades de oxígeno y nutrientes. Depende del gasto cardíaco, de la presión de perfusión y de la resistencia de los vasos. Las arteriolas tienen un papel fundamental porque regulan el diámetro vascular y, por lo tanto, la cantidad de sangre que llega a los capilares. También existen mecanismos locales que adaptan el flujo a las necesidades metabólicas.",
+          "puntos_clave": [
+            "Aporte sanguíneo a los tejidos.",
+            "Gasto cardíaco.",
+            "Presión de perfusión.",
+            "Resistencia vascular.",
+            "Regulación arteriolar."
+          ],
+          "repregunta": "¿Qué ocurre con la perfusión si aumenta mucho la resistencia arteriolar?"
+        },
+        {
+          "id": "fisiologia-perfusion-vascular-q2",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué es la autorregulación del flujo sanguíneo y qué importancia tiene para órganos como el riñón y el cerebro?",
+          "respuesta_modelo": "La autorregulación es la capacidad de un órgano de mantener relativamente estable su flujo sanguíneo a pesar de cambios en la presión de perfusión, dentro de ciertos límites. Participan mecanismos miogénicos y metabólicos. En el riñón ayuda a estabilizar el flujo renal y la filtración glomerular, mientras que en el cerebro contribuye a mantener un aporte constante de sangre para proteger la función neuronal.",
+          "puntos_clave": [
+            "Mantiene relativamente estable el flujo.",
+            "Mecanismos miogénicos.",
+            "Mecanismos metabólicos.",
+            "Importancia renal.",
+            "Importancia cerebral."
+          ],
+          "repregunta": "¿Por qué una caída importante de presión arterial puede comprometer la perfusión cerebral?"
+        },
+        {
+          "id": "fisiologia-perfusion-vascular-q3",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo la disfunción endotelial puede contribuir a la aterosclerosis y a la enfermedad vascular diabética.",
+          "respuesta_modelo": "El endotelio sano regula el tono vascular, la coagulación y la respuesta inflamatoria. Cuando se altera por hiperglucemia, hipertensión, dislipidemia u otros factores, disminuye la disponibilidad de óxido nítrico y aumenta la expresión de moléculas de adhesión y señales inflamatorias. Esto favorece la entrada y retención de lipoproteínas en la pared arterial, la adhesión de leucocitos y el desarrollo de la placa aterosclerótica. También puede generar un ambiente más vasoconstrictor y protrombótico.",
+          "puntos_clave": [
+            "Disminución de óxido nítrico.",
+            "Aumento de señales inflamatorias.",
+            "Adhesión de leucocitos.",
+            "Retención de lipoproteínas.",
+            "Progresión de aterosclerosis.",
+            "Estado protrombótico."
+          ],
+          "repregunta": "¿Qué función cumple el óxido nítrico en el vaso sanguíneo?"
+        },
+        {
+          "id": "fisiologia-perfusion-vascular-q4",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué efecto produce el óxido nítrico sobre el músculo liso vascular?",
+          "opciones": [
+            {
+              "texto": "Relajación y vasodilatación",
+              "correcta": true,
+              "explicacion": "El óxido nítrico activa vías intracelulares que reducen el tono del músculo liso vascular."
+            },
+            {
+              "texto": "Contracción sostenida",
+              "correcta": false,
+              "explicacion": "La vasoconstricción se relaciona con otros mediadores, como la endotelina."
+            },
+            {
+              "texto": "Aumento directo de la agregación plaquetaria",
+              "correcta": false,
+              "explicacion": "El óxido nítrico tiene efectos antiagregantes."
+            },
+            {
+              "texto": "Destrucción de la membrana basal",
+              "correcta": false,
+              "explicacion": "No es su función fisiológica."
+            }
+          ]
+        },
+        {
+          "id": "fisiologia-perfusion-vascular-q5",
+          "tronco": "Fisiología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La isquemia implica una disminución del flujo sanguíneo que puede comprometer el aporte de oxígeno y nutrientes.",
+          "correcta": true,
+          "explicacion": "La reducción del flujo también dificulta la eliminación de metabolitos y puede generar lesión tisular."
+        },
+        {
+          "id": "fisiologia-perfusion-vascular-q6",
+          "tronco": "Fisiología",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada mediador endotelial con su efecto predominante.",
+          "pares": [
+            ["Óxido nítrico", "Vasodilatación"],
+            ["Endotelina", "Vasoconstricción"],
+            ["Prostaciclina", "Vasodilatación e inhibición plaquetaria"],
+            ["Disfunción endotelial", "Alteración de la regulación vascular"],
+            ["Isquemia", "Disminución del aporte sanguíneo tisular"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bioquimica-hiperglucemia-cronica",
+      "tipo": "habilidad",
+      "titulo": "Bioquímica: hiperglucemia crónica, productos de glicación y estrés oxidativo",
+      "tronco": "Bioquímica",
+      "patologias": [],
+      "requiere": [
+        "fisiologia-perfusion-vascular",
+        "bioquimica-metabolismo-glucosa"
+      ],
+      "integra": [
+        "patologia-dano-microvascular",
+        "patologia-aterosclerosis"
+      ],
+      "ficha": {
+        "definicion": "La hiperglucemia crónica produce alteraciones metabólicas que contribuyen al daño vascular y tisular. Entre los mecanismos más importantes se encuentran la formación de productos finales de glicación avanzada, el estrés oxidativo, la activación de vías metabólicas alternativas y la alteración de la señalización celular.",
+        "cadena": [
+          "Causa: exposición persistente de células y tejidos a concentraciones elevadas de glucosa.",
+          "Mecanismo: glicación no enzimática, formación de AGEs, estrés oxidativo y activación de vías metabólicas lesivas.",
+          "Consecuencia: disfunción endotelial, alteración de membranas basales, inflamación y daño microvascular."
+        ],
+        "puntos_clave": [
+          "La glicación es una unión no enzimática de glucosa a proteínas y otras moléculas.",
+          "Los AGEs son productos finales de glicación avanzada.",
+          "Los AGEs pueden modificar proteínas de la matriz extracelular.",
+          "La interacción AGE-RAGE favorece señales inflamatorias y estrés oxidativo.",
+          "La vía del poliol consume NADPH y favorece alteraciones del equilibrio redox.",
+          "La activación de proteína quinasa C puede modificar la permeabilidad y el tono vascular.",
+          "El estrés oxidativo contribuye al daño celular y endotelial."
+        ],
+        "perla_oral": "La glucosa elevada durante mucho tiempo no solamente queda circulando en sangre. Puede modificar proteínas y activar vías metabólicas que terminan dañando los vasos. Eso ayuda a explicar por qué la diabetes produce complicaciones en órganos tan diferentes.",
+        "error_frecuente": "Confundir glicación con glicosilación. La glicación es no enzimática; la glicosilación es un proceso biológico regulado por enzimas.",
+        "bibliografia": [
+          "Blanco: Química biológica, metabolismo de glucosa y estrés oxidativo.",
+          "Robbins y Cotran: Bases patológicas de la enfermedad, complicaciones de diabetes mellitus.",
+          "Harper: Bioquímica ilustrada, glicación y metabolismo celular."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q1",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Qué es la glicación no enzimática y por qué es importante en la diabetes?",
+          "respuesta_modelo": "La glicación es la unión espontánea y no enzimática de glucosa a proteínas y otras moléculas. Cuando existe hiperglucemia crónica, aumenta la probabilidad de que estas modificaciones ocurran y se formen productos finales de glicación avanzada, conocidos como AGEs. Estos productos pueden alterar la estructura y función de proteínas, modificar la matriz extracelular y favorecer inflamación y daño vascular.",
+          "puntos_clave": [
+            "Unión no enzimática.",
+            "Aumenta con hiperglucemia sostenida.",
+            "Formación de AGEs.",
+            "Modificación de proteínas.",
+            "Contribuye al daño vascular."
+          ],
+          "repregunta": "¿Qué diferencia existe entre glicación y glicosilación?"
+        },
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q2",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame qué son los AGEs y cómo contribuyen a las complicaciones crónicas de la diabetes.",
+          "respuesta_modelo": "Los AGEs son productos finales de glicación avanzada que se forman a partir de reacciones no enzimáticas entre azúcares y moléculas como proteínas y lípidos. Pueden producir entrecruzamiento de proteínas de la matriz extracelular y alterar sus propiedades. Además, al unirse a receptores como RAGE, activan señales inflamatorias y aumentan el estrés oxidativo. Estos mecanismos participan en el daño vascular, renal, retiniano y neurológico.",
+          "puntos_clave": [
+            "Productos finales de glicación avanzada.",
+            "Entrecruzamiento de proteínas.",
+            "Interacción con RAGE.",
+            "Inflamación.",
+            "Estrés oxidativo.",
+            "Daño de órganos blanco."
+          ],
+          "repregunta": "¿Qué relación existe entre AGEs y membrana basal?"
+        },
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q3",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué mecanismos bioquímicos relacionan la hiperglucemia crónica con la lesión microvascular?",
+          "respuesta_modelo": "La hiperglucemia crónica activa diferentes mecanismos que se potencian entre sí. Se forman AGEs que modifican proteínas y activan receptores inflamatorios. Aumenta el estrés oxidativo, que altera membranas y señalización celular. También se activan vías como la del poliol y la proteína quinasa C, que modifican el equilibrio redox, la permeabilidad vascular y la producción de mediadores. El resultado es disfunción endotelial y daño progresivo de la microcirculación.",
+          "puntos_clave": [
+            "Formación de AGEs.",
+            "Estrés oxidativo.",
+            "Vía del poliol.",
+            "Activación de proteína quinasa C.",
+            "Disfunción endotelial.",
+            "Daño microvascular."
+          ],
+          "repregunta": "¿Por qué estos mecanismos pueden afectar tanto al riñón como a la retina?"
+        },
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q4",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Qué caracteriza a la glicación en comparación con la glicosilación?",
+          "opciones": [
+            {
+              "texto": "La glicación es una reacción no enzimática",
+              "correcta": true,
+              "explicacion": "La glicación ocurre espontáneamente entre azúcares y moléculas como proteínas."
+            },
+            {
+              "texto": "La glicación requiere siempre una enzima específica",
+              "correcta": false,
+              "explicacion": "Eso corresponde a procesos de glicosilación enzimática."
+            },
+            {
+              "texto": "La glicación ocurre exclusivamente en el núcleo",
+              "correcta": false,
+              "explicacion": "Puede afectar moléculas en distintos compartimentos y tejidos."
+            },
+            {
+              "texto": "La glicación es un proceso exclusivo de los eritrocitos",
+              "correcta": false,
+              "explicacion": "Puede afectar proteínas y estructuras de múltiples tejidos."
+            }
+          ]
+        },
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q5",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La formación de AGEs puede modificar proteínas de la matriz extracelular y favorecer procesos inflamatorios.",
+          "correcta": true,
+          "explicacion": "Los AGEs pueden alterar proteínas estructurales y activar vías de señalización proinflamatorias."
+        },
+        {
+          "id": "bioquimica-hiperglucemia-cronica-q6",
+          "tronco": "Bioquímica",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada mecanismo con su característica.",
+          "pares": [
+            ["Glicación", "Unión no enzimática de azúcares a moléculas"],
+            ["AGEs", "Productos finales de glicación avanzada"],
+            ["RAGE", "Receptor que participa en señales inflamatorias"],
+            ["Estrés oxidativo", "Desequilibrio entre oxidantes y defensas antioxidantes"],
+            ["Vía del poliol", "Metabolismo alternativo de glucosa"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "patologia-dano-microvascular",
+      "tipo": "habilidad",
+      "titulo": "Patología: mecanismos del daño microvascular diabético",
+      "tronco": "Patología",
+      "patologias": [],
+      "requiere": [
+        "histologia-microvasculatura",
+        "bioquimica-hiperglucemia-cronica"
+      ],
+      "integra": [
+        "fisiologia-perfusion-vascular",
+        "anatomia-vascular-organos-blanco"
+      ],
+      "ficha": {
+        "definicion": "El daño microvascular diabético comprende alteraciones estructurales y funcionales de pequeños vasos, capilares y membranas basales asociadas a la exposición crónica a hiperglucemia. Sus manifestaciones principales incluyen retinopatía, nefropatía y neuropatía diabéticas.",
+        "cadena": [
+          "Causa: hiperglucemia crónica y alteraciones metabólicas asociadas.",
+          "Mecanismo: glicación de proteínas, estrés oxidativo, disfunción endotelial y cambios de membrana basal.",
+          "Consecuencia: alteración de la perfusión, aumento de permeabilidad, isquemia y lesión de órganos."
+        ],
+        "puntos_clave": [
+          "Engrosamiento de membranas basales.",
+          "Disfunción endotelial.",
+          "Alteraciones de permeabilidad capilar.",
+          "Cambios en la matriz extracelular.",
+          "Lesión glomerular.",
+          "Daño de capilares retinianos.",
+          "Alteración microvascular de los nervios periféricos."
+        ],
+        "perla_oral": "La microangiopatía diabética no significa simplemente que los vasos se tapen. Hay alteraciones de la membrana basal, del endotelio y de la permeabilidad. Según el órgano afectado, eso se manifiesta como pérdida de filtración renal, alteraciones retinianas o daño de los nervios.",
+        "error_frecuente": "Explicar las complicaciones microvasculares solamente por aterosclerosis. El mecanismo microvascular diabético tiene características propias y no es idéntico a la enfermedad aterosclerótica de grandes arterias.",
+        "bibliografia": [
+          "Robbins y Cotran: Bases patológicas de la enfermedad, complicaciones crónicas de diabetes mellitus.",
+          "Harrison: Principios de medicina interna, complicaciones microvasculares de la diabetes.",
+          "Guyton y Hall: Fisiología médica, microcirculación y función renal."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "patologia-dano-microvascular-q1",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo la hiperglucemia crónica produce daño microvascular.",
+          "respuesta_modelo": "La hiperglucemia sostenida genera alteraciones metabólicas dentro de las células y en las proteínas de la matriz extracelular. Se forman AGEs, aumenta el estrés oxidativo y se altera la función del endotelio. También aparecen cambios en las membranas basales y en la permeabilidad de los capilares. Esto termina comprometiendo la microcirculación de órganos como el riñón, la retina y los nervios periféricos.",
+          "puntos_clave": [
+            "Hiperglucemia sostenida.",
+            "AGEs.",
+            "Estrés oxidativo.",
+            "Disfunción endotelial.",
+            "Cambios de membrana basal.",
+            "Lesión de órganos blanco."
+          ],
+          "repregunta": "¿Qué tres complicaciones clínicas se relacionan principalmente con este mecanismo?"
+        },
+        {
+          "id": "patologia-dano-microvascular-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué alteraciones histopatológicas pueden encontrarse en la nefropatía diabética?",
+          "respuesta_modelo": "La nefropatía diabética puede presentar engrosamiento de la membrana basal glomerular, expansión mesangial y aumento de la matriz extracelular. En etapas avanzadas pueden aparecer glomeruloesclerosis nodular o difusa y lesiones tubulointersticiales. Estas alteraciones comprometen progresivamente la barrera de filtración y la función renal.",
+          "puntos_clave": [
+            "Engrosamiento de membrana basal glomerular.",
+            "Expansión mesangial.",
+            "Aumento de matriz extracelular.",
+            "Glomeruloesclerosis.",
+            "Daño tubulointersticial."
+          ],
+          "repregunta": "¿Cómo se denomina la glomeruloesclerosis nodular clásica de la diabetes?"
+        },
+        {
+          "id": "patologia-dano-microvascular-q3",
+          "tronco": "Patología",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "¿Por qué la misma enfermedad metabólica puede producir retinopatía, nefropatía y neuropatía?",
+          "respuesta_modelo": "Porque los tres órganos dependen de estructuras microvasculares que pueden dañarse por la hiperglucemia crónica. En el riñón se comprometen los capilares glomerulares y la barrera de filtración. En la retina se lesionan los pequeños vasos retinianos y puede aparecer isquemia y neovascularización. En los nervios, la alteración microvascular se suma al daño metabólico directo de las fibras nerviosas. El resultado es distinto según la estructura afectada, pero existe un mecanismo vascular y metabólico compartido.",
+          "puntos_clave": [
+            "Hiperglucemia crónica compartida.",
+            "Daño microvascular.",
+            "Riñón: glomérulo.",
+            "Retina: capilares retinianos.",
+            "Nervios: microcirculación y fibras nerviosas."
+          ],
+          "repregunta": "¿Cuál de estas complicaciones puede producir pérdida de visión?"
+        },
+        {
+          "id": "patologia-dano-microvascular-q4",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿Cuál es una alteración histopatológica característica de la nefropatía diabética?",
+          "opciones": [
+            {
+              "texto": "Engrosamiento de la membrana basal glomerular",
+              "correcta": true,
+              "explicacion": "Es uno de los cambios clásicos de la lesión renal diabética."
+            },
+            {
+              "texto": "Destrucción primaria de los conductos biliares",
+              "correcta": false,
+              "explicacion": "No corresponde a la lesión renal diabética."
+            },
+            {
+              "texto": "Depósito exclusivo de cristales de urato",
+              "correcta": false,
+              "explicacion": "Se relaciona con otras enfermedades metabólicas."
+            },
+            {
+              "texto": "Necrosis caseosa glomerular",
+              "correcta": false,
+              "explicacion": "No es el patrón característico de nefropatía diabética."
+            }
+          ]
+        },
+        {
+          "id": "patologia-dano-microvascular-q5",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La retinopatía, la nefropatía y la neuropatía diabéticas comparten mecanismos relacionados con la hiperglucemia crónica y el daño microvascular.",
+          "correcta": true,
+          "explicacion": "Aunque afectan estructuras diferentes, comparten mecanismos metabólicos y vasculares."
+        },
+        {
+          "id": "patologia-dano-microvascular-q6",
+          "tronco": "Patología",
+          "faceta": "integracion",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "asociar",
+          "enunciado": "Relacioná cada complicación con la estructura principalmente comprometida.",
+          "pares": [
+            ["Nefropatía diabética", "Glomérulo y barrera de filtración"],
+            ["Retinopatía diabética", "Microvasculatura retiniana"],
+            ["Neuropatía diabética", "Fibras nerviosas y microcirculación"],
+            ["Microangiopatía", "Pequeños vasos y capilares"],
+            ["AGEs", "Modificación de proteínas y matriz extracelular"]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "patologia-aterosclerosis",
+      "tipo": "habilidad",
+      "titulo": "Patología: aterosclerosis y enfermedad macrovascular",
+      "tronco": "Patología",
+      "patologias": [],
+      "requiere": [
+        "histologia-microvasculatura",
+        "fisiologia-perfusion-vascular",
+        "bioquimica-hiperglucemia-cronica"
+      ],
+      "integra": [
+        "anatomia-vascular-organos-blanco",
+        "anatomia-pie-y-circulacion-miembro-inferior"
+      ],
+      "ficha": {
+        "definicion": "La aterosclerosis es una enfermedad inflamatoria crónica de la pared arterial caracterizada por acumulación de lípidos, células inflamatorias y tejido fibroso en la íntima. Produce placas que pueden estrechar la luz arterial, romperse o erosionarse y generar trombosis.",
+        "cadena": [
+          "Causa: dislipidemia, hipertensión, tabaquismo, diabetes y otros factores de riesgo.",
+          "Mecanismo: disfunción endotelial, retención de lipoproteínas, inflamación y formación de placa ateromatosa.",
+          "Consecuencia: estenosis, trombosis, isquemia e infarto en los territorios afectados."
+        ],
+        "puntos_clave": [
+          "La lesión aterosclerótica se desarrolla principalmente en la íntima arterial.",
+          "La retención y modificación de LDL favorece la respuesta inflamatoria.",
+          "Los macrófagos captan lípidos y forman células espumosas.",
+          "La estría grasa es una lesión temprana.",
+          "La placa fibrosa posee un núcleo lipídico y una cubierta fibrosa.",
+          "La rotura o erosión de placa puede desencadenar trombosis.",
+          "La diabetes aumenta el riesgo de enfermedad cardiovascular aterosclerótica."
+        ],
+        "perla_oral": "La aterosclerosis no es simplemente grasa acumulada dentro de un caño. Es un proceso inflamatorio de la pared arterial. La placa puede crecer y reducir el flujo, pero también puede romperse y generar un trombo que obstruya bruscamente la arteria.",
+        "error_frecuente": "Confundir aterosclerosis con arteriosclerosis. Arteriosclerosis es un término general para el endurecimiento de arterias; aterosclerosis es un tipo específico relacionado con placas en la íntima.",
+        "bibliografia": [
+          "Robbins y Cotran: Bases patológicas de la enfermedad, vasos sanguíneos y aterosclerosis.",
+          "Harrison: Principios de medicina interna, enfermedad cardiovascular aterosclerótica.",
+          "Guyton y Hall: Fisiología médica, circulación y regulación vascular."
+        ]
+      },
+      "preguntas": [
+        {
+          "id": "patologia-aterosclerosis-q1",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 2,
+          "tipo": "oral",
+          "enunciado": "Explicame cómo se forma una placa aterosclerótica.",
+          "respuesta_modelo": "La aterosclerosis comienza con una alteración del endotelio y la retención de lipoproteínas, especialmente LDL, dentro de la íntima arterial. Estas partículas pueden modificarse y desencadenar una respuesta inflamatoria. Los monocitos ingresan a la pared, se transforman en macrófagos y captan lípidos, formando células espumosas. Con el tiempo se acumulan células inflamatorias, lípidos y tejido fibroso, formando una placa aterosclerótica.",
+          "puntos_clave": [
+            "Disfunción endotelial.",
+            "Retención de LDL.",
+            "Inflamación de la íntima.",
+            "Macrófagos y células espumosas.",
+            "Formación de placa."
+          ],
+          "repregunta": "¿Qué es una estría grasa?"
+        },
+        {
+          "id": "patologia-aterosclerosis-q2",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Qué puede suceder cuando se rompe una placa aterosclerótica?",
+          "respuesta_modelo": "Cuando se rompe la cubierta fibrosa de una placa, su contenido altamente trombogénico entra en contacto con la sangre. Esto activa plaquetas y la cascada de coagulación, favoreciendo la formación de un trombo. Si el trombo obstruye una arteria coronaria puede producir un síndrome coronario agudo; si ocurre en una arteria cerebral puede producir un ACV isquémico. La gravedad depende del territorio afectado y del grado de obstrucción.",
+          "puntos_clave": [
+            "Rotura de cubierta fibrosa.",
+            "Exposición de material trombogénico.",
+            "Activación plaquetaria.",
+            "Formación de trombo.",
+            "Isquemia o infarto."
+          ],
+          "repregunta": "¿Qué diferencia existe entre una placa estable y una placa vulnerable?"
+        },
+        {
+          "id": "patologia-aterosclerosis-q3",
+          "tronco": "Patología",
+          "faceta": "integracion",
+          "prioridad": "roja",
+          "dificultad": 3,
+          "tipo": "oral",
+          "enunciado": "¿Por qué la diabetes aumenta el riesgo de enfermedad arterial coronaria, cerebrovascular y periférica?",
+          "respuesta_modelo": "La diabetes favorece la aterosclerosis por varios mecanismos. La hiperglucemia crónica produce estrés oxidativo y disfunción endotelial, mientras que con frecuencia coexiste con hipertensión, dislipidemia y obesidad. Estos factores favorecen la formación y progresión de placas ateroscleróticas. Según el territorio vascular afectado, puede aparecer enfermedad coronaria, enfermedad cerebrovascular o enfermedad arterial periférica.",
+          "puntos_clave": [
+            "Hiperglucemia crónica.",
+            "Disfunción endotelial.",
+            "Estrés oxidativo.",
+            "Dislipidemia e hipertensión asociadas.",
+            "Aterosclerosis sistémica.",
+            "Compromiso coronario, cerebral o periférico."
+          ],
+          "repregunta": "¿Qué factores de riesgo cardiovascular son modificables?"
+        },
+        {
+          "id": "patologia-aterosclerosis-q4",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "opcion_multiple",
+          "enunciado": "¿En qué capa de la pared arterial se desarrolla principalmente la placa aterosclerótica?",
+          "opciones": [
+            {
+              "texto": "Túnica íntima",
+              "correcta": true,
+              "explicacion": "La lesión aterosclerótica se desarrolla principalmente en la íntima arterial."
+            },
+            {
+              "texto": "Túnica adventicia",
+              "correcta": false,
+              "explicacion": "Es la capa externa conjuntiva."
+            },
+            {
+              "texto": "Solo en la túnica media",
+              "correcta": false,
+              "explicacion": "La lesión característica se desarrolla en la íntima."
+            },
+            {
+              "texto": "En el endocardio",
+              "correcta": false,
+              "explicacion": "El endocardio reviste las cavidades cardíacas."
+            }
+          ]
+        },
+        {
+          "id": "patologia-aterosclerosis-q5",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 1,
+          "tipo": "vf",
+          "enunciado": "La rotura de una placa aterosclerótica puede desencadenar la formación de un trombo.",
+          "correcta": true,
+          "explicacion": "La exposición del contenido trombogénico de la placa favorece la activación plaquetaria y de la coagulación."
+        },
+        {
+          "id": "patologia-aterosclerosis-q6",
+          "tronco": "Patología",
+          "faceta": "fisiopatologia",
+          "prioridad": "amarilla",
+          "dificultad": 2,
+          "tipo": "ordenar",
+          "enunciado": "Ordená la secuencia simplificada de formación de una placa aterosclerótica.",
+          "pasos": [
+            "Disfunción endotelial.",
+            "Retención y modificación de LDL en la íntima.",
+            "Ingreso de monocitos y respuesta inflamatoria.",
+            "Formación de macrófagos y células espumosas.",
+            "Acumulación de lípidos y tejido fibroso.",
+            "Formación de placa aterosclerótica."
+          ]
+        }
+      ]
+    }
+  ]
+}
