@@ -333,12 +333,19 @@ export type Scene =
 /** `n` es el número del acto en el guion (los actos se cargan de a uno y pueden quedar huecos). */
 export type Act = { id: string; n?: number; title: string; scenes: Scene[] };
 
-export type Patient = { name: string; age: number; sex: "F" | "M"; context: string; complaint: string };
+/** `look` elige la ilustración: mujer adulta, hombre adulto o persona mayor (pelo canoso). */
+export type Patient = { name: string; age: number; sex: "F" | "M"; context: string; complaint: string; look?: "mujer" | "hombre" | "mayor" };
+
+/** Diagnóstico principal, para calibrar las hipótesis iniciales del jugador. `pattern` es una expresión sin barras (sin tildes, en minúsculas). */
+export type MissionDx = { pattern: string; name: string; miss: string };
 
 export type Mission = {
   id: string;
   campaign: string;
+  /** Número del caso que se muestra ("1.1", "2.1"). */
+  code: string;
   title: string;
+  dx: MissionDx;
   /** "completa" si todos los actos tienen escenas; "parcial" mientras se carga el contenido. */
   status: "completa" | "parcial";
   patient: Patient;

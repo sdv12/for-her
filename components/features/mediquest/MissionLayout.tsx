@@ -13,7 +13,7 @@ import { CAMPAIGNS, CONCEPTS, DEBATES, ITEMS, LADDERS, SOURCES } from "@/lib/med
 import { conceptStatus, type ConceptStatus, type MasteryState } from "@/lib/mediquest/mastery";
 import { currentScene, flatScenes, nudges, type MissionState } from "@/lib/mediquest/player";
 import type { Mission, Scene, SpeakerId } from "@/lib/mediquest/types";
-import { Chip, Portrait, SPEAKERS } from "./ui";
+import { Chip, PlayerAvatar, Portrait, SPEAKERS } from "./ui";
 
 export function toRoman(n: number) {
   return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] ?? String(n);
@@ -53,7 +53,7 @@ function reachLimit(mission: Mission, st: MissionState) {
 /* Encabezado                                                          */
 /* ------------------------------------------------------------------ */
 
-export function MissionHeader({ mission, st, xp, onGo, onReset }: { mission: Mission; st: MissionState; xp: number; onGo: (sceneId: string) => void; onReset: () => void }) {
+export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { mission: Mission; st: MissionState; xp: number; player: string; onGo: (sceneId: string) => void; onReset: () => void }) {
   const campaign = CAMPAIGNS.find((c) => c.id === mission.campaign);
   const all = flatScenes(mission);
   const limit = reachLimit(mission, st);
@@ -79,17 +79,17 @@ export function MissionHeader({ mission, st, xp, onGo, onReset }: { mission: Mis
   ].sort((a, b) => a.n - b.n);
 
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <Link href="/casos" aria-label="Volver a MediQuest" className="flex size-11 items-center justify-center rounded-[14px] border border-[#24407a] bg-[#12234a] text-[#ffffff] hover:bg-[#17306a]">
+    <header className="flex flex-wrap items-center gap-x-3 gap-y-3 wide:flex-nowrap">
+      <Link href="/casos" aria-label="Volver a MediQuest" className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#24407a] bg-[#12234a] text-[#ffffff] hover:bg-[#17306a]">
         <ArrowLeft aria-hidden className="size-5" />
       </Link>
       {campaign && (
-        <div className="flex items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-4 py-2.5 font-bold">
-          <Target aria-hidden className="size-5 text-[#b9a8ff]" />
-          Campaña: {campaign.title}
+        <div title={`Campaña: ${campaign.title}`} className="flex min-w-0 items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-4 py-2.5 font-bold wide:flex-1">
+          <Target aria-hidden className="size-5 shrink-0 text-[#b9a8ff]" />
+          <span className="truncate">Campaña: {campaign.title}</span>
         </div>
       )}
-      <ol aria-label="Actos de la misión" className="flex flex-wrap items-center gap-1">
+      <ol aria-label="Actos de la misión" className="flex shrink-0 flex-wrap items-center gap-1">
         {acts.map((a, i) => {
           const current = a.index === st.act;
           const ready = a.index >= 0;
@@ -103,32 +103,32 @@ export function MissionHeader({ mission, st, xp, onGo, onReset }: { mission: Mis
                 title={a.title}
                 onClick={() => onGo(a.first)}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full border-2 text-xs font-extrabold transition-colors",
+                  "flex size-8 items-center justify-center rounded-full border-2 text-xs font-extrabold transition-colors",
                   current
                     ? "border-[#93c0ff] bg-[#ffffff] text-[#12234a]"
                     : a.done
                       ? "border-[#2fb36f] bg-[#2fb36f] text-[#06210f] hover:bg-[#3fc47f]"
                       : a.open
-                        ? "border-[#4a6aa8] bg-[#17306a] text-[#dbe6fb] hover:bg-[#24407a]"
-                        : "border-[#2a3f6e] bg-[#0e1d40] text-[#6f86b0]",
+                        ? "border-[#6f8fd0] bg-transparent text-[#dbe6fb] hover:bg-[#24407a]"
+                        : "border-[#3b5488] bg-transparent text-transparent",
                 )}
               >
-                {a.done && !current ? <Check aria-hidden className="size-4" /> : !a.open && !current ? <Lock aria-hidden className="size-3.5" /> : toRoman(a.n)}
+                {a.done && !current ? <Check aria-hidden className="size-4" strokeWidth={3} /> : !a.open && !current ? null : toRoman(a.n)}
               </button>
-              {i < acts.length - 1 && <span aria-hidden className={cn("h-0.5 w-3", a.done ? "bg-[#2fb36f]" : "bg-[#4a6aa8]")} />}
+              {i < acts.length - 1 && <span aria-hidden className={cn("h-0.5 w-2.5", a.done ? "bg-[#2fb36f]" : "bg-[#3b5488]")} />}
             </li>
           );
         })}
       </ol>
-      <div className="flex items-center gap-4 desk:ml-auto">
+      <div className="flex items-center gap-4 desk:ml-auto wide:shrink-0">
         <button
           type="button"
           onClick={onReset}
           aria-label="Reiniciar caso"
           title="Borra la historia clínica y vuelve al principio del caso. Lo aprendido y la experiencia se conservan."
-          className="inline-flex min-h-11 items-center gap-2 rounded-[14px] border border-[#24407a] bg-[#12234a] px-3 text-sm font-semibold whitespace-nowrap text-[#dbe6fb] hover:bg-[#17306a]"
+          className="inline-flex size-11 items-center justify-center rounded-[14px] border border-[#24407a] bg-[#12234a] text-[#dbe6fb] hover:bg-[#17306a]"
         >
-          <RotateCcw aria-hidden className="size-4" /> Reiniciar<span className="hidden desk:inline"> caso</span>
+          <RotateCcw aria-hidden className="size-5" />
         </button>
         <div className="flex items-center gap-2">
           <Sparkles aria-hidden className="size-6 text-[#ffd166]" />
@@ -138,13 +138,9 @@ export function MissionHeader({ mission, st, xp, onGo, onReset }: { mission: Mis
           </div>
         </div>
         <div className="flex items-center gap-2.5 border-l border-[#24407a] pl-4">
-          <svg aria-hidden width="40" height="40" viewBox="0 0 42 42">
-            <circle cx="21" cy="21" r="21" fill="#2f6fe0" />
-            <circle cx="21" cy="18" r="8" fill="#f2c7a5" />
-            <path d="M8 38c2-8 24-8 26 0" fill="#ffffff" />
-          </svg>
+          <PlayerAvatar size={42} />
           <div className="flex flex-col leading-tight">
-            <strong>Vos</strong>
+            <strong>{player}</strong>
             <span className="text-xs text-[#a9bcdb]">Rango: {rank(xp)}</span>
           </div>
         </div>
@@ -158,10 +154,10 @@ export function CaseBanner({ mission, st }: { mission: Mission; st: MissionState
   const scene = currentScene(mission, st);
   const act = mission.acts[st.act];
   return (
-    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[18px] bg-[#eaf1ff] px-3.5 py-2.5 text-[#0e1c33]">
+    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[16px] bg-[#ffffff] px-3.5 py-2.5 text-[#0e1c33]">
       <span className="inline-flex items-center gap-2 rounded-xl bg-[#4a2fb8] px-3.5 py-2 font-extrabold text-[#ffffff]">
         <ClipboardList aria-hidden className="size-[18px]" />
-        Caso clínico 1.1
+        Caso clínico {mission.code}
       </span>
       <p className="min-w-60 flex-1 font-display text-lg font-semibold">
         {mission.patient.name}, {mission.patient.age} años · Acto {toRoman(actNumber(mission, st.act))}: {act.title}
@@ -207,7 +203,7 @@ const DEFAULT_TEAM: Record<Scene["kind"], Team> = {
     vega: "Escribilo con tus palabras: primero se produce, después se compara.",
   },
   porque: {
-    nico: "¿No alcanza con decir «porque es diabetes»?",
+    nico: "¿No alcanza con nombrar el diagnóstico?",
     sofia: "Cada dato tiene un porqué. Subamos la escalera hasta el mecanismo.",
     vega: "Bajá hasta la fisiología: ahí está la respuesta.",
   },
@@ -257,9 +253,9 @@ export function TeamPanel({ team }: { team: Team }) {
   return (
     <section aria-label="Equipo" className="flex min-w-0 flex-col gap-2.5">
       {(["nico", "sofia", "vega"] as const).map((who) => (
-        <div key={who} className="flex items-start gap-2.5">
-          <Portrait who={who} size={56} />
-          <div className="min-w-0 flex-1 rounded-2xl bg-[#ffffff] px-3 py-2 text-[#0e1c33]">
+        <div key={who} className="flex items-start gap-3 rounded-2xl bg-[#ffffff] p-2.5 text-[#0e1c33]">
+          <Portrait who={who} size={52} />
+          <div className="min-w-0 flex-1">
             <strong className="text-sm" style={{ color: SPEAKERS[who].color }}>
               {SPEAKERS[who].name}
             </strong>
@@ -302,7 +298,7 @@ const SCENE_TIP: Partial<Record<Scene["kind"], { title: string; text: string }>>
   },
 };
 
-export function ConceptCard({ conceptId, resolved, scene }: { conceptId: string | null; resolved: boolean; scene: Scene }) {
+export function ConceptCard({ conceptId, resolved, scene, patient }: { conceptId: string | null; resolved: boolean; scene: Scene; patient: string }) {
   const concept = conceptId ? CONCEPTS[conceptId] : null;
   const tip = SCENE_TIP[scene.kind];
   return (
@@ -341,7 +337,7 @@ export function ConceptCard({ conceptId, resolved, scene }: { conceptId: string 
                 )}
               </>
             ) : (
-              <p className="text-sm text-[#5f430a]">Se abre cuando respondés: primero producís, después leés la definición, por qué importa en María y para profundizar.</p>
+              <p className="text-sm text-[#5f430a]">Se abre cuando respondés: primero producís, después leés la definición, por qué importa en {patient} y para profundizar.</p>
             )}
           </>
         )}
@@ -490,7 +486,7 @@ export function LibraryPanel({ title, concepts, mastery, note }: { title: string
         {concepts.map((c) => {
           const s = conceptStatus(mastery[c]);
           return (
-            <li key={c} className="flex min-h-8 items-center justify-between gap-2 text-sm">
+            <li key={c} className="flex min-h-8 shrink-0 items-center justify-between gap-2 text-sm">
               <span className="min-w-0">{CONCEPTS[c]?.title ?? c}</span>
               <Chip tone={statusTone(s)}>{STATUS_LABEL[s]}</Chip>
             </li>
@@ -561,14 +557,14 @@ export function statusTone(s: ConceptStatus): "gray" | "blue" | "green" | "red" 
 /* Mapa de conceptos del inicio: por acto, con altura fija              */
 /* ------------------------------------------------------------------ */
 
-export function ConceptMap({ mission, mastery }: { mission: Mission; mastery: MasteryState }) {
+/** Mapa de todos los conceptos, agrupados por caso (una campaña por grupo), con altura fija y scroll propio. */
+export function ConceptMap({ missions, mastery }: { missions: Mission[]; mastery: MasteryState }) {
   const seen = new Set<string>();
-  const groups = mission.acts.map((a, i) => {
-    const ids = actConcepts(mission, i).filter((c) => !seen.has(c));
-    ids.forEach((c) => seen.add(c));
+  const groups = missions.map((m) => {
+    const ids = m.acts.flatMap((_, i) => actConcepts(m, i)).filter((c) => !seen.has(c) && !!seen.add(c));
     return {
-      id: a.id,
-      label: `Acto ${toRoman(actNumber(mission, i))}: ${a.title}`,
+      id: m.id,
+      label: `Caso ${m.code}: ${CAMPAIGNS.find((c) => c.id === m.campaign)?.title ?? m.title}`,
       ids,
     };
   });
@@ -597,10 +593,10 @@ export function ConceptMap({ mission, mastery }: { mission: Mission; mastery: Ma
           </li>
         ))}
       </ul>
-      <div tabIndex={0} aria-label="Conceptos por acto" className="-mr-2 flex max-h-[min(440px,55dvh)] flex-col gap-1.5 overflow-y-auto pr-2 focus-visible:outline-3 focus-visible:outline-[#93c0ff]">
+      <div tabIndex={0} aria-label="Conceptos por caso" className="-mr-2 flex max-h-[min(440px,55dvh)] flex-col gap-1.5 overflow-y-auto pr-2 focus-visible:outline-3 focus-visible:outline-[#93c0ff]">
         {groups.map((g, gi) =>
           g.ids.length ? (
-            <details key={g.id} open={gi === 0} className="rounded-xl border border-[#e3e9f3] px-3 py-2">
+            <details key={g.id} open={gi === 0} className="shrink-0 rounded-xl border border-[#e3e9f3] px-3 py-2">
               <summary className="flex min-h-8 cursor-pointer items-center justify-between gap-2 text-sm font-bold">
                 <span>{g.label}</span>
                 <span className="text-xs font-semibold text-[#4a5f7e]">{g.ids.length}</span>

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.35.0 — 2026-12-02
+
+- MediQuest suma dos campañas completas con el mismo molde que María (8 actos, charlas, debates, escaleras del porqué y mesa final):
+  - **Hipertensión arterial y riesgo cardiovascular** — caso 2.1, Raúl, 48 años, chofer: presión alta en el examen laboral. Medición y confirmación, factores de riesgo (sal, tabaco, alcohol, AINE, apnea del sueño), examen y daño de órgano, estudios y riesgo global, fisiología (renina-angiotensina, natriuresis, Laplace, aterosclerosis), tratamiento combinado, y vuelve a la guardia con una urgencia hipertensiva. 52 conceptos, 7 debates, 9 escaleras, 54 escenas.
+  - **Sepsis y shock séptico** — caso 3.1, Elsa, 76 años, la mamá de María: confusa y con fiebre por una pielonefritis obstructiva. Sepsis-3, qSOFA y SOFA, delirium, la primera hora, gases y lactato, control del foco, inmunidad innata y endotelio, shock con noradrenalina, antibiótico empírico y desescalamiento, alta. 51 conceptos, 8 debates, 10 escaleras, 53 escenas.
+  - Las mesas finales integran con el caso de María.
+- Retratos ilustrados del equipo y del jugador, tomados de la galería de avatares (Nico, Sofía, el Dr. Vega y enfermería).
+- Diseño más cercano a la referencia: cabecera en un renglón con los actos como círculos (tilde verde los hechos), el caso con el paciente, la historia clínica y el equipo en un solo bloque claro, y tarjetas del equipo con el retrato adentro.
+- Ilustración del paciente según el caso (mujer, hombre, persona mayor) y número de caso propio.
+- El mapa de conceptos del inicio reúne las tres campañas, agrupadas por caso.
+
 ## v0.34.0 — 2026-12-01
 
 - Botón «Actualizar la app» (en el menú lateral, en «Más» y en Ajustes): borra la copia guardada de la app y la recarga con la última versión publicada. Los datos no se tocan.

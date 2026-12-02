@@ -21,6 +21,8 @@ const PAGES = [
   "/casos/rapidos",
   "/casos/repaso",
   "/casos/mision/m11-maria",
+  "/casos/mision/m21-raul",
+  "/casos/mision/m31-elsa",
   "/programa",
   "/programa/materias",
   "/programa/ruta",

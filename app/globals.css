@@ -41,6 +41,7 @@
   --shadow-float: var(--shadow-float);
 
   --breakpoint-desk: 860px;
+  --breakpoint-wide: 1280px;
 }
 
 @layer base {

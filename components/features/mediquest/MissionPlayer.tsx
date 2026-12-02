@@ -52,10 +52,6 @@ import {
 import { Bubble, btn, CategoryBadge, Chip, ConfidencePicker, GameShell, LightPanel, PatientIllustration, SPEAKERS } from "./ui";
 
 /** Diagnóstico de cada misión, para la calibración de las hipótesis iniciales. */
-const DIAGNOSIS: Record<string, RegExp> = {
-  "m11-maria": /diabet|\bdbt\b|\bdm\b/i,
-};
-
 const SECTION_LABEL: Record<FactSection, string> = {
   motivo: "Motivo de consulta",
   "enfermedad-actual": "Enfermedad actual",
@@ -144,19 +140,22 @@ export function MissionPlayer({ id }: { id: string }) {
 
   return (
     <GameShell>
-      <MissionHeader mission={mission} st={st} xp={progressData.xp} onGo={go} onReset={() => confirmReset(id)} />
+      <MissionHeader mission={mission} st={st} xp={progressData.xp} player={db.profile.display_name?.trim() || "Vos"} onGo={go} onReset={() => confirmReset(id)} />
 
       <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start">
         <div className="flex min-w-0 flex-col gap-4">
-          <CaseBanner mission={mission} st={st} />
+          {/* El caso en un solo bloque claro (en la compu): franja, paciente, historia clínica y equipo.
+              En celular el bloque se disuelve y la historia y el equipo van después del desafío. */}
+          <div className="contents desk:flex desk:flex-col desk:gap-3 desk:rounded-[22px] desk:bg-[#e3ebfb] desk:p-3 desk:shadow-[0_10px_30px_rgba(5,12,30,0.35)]">
+            <CaseBanner mission={mission} st={st} />
 
-          {/* Paciente, historia clínica y equipo. En celular van después del desafío. */}
-          <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
-              <PatientIllustration label={`${mission.patient.name}, ${mission.patient.age} años`} />
+            <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)] desk:gap-3">
+              <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
+                <PatientIllustration look={mission.patient.look} label={`${mission.patient.name}, ${mission.patient.age} años`} />
+              </div>
+              <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
+              <TeamPanel team={teamTexts(scene, st)} />
             </div>
-            <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
-            <TeamPanel team={teamTexts(scene, st)} />
           </div>
 
           {/* Desafío y concepto clave, lado a lado en la compu. */}
@@ -177,7 +176,7 @@ export function MissionPlayer({ id }: { id: string }) {
               onSave={save}
               onNext={next}
             />
-            <ConceptCard conceptId={key.id} resolved={key.resolved} scene={scene} />
+            <ConceptCard conceptId={key.id} resolved={key.resolved} scene={scene} patient={mission.patient.name} />
           </div>
 
           <div className="order-3 desk:order-none">
@@ -223,7 +222,7 @@ function MissionIntro({ mission }: { mission: Mission }) {
         </Link>
         <div className="flex flex-col gap-5 desk:flex-row">
           <div className="w-44 shrink-0 overflow-hidden rounded-[18px]">
-            <PatientIllustration label={`${mission.patient.name}, ${mission.patient.age} años`} />
+            <PatientIllustration look={mission.patient.look} label={`${mission.patient.name}, ${mission.patient.age} años`} />
           </div>
           <div className="flex flex-col gap-3">
             {campaign && <Chip tone="violet">Campaña: {campaign.title}</Chip>}
@@ -663,7 +662,7 @@ function ClosingScene(p: SceneProps) {
   const db = useDB();
   const mastery = progressOf(db).mastery;
   const finished = isFinished(mission, st);
-  const cal = calibration(st, DIAGNOSIS[mission.id] ?? /$^/);
+  const cal = calibration(st, new RegExp(mission.dx.pattern, "i"));
   const results = Object.entries(st.results);
   const strong = results.filter(([, r]) => r.category === "correcta-fundamentada").length;
   const errors = results.filter(([, r]) => r.misconceptions.length > 0 || r.category === "riesgo-clinico" || r.category === "error-conceptual");
@@ -689,11 +688,13 @@ function ClosingScene(p: SceneProps) {
           <p>No anotaste hipótesis.</p>
         ) : cal.hit ? (
           <p>
-            La diabetes estaba entre tus {cal.count} hipótesis, marcada como «{cal.confidence}».{" "}
-            {cal.confidence === "adivino" ? "Acertaste, pero sin seguridad: repasá por qué la tríada la sugiere." : "Bien calibrado."}
+            {mission.dx.name} estaba entre tus {cal.count} hipótesis, marcada como «{cal.confidence}».{" "}
+            {cal.confidence === "adivino" ? "Acertaste, pero sin seguridad: repasá qué datos la sugerían." : "Bien calibrado."}
           </p>
         ) : (
-          <p>La diabetes no estaba entre tus hipótesis iniciales. Volvé a la tríada clásica: qué la produce y por qué.</p>
+          <p>
+            {mission.dx.name} no estaba entre tus hipótesis iniciales. {mission.dx.miss}
+          </p>
         )}
       </div>
 

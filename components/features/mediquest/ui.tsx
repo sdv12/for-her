@@ -7,6 +7,7 @@
 
 import type { Category, Confidence, SpeakerId } from "@/lib/mediquest/types";
 import { CATEGORY_LABELS } from "@/lib/mediquest/types";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 export const C = {
@@ -124,7 +125,20 @@ export const SPEAKERS: Record<SpeakerId, { name: string; role: string; color: st
   enfermeria: { name: "Enfermería", role: "", color: "#4a5f7e" },
 };
 
+/** Retratos ilustrados (public/avatares, recortados de la galería del usuario). */
+const AVATAR: Partial<Record<SpeakerId, string>> = { nico: "lucas", sofia: "valentina", vega: "rossi", enfermeria: "lucia" };
+/** Color del aro de cada retrato, como en la galería. */
+const RING: Partial<Record<SpeakerId, string>> = { nico: "#f0b429", sofia: "#9b6ddf", vega: "#3fa7c9", enfermeria: "#e0533f" };
+
+/** Avatar del jugador (Sergio, en la galería). */
+export function PlayerAvatar({ size = 40 }: { size?: number }) {
+  return <Image src="/avatares/sergio.webp" alt="Tu avatar" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#5ee0f0]" />;
+}
+
 export function Portrait({ who, size = 56 }: { who: SpeakerId; size?: number }) {
+  const file = AVATAR[who];
+  if (file)
+    return <Image src={`/avatares/${file}.webp`} alt={SPEAKERS[who].name} width={size} height={size} className="shrink-0 rounded-full" style={{ boxShadow: `0 0 0 3px ${RING[who]}` }} />;
   const common = { width: size, height: size, viewBox: "0 0 64 64", role: "img" as const, "aria-label": SPEAKERS[who].name, className: "shrink-0" };
   if (who === "sofia")
     return (
@@ -175,8 +189,44 @@ export function Portrait({ who, size = 56 }: { who: SpeakerId; size?: number }) 
   );
 }
 
-/** Ilustración de la paciente (María). */
-export function PatientIllustration({ label }: { label: string }) {
+/** Ilustración del paciente. `look`: mujer adulta (María), hombre adulto o persona mayor. */
+export function PatientIllustration({ label, look = "mujer" }: { label: string; look?: "mujer" | "hombre" | "mayor" }) {
+  if (look === "hombre")
+    return (
+      <svg role="img" aria-label={label} viewBox="0 0 220 260" className="block h-auto w-full">
+        <rect width="220" height="260" fill="#cfe0f5" />
+        <rect x="136" y="18" width="70" height="84" rx="6" fill="#b5cdeb" />
+        <path d="M24 260c4-58 38-80 86-80s82 22 86 80z" fill="#3f6fb5" />
+        <path d="M92 182l18 26 18-26z" fill="#ffffff" />
+        <rect x="96" y="160" width="28" height="26" fill="#e3b08d" />
+        <ellipse cx="110" cy="122" rx="40" ry="46" fill="#e8b994" />
+        <path d="M70 116c-4-44 18-66 42-66 26 0 46 18 42 62-6-16-12-26-20-30-16 6-40 6-58 0-4 8-6 20-6 34z" fill="#3b2a1e" />
+        <path d="M86 110c5-4 11-5 17-3M117 107c6-2 12-1 17 3" stroke="#3b2a1e" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        <ellipse cx="95" cy="122" rx="4" ry="5" fill="#2b1a12" />
+        <ellipse cx="126" cy="122" rx="4" ry="5" fill="#2b1a12" />
+        <path d="M92 146c10-6 26-6 36 0" stroke="#3b2a1e" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M100 156c6 3 14 3 20 0" stroke="#a35a4a" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  if (look === "mayor")
+    return (
+      <svg role="img" aria-label={label} viewBox="0 0 220 260" className="block h-auto w-full">
+        <rect width="220" height="260" fill="#cfe0f5" />
+        <rect x="14" y="18" width="70" height="84" rx="6" fill="#b5cdeb" />
+        <path d="M28 260c4-56 36-78 82-78s78 22 82 78z" fill="#9b7fc9" />
+        <path d="M84 186l26 30 26-30" fill="none" stroke="#7a5fae" strokeWidth="4" />
+        <ellipse cx="110" cy="124" rx="40" ry="47" fill="#f0c9ab" />
+        <path d="M68 118c-6-40 16-68 44-68 30 0 50 26 44 66-8-22-22-36-44-40-20 4-36 18-44 42z" fill="#d9dde3" />
+        <circle cx="110" cy="46" r="17" fill="#d9dde3" />
+        <circle cx="95" cy="124" r="11" fill="none" stroke="#5b6475" strokeWidth="3" />
+        <circle cx="126" cy="124" r="11" fill="none" stroke="#5b6475" strokeWidth="3" />
+        <path d="M106 124h8" stroke="#5b6475" strokeWidth="3" />
+        <ellipse cx="95" cy="124" rx="3.5" ry="4.5" fill="#2b1a12" />
+        <ellipse cx="126" cy="124" rx="3.5" ry="4.5" fill="#2b1a12" />
+        <path d="M84 140c4 4 8 5 12 5M124 145c4 0 8-1 12-5" stroke="#d6a88a" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M100 156c6 3 14 3 20 0" stroke="#a35a4a" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    );
   return (
     <svg role="img" aria-label={label} viewBox="0 0 220 260" className="block h-auto w-full">
       <rect width="220" height="260" fill="#cfe0f5" />

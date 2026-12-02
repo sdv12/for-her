@@ -14,8 +14,6 @@ import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, 
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
 const NEXT_CAMPAIGNS = [
-  "HTA y riesgo cardiovascular",
-  "Sepsis",
   "Embarazo normal",
   "Neumonía aguda de la comunidad",
   "Diarrea aguda y SUH",
@@ -80,10 +78,10 @@ export function MediquestHome() {
                   return (
                     <article key={mid} className="flex flex-col gap-4 rounded-[18px] border border-[#d8e3f1] p-3 desk:flex-row">
                       <div className="w-full shrink-0 overflow-hidden rounded-xl desk:w-36">
-                        <PatientIllustration label={`${m.patient.name}, ${m.patient.age} años`} />
+                        <PatientIllustration look={m.patient.look} label={`${m.patient.name}, ${m.patient.age} años`} />
                       </div>
                       <div className="flex flex-1 flex-col gap-2">
-                        <span className="text-xs font-extrabold tracking-wide text-[#4a5f7e] uppercase">Misión 1</span>
+                        <span className="text-xs font-extrabold tracking-wide text-[#4a5f7e] uppercase">Caso {m.code}</span>
                         <h3 className="font-display text-xl font-semibold">{m.title}</h3>
                         <p className="text-sm text-[#4a5f7e]">{m.patient.complaint}</p>
                         <p className="text-sm">
@@ -117,7 +115,7 @@ export function MediquestHome() {
               <ol className="mt-3 grid gap-2 desk:grid-cols-2">
                 {NEXT_CAMPAIGNS.map((t, i) => (
                   <li key={t} className="flex items-center gap-2 rounded-xl bg-[#0f1d3e] px-3 py-2 text-sm text-[#9db4dc]">
-                    <span className="w-5 text-right font-bold">{i + 2}</span>
+                    <span className="w-5 text-right font-bold">{i + CAMPAIGNS.length + 1}</span>
                     <Lock aria-hidden className="size-3.5" /> {t}
                   </li>
                 ))}
@@ -140,9 +138,7 @@ export function MediquestHome() {
               </Link>
             </LightPanel>
 
-            {CAMPAIGNS.flatMap((c) => c.missions).map((mid) => (
-              <ConceptMap key={mid} mission={MISSIONS[mid]} mastery={p.mastery} />
-            ))}
+            <ConceptMap missions={CAMPAIGNS.flatMap((c) => c.missions).map((mid) => MISSIONS[mid])} mastery={p.mastery} />
 
             <DarkPanel label="Casos rápidos">
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
