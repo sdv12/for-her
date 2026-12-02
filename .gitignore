@@ -45,3 +45,4 @@ next-env.d.ts
 
 # Python (generador de la matriz de MediQuest)
 __pycache__/
+/referencias/
