@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Gem, Lock, Mic, Settings, Shirt, Stethoscope, X, Zap } from "lucide-react";
+import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Lock, Mic, Settings, Shirt, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isRevealed, today } from "@/lib/medicampaign/calendar";
 import { grimorio } from "@/lib/medicampaign/challenge";
@@ -16,12 +16,12 @@ import { dueNodes } from "@/lib/medicampaign/srs";
 import { campaignOf } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { RANK_ICONS } from "./Hero";
+import { GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
 import { QuickQuiz, Wardrobe } from "./HubPanels";
 import { defaultLook, RobotBuddy, VoxelHero, type HeroPose } from "./VoxelHero";
 import { ROOM_OBJECTS, VoxelRoom, type RoomObject } from "./VoxelRoom";
 
 const RANK_KEY = "forher:mc:rango-visto";
-const HEX = "polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%)";
 const ROBOT_TIPS = [
   "Te toca el repaso antes de abrir nodos nuevos: lo que se repasa a tiempo sube de metal.",
   "La mesa pregunta por qué. Si llegás al mecanismo, llegás a la conducta.",
@@ -35,18 +35,6 @@ function remaining(to: Date, now: Date): string {
   const d = Math.floor(m / 1440);
   const h = Math.floor((m % 1440) / 60);
   return d > 0 ? `${d}D ${h}H` : `${h}H ${m % 60}M`;
-}
-
-function TopStat({ icon: Icon, value, label, color }: { icon: typeof Coins; value: string | number; label: string; color: string }) {
-  return (
-    <div title={label} className="flex h-10 min-w-0 items-center rounded-md border-2 border-[#0a1530] bg-[#ffffff] pr-1.5 shadow-[0_3px_0_#0a1530]">
-      <span className="-ml-3 flex size-10 shrink-0 items-center justify-center rounded-md border-2 border-[#0a1530]" style={{ background: color }}>
-        <Icon aria-hidden className="size-5 text-[#0a1530]" />
-      </span>
-      <span className="ml-1.5 text-[13px] font-black whitespace-nowrap text-[#0a1530] tabular-nums sm:text-[15px]">{value}</span>
-      <span className="sr-only">{label}</span>
-    </div>
-  );
 }
 
 function EventCard({ href, title, time, tone, icon: Icon, badge }: { href: string; title: string; time: string; tone: string; icon: typeof Coins; badge?: number }) {
@@ -70,7 +58,7 @@ export function CampaignHub() {
     return () => clearInterval(id);
   }, []);
 
-  const { level, into, need } = levelOf(state.player.xp);
+  const { level } = levelOf(state.player.xp);
   const r = rankIndex(level);
   const f = frameOf(level);
   const scene = sceneOf(level);
@@ -79,13 +67,6 @@ export function CampaignHub() {
   const week = SEED.weeks.find((w) => w.num === weekNum)!;
   const due = dueNodes(state, now).length;
   const perlas = grimorio(state);
-
-  // Energía del día: minutos de Foco de hoy contra el objetivo diario (no bloquea nada).
-  const goal = db?.profile.daily_goal_min ?? 120;
-  const todayStr = now.toDateString();
-  const focusMin = Math.round(
-    (db?.focus_sessions ?? []).filter((s) => new Date(s.started_at).toDateString() === todayStr).reduce((a, s) => a + ((s.ended_at ? new Date(s.ended_at).getTime() : Math.min(now.getTime(), new Date(s.started_at).getTime() + s.planned_sec * 1000)) - new Date(s.started_at).getTime()) / 60000, 0),
-  );
 
   // Próximo caso: el nodo donde está parado el personaje en la semana.
   const graph = buildGraph(state);
@@ -198,24 +179,10 @@ export function CampaignHub() {
   if (!db) return <div className="h-[70dvh] rounded-[28px] bg-[#cfe3ee]" />;
 
   return (
-    <div className="-mx-4 desk:mx-0">
-      <div className="relative mx-auto flex h-[calc(100dvh-7.5rem)] min-h-[640px] max-w-[1100px] flex-col overflow-hidden desk:h-[calc(100dvh-3rem)] desk:max-w-[600px] desk:rounded-[28px] desk:border-4 desk:border-[#0a1530]">
+    <GameStage>
         <VoxelRoom scene={scene} onPick={pick} />
 
-        {/* Barra superior */}
-        <div className="relative z-10 grid grid-cols-[auto_1.3fr_1fr_1fr] items-center gap-3 bg-[#93a9c4]/40 p-3 pl-4 backdrop-blur-sm desk:gap-5 desk:p-4">
-          <Link href="/campaign/pj" aria-label={`Nivel ${level}, ${rankOf(level)}: ${into} de ${need} XP`} className="flex items-center">
-            <span className="z-10 flex size-11 rotate-45 items-center justify-center rounded-md border-2 border-[#0a1530]" style={{ background: `linear-gradient(135deg, ${f.via}, ${f.from})` }}>
-              <span className="-rotate-45 text-lg font-black text-[#0a1530]">{level}</span>
-            </span>
-            <span className="-ml-3 h-7 w-14 overflow-hidden rounded-r-md sm:w-20 border-2 border-[#0a1530] bg-[#ffffff] desk:w-32">
-              <span className="block h-full" style={{ width: `${Math.round((into / need) * 100)}%`, background: "#3b82f6" }} />
-            </span>
-          </Link>
-          <TopStat icon={Zap} value={`${Math.min(focusMin, goal)}/${goal}`} label="Minutos de foco de hoy sobre tu objetivo" color="#f5d04b" />
-          <TopStat icon={Coins} value={state.player.skill_points} label="Puntos de habilidad" color="#f0b43c" />
-          <TopStat icon={Gem} value={perlas.length} label="Perlas del Grimorio" color="#4fd18b" />
-        </div>
+        <GameTopBar db={db} state={state} now={now} />
 
         {/* Eventos (izquierda) */}
         <div className="absolute top-20 left-3 z-10 flex flex-col gap-3 desk:top-24 desk:left-5">
@@ -286,33 +253,7 @@ export function CampaignHub() {
           </Link>
         </div>
 
-        {/* Barra inferior */}
-        <nav aria-label="Campaña" className="relative z-10 grid grid-cols-5 border-t-4 border-[#0a1530] bg-[#2b3447]">
-          {[
-            { href: "/campaign/pj", icon: BriefcaseMedical, label: "Equipo", color: "#ef5f6c" },
-            { href: `/campaign/semana/${weekNum}`, icon: Stethoscope, label: "Árbol", color: "#9fb3c8" },
-            { href: "/campaign", icon: ClipboardList, label: "Campaña", active: true, color: "#e4504c" },
-            { href: "/simulacro?modo=tribunal", icon: Mic, label: "Tribunal", color: "#93c0ff" },
-            { href: null, icon: Lock, label: "Atlas (pronto)", color: "#ffffff" },
-          ].map((x) => {
-            const inner = (
-              <>
-                <x.icon aria-hidden className={cn(x.active ? "size-9" : "size-8")} style={{ color: x.color }} />
-                {x.active ? <span className="text-sm font-black tracking-wide text-[#0a1530] uppercase">{x.label}</span> : <span className="sr-only">{x.label}</span>}
-              </>
-            );
-            const cls = cn("flex flex-col items-center justify-center gap-0.5 border-r-2 border-[#0a1530] last:border-r-0", x.active ? "-mt-4 h-[84px] rounded-t-xl border-x-4 border-t-4 bg-[#e8edf3]" : "h-[68px] hover:bg-[#364158]");
-            return x.href ? (
-              <Link key={x.label} href={x.href} title={x.label} aria-current={x.active ? "page" : undefined} className={cls}>
-                {inner}
-              </Link>
-            ) : (
-              <span key={x.label} title={x.label} className={cn(cls, "opacity-80")}>
-                {inner}
-              </span>
-            );
-          })}
-        </nav>
+        <GameBottomNav active="campana" weekNum={weekNum} />
 
         {panel === "quiz" && (
           <QuickQuiz
@@ -390,10 +331,9 @@ export function CampaignHub() {
             </div>
           </div>
         )}
-      </div>
       <p className="sr-only">
         {week.title}. {scene.name}.
       </p>
-    </div>
+    </GameStage>
   );
 }

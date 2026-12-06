@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.41.0 — 2026-12-06
+
+- **El árbol de cada semana tiene el mismo estilo que el hub:** misma barra superior y barra inferior de la campaña (con «Árbol» activa), cabecera tipo banner, mapa de baldosas con caminos gruesos, nodos como botones de juego (dorado disponible, azul abierto, verde dominado, metal repasado, gris bloqueado), el personaje voxel parado en el nodo actual y el robot avisando cuando falta el contenido.
+- Panel del nodo, temas de la semana, «Cómo se juega» y semana en niebla con el estilo claro del juego.
+- Corregido un aviso de hidratación del anillo DFDCT.
+
 ## v0.40.0 — 2026-12-06
 
 - **El hub de MediCampaign ahora se juega:**

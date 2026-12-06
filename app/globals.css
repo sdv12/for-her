@@ -107,18 +107,26 @@
 }
 /* React Flow sobre el fondo oscuro de MediCampaign. */
 .mc-flow .react-flow__node:focus-visible {
-  outline: 2px solid #93c0ff;
+  outline: 3px solid #3b82f6;
   outline-offset: 4px;
   border-radius: 12px;
 }
+.mc-flow .react-flow__controls {
+  border: 3px solid #0a1530;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #0a1530;
+}
 .mc-flow .react-flow__controls-button {
-  background: #12234a;
-  border-color: #24407a;
-  color: #eef5ff;
-  fill: #eef5ff;
+  background: #ffffff;
+  border-color: #0a1530;
+  color: #0a1530;
+  fill: #0a1530;
+  width: 34px;
+  height: 34px;
 }
 .mc-flow .react-flow__controls-button:hover {
-  background: #1b2f5c;
+  background: #f5f7fa;
 }
 .mc-flow .react-flow__attribution {
   background: transparent;
