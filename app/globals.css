@@ -445,3 +445,99 @@
     animation: none;
   }
 }
+/* MediCampaign: el personaje camina por la sala, saluda, lee la planilla y mira alrededor. */
+@keyframes mc-walk-leg {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes mc-walk-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes mc-wave {
+  0%,
+  100% {
+    transform: rotate(-150deg);
+  }
+  50% {
+    transform: rotate(-120deg);
+  }
+}
+@keyframes mc-read {
+  0%,
+  100% {
+    transform: rotate(-60deg);
+  }
+  50% {
+    transform: rotate(-66deg);
+  }
+}
+@keyframes mc-look {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+  30% {
+    transform: rotate(-6deg) translateX(-6px);
+  }
+  70% {
+    transform: rotate(6deg) translateX(6px);
+  }
+}
+.mc-figure .mc-fig-leg-l,
+.mc-figure .mc-fig-leg-r {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.mc-figure.mc-figure-walk .mc-fig-leg-l {
+  animation: mc-walk-leg 0.32s ease-in-out infinite alternate;
+}
+.mc-figure.mc-figure-walk .mc-fig-leg-r {
+  animation: mc-walk-leg 0.32s ease-in-out infinite alternate-reverse;
+}
+.mc-figure.mc-figure-walk .mc-figure-body {
+  animation: mc-walk-bob 0.16s ease-in-out infinite alternate;
+}
+.mc-figure.mc-pose-wave .mc-fig-arm-r {
+  transform-origin: 50% 0;
+  animation: mc-wave 0.45s ease-in-out infinite;
+}
+.mc-figure.mc-pose-read .mc-fig-arm-r {
+  transform-origin: 50% 0;
+  animation: mc-read 1.6s ease-in-out infinite;
+}
+.mc-figure.mc-pose-look .mc-fig-head {
+  animation: mc-look 2.4s ease-in-out infinite;
+}
+.mc-hero-slot {
+  transition: left 1.6s ease-in-out;
+}
+.mc-room-hit {
+  cursor: pointer;
+}
+.mc-room-hit:hover,
+.mc-room-hit:focus-visible {
+  filter: brightness(1.12) drop-shadow(0 0 6px #ffd35c);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-figure.mc-figure-walk .mc-fig-leg-l,
+  .mc-figure.mc-figure-walk .mc-fig-leg-r,
+  .mc-figure.mc-figure-walk .mc-figure-body,
+  .mc-figure.mc-pose-wave .mc-fig-arm-r,
+  .mc-figure.mc-pose-read .mc-fig-arm-r,
+  .mc-figure.mc-pose-look .mc-fig-head {
+    animation: none;
+  }
+  .mc-hero-slot {
+    transition: none;
+  }
+}

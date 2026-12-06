@@ -74,8 +74,8 @@ function Chalkboard({ x, y }: { x: number; y: number }) {
     <g>
       <Box x={x} y={y} w={200} h={100} d={6} c="#8a6a44" />
       <rect x={x + 8} y={y + 8} width={184} height={84} fill="#2f5a46" />
-      <text x={x + 20} y={y + 40} fill="#eef5ff" fontSize="18" fontFamily="monospace" opacity="0.85">D → F → D → C → T</text>
-      <text x={x + 20} y={y + 70} fill="#eef5ff" fontSize="13" fontFamily="monospace" opacity="0.7">causa → mecanismo → clínica</text>
+      <text x={x + 20} y={y + 40} fill="#eef5ff" fontSize="16" fontFamily="monospace" opacity="0.85">D → F → D → C → T</text>
+      <text x={x + 20} y={y + 70} fill="#eef5ff" fontSize="10" fontFamily="monospace" opacity="0.7">causa → mecanismo → clínica</text>
     </g>
   );
 }
@@ -90,13 +90,49 @@ function Desk({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** Habitación voxel según el escenario (aula, guardia, sala, pase, consultorio, aula magna). */
-export function VoxelRoom({ scene }: { scene: Scene }) {
+export type RoomObject = "monitor" | "camilla" | "cortina" | "armario" | "suero" | "pizarron" | "escritorio" | "pantalla";
+
+/** Qué hace cada objeto (para la etiqueta accesible) y dónde se para el personaje (en % del ancho). */
+export const ROOM_OBJECTS: Record<RoomObject, { label: string; x: number }> = {
+  monitor: { label: "Monitor: pregunta rápida", x: 34 },
+  camilla: { label: "Camilla: jugar el caso", x: 26 },
+  cortina: { label: "Cortina: elegir sala", x: 62 },
+  armario: { label: "Armario: vestuario", x: 80 },
+  suero: { label: "Suero: guardia de repaso", x: 50 },
+  pizarron: { label: "Pizarrón: pregunta rápida", x: 52 },
+  escritorio: { label: "Escritorio: briefing de la semana", x: 70 },
+  pantalla: { label: "Pantalla: pregunta rápida", x: 52 },
+};
+
+function Hit({ id, onPick, children }: { id: RoomObject; onPick?: (o: RoomObject) => void; children: React.ReactNode }) {
+  if (!onPick) return <g>{children}</g>;
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={ROOM_OBJECTS[id].label}
+      className="mc-room-hit"
+      onClick={() => onPick(id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onPick(id);
+        }
+      }}
+    >
+      <title>{ROOM_OBJECTS[id].label}</title>
+      {children}
+    </g>
+  );
+}
+
+/** Habitación voxel según el escenario (aula, guardia, sala, pase, consultorio, aula magna). Los objetos se tocan. */
+export function VoxelRoom({ scene, onPick }: { scene: Scene; onPick?: (o: RoomObject) => void }) {
   const hospital = scene.kind !== "facultad" && scene.kind !== "aula";
   const wall = scene.kind === "aula" ? "#e9dccd" : scene.kind === "facultad" ? "#efe4d2" : WALL;
   const accent = scene.kind === "pase" ? "#8f7fd0" : scene.kind === "consultorio" ? "#4fb29a" : "#5b9fd6";
   return (
-    <svg viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
+    <svg viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
       {/* Paredes y piso */}
       <rect x="0" y="0" width="400" height="640" fill={wall} />
       <polygon points="0,0 70,40 70,430 0,500" fill={shade(wall, -0.1)} />
@@ -112,31 +148,63 @@ export function VoxelRoom({ scene }: { scene: Scene }) {
 
       {scene.kind === "facultad" && (
         <>
-          <Chalkboard x={110} y={110} />
+          <Hit id="pizarron" onPick={onPick}>
+            <Chalkboard x={110} y={110} />
+          </Hit>
           <Desk x={40} y={470} />
-          <Desk x={260} y={480} />
+          <Hit id="escritorio" onPick={onPick}>
+            <Desk x={260} y={480} />
+          </Hit>
         </>
       )}
       {hospital && (
         <>
-          <Curtain x={220} y={150} />
-          <Monitor x={100} y={160} />
-          <Stretcher x={20} y={420} />
-          <Cabinets x={318} y={200} />
-          {(scene.kind === "sala" || scene.kind === "pase") && <IvPole x={190} y={240} />}
-          {scene.kind === "consultorio" && <Desk x={250} y={470} />}
+          <Hit id="cortina" onPick={onPick}>
+            <Curtain x={220} y={150} />
+          </Hit>
+          <Hit id="monitor" onPick={onPick}>
+            <Monitor x={100} y={160} />
+          </Hit>
+          <Hit id="camilla" onPick={onPick}>
+            <Stretcher x={20} y={420} />
+          </Hit>
+          <Hit id="armario" onPick={onPick}>
+            <Cabinets x={318} y={200} />
+          </Hit>
+          {(scene.kind === "sala" || scene.kind === "pase") && (
+            <Hit id="suero" onPick={onPick}>
+              <IvPole x={190} y={240} />
+            </Hit>
+          )}
+          {scene.kind === "consultorio" && (
+            <Hit id="escritorio" onPick={onPick}>
+              <Desk x={250} y={470} />
+            </Hit>
+          )}
         </>
       )}
       {scene.kind === "aula" && (
         <>
-          <Box x={120} y={90} w={200} h={120} d={8} c="#2d3a55" />
-          <rect x={132} y={102} width={176} height={96} fill="#eef5ff" />
-          <text x={150} y={156} fill="#2d3a55" fontSize="20" fontWeight="700">Clase magistral</text>
-          <Box x={160} y={430} w={70} h={80} d={12} c="#8a5a3a" />
+          <Hit id="pantalla" onPick={onPick}>
+            <Box x={120} y={90} w={200} h={120} d={8} c="#2d3a55" />
+            <rect x={132} y={102} width={176} height={96} fill="#eef5ff" />
+            <text x={150} y={156} fill="#2d3a55" fontSize="20" fontWeight="700">Clase magistral</text>
+          </Hit>
+          <Hit id="escritorio" onPick={onPick}>
+            <Box x={160} y={430} w={70} h={80} d={12} c="#8a5a3a" />
+          </Hit>
         </>
       )}
+      {!hospital && (
+        <Hit id="armario" onPick={onPick}>
+          <Box x={326} y={250} w={66} h={170} d={10} c="#9fb3c8" />
+          <rect x={358} y={250} width={2} height={170} fill={shade("#9fb3c8", -0.3)} />
+          <rect x={350} y={320} width={4} height={18} fill="#5b6475" />
+          <rect x={364} y={320} width={4} height={18} fill="#5b6475" />
+        </Hit>
+      )}
       {/* Luz */}
-      <rect x="0" y="0" width="400" height="640" fill="url(#mc-light)" />
+      <rect x="0" y="0" width="400" height="640" fill="url(#mc-light)" pointerEvents="none" />
       <defs>
         <radialGradient id="mc-light" cx="50%" cy="20%" r="80%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.25" />

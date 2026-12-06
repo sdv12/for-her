@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.40.0 — 2026-12-06
+
+- **El hub de MediCampaign ahora se juega:**
+  - Pregunta rápida del robot: 3 por día (verdadero/falso u opción única de los casos de MediQuest), con explicación; suman XP una vez (10 si acertás, 3 si no).
+  - Vestuario: ropa de cualquier rango alcanzado y accesorios ganados a la vista u ocultos.
+  - Objetos de la sala que se tocan: el personaje camina hasta ellos (camilla abre el caso, cortina elige sala, suero va a la guardia, escritorio al briefing, armario al vestuario; monitor, pizarrón y pantalla hacen la pregunta).
+  - El personaje se mueve solo: camina, mira alrededor, saluda y lee la planilla.
+  - Los globos de texto quedan hasta que los cerrás.
+
 ## v0.39.0 — 2026-12-06
 
 - **MediCampaign tiene pantalla principal de juego** (`/campaign`):

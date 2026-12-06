@@ -285,7 +285,11 @@ export type McPlayer = {
   /** Comodín extra de la semana (el domingo es automático). */
   freezes_left: number;
   sound_on: boolean;
+  /** Vestuario elegido en el hub (ropa de un rango ya alcanzado y accesorios a la vista). Sin esto, el del rango. */
+  look?: McLook;
 };
+
+export type McLook = { outfit: number; hidden: string[] };
 
 export type XpSource = "pregunta" | "lectura" | "desafio" | "repaso" | "jefe" | "briefing" | "nivel" | "conquista" | "gasto";
 

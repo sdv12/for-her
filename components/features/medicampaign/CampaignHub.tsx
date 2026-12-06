@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Gem, Lock, Mic, Settings, Stethoscope, X, Zap } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Gem, Lock, Mic, Settings, Shirt, Stethoscope, X, Zap } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isRevealed, today } from "@/lib/medicampaign/calendar";
 import { grimorio } from "@/lib/medicampaign/challenge";
@@ -15,8 +16,9 @@ import { dueNodes } from "@/lib/medicampaign/srs";
 import { campaignOf } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { RANK_ICONS } from "./Hero";
-import { RobotBuddy, VoxelHero } from "./VoxelHero";
-import { VoxelRoom } from "./VoxelRoom";
+import { QuickQuiz, Wardrobe } from "./HubPanels";
+import { defaultLook, RobotBuddy, VoxelHero, type HeroPose } from "./VoxelHero";
+import { ROOM_OBJECTS, VoxelRoom, type RoomObject } from "./VoxelRoom";
 
 const RANK_KEY = "forher:mc:rango-visto";
 const HEX = "polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%)";
@@ -106,17 +108,67 @@ export function CampaignHub() {
     return v === null ? -1 : Number(v);
   });
   const celebrate = db !== null && seenRank !== null && seenRank >= 0 && r > seenRank;
-  if (db && seenRank === -1 && typeof window !== "undefined") localStorage.setItem(RANK_KEY, String(r));
+  useEffect(() => {
+    if (db && seenRank === -1) localStorage.setItem(RANK_KEY, String(r));
+  }, [db, seenRank, r]);
   const closeCelebration = () => {
     localStorage.setItem(RANK_KEY, String(r));
     setSeenRank(r);
   };
 
-  // Tocar al personaje o al robot: salta y habla.
+  const router = useRouter();
+  const look = state.player.look ?? defaultLook(level);
+  const dateKey = now.toLocaleDateString("sv");
+
+  // Personaje: posición en la sala (% del ancho), hacia dónde mira, si camina y qué pose hace.
+  const [hero, setHero] = useState<{ x: number; facing: 1 | -1; walking: boolean; pose: HeroPose }>({ x: 50, facing: 1, walking: false, pose: "idle" });
+  const heroRef = useRef(hero);
+  useEffect(() => {
+    heroRef.current = hero;
+  }, [hero]);
   const [jump, setJump] = useState(false);
   const [bubble, setBubble] = useState<{ who: "hero" | "robot"; text: string } | null>(null);
+  const [panel, setPanel] = useState<"quiz" | "ropa" | null>(null);
+  const [roomsOpen, setRoomsOpen] = useState(false);
   const idx = useRef({ hero: 0, robot: 0 });
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const busy = panel !== null || roomsOpen || celebrate;
+
+  const walkTo = useCallback((x: number, then?: () => void) => {
+    const from = heroRef.current.x;
+    if (Math.abs(x - from) < 3) {
+      then?.();
+      return;
+    }
+    setHero({ x, facing: x < from ? -1 : 1, walking: true, pose: "idle" });
+    timers.current.push(
+      setTimeout(() => {
+        setHero((h) => ({ ...h, walking: false }));
+        then?.();
+      }, 1650),
+    );
+  }, []);
+  const strike = useCallback((pose: HeroPose, ms = 2600) => {
+    setHero((h) => ({ ...h, pose }));
+    timers.current.push(setTimeout(() => setHero((h) => ({ ...h, pose: "idle" })), ms));
+  }, []);
+
+  // Vida propia: cada tanto camina, saluda, mira alrededor o lee la planilla.
+  useEffect(() => {
+    if (busy) return;
+    const id = setInterval(() => {
+      if (heroRef.current.walking || heroRef.current.pose !== "idle") return;
+      const roll = Math.random();
+      if (roll < 0.4) walkTo(30 + Math.round(Math.random() * 40));
+      else if (roll < 0.6) strike("look");
+      else if (roll < 0.8 && !look.hidden.includes("planilla") && r >= 3) strike("read", 3200);
+      else strike("wave", 1800);
+    }, 6500);
+    return () => clearInterval(id);
+  }, [busy, walkTo, strike, look.hidden, r]);
+
   const speak = (who: "hero" | "robot") => {
     const lines = who === "hero" ? [...perlas.map((p) => p.perla), ...HERO_LINES] : ROBOT_TIPS;
     setBubble({ who, text: lines[idx.current[who] % lines.length] });
@@ -124,15 +176,23 @@ export function CampaignHub() {
     if (who === "hero") {
       setJump(false);
       requestAnimationFrame(() => setJump(true));
+      later(() => setJump(false), 800);
+      strike("wave", 1800);
     }
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setJump(false);
-      setBubble(null);
-    }, 4200);
   };
 
-  const [roomsOpen, setRoomsOpen] = useState(false);
+  const pick = (o: RoomObject) => {
+    setBubble(null);
+    walkTo(ROOM_OBJECTS[o].x, () => {
+      if (o === "monitor" || o === "pizarron" || o === "pantalla") setPanel("quiz");
+      else if (o === "armario") setPanel("ropa");
+      else if (o === "cortina") setRoomsOpen(true);
+      else if (o === "camilla") router.push(playHref);
+      else if (o === "suero") router.push("/campaign/repaso");
+      else if (o === "escritorio") router.push(`/campaign/briefing?semana=${weekNum}`);
+    });
+  };
+
   const RankIcon = RANK_ICONS[r];
 
   if (!db) return <div className="h-[70dvh] rounded-[28px] bg-[#cfe3ee]" />;
@@ -140,7 +200,7 @@ export function CampaignHub() {
   return (
     <div className="-mx-4 desk:mx-0">
       <div className="relative mx-auto flex h-[calc(100dvh-7.5rem)] min-h-[640px] max-w-[1100px] flex-col overflow-hidden desk:h-[calc(100dvh-3rem)] desk:max-w-[600px] desk:rounded-[28px] desk:border-4 desk:border-[#0a1530]">
-        <VoxelRoom scene={scene} />
+        <VoxelRoom scene={scene} onPick={pick} />
 
         {/* Barra superior */}
         <div className="relative z-10 grid grid-cols-[auto_1.3fr_1fr_1fr] items-center gap-3 bg-[#93a9c4]/40 p-3 pl-4 backdrop-blur-sm desk:gap-5 desk:p-4">
@@ -180,18 +240,32 @@ export function CampaignHub() {
           ))}
         </div>
 
-        {/* Personaje y robot */}
-        <div className="relative z-10 flex flex-1 items-end justify-center">
+        {/* Personaje y robot: la capa deja pasar los toques a la sala */}
+        <div className="pointer-events-none relative z-10 flex-1">
           {bubble && (
-            <div role="status" className={cn("absolute z-20 w-[min(300px,72%)] rounded-2xl border-[3px] border-[#0a1530] bg-[#ffffff] px-4 py-3 text-center text-[15px] leading-snug font-bold text-[#0a1530] shadow-[0_4px_0_#0a1530]", bubble.who === "hero" ? "top-[2%] left-1/2 -translate-x-1/2" : "bottom-[40%] left-[4%]")}>
+            <div role="status" className={cn("pointer-events-auto absolute z-20 w-[min(300px,72%)] rounded-2xl border-[3px] border-[#0a1530] bg-[#ffffff] py-3 pr-9 pl-4 text-center text-[15px] leading-snug font-bold text-[#0a1530] shadow-[0_4px_0_#0a1530]", bubble.who === "hero" ? "top-[2%] left-1/2 -translate-x-1/2" : "bottom-[40%] left-[4%]")}>
               {bubble.text}
+              <button type="button" onClick={() => setBubble(null)} aria-label="Cerrar" className="absolute top-1.5 right-1.5 inline-flex size-7 items-center justify-center rounded-full hover:bg-[#e8edf3]">
+                <X aria-hidden className="size-4" />
+              </button>
             </div>
           )}
-          <div className="absolute bottom-0 left-[6%] desk:left-[24%]">
-            <RobotBuddy size={96} onClick={() => speak("robot")} />
+          <div className="pointer-events-auto absolute bottom-0 left-[3%] desk:left-[6%]">
+            <RobotBuddy
+              size={96}
+              onClick={() => {
+                setBubble(null);
+                setPanel("quiz");
+              }}
+            />
           </div>
-          <div className="origin-bottom desk:scale-[1.25]">
-            <VoxelHero level={level} height={Math.round(330 + Math.min(level, 30) * 2)} jumping={jump} cheering={celebrate} onClick={() => speak("hero")} label={`Tu personaje, ${rankOf(level)}. Tocalo para que te diga algo`} />
+          <button type="button" onClick={() => setPanel("ropa")} aria-label="Vestuario" title="Vestuario" className="pointer-events-auto absolute right-3 bottom-3 flex size-12 items-center justify-center rounded-lg border-2 border-[#0a1530] bg-[#ffd35c] text-[#0a1530] shadow-[0_3px_0_#0a1530] desk:right-5">
+            <Shirt aria-hidden className="size-6" />
+          </button>
+          <div className="mc-hero-slot pointer-events-auto absolute bottom-0 -translate-x-1/2" style={{ left: `${hero.x}%` }}>
+            <div className="origin-bottom desk:scale-[1.15]">
+              <VoxelHero level={level} height={Math.round(300 + Math.min(level, 30) * 2)} jumping={jump} cheering={celebrate} walking={hero.walking} facing={hero.facing} pose={hero.pose} look={look} onClick={() => speak("hero")} label={`Tu personaje, ${rankOf(level)}. Tocalo para que te diga algo`} />
+            </div>
           </div>
         </div>
 
@@ -240,6 +314,22 @@ export function CampaignHub() {
           })}
         </nav>
 
+        {panel === "quiz" && (
+          <QuickQuiz
+            state={state}
+            dateKey={dateKey}
+            onClose={() => setPanel(null)}
+            onResult={(ok) => {
+              if (ok) {
+                setJump(false);
+                requestAnimationFrame(() => setJump(true));
+                later(() => setJump(false), 800);
+              }
+            }}
+          />
+        )}
+        {panel === "ropa" && <Wardrobe level={level} look={look} onClose={() => setPanel(null)} />}
+
         {/* Elegir sala (semana) */}
         {roomsOpen && (
           <div role="dialog" aria-modal="true" aria-label="Elegir sala" className="absolute inset-0 z-30 flex items-end bg-[#050b18]/60 backdrop-blur-sm desk:items-center desk:justify-center">
@@ -250,7 +340,7 @@ export function CampaignHub() {
                   <X aria-hidden className="size-5" />
                 </button>
               </div>
-              <p className="mb-3 text-sm">Cada sala es una semana del plan.</p>
+              <p className="mb-3 text-sm">Cada sala es una semana del plan. Adentro, tocá los objetos: el monitor pregunta, el armario te viste, la camilla abre el caso.</p>
               <ul className="flex flex-col gap-2">
                 {SEED.weeks.map((w) => {
                   const open = isRevealed(w.num, state, now);

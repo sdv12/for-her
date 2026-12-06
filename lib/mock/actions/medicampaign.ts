@@ -13,8 +13,9 @@ import { buildGraph, openNode, unlockedBy, type OpenResult } from "@/lib/medicam
 import { loadTestWeek } from "@/lib/medicampaign/load-test";
 import { onReview, reviewPassed } from "@/lib/medicampaign/srs";
 import { grant, granted, REWARDS, touchStreak, xpForAnswer } from "@/lib/medicampaign/progression";
-import { emptyCampaign, type AttemptResult, type Facet, type Metal, type McAttempt, type MedicampaignState } from "@/lib/medicampaign/types";
+import { emptyCampaign, type AttemptResult, type Facet, type Metal, type McAttempt, type McLook, type MedicampaignState } from "@/lib/medicampaign/types";
 import { norm } from "@/lib/medicampaign/seed/parse";
+import { QUICK_XP } from "@/lib/medicampaign/quick";
 import { createCard } from "./cards";
 import { getDB, mutate, newRow, touch } from "../store";
 
@@ -152,5 +153,23 @@ export function saveCampaignCharacter(name: string, avatar: string) {
   mutateCampaign((c) => {
     c.player.name = name.trim().slice(0, 30);
     c.player.avatar = avatar;
+  });
+}
+
+/** Guarda el vestuario elegido en el hub. */
+export function saveCampaignLook(look: McLook) {
+  mutateCampaign((c) => {
+    c.player.look = { outfit: look.outfit, hidden: [...look.hidden] };
+  });
+}
+
+/** Pregunta rápida del robot: suma XP una sola vez por pregunta y día. */
+export function answerQuickQuestion(ref: string, ok: boolean): { xp: number; levelsUp: number } {
+  return mutateCampaign((c) => {
+    if (granted(c, "pregunta", ref)) return { xp: 0, levelsUp: 0 };
+    const xp = ok ? QUICK_XP.ok : QUICK_XP.fail;
+    const { levelsUp } = grant(c, "pregunta", ref, xp);
+    touchStreak(c.player, new Date());
+    return { xp, levelsUp };
   });
 }

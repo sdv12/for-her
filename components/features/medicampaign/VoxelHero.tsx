@@ -1,7 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { frameOf, rankIndex } from "@/lib/medicampaign/hero";
+import { EQUIPMENT, frameOf, rankIndex } from "@/lib/medicampaign/hero";
+import type { McLook } from "@/lib/medicampaign/types";
 import { Box, shade } from "./voxel";
 
 const SKIN = "#e9b38a";
@@ -22,16 +23,54 @@ const OUTFIT = [
  * Personaje voxel (cuerpo entero) que se parece a vos: pelo castaño con fade, cejas marcadas.
  * Animaciones: respira, balancea los brazos, parpadea; salta si lo tocás; festeja al subir de rango.
  */
-export function VoxelHero({ level, height = 340, jumping = false, cheering = false, onClick, label }: { level: number; height?: number; jumping?: boolean; cheering?: boolean; onClick?: () => void; label: string }) {
+/** Vestuario por defecto del rango: ropa del rango y todo lo ganado a la vista (la mochila se guarda al dejar de ser estudiante). */
+export function defaultLook(level: number): McLook {
   const r = rankIndex(level);
-  const o = OUTFIT[r];
+  return { outfit: r, hidden: r > 0 ? ["mochila"] : [] };
+}
+
+export type HeroPose = "idle" | "wave" | "read" | "look";
+
+export function VoxelHero({
+  level,
+  height = 340,
+  jumping = false,
+  cheering = false,
+  walking = false,
+  facing = 1,
+  pose = "idle",
+  look,
+  onClick,
+  label,
+}: {
+  level: number;
+  height?: number;
+  jumping?: boolean;
+  cheering?: boolean;
+  walking?: boolean;
+  facing?: 1 | -1;
+  pose?: HeroPose;
+  look?: McLook;
+  onClick?: () => void;
+  label: string;
+}) {
+  const r = rankIndex(level);
+  const lk = look ?? defaultLook(level);
+  const o = OUTFIT[Math.min(Math.max(0, lk.outfit), r)];
+  const has = (id: string) => (EQUIPMENT.find((e) => e.id === id)?.rank ?? 99) <= r && !lk.hidden.includes(id);
   const f = frameOf(level);
   return (
-    <button type="button" onClick={onClick} aria-label={label} className={cn("mc-figure relative block select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#93c0ff]", jumping && "mc-figure-jump", cheering && "mc-figure-cheer")} style={{ width: (height * 200) / 300, height }}>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={cn("mc-figure relative block select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#93c0ff]", jumping && "mc-figure-jump", cheering && "mc-figure-cheer", walking && "mc-figure-walk", pose !== "idle" && `mc-pose-${pose}`)}
+      style={{ width: (height * 200) / 300, height, transform: facing === -1 ? "scaleX(-1)" : undefined }}
+    >
       <span aria-hidden className="mc-figure-shadow absolute bottom-[1%] left-1/2 h-[6%] w-[62%] -translate-x-1/2 rounded-[50%] bg-black/30 blur-[3px]" />
       <svg viewBox="0 0 200 300" className="mc-figure-body absolute inset-0 h-full w-full overflow-visible" aria-hidden>
         {/* Mochila (estudiante) */}
-        {r === 0 && <Box x={52} y={128} w={96} h={86} d={10} c="#e0a43c" />}
+        {has("mochila") && <Box x={52} y={128} w={96} h={86} d={10} c="#e0a43c" />}
         {/* Piernas */}
         <g className="mc-fig-leg-l">
           <Box x={66} y={214} w={30} h={62} c={o.pants} />
@@ -46,7 +85,7 @@ export function VoxelHero({ level, height = 340, jumping = false, cheering = fal
         {/* Torso */}
         <Box x={60} y={126} w={80} h={94} d={8} c={o.top} />
         {o.coat !== "none" && <polygon points="88,126 100,152 112,126" fill={shade(o.top, -0.25)} />}
-        {r === 0 && (
+        {has("mochila") && (
           <>
             <rect x={68} y={132} width={8} height={70} fill="#b07a1e" />
             <rect x={124} y={132} width={8} height={70} fill="#b07a1e" />
@@ -62,16 +101,16 @@ export function VoxelHero({ level, height = 340, jumping = false, cheering = fal
           </>
         )}
         {/* Estetoscopio */}
-        {r >= 2 && (
+        {has("estetoscopio") && (
           <g fill="none" stroke="#1f2a40" strokeWidth="4" strokeLinecap="round">
             <path d="M84 128 L82 166 Q100 182 118 166 L116 128" />
             <rect x={94} y={170} width={12} height={10} fill="#a7b2c6" stroke="#1f2a40" strokeWidth="2" />
           </g>
         )}
         {/* Credencial */}
-        {r >= 4 && <Box x={120} y={186} w={16} h={20} d={3} c="#ffffff" />}
+        {has("credencial") && <Box x={120} y={186} w={16} h={20} d={3} c="#ffffff" />}
         {/* Estola de profesor */}
-        {r >= 5 && (
+        {has("toga") && (
           <>
             <rect x={72} y={128} width={12} height={110} fill={f.via} />
             <rect x={116} y={128} width={12} height={110} fill={f.via} />
@@ -81,19 +120,19 @@ export function VoxelHero({ level, height = 340, jumping = false, cheering = fal
         <g className="mc-fig-arm-l">
           <Box x={34} y={130} w={24} h={78} d={6} c={o.coat !== "none" ? COAT : o.top} />
           <Box x={36} y={206} w={20} h={18} d={5} c={SKIN} />
-          {r >= 1 && r < 5 && (
+          {o.coat !== "none" && !has("toga") && (
             <g>
               <rect x={30} y={214} width={22} height={7} fill="#3a4cb0" />
               <rect x={24} y={214} width={7} height={7} fill="#fff6a8" className="mc-penlight" />
             </g>
           )}
-          {r >= 5 && <Box x={22} y={200} w={34} h={26} d={6} c="#7a3fb0" />}
+          {has("toga") && <Box x={22} y={200} w={34} h={26} d={6} c="#7a3fb0" />}
         </g>
         {/* Brazo derecho (planilla) */}
         <g className="mc-fig-arm-r">
           <Box x={144} y={130} w={24} h={78} d={6} c={o.coat !== "none" ? COAT : o.top} />
           <Box x={146} y={206} w={20} h={18} d={5} c={SKIN} />
-          {r >= 3 && (
+          {has("planilla") && (
             <g transform="rotate(-12 170 220)">
               <Box x={150} y={196} w={40} h={52} d={4} c="#b8834e" />
               <rect x={155} y={204} width={30} height={38} fill="#ffffff" />
