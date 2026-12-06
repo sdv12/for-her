@@ -80,3 +80,32 @@ export function heroTarget(nodes: LayoutNode[], progress: Map<string, McNodeProg
   const first = nodes.filter((n) => n.role !== "ghost" && n.view.state === "disponible").sort((a, b) => a.x - b.x || a.y - b.y)[0];
   return first?.slug ?? nodes.find((n) => n.role !== "ghost")?.slug ?? null;
 }
+
+/* ───────────── Escenarios de la pantalla principal (se desbloquean por rango) ───────────── */
+
+export type Scene = { id: string; name: string; rank: number; sky: [string, string, string]; floor: string; kind: "facultad" | "guardia" | "sala" | "pase" | "consultorio" | "aula" };
+
+export const SCENES: Scene[] = [
+  { id: "facultad", name: "Aula de la facultad", rank: 0, sky: ["#2a3f7a", "#e58a5c", "#f6c27a"], floor: "#c98a5a", kind: "facultad" },
+  { id: "guardia", name: "La guardia", rank: 1, sky: ["#0f2147", "#3b5ba6", "#7fb2e8"], floor: "#8fa3b8", kind: "guardia" },
+  { id: "sala", name: "Sala de internación", rank: 2, sky: ["#1d3b5e", "#4c8bb0", "#bfe3ea"], floor: "#a9c4c8", kind: "sala" },
+  { id: "pase", name: "Pase de sala", rank: 3, sky: ["#2b2350", "#6a5aa8", "#c8b6ea"], floor: "#9a8fbf", kind: "pase" },
+  { id: "consultorio", name: "Tu consultorio", rank: 4, sky: ["#123d3a", "#2f8f7f", "#a9e5cf"], floor: "#7fb8a6", kind: "consultorio" },
+  { id: "aula", name: "Aula magna", rank: 5, sky: ["#3a1f4a", "#a8558a", "#f4c96b"], floor: "#b98a5e", kind: "aula" },
+];
+
+/** El escenario de hoy: el más alto desbloqueado. */
+export function sceneOf(level: number): Scene {
+  const r = rankIndex(level);
+  return [...SCENES].reverse().find((s) => s.rank <= r) ?? SCENES[0];
+}
+
+/** Lo que dice el personaje cuando lo tocás: una perla del Grimorio si hay, si no, una frase de estudio. */
+export const HERO_LINES = [
+  "Primero la fisiopatología: el resto se deduce.",
+  "Definición, mecanismo, consecuencia y conducta. Así se contesta en la mesa.",
+  "Tres diferenciales antes de pedir un estudio.",
+  "Si no lo podés explicar en voz alta, todavía no lo sabés.",
+  "Un repaso a tiempo vale más que tres horas de relectura.",
+  "Hoy un nodo. Mañana otro. Así se llega.",
+];

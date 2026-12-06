@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.39.0 — 2026-12-06
+
+- **MediCampaign tiene pantalla principal de juego** (`/campaign`):
+  - Personaje voxel de cuerpo entero inspirado en tu retrato, que cambia de ropa por rango (de buzo y mochila a guardapolvo, estetoscopio, planilla, credencial y estola de profesor). Respira, parpadea, salta y te habla si lo tocás.
+  - Robot compañero que flota y da consejos del juego.
+  - Salas voxel que se desbloquean por rango: aula de la facultad, guardia, sala de internación, pase de sala, tu consultorio y aula magna, con monitor de ECG animado.
+  - Barra superior con nivel y XP, energía (minutos de Foco de hoy sobre tu objetivo), puntos y perlas.
+  - Eventos con cuenta regresiva: Guardia (repaso del día) y Tribunal (simulacro), botones «Elegir sala» y «Jugar caso», y barra inferior de la campaña.
+  - Celebración al subir de rango con el equipo y la sala nuevos.
+
 ## v0.38.0 — 2026-12-06
 
 - **MediQuest suma seis campañas** completas con el molde de 8 actos (charlas, debates, escaleras del porqué, rondas y mesa final):

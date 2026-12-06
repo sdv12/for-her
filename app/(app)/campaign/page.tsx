@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { CampaignEntry } from "@/components/features/medicampaign/CampaignEntry";
+import { CampaignHub } from "@/components/features/medicampaign/CampaignHub";
 
 export const metadata: Metadata = { title: "MediCampaign" };
 
-/** Por ahora lleva directo al árbol de la semana en curso; el hub llega con la Misión del día. */
+/** Pantalla principal del juego: tu personaje, el escenario de tu rango y el botón para jugar la semana. */
 export default function CampaignPage() {
-  return <CampaignEntry />;
+  return <CampaignHub />;
 }

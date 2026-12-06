@@ -227,3 +227,221 @@
     transition: none;
   }
 }
+/* MediCampaign: personaje de cuerpo entero en la pantalla principal. */
+@keyframes mc-fig-idle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+}
+@keyframes mc-fig-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes mc-fig-jump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  50% {
+    transform: translateY(-46px) scale(0.96, 1.06);
+  }
+  80% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@keyframes mc-fig-shadow {
+  50% {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0.4;
+  }
+}
+@keyframes mc-fig-cheer {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-150deg);
+  }
+}
+.mc-figure .mc-figure-body {
+  animation: mc-fig-idle 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.mc-figure .mc-fig-arm-l,
+.mc-figure .mc-fig-arm-r {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+  animation: mc-fig-arm 3.2s ease-in-out infinite;
+}
+.mc-figure .mc-fig-arm-r {
+  animation-direction: reverse;
+}
+.mc-figure.mc-figure-jump .mc-figure-body {
+  animation: mc-fig-jump 0.7s ease-out;
+}
+.mc-figure.mc-figure-jump .mc-figure-shadow {
+  animation: mc-fig-shadow 0.7s ease-out;
+}
+.mc-figure.mc-figure-cheer .mc-fig-arm-l {
+  animation: mc-fig-cheer 0.6s ease-in-out 3;
+}
+.mc-figure.mc-figure-cheer .mc-fig-arm-r {
+  animation: mc-fig-cheer 0.6s ease-in-out 3 reverse;
+}
+@keyframes mc-float-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+.mc-spark {
+  animation: mc-float-up 2.4s ease-out infinite;
+}
+@keyframes mc-confetti {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420px) rotate(540deg);
+    opacity: 0;
+  }
+}
+.mc-confetti {
+  animation: mc-confetti 2.6s ease-in forwards;
+}
+@keyframes mc-play-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+.mc-play {
+  animation: mc-play-pulse 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-figure .mc-figure-body,
+  .mc-figure .mc-fig-arm-l,
+  .mc-figure .mc-fig-arm-r,
+  .mc-figure.mc-figure-jump .mc-figure-body,
+  .mc-figure.mc-figure-jump .mc-figure-shadow,
+  .mc-spark,
+  .mc-confetti,
+  .mc-play {
+    animation: none;
+  }
+}
+/* MediCampaign voxel: parpadeo, ECG, robot y cortina. */
+@keyframes mc-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+.mc-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mc-blink 4.5s infinite;
+}
+@keyframes mc-ecg {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mc-ecg {
+  stroke-dasharray: 120;
+  animation: mc-ecg 1.6s linear infinite;
+}
+@keyframes mc-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes mc-hover-shadow {
+  50% {
+    transform: translateX(-50%) scale(0.75);
+    opacity: 0.6;
+  }
+}
+.mc-robot .mc-robot-body {
+  animation: mc-hover 2.4s ease-in-out infinite;
+}
+.mc-robot .mc-robot-shadow {
+  animation: mc-hover-shadow 2.4s ease-in-out infinite;
+}
+@keyframes mc-led {
+  50% {
+    opacity: 0.35;
+  }
+}
+.mc-robot-led,
+.mc-penlight {
+  animation: mc-led 1.2s ease-in-out infinite;
+}
+@keyframes mc-sway {
+  0%,
+  100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(1.2deg);
+  }
+}
+.mc-curtain {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: mc-sway 6s ease-in-out infinite;
+}
+.mc-figure .mc-fig-head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mc-fig-arm 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-blink,
+  .mc-ecg,
+  .mc-robot .mc-robot-body,
+  .mc-robot .mc-robot-shadow,
+  .mc-robot-led,
+  .mc-penlight,
+  .mc-curtain,
+  .mc-figure .mc-fig-head {
+    animation: none;
+  }
+}
