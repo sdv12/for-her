@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { levelOf, rankOf } from "@/lib/medicampaign/progression";
+import { identity } from "@/lib/medicampaign/hero";
+import { HeroToken } from "./Hero";
 import type { McPlayer } from "@/lib/medicampaign/types";
 import { GOLD } from "./nodes";
 
@@ -11,15 +14,12 @@ export function PlayerFooter({ player }: { player: McPlayer }) {
   return (
     <footer aria-label="Tu personaje" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-[20px] border border-[#24407a] bg-[#0e1c3b] px-5 py-3">
       <div className="flex items-center gap-3">
-        <svg width="44" height="50" viewBox="0 0 44 50" aria-hidden>
-          <path d="M22 2 40 8v14c0 12-8 21-18 26C12 43 4 34 4 22V8z" fill="#16294f" stroke={GOLD} strokeWidth="2.5" />
-          <text x="22" y="31" textAnchor="middle" fontSize="16" fontWeight="700" fill="#f3d27a">
-            {level}
-          </text>
-        </svg>
+        <Link href="/campaign/pj" aria-label={`Hoja de personaje de ${identity(player).name}`} className="rounded-full">
+          <HeroToken avatar={player.avatar} level={level} size={56} />
+        </Link>
         <div>
           <p className="text-sm font-bold">
-            Nivel {level} · {rankOf(level)}
+            {identity(player).name} · Nivel {level} · {rankOf(level)}
           </p>
           <div className="mt-1 flex items-center gap-2">
             <div className="h-2 w-40 overflow-hidden rounded-full bg-[#1b2f5c]" role="progressbar" aria-label="Experiencia del nivel" aria-valuemin={0} aria-valuemax={need} aria-valuenow={into}>

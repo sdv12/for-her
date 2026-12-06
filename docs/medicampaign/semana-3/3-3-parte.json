@@ -1,0 +1,345 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 3,
+  "total": 3,
+  "bloque": "Comunitaria e integración"
+ },
+ "semana": {
+  "numero": 3,
+  "eje": "E2",
+  "titulo": "Cardiovascular: prevención, epidemiología y seguimiento en la comunidad"
+ },
+ "nodos": [
+  {
+   "slug": "salud-comunitaria-prevencion-cardiovascular",
+   "tipo": "habilidad",
+   "titulo": "Promoción y prevención cardiovascular",
+   "tronco": "Salud Comunitaria I",
+   "patologias": [
+    "e2-hta",
+    "e2-aterosclerosis",
+    "e2-insuficiencia-cardiaca"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "La prevención cardiovascular combina medidas poblacionales (sal, tabaco, alimentación, actividad física) con medidas individuales sobre el riesgo de cada persona. Se organiza en niveles: primordial, primaria, secundaria y terciaria.",
+    "cadena": [
+     "Causa: factores de riesgo comunes en la población (sal, tabaco, sedentarismo)",
+     "Mecanismo: aumentan la presión, el LDL y la disfunción endotelial",
+     "Consecuencia clínica: más infartos, ACV e insuficiencia cardíaca"
+    ],
+    "puntos_clave": [
+     "Primordial: evitar que aparezcan los factores de riesgo",
+     "Primaria: tratar factores de riesgo antes del evento",
+     "Secundaria: detección precoz y tratamiento tras el evento",
+     "Terciaria: rehabilitación y evitar complicaciones",
+     "Medidas poblacionales: menos sodio en alimentos, ambientes libres de humo, etiquetado frontal"
+    ],
+    "perla_oral": "Un pequeño descenso de la presión en toda la población evita más eventos que tratar intensamente a pocos de alto riesgo (paradoja de la prevención de Rose).",
+    "error_frecuente": "Pensar que la prevención es solo indicar fármacos.",
+    "bibliografia": [
+     "Ministerio de Salud de la Nación: Ley de regulación del consumo de sodio y Ley de control del tabaco (verificar la versión vigente)",
+     "Vignolo y colaboradores, Niveles de atención, de prevención y atención primaria de la salud"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "salud-comunitaria-prevencion-cardiovascular-q1",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Los niveles se definen por el momento de la historia natural.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada nivel de prevención con un ejemplo cardiovascular.",
+     "pares": [
+      [
+       "Primordial",
+       "Promover alimentación sin exceso de sal en escuelas"
+      ],
+      [
+       "Primaria",
+       "Tratar la hipertensión antes de un evento"
+      ],
+      [
+       "Secundaria",
+       "Detectar hipertensión en un control"
+      ],
+      [
+       "Terciaria",
+       "Rehabilitación después de un infarto"
+      ]
+     ]
+    },
+    {
+     "id": "salud-comunitaria-prevencion-cardiovascular-q2",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame la estrategia poblacional y la de alto riesgo en prevención cardiovascular.",
+     "respuesta_modelo": "La estrategia de alto riesgo busca a las personas con más riesgo y las trata intensamente: es efectiva para ellas, pero la mayoría de los eventos ocurre en el enorme grupo de riesgo moderado. La estrategia poblacional corre toda la distribución de un factor de riesgo, por ejemplo bajando el sodio en los alimentos procesados o con ambientes libres de humo: el beneficio individual es pequeño, pero evita muchos más eventos en total. Es la paradoja de la prevención de Rose. Lo ideal es combinar las dos.",
+     "puntos_clave": [
+      "Alto riesgo: buscar y tratar a pocos",
+      "La mayoría de los eventos en riesgo moderado",
+      "Poblacional: correr toda la distribución",
+      "Paradoja de Rose",
+      "Combinar ambas"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-prevencion-cardiovascular-q3",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: actúa antes que la primaria.",
+     "tipo": "vf",
+     "enunciado": "La prevención primordial busca evitar que aparezcan los factores de riesgo.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "salud-comunitaria-epidemiologia-cardiovascular",
+   "tipo": "habilidad",
+   "titulo": "Epidemiología de la enfermedad cardiovascular",
+   "tronco": "Salud Comunitaria II",
+   "patologias": [
+    "e2-hta",
+    "e2-aterosclerosis"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "Las enfermedades cardiovasculares son la primera causa de muerte en Argentina y en el mundo. Su vigilancia se apoya en estadísticas vitales y en encuestas de factores de riesgo, como la Encuesta Nacional de Factores de Riesgo (ENFR).",
+    "cadena": [
+     "Causa: alta prevalencia de factores de riesgo y envejecimiento",
+     "Mecanismo: exposición sostenida en la población",
+     "Consecuencia clínica: alta mortalidad y discapacidad cardiovascular"
+    ],
+    "puntos_clave": [
+     "Primera causa de muerte en el país y en el mundo",
+     "Gran parte de los hipertensos no sabe que lo es o no está controlado",
+     "ENFR: vigilancia periódica de presión, tabaco, sal, actividad física",
+     "Prevalencia: casos existentes; incidencia: casos nuevos",
+     "Indicadores: mortalidad, años de vida perdidos, control de la presión"
+    ],
+    "perla_oral": "En hipertensión el problema poblacional es la cascada: no diagnosticados, diagnosticados sin tratamiento y tratados sin control.",
+    "error_frecuente": "Confundir prevalencia con incidencia.",
+    "bibliografia": [
+     "Ministerio de Salud de la Nación: Encuesta Nacional de Factores de Riesgo (verificar la versión vigente)",
+     "Organización Panamericana de la Salud, iniciativa HEARTS en las Américas (verificar la versión vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "salud-comunitaria-epidemiologia-cardiovascular-q1",
+     "tronco": "Salud Comunitaria II",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "La incidencia mide casos nuevos en un período.",
+     "tipo": "completar",
+     "enunciado": "La proporción de personas que tienen una enfermedad en un momento dado se llama ____.",
+     "respuestas_aceptadas": [
+      "prevalencia"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-epidemiologia-cardiovascular-q2",
+     "tronco": "Salud Comunitaria II",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué es la 'cascada' de la hipertensión y por qué importa?",
+     "respuesta_modelo": "Es la forma de mirar cuántos hipertensos se pierden en cada paso: del total, una parte no sabe que es hipertensa; de los que lo saben, algunos no reciben tratamiento; y de los tratados, una parte no llega a la presión objetivo. Importa porque muestra dónde intervenir: tamizaje para diagnosticar, acceso a medicamentos para tratar, y protocolos simples y seguimiento para controlar. Las encuestas de factores de riesgo permiten medirla en el tiempo.",
+     "puntos_clave": [
+      "No diagnosticados",
+      "Diagnosticados sin tratamiento",
+      "Tratados sin control",
+      "Intervenir en cada paso",
+      "Medición con encuestas"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-epidemiologia-cardiovascular-q3",
+     "tronco": "Salud Comunitaria II",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Medidas de frecuencia.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué mide la incidencia?",
+     "opciones": [
+      {
+       "texto": "Casos nuevos en un período en la población en riesgo",
+       "correcta": true,
+       "explicacion": "Correcto."
+      },
+      {
+       "texto": "Casos existentes en un momento",
+       "correcta": false,
+       "explicacion": "Eso es la prevalencia."
+      },
+      {
+       "texto": "Muertes sobre enfermos",
+       "correcta": false,
+       "explicacion": "Eso es la letalidad."
+      },
+      {
+       "texto": "Muertes sobre la población total",
+       "correcta": false,
+       "explicacion": "Eso es la mortalidad."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "salud-comunitaria-aps-cronicos",
+   "tipo": "habilidad",
+   "titulo": "Atención primaria del paciente crónico cardiovascular",
+   "tronco": "Salud Comunitaria III",
+   "patologias": [
+    "e2-hta",
+    "e2-insuficiencia-cardiaca"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "El seguimiento de la hipertensión y la insuficiencia cardíaca se apoya en el primer nivel: tamizaje, protocolos de tratamiento, provisión de medicamentos, adherencia, educación y referencia oportuna.",
+    "cadena": [
+     "Causa: enfermedad crónica con baja adherencia",
+     "Mecanismo: abandono, falta de controles y de medicamentos",
+     "Consecuencia clínica: crisis, internaciones y eventos evitables"
+    ],
+    "puntos_clave": [
+     "Medir la presión en cada consulta del adulto",
+     "Protocolos estandarizados y combinaciones simples",
+     "Provisión gratuita de medicamentos esenciales (verificar la versión vigente)",
+     "Adherencia: menos comprimidos, educación, seguimiento",
+     "Referencia y contrarreferencia con el segundo nivel"
+    ],
+    "perla_oral": "La mejor pastilla es la que el paciente toma: simplificar el esquema mejora más el control que agregar fármacos.",
+    "error_frecuente": "Atribuir el mal control solo al paciente sin revisar acceso y esquema.",
+    "bibliografia": [
+     "Organización Mundial de la Salud, Atención primaria de la salud (Alma-Ata y Astaná)",
+     "Ministerio de Salud de la Nación: programas de provisión de medicamentos (verificar la versión vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "salud-comunitaria-aps-cronicos-q1",
+     "tronco": "Salud Comunitaria III",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo mejorarías la adherencia de un hipertenso en el centro de salud?",
+     "respuesta_modelo": "Primero entiendo por qué no adhiere: olvido, efectos adversos, costo, creencias o falta de síntomas. Simplifico el esquema, idealmente un comprimido con combinación una vez por día, aseguro el acceso al medicamento, explico para qué sirve aunque no tenga síntomas y acuerdo metas. Uso recordatorios, controles programados, medición domiciliaria de la presión y trabajo en equipo con enfermería y agentes sanitarios.",
+     "puntos_clave": [
+      "Explorar causas de no adherencia",
+      "Simplificar el esquema",
+      "Acceso al medicamento",
+      "Educación y metas acordadas",
+      "Seguimiento y trabajo en equipo"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-aps-cronicos-q2",
+     "tronco": "Salud Comunitaria III",
+     "faceta": "tratamiento",
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "Circuito de cuidado continuo.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená el circuito de un paciente con sospecha de hipertensión en atención primaria.",
+     "pasos": [
+      "Tamizaje en la consulta",
+      "Confirmación con varias tomas o MAPA/AMPA",
+      "Evaluación de riesgo y daño de órgano",
+      "Tratamiento según protocolo",
+      "Seguimiento y referencia si hace falta"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "integracion-hipertension-organo-blanco",
+   "tipo": "habilidad",
+   "titulo": "Integrador: de la hipertensión a la insuficiencia cardíaca",
+   "tronco": "Clínica médica",
+   "patologias": [
+    "e2-hta",
+    "e2-insuficiencia-cardiaca",
+    "e2-aterosclerosis"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "La hipertensión no tratada recorre un camino previsible: hipertrofia del VI, disfunción diastólica, aterosclerosis coronaria, isquemia y, finalmente, insuficiencia cardíaca. Conecta fisiología, patología, farmacología y salud comunitaria.",
+    "cadena": [
+     "Causa: hipertensión sostenida y aterosclerosis",
+     "Mecanismo: sobrecarga de presión, hipertrofia, isquemia y remodelado",
+     "Consecuencia clínica: insuficiencia cardíaca, primero con FE preservada y después reducida"
+    ],
+    "puntos_clave": [
+     "HTA → HVI concéntrica → disfunción diastólica",
+     "HTA + LDL + tabaco → aterosclerosis coronaria → IAM",
+     "IAM o sobrecarga → remodelado → IC con FE reducida",
+     "Los mismos fármacos (IECA/ARA II) actúan en varias etapas",
+     "Cortar el camino temprano: tamizaje y control"
+    ],
+    "perla_oral": "La insuficiencia cardíaca casi siempre tiene una historia: preguntá por la hipertensión y por el infarto.",
+    "error_frecuente": "Tratar cada etapa como una enfermedad aislada.",
+    "bibliografia": [
+     "Harrison, Principios de medicina interna: insuficiencia cardíaca e hipertensión"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "integracion-hipertension-organo-blanco-q1",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Contame el camino de un paciente hipertenso no tratado hasta la insuficiencia cardíaca, integrando materias.",
+     "respuesta_modelo": "Fisiológicamente, la presión alta aumenta la poscarga; el ventrículo izquierdo se adapta con hipertrofia concéntrica por la ley de Laplace. Patológicamente, ese músculo grueso se vuelve rígido y fibrótico: aparece disfunción diastólica, que puede dar insuficiencia cardíaca con FE preservada. Al mismo tiempo, la hipertensión, junto al LDL y al tabaco, acelera la aterosclerosis coronaria, y un infarto produce pérdida de músculo y remodelado: insuficiencia cardíaca con FE reducida. Farmacológicamente, los IECA o ARA II actúan en todo el camino. Y desde salud comunitaria, el tamizaje y la adherencia cortan el camino al principio, que es donde más se gana.",
+     "puntos_clave": [
+      "Poscarga y Laplace",
+      "HVI y disfunción diastólica",
+      "Aterosclerosis e infarto",
+      "Remodelado y FE reducida",
+      "IECA/ARA II y tamizaje"
+     ],
+     "repregunta": "¿En qué punto del camino un fármaco cambia más el pronóstico?"
+    },
+    {
+     "id": "integracion-hipertension-organo-blanco-q2",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Con FE normal también puede haber insuficiencia cardíaca.",
+     "tipo": "diferenciales",
+     "enunciado": "Hipertensa de 72 años con disnea de esfuerzo, FE de 60 % y ventrículo izquierdo hipertrófico. ¿Qué causas de su disnea considerás?",
+     "esperados": [
+      "Insuficiencia cardíaca con FE preservada",
+      "Cardiopatía isquémica",
+      "Fibrilación auricular"
+     ]
+    }
+   ]
+  }
+ ]
+}

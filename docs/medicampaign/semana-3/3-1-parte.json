@@ -1,0 +1,633 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 1,
+  "total": 3,
+  "bloque": "Bases"
+ },
+ "semana": {
+  "numero": 3,
+  "eje": "E2",
+  "titulo": "Cardiovascular: de la pared arterial a la hipertensión y la falla de bomba"
+ },
+ "nodos": [
+  {
+   "slug": "histologia-pared-arterial",
+   "tipo": "habilidad",
+   "titulo": "Pared arterial y endotelio",
+   "tronco": "Histología",
+   "patologias": [
+    "e2-hta",
+    "e2-aterosclerosis"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-regulacion-presion-arterial",
+    "patologia-dano-vascular-hipertensivo"
+   ],
+   "ficha": {
+    "definicion": "Las arterias tienen tres capas: íntima (endotelio y subendotelio), media (músculo liso y fibras elásticas) y adventicia. Las elásticas (aorta) amortiguan el latido; las musculares y las arteriolas regulan la resistencia.",
+    "cadena": [
+     "Causa: daño del endotelio (presión, LDL, tabaco, glucosa)",
+     "Mecanismo: el endotelio pierde su función antitrombótica y vasodilatadora (menos óxido nítrico)",
+     "Consecuencia clínica: rigidez arterial, aterosclerosis y trombosis"
+    ],
+    "puntos_clave": [
+     "Íntima: endotelio, el órgano que regula tono, permeabilidad y coagulación",
+     "Media: músculo liso; es la capa que define la resistencia",
+     "Arterias elásticas: aorta y grandes ramas; musculares: distribución",
+     "Las arteriolas son el principal sitio de resistencia periférica",
+     "El endotelio sano libera óxido nítrico y prostaciclina"
+    ],
+    "perla_oral": "La aterosclerosis es una enfermedad de la íntima; la hipertensión remodela sobre todo la media de las arteriolas.",
+    "error_frecuente": "Ubicar la placa de ateroma en la media: está en la íntima.",
+    "bibliografia": [
+     "Ross, Histología: texto y atlas: sistema cardiovascular",
+     "Robbins y Cotran, Patología estructural y funcional: vasos sanguíneos"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "histologia-pared-arterial-q1",
+     "tronco": "Histología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué hace el endotelio sano y qué pasa cuando se vuelve disfuncional?",
+     "respuesta_modelo": "El endotelio no es un simple revestimiento: regula el tono vascular, la permeabilidad y la coagulación. Sano, libera óxido nítrico y prostaciclina, que relajan el músculo liso y evitan que las plaquetas se adhieran. Cuando se daña por la presión, el LDL, el tabaco o la hiperglucemia, baja el óxido nítrico, aumentan las moléculas de adhesión y la permeabilidad, y la pared se vuelve vasoconstrictora, inflamatoria y protrombótica. Esa disfunción endotelial es el primer paso de la aterosclerosis.",
+     "puntos_clave": [
+      "Regula tono, permeabilidad y coagulación",
+      "Óxido nítrico y prostaciclina",
+      "Daño por presión, LDL, tabaco, glucosa",
+      "Disfunción: vasoconstricción, inflamación, trombosis",
+      "Primer paso de la aterosclerosis"
+     ],
+     "repregunta": "¿Y qué fármaco aprovecha la vía del óxido nítrico?"
+    },
+    {
+     "id": "histologia-pared-arterial-q2",
+     "tronco": "Histología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Estructura de la pared arterial.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada capa con lo que la caracteriza.",
+     "pares": [
+      [
+       "Íntima",
+       "Endotelio"
+      ],
+      [
+       "Media",
+       "Músculo liso"
+      ],
+      [
+       "Adventicia",
+       "Tejido conectivo y vasa vasorum"
+      ]
+     ]
+    },
+    {
+     "id": "histologia-pared-arterial-q3",
+     "tronco": "Histología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: se forma en la íntima.",
+     "tipo": "vf",
+     "enunciado": "La placa de ateroma se forma en la capa media.",
+     "correcta": false
+    },
+    {
+     "id": "histologia-pared-arterial-q4",
+     "tronco": "Histología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "El óxido nítrico activa la guanilato ciclasa del músculo liso.",
+     "tipo": "completar",
+     "enunciado": "El principal vasodilatador que libera el endotelio sano es el ____.",
+     "respuestas_aceptadas": [
+      "óxido nítrico",
+      "NO",
+      "oxido nitrico"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-regulacion-presion-arterial",
+   "tipo": "habilidad",
+   "titulo": "Regulación de la presión arterial",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e2-hta",
+    "e2-crisis-hipertensiva"
+   ],
+   "requiere": [],
+   "integra": [
+    "histologia-aparato-yuxtaglomerular",
+    "farmaco1-antihipertensivos"
+   ],
+   "ficha": {
+    "definicion": "La presión arterial media depende del gasto cardíaco y de la resistencia periférica. Se regula a corto plazo por barorreceptores, a mediano plazo por el sistema renina-angiotensina-aldosterona y a largo plazo por el riñón (presión-natriuresis).",
+    "cadena": [
+     "Causa: más volumen, más tono simpático o más angiotensina II",
+     "Mecanismo: sube el gasto cardíaco o la resistencia periférica",
+     "Consecuencia clínica: hipertensión sostenida y daño de órgano blanco"
+    ],
+    "puntos_clave": [
+     "PAM = gasto cardíaco × resistencia periférica",
+     "Barorreceptores (seno carotídeo y cayado aórtico): ajuste de segundos",
+     "Renina-angiotensina-aldosterona: vasoconstricción y retención de sodio",
+     "Presión-natriuresis renal: el control a largo plazo",
+     "La angiotensina II también estimula sed, ADH y remodelado"
+    ],
+    "perla_oral": "A largo plazo la presión la fija el riñón: si no elimina el sodio a presión normal, la presión sube hasta que lo logra.",
+    "error_frecuente": "Pensar que los barorreceptores corrigen la hipertensión crónica: se reajustan a la nueva presión.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: regulación nerviosa de la circulación; papel del riñón en el control a largo plazo de la presión"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-regulacion-presion-arterial-q1",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Base fisiológica de IECA y ARA II.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená la cascada del sistema renina-angiotensina-aldosterona.",
+     "pasos": [
+      "Caída de la perfusión renal o del sodio en la mácula densa",
+      "Liberación de renina por las células yuxtaglomerulares",
+      "Angiotensinógeno → angiotensina I",
+      "Angiotensina I → angiotensina II por la ECA",
+      "Vasoconstricción y liberación de aldosterona",
+      "Retención de sodio y agua: sube la presión"
+     ]
+    },
+    {
+     "id": "fisiologia-regulacion-presion-arterial-q2",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame cómo se regula la presión arterial a corto y a largo plazo.",
+     "respuesta_modelo": "La presión arterial media es el producto del gasto cardíaco por la resistencia periférica. A corto plazo, en segundos, la regulan los barorreceptores del seno carotídeo y del cayado aórtico: si la presión baja, disminuye su descarga y aumenta el tono simpático, con taquicardia y vasoconstricción. A mediano plazo actúa el sistema renina-angiotensina-aldosterona, que vasocontrae y retiene sodio. A largo plazo manda el riñón: por presión-natriuresis elimina sodio y agua hasta que la presión vuelve a su punto de equilibrio. Por eso casi toda hipertensión crónica implica algún problema renal en el manejo del sodio.",
+     "puntos_clave": [
+      "PAM = GC × RVP",
+      "Barorreceptores: corto plazo",
+      "SRAA: mediano plazo",
+      "Presión-natriuresis: largo plazo",
+      "La hipertensión crónica implica al riñón"
+     ],
+     "repregunta": "¿Por qué los barorreceptores no corrigen una hipertensión crónica?"
+    },
+    {
+     "id": "fisiologia-regulacion-presion-arterial-q3",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "La angiotensina II contrae la eferente: por eso los IECA pueden bajar el filtrado en la estenosis renal bilateral.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué efecto NO tiene la angiotensina II?",
+     "opciones": [
+      {
+       "texto": "Vasodilatación de la arteriola eferente",
+       "correcta": true,
+       "explicacion": "Correcto: la contrae, y así sostiene el filtrado."
+      },
+      {
+       "texto": "Liberación de aldosterona",
+       "correcta": false,
+       "explicacion": "Sí la produce."
+      },
+      {
+       "texto": "Estímulo de la sed y de la ADH",
+       "correcta": false,
+       "explicacion": "Sí los produce."
+      },
+      {
+       "texto": "Vasoconstricción arteriolar sistémica",
+       "correcta": false,
+       "explicacion": "Es su efecto más conocido."
+      }
+     ]
+    },
+    {
+     "id": "fisiologia-regulacion-presion-arterial-q4",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "Envían la señal por el glosofaríngeo y el vago.",
+     "tipo": "completar",
+     "enunciado": "Los barorreceptores arteriales están en el seno carotídeo y en el ____ aórtico.",
+     "respuestas_aceptadas": [
+      "cayado",
+      "arco"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "histologia-aparato-yuxtaglomerular",
+   "tipo": "habilidad",
+   "titulo": "Aparato yuxtaglomerular",
+   "tronco": "Histología",
+   "patologias": [
+    "e2-hta"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-regulacion-presion-arterial"
+   ],
+   "ficha": {
+    "definicion": "Estructura del riñón formada por las células yuxtaglomerulares de la arteriola aferente (secretan renina), la mácula densa del túbulo distal (sensa el cloruro de sodio) y las células mesangiales extraglomerulares.",
+    "cadena": [
+     "Causa: baja la presión en la aferente o el sodio en la mácula densa",
+     "Mecanismo: las células yuxtaglomerulares liberan renina",
+     "Consecuencia clínica: se activa el SRAA; una estenosis renal lo dispara de más"
+    ],
+    "puntos_clave": [
+     "Células yuxtaglomerulares: músculo liso modificado de la aferente que guarda renina",
+     "Mácula densa: sensor de NaCl en el túbulo distal",
+     "Estímulos de renina: baja presión de perfusión, poco sodio, simpático (β1)",
+     "Base de la hipertensión renovascular"
+    ],
+    "perla_oral": "En la estenosis de la arteria renal el riñón 'cree' que hay hipotensión y libera renina sin parar: hipertensión renovascular.",
+    "error_frecuente": "Confundir la mácula densa (túbulo) con las células yuxtaglomerulares (arteriola).",
+    "bibliografia": [
+     "Ross, Histología: texto y atlas: sistema urinario"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "histologia-aparato-yuxtaglomerular-q1",
+     "tronco": "Histología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Componentes del aparato yuxtaglomerular.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada componente con su función.",
+     "pares": [
+      [
+       "Células yuxtaglomerulares",
+       "Secretan renina"
+      ],
+      [
+       "Mácula densa",
+       "Sensa NaCl del túbulo distal"
+      ],
+      [
+       "Receptores β1",
+       "Estímulo simpático de la renina"
+      ]
+     ]
+    },
+    {
+     "id": "histologia-aparato-yuxtaglomerular-q2",
+     "tronco": "Histología",
+     "faceta": "integracion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué una estenosis de la arteria renal produce hipertensión?",
+     "respuesta_modelo": "Porque el aparato yuxtaglomerular del riñón afectado percibe una presión de perfusión baja, como si hubiera hipotensión. Las células yuxtaglomerulares liberan renina, se genera angiotensina II y aldosterona, y aparecen vasoconstricción y retención de sodio. Es una hipertensión mediada por renina. Por eso, en una estenosis bilateral, los IECA pueden hacer caer el filtrado: sacan la angiotensina II que sostenía la presión glomerular contrayendo la eferente.",
+     "puntos_clave": [
+      "Baja perfusión percibida por el riñón",
+      "Liberación de renina",
+      "Angiotensina II y aldosterona",
+      "Hipertensión renovascular",
+      "Cuidado con IECA en estenosis bilateral"
+     ]
+    },
+    {
+     "id": "histologia-aparato-yuxtaglomerular-q3",
+     "tronco": "Histología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "Falso: la mácula densa sensa; la renina la liberan las células yuxtaglomerulares de la aferente.",
+     "tipo": "vf",
+     "enunciado": "La renina se libera desde la mácula densa.",
+     "correcta": false
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-funcion-ventricular",
+   "tipo": "habilidad",
+   "titulo": "Función ventricular y ley de Frank-Starling",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e2-insuficiencia-cardiaca"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-regulacion-presion-arterial",
+    "farmaco1-insuficiencia-cardiaca"
+   ],
+   "ficha": {
+    "definicion": "El volumen sistólico depende de la precarga (llenado), la poscarga (resistencia a vaciarse) y la contractilidad. Según Frank-Starling, más estiramiento de la fibra en diástole da una contracción más fuerte, hasta un límite.",
+    "cadena": [
+     "Causa: el ventrículo pierde contractilidad o se vuelve rígido",
+     "Mecanismo: cae el volumen sistólico o suben las presiones de llenado",
+     "Consecuencia clínica: congestión (disnea, edemas) y bajo gasto (cansancio)"
+    ],
+    "puntos_clave": [
+     "Gasto cardíaco = frecuencia × volumen sistólico",
+     "Precarga: volumen al final de la diástole",
+     "Poscarga: lo que se opone a la eyección (presión arterial)",
+     "Contractilidad: fuerza intrínseca independiente de la carga",
+     "Fracción de eyección = volumen sistólico / volumen de fin de diástole"
+    ],
+    "perla_oral": "En la insuficiencia cardíaca la curva de Frank-Starling se aplana: más llenado ya no da más volumen, solo más congestión.",
+    "error_frecuente": "Confundir precarga con poscarga.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: el corazón como bomba; regulación del bombeo"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-funcion-ventricular-q1",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Determinantes del volumen sistólico.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada determinante con un ejemplo de lo que lo aumenta.",
+     "pares": [
+      [
+       "Precarga",
+       "Infusión de volumen"
+      ],
+      [
+       "Poscarga",
+       "Hipertensión arterial"
+      ],
+      [
+       "Contractilidad",
+       "Estímulo simpático β1"
+      ]
+     ]
+    },
+    {
+     "id": "fisiologia-funcion-ventricular-q2",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame la ley de Frank-Starling y qué le pasa en la insuficiencia cardíaca.",
+     "respuesta_modelo": "La ley de Frank-Starling dice que, dentro de cierto rango, cuanto más se estira la fibra miocárdica en diástole, más fuerte es la contracción siguiente: el corazón expulsa lo que recibe. Depende de la superposición óptima de actina y miosina y de la sensibilidad al calcio. En la insuficiencia cardíaca con fracción de eyección reducida la curva se aplana y se desplaza hacia abajo: para un mismo llenado el ventrículo expulsa menos, y aumentar la precarga ya no mejora el gasto, solo eleva las presiones de llenado y produce congestión. Por eso los diuréticos alivian síntomas sin empeorar el gasto.",
+     "puntos_clave": [
+      "Más estiramiento = más contracción",
+      "Superposición de actina y miosina",
+      "En IC la curva se aplana",
+      "Más precarga = más congestión, no más gasto",
+      "Diuréticos alivian sin bajar el gasto"
+     ],
+     "repregunta": "¿Qué le hacen los vasodilatadores a la poscarga y al gasto en la IC?"
+    },
+    {
+     "id": "fisiologia-funcion-ventricular-q3",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "FE = VS / VFD.",
+     "tipo": "completar",
+     "enunciado": "La fracción de eyección es el volumen sistólico dividido el volumen de fin de ____.",
+     "respuestas_aceptadas": [
+      "diástole",
+      "diastole"
+     ]
+    },
+    {
+     "id": "fisiologia-funcion-ventricular-q4",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "Verdadero: es la propiedad intrínseca (inotropismo).",
+     "tipo": "vf",
+     "enunciado": "La contractilidad es la fuerza de contracción independiente de la precarga y de la poscarga.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "bioquimica-lipoproteinas",
+   "tipo": "habilidad",
+   "titulo": "Lipoproteínas y colesterol LDL",
+   "tronco": "Bioquímica",
+   "patologias": [
+    "e2-aterosclerosis"
+   ],
+   "requiere": [],
+   "integra": [
+    "patologia-dano-vascular-hipertensivo"
+   ],
+   "ficha": {
+    "definicion": "Las lipoproteínas transportan lípidos en la sangre. La LDL lleva colesterol a los tejidos y entra por el receptor de LDL; la HDL hace el transporte reverso hacia el hígado. La síntesis de colesterol depende de la HMG-CoA reductasa.",
+    "cadena": [
+     "Causa: exceso de LDL circulante (dieta, genética, pocos receptores)",
+     "Mecanismo: la LDL entra a la íntima, se oxida y la captan los macrófagos",
+     "Consecuencia clínica: células espumosas y placa de ateroma"
+    ],
+    "puntos_clave": [
+     "LDL: transporte de colesterol a los tejidos; la más aterogénica",
+     "HDL: transporte reverso al hígado",
+     "Receptor de LDL hepático: retira LDL de la sangre",
+     "HMG-CoA reductasa: enzima limitante de la síntesis de colesterol",
+     "Las estatinas la inhiben y aumentan los receptores de LDL"
+    ],
+    "perla_oral": "Las estatinas bajan el LDL sobre todo porque el hígado, con menos colesterol propio, fabrica más receptores de LDL y la saca de la sangre.",
+    "error_frecuente": "Decir que las estatinas bajan el colesterol solo porque 'frenan la síntesis': el efecto clave es el aumento de receptores.",
+    "bibliografia": [
+     "Blanco, Química biológica: metabolismo de lípidos y lipoproteínas"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "bioquimica-lipoproteinas-q1",
+     "tronco": "Bioquímica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo bajan el LDL las estatinas?",
+     "respuesta_modelo": "Las estatinas inhiben la HMG-CoA reductasa, la enzima que limita la síntesis de colesterol en el hígado. Con menos colesterol intracelular, el hepatocito activa la transcripción de receptores de LDL y los lleva a la membrana; así capta más LDL de la sangre y el LDL plasmático baja. Además tienen efectos sobre la placa: la estabilizan y reducen la inflamación. Por eso son la base de la prevención de eventos cardiovasculares.",
+     "puntos_clave": [
+      "Inhiben la HMG-CoA reductasa",
+      "Baja el colesterol del hepatocito",
+      "Aumentan los receptores de LDL",
+      "Más captación de LDL plasmático",
+      "Estabilizan la placa"
+     ]
+    },
+    {
+     "id": "bioquimica-lipoproteinas-q2",
+     "tronco": "Bioquímica",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Transporte de lípidos.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada lipoproteína con su función.",
+     "pares": [
+      [
+       "LDL",
+       "Lleva colesterol a los tejidos"
+      ],
+      [
+       "HDL",
+       "Transporte reverso al hígado"
+      ],
+      [
+       "Quilomicrones",
+       "Lípidos de la dieta desde el intestino"
+      ]
+     ]
+    },
+    {
+     "id": "bioquimica-lipoproteinas-q3",
+     "tronco": "Bioquímica",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "La HMG-CoA reductasa convierte HMG-CoA en mevalonato.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Cuál es la enzima limitante de la síntesis de colesterol?",
+     "opciones": [
+      {
+       "texto": "HMG-CoA reductasa",
+       "correcta": true,
+       "explicacion": "Correcto: la inhiben las estatinas."
+      },
+      {
+       "texto": "Lipoproteína lipasa",
+       "correcta": false,
+       "explicacion": "Hidroliza triglicéridos de quilomicrones y VLDL."
+      },
+      {
+       "texto": "Acetil-CoA carboxilasa",
+       "correcta": false,
+       "explicacion": "Es de la síntesis de ácidos grasos."
+      },
+      {
+       "texto": "Lecitina colesterol aciltransferasa",
+       "correcta": false,
+       "explicacion": "Esterifica colesterol en la HDL."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "patologia-dano-vascular-hipertensivo",
+   "tipo": "habilidad",
+   "titulo": "Daño vascular e hipertrofia por hipertensión",
+   "tronco": "Patología",
+   "patologias": [
+    "e2-hta",
+    "e2-crisis-hipertensiva",
+    "e2-insuficiencia-cardiaca"
+   ],
+   "requiere": [],
+   "integra": [
+    "histologia-pared-arterial",
+    "fisiologia-funcion-ventricular"
+   ],
+   "ficha": {
+    "definicion": "La hipertensión sostenida engrosa las arteriolas (arteriolosclerosis) y el ventrículo izquierdo (hipertrofia concéntrica). En las crisis graves aparece necrosis fibrinoide.",
+    "cadena": [
+     "Causa: presión elevada sostenida sobre la pared",
+     "Mecanismo: arteriolosclerosis hialina o hiperplásica e hipertrofia del VI",
+     "Consecuencia clínica: daño de órgano blanco (riñón, retina, cerebro, corazón)"
+    ],
+    "puntos_clave": [
+     "Arteriolosclerosis hialina: hipertensión crónica (y diabetes)",
+     "Arteriolosclerosis hiperplásica ('en catáfila de cebolla'): hipertensión grave",
+     "Necrosis fibrinoide en la emergencia hipertensiva",
+     "Hipertrofia concéntrica del VI por sobrecarga de presión",
+     "Órganos blanco: corazón, riñón, retina, cerebro y arterias"
+    ],
+    "perla_oral": "El órgano blanco se daña por las arteriolas: la nefroesclerosis y la retinopatía son la misma lesión en distintos lechos.",
+    "error_frecuente": "Confundir la hipertrofia concéntrica (presión) con la excéntrica (volumen).",
+    "bibliografia": [
+     "Robbins y Cotran, Patología estructural y funcional: vasos sanguíneos (enfermedad vascular hipertensiva); corazón"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "patologia-dano-vascular-hipertensivo-q1",
+     "tronco": "Patología",
+     "faceta": "complicaciones",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Lesiones vasculares de la hipertensión (Robbins).",
+     "tipo": "asociar",
+     "enunciado": "Uní cada lesión con su contexto.",
+     "pares": [
+      [
+       "Arteriolosclerosis hialina",
+       "Hipertensión crónica y diabetes"
+      ],
+      [
+       "Arteriolosclerosis hiperplásica",
+       "Hipertensión grave"
+      ],
+      [
+       "Necrosis fibrinoide",
+       "Emergencia hipertensiva"
+      ]
+     ]
+    },
+    {
+     "id": "patologia-dano-vascular-hipertensivo-q2",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué la hipertensión produce hipertrofia del ventrículo izquierdo y qué consecuencias tiene?",
+     "respuesta_modelo": "Porque el ventrículo izquierdo tiene que vencer una poscarga mayor en cada latido. Para normalizar la tensión de la pared, según Laplace, agrega sarcómeros en paralelo y engrosa la pared: hipertrofia concéntrica. Al principio compensa, pero el músculo grueso se vuelve rígido y se relaja mal (disfunción diastólica), necesita más oxígeno y tiene menos reserva coronaria, y favorece la fibrilación auricular. Con el tiempo puede terminar en insuficiencia cardíaca.",
+     "puntos_clave": [
+      "Mayor poscarga",
+      "Laplace: engrosar la pared normaliza la tensión",
+      "Hipertrofia concéntrica",
+      "Disfunción diastólica y más consumo de O₂",
+      "FA e insuficiencia cardíaca"
+     ]
+    },
+    {
+     "id": "patologia-dano-vascular-hipertensivo-q3",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: la de volumen produce excéntrica.",
+     "tipo": "vf",
+     "enunciado": "La sobrecarga de presión produce hipertrofia concéntrica.",
+     "correcta": true
+    }
+   ]
+  }
+ ]
+}

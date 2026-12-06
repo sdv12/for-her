@@ -1,11 +1,17 @@
 /* Registro de todo el contenido de MediQuest. Cada campaña se suma como un ContentPack. */
 
+import { ABDOMEN } from "./content/abdomen";
+import { CORONARIA } from "./content/coronaria";
 import { DIABETES } from "./content/diabetes";
+import { DIARREA } from "./content/diarrea";
+import { EMBARAZO } from "./content/embarazo";
 import { HTA } from "./content/hta";
+import { ITS } from "./content/its";
+import { NAC } from "./content/nac";
 import { SEPSIS } from "./content/sepsis";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 

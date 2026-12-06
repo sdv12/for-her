@@ -14,6 +14,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export function onMastered(p: McNodeProgress, now: Date = new Date()): void {
   p.state = "dominado";
   p.metal = p.metal ?? "bronce";
+  p.mastered_at = now.toISOString();
   p.step = 0;
   p.due_at = new Date(now.getTime() + INTERVAL_DAYS[0] * DAY_MS).toISOString();
 }

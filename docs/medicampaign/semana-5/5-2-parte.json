@@ -1,0 +1,339 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 2,
+  "total": 3,
+  "bloque": "Clínica y Terapéutica"
+ },
+ "semana": {
+  "numero": 5,
+  "eje": "E3",
+  "titulo": "Sepsis y shock séptico"
+ },
+ "nodos": [
+  {
+   "slug": "e3-sepsis",
+   "tipo": "patologia",
+   "titulo": "Sepsis y shock séptico",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Sepsis (Sepsis-3): disfunción orgánica que amenaza la vida causada por una respuesta desregulada del huésped a una infección; la disfunción se operacionaliza como un aumento de 2 o más puntos en el SOFA. Shock séptico: sepsis que requiere vasopresores para mantener una PAM ≥ 65 mmHg y tiene lactato > 2 mmol/L pese a una reanimación adecuada con volumen (verificar con la guía vigente).",
+     "pregunta_guia": "¿Cómo se definen hoy sepsis y shock séptico?"
+    },
+    "fisiopatologia": {
+     "contenido": "El reconocimiento de PAMPs y DAMPs activa la inmunidad innata y libera citoquinas: disfunción endotelial (vasodilatación, fuga capilar), activación de la coagulación (microtrombosis, CID), disfunción mitocondrial y, luego, inmunosupresión. El resultado es hipoperfusión y falla de órganos: renal, pulmonar, cerebral, hepática y hematológica.",
+     "pregunta_guia": "¿Qué hace la respuesta del huésped para dañar los órganos?"
+    },
+    "diagnostico": {
+     "contenido": "Sospecha clínica de infección + disfunción orgánica. qSOFA (FR ≥ 22, alteración mental, PAS ≤ 100) es una herramienta de alerta, no de diagnóstico. Laboratorio: hemograma, lactato, gases, función renal y hepática, coagulación, bilirrubina. Hemocultivos (al menos dos sets) y cultivos del foco antes del antibiótico, sin demorarlo. Imágenes para buscar el foco.",
+     "pregunta_guia": "¿Qué estudios pedís y en qué orden respecto del antibiótico?"
+    },
+    "clinica": {
+     "contenido": "Signos de infección según el foco (neumonía, urinario, abdominal, piel, SNC) más disfunción orgánica: confusión, taquipnea e hipoxemia, oliguria, hipotensión, ictericia, sangrado o petequias. En ancianos puede faltar la fiebre y predominar la confusión. Shock: hipotensión que no responde a volumen, piel moteada, lactato alto.",
+     "pregunta_guia": "¿Cómo se presenta y qué te alerta en un anciano?"
+    },
+    "tratamiento": {
+     "contenido": "Es una emergencia: en la primera hora, medir lactato, hemocultivos, antibiótico empírico de amplio espectro según foco y epidemiología, cristaloides (30 mL/kg en hipotensión o lactato ≥ 4) y noradrenalina para una PAM ≥ 65 si persiste la hipotensión (verificar con la guía vigente). Control del foco (drenar, desobstruir, retirar catéteres) lo antes posible. Desescalar con los cultivos. Corticoides en shock refractario a vasopresores. Soporte de órganos.",
+     "pregunta_guia": "¿Qué hacés en la primera hora y por qué el tiempo importa?"
+    },
+    "complicaciones": {
+     "contenido": "Shock refractario, SDRA, insuficiencia renal aguda, CID, falla hepática, delirium, miopatía y neuropatía del paciente crítico, infecciones secundarias y muerte. Secuelas a largo plazo: deterioro funcional y cognitivo.",
+     "pregunta_guia": "¿Qué complicaciones y secuelas tiene?"
+    },
+    "prevencion": {
+     "contenido": "Vacunación (antigripal, antineumocócica, COVID-19 y las del calendario), higiene de manos y prevención de infecciones asociadas al cuidado de la salud (catéteres, sondas), uso racional de antibióticos, y reconocimiento temprano en la comunidad y en la guardia.",
+     "pregunta_guia": "¿Cómo se previene la sepsis?"
+    },
+    "integracion": {
+     "contenido": "Patología: inflamación aguda y CID. Fisiología: transporte de oxígeno y lactato. Farmacología: antibióticos y vasopresores. Infectología: foco y microbiología. Cirugía: control del foco. Salud comunitaria: vacunas e IAAS.",
+     "pregunta_guia": "¿Qué materias se integran en la sepsis?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Mujer de 76 años, diabética, traída por confusión desde hoy. T 38,6 °C, FC 118 lpm, FR 26, TA 86/50 mmHg. Puño percusión positivo a la derecha. Lactato 4,2 mmol/L.",
+    "diferenciales_esperados": [
+     "Sepsis de foco urinario (pielonefritis)",
+     "Neumonía con sepsis",
+     "Infección abdominal (colangitis)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e3-sepsis-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Definime sepsis y shock séptico según los criterios actuales.",
+     "respuesta_modelo": "Según Sepsis-3, la sepsis es una disfunción orgánica que amenaza la vida, causada por una respuesta desregulada del huésped a una infección; en la práctica, un aumento de 2 o más puntos en el score SOFA. El shock séptico es el subgrupo con alteraciones circulatorias y metabólicas más graves: necesita vasopresores para mantener una presión media de 65 mmHg y tiene un lactato mayor de 2 mmol/L a pesar de una reanimación adecuada con volumen. Los antiguos criterios de SIRS ya no definen sepsis.",
+     "puntos_clave": [
+      "Disfunción orgánica que amenaza la vida",
+      "Respuesta desregulada a la infección",
+      "SOFA ≥ 2 puntos",
+      "Shock: vasopresor para PAM 65 y lactato > 2",
+      "SIRS ya no define sepsis"
+     ],
+     "repregunta": "¿Para qué sirve el qSOFA entonces?"
+    },
+    {
+     "id": "e3-sepsis-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame la fisiopatología de la sepsis.",
+     "respuesta_modelo": "El microorganismo libera patrones moleculares, PAMPs, y los tejidos dañados liberan DAMPs; los reconocen receptores de la inmunidad innata, como los tipo Toll, y se liberan citoquinas como TNF, IL-1 e IL-6. Eso daña el endotelio: vasodilatación por óxido nítrico y fuga capilar, con hipotensión y edema. Se activa la coagulación, con microtrombos y a veces CID. Las mitocondrias funcionan mal y las células no usan bien el oxígeno. El resultado es hipoperfusión y disfunción de órganos. Después puede venir una fase de inmunosupresión con infecciones secundarias.",
+     "puntos_clave": [
+      "PAMPs y DAMPs",
+      "Receptores tipo Toll y citoquinas",
+      "Endotelio: vasodilatación y fuga",
+      "Coagulación y CID",
+      "Disfunción mitocondrial e inmunosupresión"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Sospechás sepsis en la guardia. ¿Qué pedís y en qué orden respecto del antibiótico?",
+     "respuesta_modelo": "Pido lactato y laboratorio para buscar disfunción orgánica: hemograma, función renal y hepática, bilirrubina, coagulación y gases. Tomo al menos dos sets de hemocultivos y cultivos del foco probable, como orina o esputo, antes del antibiótico, pero sin demorarlo: si los cultivos no se pueden tomar rápido, el antibiótico va igual. Y busco el foco con examen e imágenes. El qSOFA me sirve como alerta, pero el diagnóstico es infección más disfunción orgánica.",
+     "puntos_clave": [
+      "Lactato y laboratorio de órganos",
+      "Hemocultivos antes del antibiótico",
+      "Sin demorar el antibiótico",
+      "Cultivos e imágenes del foco",
+      "qSOFA es alerta, no diagnóstico"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se presenta una sepsis en un paciente anciano?",
+     "respuesta_modelo": "Muchas veces de forma atípica: puede no tener fiebre o tener hipotermia, y la primera manifestación puede ser la confusión, una caída o el deterioro funcional. Busco taquipnea, taquicardia, hipotensión, oliguria y el foco: urinario, respiratorio, abdominal o piel. En los mayores el foco urinario y el respiratorio son los más frecuentes, y la confusión es un signo de disfunción orgánica, no 'cosa de la edad'.",
+     "puntos_clave": [
+      "Presentación atípica",
+      "Sin fiebre o con hipotermia",
+      "Confusión como primer signo",
+      "Taquipnea, hipotensión, oliguria",
+      "Foco urinario y respiratorio"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Volúmenes, tiempos y metas: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Qué hacés en la primera hora ante un shock séptico?",
+     "respuesta_modelo": "Es una emergencia tiempo-dependiente. Mido el lactato, tomo hemocultivos e indico un antibiótico empírico de amplio espectro según el foco probable, la epidemiología local y si la infección es de la comunidad o asociada al cuidado de la salud. Empiezo cristaloides, alrededor de 30 mL/kg si hay hipotensión o lactato de 4 o más, reevaluando la respuesta, y si la presión no responde inicio noradrenalina para una PAM de 65. En paralelo busco y controlo el foco: drenar un absceso, desobstruir una vía urinaria, retirar un catéter. Después desescalo según los cultivos.",
+     "puntos_clave": [
+      "Lactato y hemocultivos",
+      "Antibiótico empírico temprano",
+      "Cristaloides y reevaluación",
+      "Noradrenalina para PAM 65",
+      "Control del foco y desescalamiento"
+     ],
+     "repregunta": "¿Cuándo agregarías corticoides?"
+    },
+    {
+     "id": "e3-sepsis-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones tiene la sepsis?",
+     "respuesta_modelo": "Shock refractario, síndrome de distrés respiratorio agudo, insuficiencia renal aguda, coagulación intravascular diseminada, falla hepática y delirium. En la internación prolongada, debilidad adquirida en la UCI e infecciones secundarias por la inmunosupresión. Y los sobrevivientes pueden quedar con deterioro funcional y cognitivo durante meses.",
+     "puntos_clave": [
+      "Shock refractario",
+      "SDRA e IRA",
+      "CID y falla hepática",
+      "Delirium y debilidad del paciente crítico",
+      "Secuelas a largo plazo"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previene la sepsis?",
+     "respuesta_modelo": "Con vacunación, sobre todo antigripal y antineumocócica en los grupos de riesgo; con higiene de manos y cuidado de catéteres y sondas para prevenir las infecciones asociadas al cuidado de la salud; con uso racional de antibióticos para frenar la resistencia; y con reconocimiento temprano, educando a la comunidad y al equipo de salud para consultar y actuar rápido.",
+     "puntos_clave": [
+      "Vacunas",
+      "Higiene de manos",
+      "Cuidado de dispositivos",
+      "Uso racional de antibióticos",
+      "Reconocimiento temprano"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la sepsis con tres materias.",
+     "respuesta_modelo": "Patología: la inflamación aguda, el endotelio y la CID explican la falla de órganos. Fisiología: el aporte de oxígeno y el lactato explican el shock y cómo lo monitoreo. Farmacología: el antibiótico empírico y la noradrenalina son las dos patas del tratamiento. Y Cirugía: sin control del foco la sepsis no se resuelve.",
+     "puntos_clave": [
+      "Patología: inflamación y CID",
+      "Fisiología: DO₂ y lactato",
+      "Farmacología: antibiótico y noradrenalina",
+      "Cirugía: control del foco"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Focos más frecuentes de sepsis en adultos.",
+     "tipo": "diferenciales",
+     "enunciado": "Varón de 60 años con fiebre, hipotensión y confusión. ¿Qué focos infecciosos tenés que buscar primero?",
+     "esperados": [
+      "Neumonía",
+      "Infección urinaria (pielonefritis)",
+      "Infección intraabdominal"
+     ]
+    },
+    {
+     "id": "e3-sepsis-q10",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Sepsis-3: qSOFA para alertar fuera de la UCI.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué es el qSOFA?",
+     "opciones": [
+      {
+       "texto": "Una herramienta de alerta: FR ≥ 22, alteración mental y PAS ≤ 100",
+       "correcta": true,
+       "explicacion": "Correcto: alerta, no diagnóstico."
+      },
+      {
+       "texto": "El criterio diagnóstico de sepsis",
+       "correcta": false,
+       "explicacion": "El diagnóstico usa el SOFA."
+      },
+      {
+       "texto": "Un score de gravedad de la neumonía",
+       "correcta": false,
+       "explicacion": "Eso es el CURB-65."
+      },
+      {
+       "texto": "La definición de shock séptico",
+       "correcta": false,
+       "explicacion": "Ese requiere vasopresor y lactato > 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-antibioticos-empiricos",
+   "tipo": "habilidad",
+   "titulo": "Antibiótico empírico en la sepsis",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e3-sepsis"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "El antibiótico empírico se elige según el foco probable, el lugar de adquisición (comunidad o cuidado de la salud), la epidemiología local de resistencia y los factores del paciente; se ajusta a la función renal y se desescala con los cultivos.",
+    "cadena": [
+     "Causa: infección grave sin agente identificado todavía",
+     "Mecanismo: cubrir los gérmenes más probables del foco",
+     "Consecuencia clínica: menor mortalidad si es precoz y adecuado"
+    ],
+    "puntos_clave": [
+     "Cultivos antes, sin demorar la primera dosis",
+     "Betalactámicos: inhiben la síntesis de pared (PBP)",
+     "Cubrir SAMR o Pseudomonas solo si hay factores de riesgo",
+     "Ajustar dosis a la función renal",
+     "Desescalar a las 48-72 h con los cultivos"
+    ],
+    "perla_oral": "En la sepsis el antibiótico correcto llega temprano y se achica después: amplio al inicio, dirigido cuando sabés qué es.",
+    "error_frecuente": "Mantener el espectro amplio aunque los cultivos ya identificaron un germen sensible.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: principios de la terapia antimicrobiana",
+     "Recomendaciones de la Sociedad Argentina de Infectología (SADI) (verificar con la guía vigente)",
+     "Surviving Sepsis Campaign (verificar con la guía vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-antibioticos-empiricos-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Secuencia del tratamiento antimicrobiano.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená el manejo antibiótico en la sepsis.",
+     "pasos": [
+      "Tomar hemocultivos y cultivos del foco",
+      "Iniciar antibiótico empírico según foco y epidemiología",
+      "Controlar el foco",
+      "Revisar cultivos a las 48-72 h",
+      "Desescalar o ajustar"
+     ]
+    },
+    {
+     "id": "farmaco1-antibioticos-empiricos-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿De qué depende la elección del antibiótico empírico en una sepsis?",
+     "respuesta_modelo": "Del foco probable, porque cada foco tiene sus gérmenes habituales; de dónde se adquirió la infección, porque en las asociadas al cuidado de la salud hay más resistencia; de la epidemiología local; y de factores del paciente, como alergias, función renal, inmunosupresión, antibióticos recientes o colonización por gérmenes resistentes. Cubro SAMR o Pseudomonas solo si hay factores de riesgo. Y siempre ajusto la dosis a la función renal y desescalo cuando tengo los cultivos.",
+     "puntos_clave": [
+      "Foco probable",
+      "Comunidad vs cuidado de la salud",
+      "Epidemiología local",
+      "Factores del paciente",
+      "Cubrir resistentes solo con factores de riesgo"
+     ]
+    },
+    {
+     "id": "farmaco1-antibioticos-empiricos-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: se unen a las proteínas fijadoras de penicilina (PBP).",
+     "tipo": "vf",
+     "enunciado": "Los betalactámicos actúan inhibiendo la síntesis de la pared bacteriana.",
+     "correcta": true
+    }
+   ]
+  }
+ ]
+}

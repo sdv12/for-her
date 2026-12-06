@@ -257,6 +257,8 @@ export type McNodeProgress = {
   last_review_at: Timestamp | null;
   /** "Lo leí" ya dio XP. */
   read_at: Timestamp | null;
+  /** Cuándo se dominó (para saber dónde está parado el personaje). */
+  mastered_at?: Timestamp | null;
   opened_at: Timestamp;
 };
 
@@ -272,7 +274,7 @@ export type McWeekProgress = {
 
 export type McPlayer = {
   name: string;
-  /** Uno de los avatares SVG propios de MediCampaign. */
+  /** Retrato de la galería de avatares (por defecto "sergio", el personaje de MediQuest). */
   avatar: string;
   xp: number;
   level: number;
@@ -336,7 +338,7 @@ export function emptyCampaign(): MedicampaignState {
     attempts: [],
     node_progress: [],
     week_progress: [],
-    player: { name: "", avatar: "estetoscopio", xp: 0, level: 1, skill_points: 3, streak: 0, last_active: null, freezes_left: 1, sound_on: false },
+    player: { name: "", avatar: "sergio", xp: 0, level: 1, skill_points: 3, streak: 0, last_active: null, freezes_left: 1, sound_on: false },
     xp_events: [],
     achievements: [],
     imports: [],

@@ -1,0 +1,162 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 3,
+  "total": 3,
+  "bloque": "Comunitaria e integración"
+ },
+ "semana": {
+  "numero": 5,
+  "eje": "E3",
+  "titulo": "Sepsis: prevención e infecciones asociadas al cuidado"
+ },
+ "nodos": [
+  {
+   "slug": "salud-comunitaria-iaas-higiene-manos",
+   "tipo": "habilidad",
+   "titulo": "Infecciones asociadas al cuidado de la salud e higiene de manos",
+   "tronco": "Salud Comunitaria II",
+   "patologias": [
+    "e3-sepsis"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "Las infecciones asociadas al cuidado de la salud (IAAS) son las que el paciente adquiere durante la atención: bacteriemias por catéter, neumonía asociada a ventilación, infección urinaria por sonda e infección del sitio quirúrgico. La higiene de manos es la medida más efectiva para prevenirlas.",
+    "cadena": [
+     "Causa: transmisión por manos, dispositivos y procedimientos",
+     "Mecanismo: colonización y entrada por catéteres, sondas o heridas",
+     "Consecuencia clínica: sepsis, resistencia antimicrobiana y muertes evitables"
+    ],
+    "puntos_clave": [
+     "Los 5 momentos de la OMS: antes del contacto, antes de una tarea aséptica, después de fluidos, después del contacto, después del entorno",
+     "Alcohol en gel o agua y jabón si hay suciedad visible o C. difficile",
+     "Paquetes de medidas (bundles) para catéteres y ventilación",
+     "Vigilancia epidemiológica de IAAS",
+     "Uso racional de antibióticos (programas de optimización)"
+    ],
+    "perla_oral": "La higiene de manos es la intervención más barata y efectiva contra la sepsis hospitalaria.",
+    "error_frecuente": "Creer que el guante reemplaza la higiene de manos.",
+    "bibliografia": [
+     "Organización Mundial de la Salud: los cinco momentos para la higiene de las manos",
+     "Programa Nacional de Epidemiología y Control de Infecciones Hospitalarias (VIHDA) (verificar con la guía vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "salud-comunitaria-iaas-higiene-manos-q1",
+     "tronco": "Salud Comunitaria II",
+     "faceta": "prevencion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Cinco momentos de la OMS.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená los 5 momentos de la higiene de manos de la OMS.",
+     "pasos": [
+      "Antes del contacto con el paciente",
+      "Antes de realizar una tarea aséptica",
+      "Después del riesgo de exposición a fluidos",
+      "Después del contacto con el paciente",
+      "Después del contacto con el entorno del paciente"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-iaas-higiene-manos-q2",
+     "tronco": "Salud Comunitaria II",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previenen las infecciones asociadas al cuidado de la salud?",
+     "respuesta_modelo": "Con higiene de manos en los cinco momentos, que es la medida más efectiva; con paquetes de medidas para cada dispositivo, por ejemplo inserción estéril de catéteres y retiro apenas no sean necesarios, sondas urinarias solo cuando hacen falta, y cabecera elevada en el paciente ventilado; con vigilancia epidemiológica para medir y comparar tasas; y con programas de uso racional de antibióticos para frenar la resistencia.",
+     "puntos_clave": [
+      "Higiene de manos",
+      "Bundles por dispositivo",
+      "Retirar dispositivos innecesarios",
+      "Vigilancia epidemiológica",
+      "Uso racional de antibióticos"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-iaas-higiene-manos-q3",
+     "tronco": "Salud Comunitaria II",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: hay que higienizarse antes de ponérselos y después de sacarlos.",
+     "tipo": "vf",
+     "enunciado": "Usar guantes reemplaza la higiene de manos.",
+     "correcta": false
+    }
+   ]
+  },
+  {
+   "slug": "integracion-sepsis-del-foco-al-organo",
+   "tipo": "habilidad",
+   "titulo": "Integrador: sepsis del foco a la falla de órganos",
+   "tronco": "Clínica médica",
+   "patologias": [
+    "e3-sepsis",
+    "e2-shock"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "La sepsis une un foco infeccioso, una respuesta inflamatoria desregulada, un shock distributivo y una falla de órganos. Se entiende desde la microbiología, la patología, la fisiología, la farmacología y la cirugía.",
+    "cadena": [
+     "Causa: infección con un foco",
+     "Mecanismo: respuesta del huésped, endotelio y microcirculación",
+     "Consecuencia clínica: shock distributivo y disfunción de órganos"
+    ],
+    "puntos_clave": [
+     "Foco → germen probable → antibiótico",
+     "Inflamación → endotelio → vasodilatación y fuga",
+     "DO₂ y lactato → monitoreo de la reanimación",
+     "Control del foco: el antibiótico solo no alcanza",
+     "Prevención: vacunas e IAAS"
+    ],
+    "perla_oral": "Todo caso de sepsis tiene tres preguntas: dónde está el foco, cuán grave es la falla de órganos y qué hago en la primera hora.",
+    "error_frecuente": "Tratar la presión sin buscar el foco.",
+    "bibliografia": [
+     "Harrison, Principios de medicina interna: sepsis y shock séptico"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "integracion-sepsis-del-foco-al-organo-q1",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Integrá un caso de pielonefritis obstructiva con shock séptico desde varias materias.",
+     "respuesta_modelo": "Desde la microbiología, un cálculo obstruye el uréter y la orina estancada se infecta, en general por Escherichia coli. Desde la patología, los lipopolisacáridos activan la inmunidad innata, las citoquinas dañan el endotelio y aparecen vasodilatación y fuga capilar: es un shock distributivo. Desde la fisiología, cae el aporte de oxígeno y sube el lactato. Desde la farmacología, indico un antibiótico empírico que cubra gramnegativos, cristaloides y noradrenalina. Y desde la urología o la cirugía, desobstruyo la vía urinaria: sin control del foco la sepsis no se resuelve.",
+     "puntos_clave": [
+      "Obstrucción e infección por gramnegativos",
+      "LPS e inmunidad innata",
+      "Shock distributivo y lactato",
+      "Antibiótico, volumen y noradrenalina",
+      "Desobstruir: control del foco"
+     ]
+    },
+    {
+     "id": "integracion-sepsis-del-foco-al-organo-q2",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Infecciones asociadas al cuidado de la salud.",
+     "tipo": "diferenciales",
+     "enunciado": "Paciente internado con un catéter venoso central, que hace fiebre e hipotensión al quinto día. ¿Qué focos considerás?",
+     "esperados": [
+      "Bacteriemia asociada al catéter",
+      "Infección urinaria asociada a sonda",
+      "Neumonía intrahospitalaria"
+     ]
+    }
+   ]
+  }
+ ]
+}

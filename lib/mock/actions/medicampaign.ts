@@ -146,3 +146,11 @@ export function finishCampaignReview(slug: string, results: boolean[]): { passed
     return { passed, metal: p.metal, due: p.due_at };
   });
 }
+
+/** Crea o edita el personaje (nombre y avatar). */
+export function saveCampaignCharacter(name: string, avatar: string) {
+  mutateCampaign((c) => {
+    c.player.name = name.trim().slice(0, 30);
+    c.player.avatar = avatar;
+  });
+}

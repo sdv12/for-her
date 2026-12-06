@@ -1,0 +1,166 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 3,
+  "total": 3,
+  "bloque": "Comunitaria e integración"
+ },
+ "semana": {
+  "numero": 4,
+  "eje": "E2",
+  "titulo": "Muerte súbita, RCP y dolor torácico"
+ },
+ "nodos": [
+  {
+   "slug": "salud-comunitaria-rcp-cadena-supervivencia",
+   "tipo": "habilidad",
+   "titulo": "Muerte súbita, RCP y cadena de supervivencia",
+   "tronco": "Salud Comunitaria I",
+   "patologias": [
+    "e2-arritmias",
+    "e2-iam"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "La mayoría de las muertes súbitas son por arritmias ventriculares en el contexto de una cardiopatía isquémica. La supervivencia depende de la cadena: reconocer el paro y llamar, RCP inmediata, desfibrilación temprana con DEA, atención avanzada y cuidados posparo.",
+    "cadena": [
+     "Causa: FV o TV sin pulso",
+     "Mecanismo: sin circulación, el cerebro sufre en minutos",
+     "Consecuencia clínica: cada minuto sin RCP ni desfibrilación baja la supervivencia"
+    ],
+    "puntos_clave": [
+     "Reconocer: no responde y no respira normalmente",
+     "Llamar al sistema de emergencias y pedir un DEA",
+     "Compresiones fuertes y rápidas en el centro del pecho",
+     "DEA lo antes posible",
+     "Capacitación comunitaria y DEA en espacios públicos"
+    ],
+    "perla_oral": "En la muerte súbita el primer eslabón no es el médico: es quien está al lado y empieza las compresiones.",
+    "error_frecuente": "Perder tiempo buscando el pulso en lugar de empezar las compresiones.",
+    "bibliografia": [
+     "Consenso de reanimación cardiopulmonar (AHA/ERC y adaptaciones locales) (verificar con la guía vigente)",
+     "Ley de espacios cardioasistidos (verificar con la guía vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "salud-comunitaria-rcp-cadena-supervivencia-q1",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Cadena de supervivencia.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená la cadena de supervivencia del paro extrahospitalario.",
+     "pasos": [
+      "Reconocer el paro y llamar a emergencias",
+      "RCP inmediata con compresiones",
+      "Desfibrilación temprana con DEA",
+      "Atención avanzada",
+      "Cuidados posparo"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-rcp-cadena-supervivencia-q2",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué importa que la población sepa RCP y haya DEA públicos?",
+     "respuesta_modelo": "Porque la mayoría de los paros extrahospitalarios ocurre delante de testigos y la fibrilación ventricular es tratable con un desfibrilador, pero cada minuto sin compresiones ni descarga baja mucho la probabilidad de sobrevivir. La ambulancia tarda minutos que el cerebro no tiene: el testigo que empieza las compresiones y usa un DEA es el que salva la vida. Por eso se capacita a la comunidad y se colocan desfibriladores en lugares concurridos.",
+     "puntos_clave": [
+      "Paro frente a testigos",
+      "FV tratable con descarga",
+      "Cada minuto cuenta",
+      "El testigo es el primer eslabón",
+      "Capacitación y DEA públicos"
+     ]
+    },
+    {
+     "id": "salud-comunitaria-rcp-cadena-supervivencia-q3",
+     "tronco": "Salud Comunitaria I",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: los legos no deben demorar las compresiones buscando pulso.",
+     "tipo": "vf",
+     "enunciado": "Ante una persona que no responde y no respira normalmente, hay que empezar compresiones sin esperar a confirmar el pulso si uno no es personal entrenado.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "integracion-dolor-toracico",
+   "tipo": "habilidad",
+   "titulo": "Integrador: dolor torácico agudo",
+   "tronco": "Clínica médica",
+   "patologias": [
+    "e2-iam",
+    "e2-angina",
+    "e2-arritmias",
+    "e2-shock"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "Ante un dolor torácico agudo se descartan primero las causas que matan: síndrome coronario agudo, disección aórtica, tromboembolismo pulmonar, neumotórax a tensión, taponamiento y rotura esofágica.",
+    "cadena": [
+     "Causa: isquemia, disección, embolia, neumotórax, pericardio, esófago",
+     "Mecanismo: cada una con su fisiopatología",
+     "Consecuencia clínica: el ECG y el examen dirigido ordenan la urgencia"
+    ],
+    "puntos_clave": [
+     "ECG en menos de 10 minutos",
+     "Las 6 causas que no se pueden perder",
+     "Asimetría de pulsos y dolor desgarrante: disección",
+     "Disnea, taquicardia, factores de riesgo: TEP",
+     "Dolor pleurítico o a la palpación: menos probable isquémico"
+    ],
+    "perla_oral": "Primero descarto lo que mata, después busco lo frecuente.",
+    "error_frecuente": "Dar anticoagulantes o trombolíticos sin pensar en la disección.",
+    "bibliografia": [
+     "Harrison, Principios de medicina interna: dolor torácico"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "integracion-dolor-toracico-q1",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Llega un paciente con dolor torácico agudo. ¿Cómo lo encarás integrando lo que sabés?",
+     "respuesta_modelo": "Primero estabilizo y hago un ECG en menos de diez minutos. Pienso en las causas que matan: síndrome coronario agudo, por la anatomía coronaria y el ECG; disección aórtica, por el dolor desgarrante y la asimetría de pulsos, que me prohíbe anticoagular sin descartarla; tromboembolismo pulmonar, por la disnea, la taquicardia y los factores de riesgo; neumotórax a tensión y taponamiento, por las yugulares ingurgitadas y la hipotensión; y rotura esofágica tras vómitos. Pido troponina, Rx y ecografía a pie de cama, y recién después considero lo frecuente y benigno.",
+     "puntos_clave": [
+      "ECG en < 10 min",
+      "SCA",
+      "Disección: no anticoagular sin descartar",
+      "TEP, neumotórax, taponamiento",
+      "Después lo benigno"
+     ],
+     "repregunta": "¿Qué hallazgo del examen te hace pensar en disección?"
+    },
+    {
+     "id": "integracion-dolor-toracico-q2",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Dolor torácico con hipotensión.",
+     "tipo": "diferenciales",
+     "enunciado": "Varón de 55 años con dolor torácico intenso de una hora, sudoroso, TA 90/60 mmHg. Nombrá las causas graves a descartar.",
+     "esperados": [
+      "Síndrome coronario agudo",
+      "Disección aórtica",
+      "Tromboembolismo pulmonar"
+     ]
+    }
+   ]
+  }
+ ]
+}

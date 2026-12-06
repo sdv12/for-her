@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.38.0 — 2026-12-06
+
+- **MediQuest suma seis campañas** completas con el molde de 8 actos (charlas, debates, escaleras del porqué, rondas y mesa final):
+  - 4.1 **Embarazo normal y control prenatal**: Florencia, 29 años, del primer control a la semana 36 (Rh negativo, bacteriuria, diabetes gestacional, estreptococo B).
+  - 5.1 **Neumonía aguda de la comunidad**: Fernando, 53 años, fumador (condensación, CURB-65, hipoxemia, betalactámico más macrólido).
+  - 6.1 **Diarrea aguda y SUH**: Joaquín, 4 años (deshidratación y sales, diarrea con sangre sin antibióticos, síndrome urémico hemolítico).
+  - 7.1 **Abdomen agudo**: Tomás, 24 años, apendicitis (dolor que migra, Alvarado, apendicitis complicada, infección del sitio quirúrgico).
+  - 8.1 **Cardiopatía isquémica**: Roberto, 63 años, infarto inferior con compromiso del ventrículo derecho.
+  - 9.1 **ITS y sífilis**: Agustina, 22 años, sífilis secundaria, pareja, uretritis y seguimiento con VDRL.
+  - Las mesas finales cruzan con los casos anteriores (Elsa, María, Raúl, Florencia).
+- **MediCampaign**:
+  - Tu personaje es el de MediQuest (Sergio, con tu retrato), ahora como ficha de rol: marco que cambia por rango (bronce, plata, oro, esmeralda, zafiro, legendario), escudo con el nivel y emblema. En el árbol se para junto al último nodo que tocaste y salta al siguiente.
+  - Hoja de personaje (tocando la ficha del pie): rango, XP al próximo rango, atributos por árbol, equipo que se desbloquea por rango y cambio de nombre o retrato.
+  - Contenido listo para subir desde el Briefing: semanas 3, 4 y 5 completas en docs/medicampaign (HTA, crisis hipertensiva, aterosclerosis, insuficiencia cardíaca, angina, arritmias, valvulopatías, shock y sepsis).
+
 ## v0.37.0 — 2026-12-02
 
 - **MediCampaign** (nuevo, en Estudiar): juego de rol con árbol de habilidades que sigue el Plan Maestro de 24 semanas.

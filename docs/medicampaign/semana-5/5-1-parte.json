@@ -1,0 +1,221 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 1,
+  "total": 3,
+  "bloque": "Bases"
+ },
+ "semana": {
+  "numero": 5,
+  "eje": "E3",
+  "titulo": "Sepsis: de la inflamación al shock"
+ },
+ "nodos": [
+  {
+   "slug": "patologia-respuesta-inflamatoria-sepsis",
+   "tipo": "habilidad",
+   "titulo": "Respuesta inflamatoria del huésped en la sepsis",
+   "tronco": "Patología",
+   "patologias": [
+    "e3-sepsis"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-transporte-oxigeno-lactato"
+   ],
+   "ficha": {
+    "definicion": "En la sepsis, el reconocimiento del microorganismo desencadena una respuesta inflamatoria y antiinflamatoria desregulada que daña el endotelio, activa la coagulación y altera el metabolismo celular.",
+    "cadena": [
+     "Causa: infección con PAMPs (por ejemplo, LPS) y DAMPs del tejido dañado",
+     "Mecanismo: receptores tipo Toll → citoquinas (TNF-α, IL-1, IL-6) → endotelio, coagulación y mitocondria",
+     "Consecuencia clínica: vasodilatación, fuga capilar, microtrombosis y disfunción de órganos"
+    ],
+    "puntos_clave": [
+     "PAMPs y DAMPs activan receptores de reconocimiento de patrones (TLR)",
+     "Citoquinas proinflamatorias: TNF-α, IL-1, IL-6",
+     "Endotelio: óxido nítrico (vasodilatación) y aumento de la permeabilidad",
+     "Coagulación: factor tisular, microtrombos, CID",
+     "Fase de inmunosupresión posterior: infecciones secundarias"
+    ],
+    "perla_oral": "La sepsis no es la infección: es la respuesta del huésped que se descontrola y daña sus propios órganos.",
+    "error_frecuente": "Pensar que el problema es solo la bacteria y no la respuesta del huésped.",
+    "bibliografia": [
+     "Robbins y Cotran, Patología estructural y funcional: inflamación aguda y shock séptico",
+     "Abbas, Inmunología celular y molecular: inmunidad innata"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "patologia-respuesta-inflamatoria-sepsis-q1",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Del microbio al órgano.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená la secuencia de la sepsis desde la infección hasta la falla de órganos.",
+     "pasos": [
+      "Infección y liberación de PAMPs",
+      "Reconocimiento por receptores tipo Toll",
+      "Liberación de citoquinas (TNF-α, IL-1, IL-6)",
+      "Disfunción endotelial y activación de la coagulación",
+      "Hipoperfusión y disfunción mitocondrial",
+      "Falla de órganos"
+     ]
+    },
+    {
+     "id": "patologia-respuesta-inflamatoria-sepsis-q2",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame por qué la sepsis produce hipotensión y edema.",
+     "respuesta_modelo": "Porque la respuesta inflamatoria actúa sobre el endotelio. Las citoquinas inducen la producción de óxido nítrico, que relaja el músculo liso vascular y produce vasodilatación: cae la resistencia periférica y la presión. Al mismo tiempo el endotelio se vuelve permeable y el líquido sale al intersticio: edema y caída del volumen circulante efectivo. Además la activación de la coagulación forma microtrombos que empeoran la perfusión. Por eso el shock séptico es distributivo y necesita volumen y vasopresores.",
+     "puntos_clave": [
+      "Citoquinas sobre el endotelio",
+      "Óxido nítrico: vasodilatación",
+      "Fuga capilar: edema",
+      "Microtrombos",
+      "Shock distributivo"
+     ],
+     "repregunta": "¿Y por qué puede aparecer una CID?"
+    },
+    {
+     "id": "patologia-respuesta-inflamatoria-sepsis-q3",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Mediadores de la sepsis.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada mediador con su efecto.",
+     "pares": [
+      [
+       "TNF-α e IL-1",
+       "Fiebre y activación endotelial"
+      ],
+      [
+       "Óxido nítrico",
+       "Vasodilatación"
+      ],
+      [
+       "Factor tisular",
+       "Activación de la coagulación"
+      ]
+     ]
+    },
+    {
+     "id": "patologia-respuesta-inflamatoria-sepsis-q4",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: es la fase antiinflamatoria compensadora.",
+     "tipo": "vf",
+     "enunciado": "Después de la fase inflamatoria, la sepsis puede dejar una inmunosupresión que favorece infecciones secundarias.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-transporte-oxigeno-lactato",
+   "tipo": "habilidad",
+   "titulo": "Transporte de oxígeno y lactato",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e3-sepsis"
+   ],
+   "requiere": [],
+   "integra": [
+    "e2-shock"
+   ],
+   "ficha": {
+    "definicion": "El aporte de oxígeno (DO₂) depende del gasto cardíaco y del contenido arterial de O₂ (hemoglobina × saturación, más un mínimo disuelto). Cuando el aporte no alcanza o las células no pueden usarlo, aumenta el metabolismo anaerobio y sube el lactato.",
+    "cadena": [
+     "Causa: cae el gasto, la hemoglobina o la saturación, o falla la mitocondria",
+     "Mecanismo: piruvato → lactato por falta de O₂ o de uso de O₂",
+     "Consecuencia clínica: hiperlactatemia, acidosis y disfunción de órganos"
+    ],
+    "puntos_clave": [
+     "DO₂ = gasto cardíaco × contenido arterial de O₂",
+     "Contenido de O₂: depende sobre todo de hemoglobina y saturación",
+     "El lactato sube por hipoperfusión, pero también por estímulo adrenérgico y menor depuración hepática",
+     "El lactato elevado se asocia a mayor mortalidad",
+     "Su descenso orienta la reanimación"
+    ],
+    "perla_oral": "El lactato no mide solo hipoxia: es una alarma de que algo en el aporte o en el uso del oxígeno está fallando.",
+    "error_frecuente": "Decir que un lactato alto siempre es hipoxia tisular.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: transporte de oxígeno; metabolismo energético"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-transporte-oxigeno-lactato-q1",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "DO₂ = GC × CaO₂.",
+     "tipo": "completar",
+     "enunciado": "El aporte de oxígeno a los tejidos es el gasto cardíaco multiplicado por el ____ arterial de oxígeno.",
+     "respuestas_aceptadas": [
+      "contenido"
+     ]
+    },
+    {
+     "id": "fisiologia-transporte-oxigeno-lactato-q2",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué sube el lactato en la sepsis?",
+     "respuesta_modelo": "Clásicamente por hipoperfusión: si el oxígeno no alcanza, el piruvato no entra al ciclo de Krebs y se convierte en lactato. Pero en la sepsis hay más mecanismos: las catecolaminas aumentan la glucólisis aerobia en el músculo, la mitocondria funciona mal aun con oxígeno disponible y el hígado depura menos lactato. Por eso un lactato alto es un marcador de gravedad y mortalidad, y su descenso ayuda a guiar la reanimación, aunque no todo lactato alto es hipoxia.",
+     "puntos_clave": [
+      "Hipoperfusión: piruvato a lactato",
+      "Glucólisis por catecolaminas",
+      "Disfunción mitocondrial",
+      "Menor depuración hepática",
+      "Marcador de gravedad"
+     ]
+    },
+    {
+     "id": "fisiologia-transporte-oxigeno-lactato-q3",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "CaO₂ ≈ 1,34 × Hb × SaO₂ + 0,003 × PaO₂.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué factor pesa más en el contenido arterial de oxígeno?",
+     "opciones": [
+      {
+       "texto": "Hemoglobina y saturación",
+       "correcta": true,
+       "explicacion": "Correcto: el O₂ disuelto es mínimo."
+      },
+      {
+       "texto": "Presión parcial de O₂ disuelto",
+       "correcta": false,
+       "explicacion": "Aporta muy poco al contenido."
+      },
+      {
+       "texto": "Frecuencia respiratoria",
+       "correcta": false,
+       "explicacion": "No entra en la fórmula."
+      },
+      {
+       "texto": "Presión arterial media",
+       "correcta": false,
+       "explicacion": "Influye en la perfusión, no en el contenido."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

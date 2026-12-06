@@ -1,7 +1,7 @@
 "use client";
 
 import "@xyflow/react/dist/style.css";
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import Link from "next/link";
 import { Background, BackgroundVariant, Controls, ReactFlow, type Edge } from "@xyflow/react";
 import { ChevronLeft, ChevronRight, CloudFog, FlaskConical } from "lucide-react";
@@ -12,17 +12,25 @@ import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { ADVANCE_WEEK_COST, isRevealed, nextAdvanceable, today } from "@/lib/medicampaign/calendar";
 import { buildGraph, masteryOf } from "@/lib/medicampaign/graph";
+import { heroScale, heroTarget, identity } from "@/lib/medicampaign/hero";
 import { weekLayout } from "@/lib/medicampaign/layout";
+import { levelOf } from "@/lib/medicampaign/progression";
 import { TEST_WEEK } from "@/lib/medicampaign/load-test";
 import { SEED, seedWeek } from "@/lib/medicampaign/seed";
 import { FACETS, type Facet } from "@/lib/medicampaign/types";
 import { advanceCampaignWeek, campaignOf, loadCampaignTestWeek, openCampaignNode } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { NodePanel } from "./NodePanel";
-import { ariaFor, GOLD, LabelNode, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
+import { HeroToken } from "./Hero";
+import { ariaFor, GOLD, PATHOLOGY_SIZE, LabelNode, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
 import { PlayerFooter } from "./PlayerFooter";
 
-const nodeTypes = { skill: SkillNode, pathology: PathologyNode, label: LabelNode };
+type HeroData = { avatar: string; level: number; size: number; walking: boolean; name: string };
+const HeroNode = memo(function HeroNode({ data }: { data: HeroData }) {
+  return <HeroToken avatar={data.avatar} level={data.level} size={data.size} walking={data.walking} title={data.name} />;
+});
+
+const nodeTypes = { skill: SkillNode, pathology: PathologyNode, label: LabelNode, hero: HeroNode };
 
 const PRIORITY_DOT = { roja: "#ef7b6c", amarilla: "#f0c24b", verde: "#4fc28f" } as const;
 const PRIORITY_WORD = { roja: "imprescindible", amarilla: "importante", verde: "complementario" } as const;
@@ -36,6 +44,8 @@ export function WeekTree({ num }: { num: number }) {
   // Animaciones en curso: nodo recién abierto o dominado, líneas que se encienden y ramas nuevas.
   const [anim, setAnim] = useState<{ opened?: string; mastered?: string; ignite: string[]; unlocked: string[] }>({ ignite: [], unlocked: [] });
   const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [walking, setWalking] = useState(false);
+  const walkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const state = campaignOf(db);
   const week = seedWeek(num)!;
   const [now] = useState(() => new Date());
@@ -78,6 +88,26 @@ export function WeekTree({ num }: { num: number }) {
     }
     // Las líneas de integración aparecen al tocar un nodo; sus conexiones se resaltan y el resto se atenúa.
     const touches = (e: { source: string; target: string }) => !!selected && (e.source === selected || e.target === selected);
+    // El personaje se para a la izquierda del nodo actual (el último que tocó) y camina cuando cambia.
+    const here = heroTarget(layout.nodes, graph.progress);
+    const at = layout.nodes.find((n) => n.slug === here);
+    if (at) {
+      const level = levelOf(state.player.xp).level;
+      const size = Math.round(88 * heroScale(level));
+      const disc = at.node.kind === "patologia" ? (PATHOLOGY_SIZE[at.node.level ?? 3] ?? 78) : 72;
+      // Ficha a la izquierda del nodo, a la altura de su círculo (como un peón parado en el mapa).
+      nodes.push({
+        id: "hero",
+        type: "hero",
+        position: { x: at.x - disc / 2 - size - 14, y: at.y + disc / 2 - size / 2 },
+        data: { avatar: state.player.avatar, level, size, walking, name: `${identity(state.player).name} está en ${at.node.title}` },
+        draggable: false,
+        selectable: false,
+        focusable: false,
+        zIndex: 20,
+      } as unknown as McFlowNode);
+    }
+
     const edges: Edge[] = layout.edges
       .filter((e) => e.kind === "requiere" || touches(e))
       .map((e) => ({
@@ -105,6 +135,10 @@ export function WeekTree({ num }: { num: number }) {
   const animate = (next: { opened?: string; mastered?: string; ignite: string[]; unlocked: string[] }) => {
     if (animTimer.current) clearTimeout(animTimer.current);
     setAnim(next);
+    // Camina mientras se traslada (la transición del nodo dura 1,4 s).
+    setWalking(true);
+    if (walkTimer.current) clearTimeout(walkTimer.current);
+    walkTimer.current = setTimeout(() => setWalking(false), 1400);
     animTimer.current = setTimeout(() => setAnim({ ignite: [], unlocked: [] }), 3200);
   };
 

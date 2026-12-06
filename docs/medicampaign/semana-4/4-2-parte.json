@@ -1,0 +1,1366 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 2,
+  "total": 3,
+  "bloque": "Clínica y Terapéutica"
+ },
+ "semana": {
+  "numero": 4,
+  "eje": "E2",
+  "titulo": "SCA, arritmias, valvulopatías y shock"
+ },
+ "nodos": [
+  {
+   "slug": "e2-angina",
+   "tipo": "patologia",
+   "titulo": "Angina estable e inestable",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Dolor o malestar torácico por isquemia miocárdica transitoria, sin necrosis. Estable: aparece con un esfuerzo previsible y cede con reposo o nitratos en pocos minutos. Inestable: de reposo, de reciente comienzo o en crescendo; es un síndrome coronario agudo sin elevación de troponina (si la troponina sube, es un IAM sin supradesnivel).",
+     "pregunta_guia": "¿Qué diferencia la angina estable de la inestable y de un infarto?"
+    },
+    "fisiopatologia": {
+     "contenido": "Estable: placa fija que limita el flujo; con el esfuerzo la demanda de O₂ supera la oferta (isquemia por demanda), sobre todo en el subendocardio. Inestable: rotura o erosión de una placa con trombo suboclusivo y vasoespasmo: cae la oferta incluso en reposo.",
+     "pregunta_guia": "¿Por qué una duele con el esfuerzo y la otra en reposo?"
+    },
+    "diagnostico": {
+     "contenido": "ECG en reposo y durante el dolor (descenso del ST o inversión de T, puede ser normal entre episodios). Troponina ultrasensible seriada: normal en la angina, elevada en el IAM. Estable: pruebas de isquemia (ergometría, eco estrés, perfusión) o angiotomografía coronaria; coronariografía si el riesgo es alto o los síntomas no se controlan. Inestable: estratificación de riesgo (por ejemplo, score GRACE) para decidir el momento de la coronariografía (verificar con la guía vigente).",
+     "pregunta_guia": "¿Qué estudios pedís en cada una y qué define el riesgo?"
+    },
+    "clinica": {
+     "contenido": "Opresión retroesternal que puede irradiar a brazo izquierdo, cuello, mandíbula o epigastrio, de minutos de duración, con el esfuerzo, el frío, las comidas o el estrés. Equivalentes anginosos (disnea, cansancio) en diabéticos, mujeres y ancianos. Inestable: dolor de reposo, más frecuente, más largo o con menos esfuerzo.",
+     "pregunta_guia": "¿Cómo es el dolor típico y cuándo te preocupa?"
+    },
+    "tratamiento": {
+     "contenido": "Estable: nitrato sublingual para el episodio; antianginosos (betabloqueante o bloqueante cálcico; nitratos de acción prolongada, ranolazina o ivabradina como segunda línea); prevención de eventos con aspirina y estatina de alta intensidad, IECA si hay hipertensión, diabetes o disfunción ventricular; control de factores de riesgo. Revascularización si los síntomas no se controlan o la anatomía es de alto riesgo. Inestable: como SCA sin supradesnivel: doble antiagregación, anticoagulación, antiisquémicos, estatina y coronariografía según riesgo (verificar con la guía vigente).",
+     "pregunta_guia": "¿Qué alivia los síntomas y qué previene eventos?"
+    },
+    "complicaciones": {
+     "contenido": "Progresión a infarto, arritmias y muerte súbita, insuficiencia cardíaca por isquemia crónica. En la inestable, el riesgo de IAM y muerte a corto plazo es alto.",
+     "pregunta_guia": "¿Qué pasa si no se trata?"
+    },
+    "prevencion": {
+     "contenido": "Control de los factores de riesgo (tabaco, presión, LDL, glucemia, peso, actividad física). Prevención secundaria con aspirina, estatina y rehabilitación cardiovascular. Educar para reconocer la angina inestable y consultar de inmediato.",
+     "pregunta_guia": "¿Cómo se previenen los eventos en un paciente con angina?"
+    },
+    "integracion": {
+     "contenido": "Anatomía: coronarias y territorios. Fisiología: consumo de O₂ y perfusión diastólica. Patología: placa estable vs vulnerable. Farmacología: nitratos, betabloqueantes, antiagregantes y estatinas. Cirugía: angioplastia o bypass.",
+     "pregunta_guia": "¿Qué materias explican la angina?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 60 años, hipertenso, con dolor opresivo retroesternal al subir escaleras desde hace 3 meses, que cede en 3 minutos al detenerse. Hoy tuvo el mismo dolor en reposo durante 15 minutos. ECG con descenso del ST en V4-V6; troponina normal.",
+    "diferenciales_esperados": [
+     "Angina inestable",
+     "IAM sin supradesnivel del ST",
+     "Disección aórtica"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-angina-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Diferenciame angina estable, angina inestable e infarto sin supradesnivel.",
+     "respuesta_modelo": "Las tres son isquemia miocárdica. La angina estable aparece con un esfuerzo previsible y cede en minutos con reposo o nitratos; no hay necrosis. La inestable es un síndrome coronario agudo: dolor de reposo, de comienzo reciente o cada vez con menos esfuerzo, pero la troponina es normal. Si la troponina sube por encima del percentil 99 con un patrón de subida o bajada, ya hay necrosis y es un infarto sin supradesnivel del ST.",
+     "puntos_clave": [
+      "Estable: esfuerzo previsible y cede",
+      "Inestable: reposo, reciente o en crescendo",
+      "Inestable: troponina normal",
+      "IAM sin supradesnivel: troponina elevada",
+      "Angina inestable = SCA"
+     ]
+    },
+    {
+     "id": "e2-angina-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué la angina estable aparece con el esfuerzo y la inestable en reposo?",
+     "respuesta_modelo": "En la estable hay una placa fija que deja pasar suficiente sangre en reposo, pero con el esfuerzo sube la demanda de oxígeno por la frecuencia, la contractilidad y la presión, y la estenosis no permite aumentar el flujo: es isquemia por demanda, sobre todo subendocárdica, y cede cuando la demanda baja. En la inestable una placa vulnerable se rompe o se erosiona y se forma un trombo que no ocluye del todo, a veces con vasoespasmo: cae la oferta, por eso duele aun en reposo.",
+     "puntos_clave": [
+      "Estable: placa fija",
+      "Isquemia por demanda",
+      "Cede al bajar la demanda",
+      "Inestable: rotura o erosión con trombo suboclusivo",
+      "Cae la oferta: dolor de reposo"
+     ],
+     "repregunta": "¿Y la angina vasoespástica?"
+    },
+    {
+     "id": "e2-angina-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Tiempos de coronariografía: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Qué estudios pedís ante una angina estable y ante una inestable?",
+     "respuesta_modelo": "En los dos, ECG, idealmente durante el dolor, y troponina ultrasensible seriada para descartar infarto. En la estable, si el paciente está estable, una prueba de isquemia como ergometría, eco estrés o perfusión, o una angiotomografía coronaria, y laboratorio de factores de riesgo; la coronariografía queda para el alto riesgo o los síntomas que no se controlan. En la inestable estratifico el riesgo, por ejemplo con el score GRACE, y eso define si la coronariografía es inmediata, temprana o diferida.",
+     "puntos_clave": [
+      "ECG durante el dolor",
+      "Troponina seriada",
+      "Estable: prueba de isquemia o angiotomografía",
+      "Inestable: estratificar riesgo",
+      "Riesgo define el momento de la coronariografía"
+     ]
+    },
+    {
+     "id": "e2-angina-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Describime el dolor anginoso típico y los equivalentes anginosos.",
+     "respuesta_modelo": "Es una opresión o peso retroesternal, mal localizado, que puede irradiar al brazo izquierdo, el cuello, la mandíbula o el epigastrio, dura minutos y aparece con el esfuerzo, el frío, una comida copiosa o el estrés, y cede con reposo o nitratos. En diabéticos, mujeres y ancianos puede presentarse solo como disnea, cansancio o malestar epigástrico: son los equivalentes anginosos. Me preocupa cuando aparece en reposo, dura más o se desencadena con menos esfuerzo.",
+     "puntos_clave": [
+      "Opresión retroesternal",
+      "Irradiación típica",
+      "Desencadenantes y alivio",
+      "Equivalentes anginosos",
+      "Signos de inestabilidad"
+     ]
+    },
+    {
+     "id": "e2-angina-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo tratás la angina estable? Separame lo que alivia síntomas de lo que previene eventos.",
+     "respuesta_modelo": "Para los síntomas: nitroglicerina sublingual en el episodio, y como antianginoso de base un betabloqueante o un bloqueante cálcico, que bajan la demanda de oxígeno; nitratos de acción prolongada, ranolazina o ivabradina como segunda línea. Para prevenir infarto y muerte: aspirina, estatina de alta intensidad, IECA si hay hipertensión, diabetes o disfunción ventricular, y control estricto de los factores de riesgo, sobre todo dejar de fumar. La revascularización se indica si los síntomas no se controlan o la anatomía es de alto riesgo, como el tronco de la coronaria izquierda.",
+     "puntos_clave": [
+      "Nitroglicerina sublingual",
+      "Betabloqueante o bloqueante cálcico",
+      "Aspirina y estatina previenen eventos",
+      "Factores de riesgo",
+      "Revascularización si no se controla o alto riesgo"
+     ],
+     "repregunta": "¿Por qué no darías nitratos a alguien que tomó sildenafil?"
+    },
+    {
+     "id": "e2-angina-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones tiene la angina?",
+     "respuesta_modelo": "La progresión a síndrome coronario agudo e infarto, las arritmias ventriculares con riesgo de muerte súbita y la insuficiencia cardíaca por isquemia crónica. La angina inestable en particular tiene un riesgo alto de infarto y muerte en los días siguientes, por eso se interna y se estratifica.",
+     "puntos_clave": [
+      "Infarto",
+      "Arritmias y muerte súbita",
+      "Insuficiencia cardíaca isquémica",
+      "Inestable: alto riesgo a corto plazo"
+     ]
+    },
+    {
+     "id": "e2-angina-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué le explicás a un paciente con angina estable para prevenir eventos?",
+     "respuesta_modelo": "Que deje de fumar, que controle la presión, el colesterol y la glucemia, que haga actividad física adaptada y que tome todos los días la aspirina y la estatina aunque no tenga dolor. Le enseño a usar la nitroglicerina sublingual y le doy una regla clara: si el dolor aparece en reposo, dura más de lo habitual o no cede con el nitrato, tiene que llamar a emergencias o ir a la guardia.",
+     "puntos_clave": [
+      "Tabaco, presión, LDL, glucemia",
+      "Actividad física",
+      "Adherencia a aspirina y estatina",
+      "Uso del nitrato",
+      "Signos de alarma de inestabilidad"
+     ]
+    },
+    {
+     "id": "e2-angina-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la angina con tres materias.",
+     "respuesta_modelo": "Fisiología: el consumo de oxígeno depende de frecuencia, contractilidad y tensión parietal, y el ventrículo izquierdo se perfunde en diástole; por eso el esfuerzo y la taquicardia desencadenan la angina. Patología: la diferencia entre placa estable y vulnerable separa la angina estable del síndrome coronario agudo. Farmacología: nitratos, betabloqueantes y bloqueantes cálcicos bajan la demanda, y la aspirina y la estatina previenen la trombosis.",
+     "puntos_clave": [
+      "Fisiología: demanda y perfusión diastólica",
+      "Patología: placa estable vs vulnerable",
+      "Farmacología: antianginosos vs preventivos"
+     ]
+    },
+    {
+     "id": "e2-angina-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Dolor pleurítico o reproducible a la palpación: menos probable que sea isquémico, pero hay que descartar causas graves.",
+     "tipo": "diferenciales",
+     "enunciado": "Mujer de 45 años con dolor torácico punzante que aumenta con la respiración y al apretar la pared torácica. ¿Qué diferenciales considerás además de la angina?",
+     "esperados": [
+      "Dolor osteomuscular (costocondritis)",
+      "Pericarditis",
+      "Tromboembolismo pulmonar"
+     ]
+    },
+    {
+     "id": "e2-angina-q10",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Verdadero: la angina inestable cursa con troponina normal.",
+     "tipo": "vf",
+     "enunciado": "Una troponina elevada con patrón de subida o bajada descarta la angina inestable y orienta a infarto sin supradesnivel.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "e2-arritmias",
+   "tipo": "patologia",
+   "titulo": "Arritmias: FA, flutter, TSV, TV, FV y bloqueos AV",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Alteraciones de la formación o de la conducción del impulso cardíaco. Se agrupan en taquiarritmias (supraventriculares: FA, flutter, TSV; ventriculares: TV, FV) y bradiarritmias (disfunción sinusal, bloqueos AV). La FA es la arritmia sostenida más frecuente: actividad auricular desorganizada, sin ondas P y con RR irregular.",
+     "pregunta_guia": "¿Cómo clasificás las arritmias y qué define a la FA?"
+    },
+    "fisiopatologia": {
+     "contenido": "Tres mecanismos: automatismo anormal, actividad desencadenada y reentrada. FA: focos ectópicos (sobre todo en las venas pulmonares) sobre una aurícula dilatada y fibrosada (HTA, valvulopatía, IC, edad), con múltiples circuitos de reentrada. La aurícula no se contrae: estasis en la orejuela izquierda y riesgo embólico. Bloqueos AV: fibrosis del sistema de conducción, isquemia (IAM inferior), fármacos que frenan el nodo, hiperpotasemia.",
+     "pregunta_guia": "¿Por qué aparece una FA y por qué embolia?"
+    },
+    "diagnostico": {
+     "contenido": "ECG de 12 derivaciones (o Holter si es paroxística). FA: sin ondas P, ondas f, RR irregularmente irregular. Flutter: ondas F en serrucho (típicamente conducción 2:1). TSV: taquicardia regular de QRS angosto. TV: QRS ancho regular. Bloqueo AV: 1.º PR >200 ms; 2.º Mobitz I (alargamiento progresivo del PR) y Mobitz II (P bloqueada súbita); 3.º disociación AV. Laboratorio: TSH, ionograma, función renal; ecocardiograma.",
+     "pregunta_guia": "¿Qué buscás en el ECG para diferenciar cada una?"
+    },
+    "clinica": {
+     "contenido": "Palpitaciones, disnea, mareo, dolor torácico, síncope o asintomática. FA: pulso irregular con déficit de pulso. Signos de inestabilidad: hipotensión, shock, alteración de la conciencia, dolor isquémico, insuficiencia cardíaca aguda. Bradiarritmias: mareo, síncope (Stokes-Adams), cansancio.",
+     "pregunta_guia": "¿Cómo se presenta y cuáles son los signos de inestabilidad?"
+    },
+    "tratamiento": {
+     "contenido": "Inestable: cardioversión eléctrica sincronizada (taquiarritmias con pulso) o desfibrilación (FV y TV sin pulso) dentro del algoritmo de RCP. FA estable: control de frecuencia (betabloqueantes, diltiazem/verapamilo si no hay IC con FE reducida, digoxina) o de ritmo (cardioversión eléctrica o farmacológica; si dura más de 48 h o se desconoce, anticoagular semanas antes o descartar trombo con ecocardiograma transesofágico (verificar con la guía vigente)); anticoagulación según CHA₂DS₂-VASc y riesgo de sangrado. TSV: maniobras vagales, adenosina. Bloqueo AV de alto grado sintomático: atropina, marcapasos transitorio y definitivo.",
+     "pregunta_guia": "¿Qué hacés si está inestable y qué si está estable?"
+    },
+    "complicaciones": {
+     "contenido": "FA: ACV y embolia sistémica, insuficiencia cardíaca, taquicardiomiopatía. TV/FV: muerte súbita. Bloqueo completo: síncope y muerte. Efectos adversos: sangrado por anticoagulantes, proarritmia por antiarrítmicos.",
+     "pregunta_guia": "¿Qué complicaciones tienen?"
+    },
+    "prevencion": {
+     "contenido": "Control de los factores de riesgo de FA (HTA, obesidad, apnea del sueño, alcohol). Tamizaje oportunista de FA en mayores (tomar el pulso). Prevención de la muerte súbita: CDI en pacientes de alto riesgo y RCP con DEA en la comunidad.",
+     "pregunta_guia": "¿Cómo se previenen la FA y la muerte súbita?"
+    },
+    "integracion": {
+     "contenido": "Anatomía: sistema de conducción e irrigación del nodo AV. Fisiología: potencial de acción y ECG. Farmacología: control de frecuencia, antiarrítmicos y anticoagulantes. Salud comunitaria: RCP y DEA.",
+     "pregunta_guia": "¿Qué materias se integran en las arritmias?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Mujer de 72 años, hipertensa, con palpitaciones y disnea desde ayer. Pulso irregular a 140 lpm, TA 128/80 mmHg. ECG: ritmo irregular sin ondas P, QRS angosto.",
+    "diferenciales_esperados": [
+     "Fibrilación auricular",
+     "Flutter auricular con conducción variable",
+     "Taquicardia auricular multifocal"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-arritmias-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Definime fibrilación auricular y cómo la reconocés en el ECG.",
+     "respuesta_modelo": "Es una taquiarritmia supraventricular en la que la aurícula tiene una actividad eléctrica desorganizada y no se contrae de forma eficaz; es la arritmia sostenida más frecuente. En el ECG no hay ondas P, la línea de base tiene ondas f irregulares y los intervalos RR son irregularmente irregulares, con QRS habitualmente angosto. Según su duración se clasifica en paroxística, persistente y permanente.",
+     "puntos_clave": [
+      "Actividad auricular desorganizada",
+      "Sin ondas P, ondas f",
+      "RR irregularmente irregular",
+      "QRS angosto",
+      "Paroxística, persistente, permanente"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué aparece una fibrilación auricular y por qué produce embolias?",
+     "respuesta_modelo": "Hacen falta un gatillo y un sustrato. El gatillo suelen ser focos ectópicos en las venas pulmonares; el sustrato es una aurícula dilatada y fibrosada por la hipertensión, una valvulopatía, la insuficiencia cardíaca o la edad, donde se mantienen múltiples circuitos de reentrada. Como la aurícula deja de contraerse, la sangre se estanca, sobre todo en la orejuela izquierda, y se forma un trombo: si se desprende produce un ACV o una embolia sistémica.",
+     "puntos_clave": [
+      "Gatillo: focos en venas pulmonares",
+      "Sustrato: aurícula dilatada y fibrosada",
+      "Reentrada múltiple",
+      "Estasis en la orejuela izquierda",
+      "Trombo y embolia"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Diferenciame en el ECG los bloqueos AV.",
+     "respuesta_modelo": "En el de primer grado todas las P conducen, pero el PR es mayor de 200 ms. En el de segundo grado Mobitz I o Wenckebach, el PR se alarga progresivamente hasta que una P no conduce; suele ser nodal y benigno. En el Mobitz II el PR es constante y de golpe una P queda bloqueada; es infranodal y puede progresar a bloqueo completo. En el de tercer grado ninguna P conduce: hay disociación AV con un ritmo de escape, más lento cuanto más bajo es.",
+     "puntos_clave": [
+      "1.º: PR > 200 ms",
+      "Mobitz I: PR progresivo",
+      "Mobitz II: bloqueo súbito, infranodal",
+      "3.º: disociación AV",
+      "Escape más lento si es más bajo"
+     ],
+     "repregunta": "¿Cuál de esos te obliga a pensar en marcapasos?"
+    },
+    {
+     "id": "e2-arritmias-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cuáles son los signos de inestabilidad en un paciente con una taquiarritmia?",
+     "respuesta_modelo": "Hipotensión o shock, alteración aguda de la conciencia, dolor torácico isquémico y signos de insuficiencia cardíaca aguda, como edema de pulmón. Cualquiera de ellos, atribuible a la arritmia, indica cardioversión eléctrica sincronizada urgente. Si el paciente está estable, tengo tiempo para hacer un ECG de 12 derivaciones y elegir un tratamiento farmacológico.",
+     "puntos_clave": [
+      "Hipotensión o shock",
+      "Alteración de la conciencia",
+      "Dolor isquémico",
+      "Insuficiencia cardíaca aguda",
+      "Inestable = cardioversión eléctrica"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Tiempos y esquemas: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "Tenés una FA de 140 lpm, estable, de menos de 24 horas. ¿Qué hacés?",
+     "respuesta_modelo": "Primero confirmo que está estable y busco desencadenantes: infección, tirotoxicosis, alcohol, isquemia. Controlo la frecuencia con un betabloqueante, o con diltiazem si no hay insuficiencia cardíaca con fracción de eyección reducida. Como lleva menos de 48 horas, puedo intentar restablecer el ritmo con cardioversión eléctrica o farmacológica. Y decido la anticoagulación a largo plazo según el CHA₂DS₂-VASc y el riesgo de sangrado, independientemente de si vuelve a ritmo sinusal.",
+     "puntos_clave": [
+      "Estable: buscar desencadenantes",
+      "Control de frecuencia: betabloqueante o diltiazem",
+      "< 48 h: se puede cardiovertir",
+      "Anticoagulación según CHA₂DS₂-VASc",
+      "Aunque vuelva a sinusal"
+     ],
+     "repregunta": "¿Y si llevara una semana?"
+    },
+    {
+     "id": "e2-arritmias-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones tienen la FA y las arritmias ventriculares?",
+     "respuesta_modelo": "La FA produce ACV y embolias sistémicas, puede descompensar o causar insuficiencia cardíaca y, si la frecuencia está mal controlada por mucho tiempo, una taquicardiomiopatía. La taquicardia y la fibrilación ventricular son causa de muerte súbita. Y el tratamiento también tiene riesgos: sangrado con los anticoagulantes y proarritmia con algunos antiarrítmicos.",
+     "puntos_clave": [
+      "ACV y embolia",
+      "Insuficiencia cardíaca",
+      "Taquicardiomiopatía",
+      "Muerte súbita",
+      "Sangrado y proarritmia"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previenen las muertes por arritmias en la comunidad?",
+     "respuesta_modelo": "En la FA, controlando sus factores de riesgo y detectándola: tomar el pulso en los controles de los mayores permite anticoagular antes del ACV. En la muerte súbita, con la cadena de supervivencia: reconocer el paro, llamar, iniciar compresiones de inmediato y usar un desfibrilador externo automático, por eso importan la capacitación en RCP y los DEA en lugares públicos. En pacientes de alto riesgo, un cardiodesfibrilador implantable.",
+     "puntos_clave": [
+      "Factores de riesgo de FA",
+      "Tomar el pulso a los mayores",
+      "Cadena de supervivencia",
+      "RCP y DEA públicos",
+      "CDI en alto riesgo"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame las arritmias con tres materias.",
+     "respuesta_modelo": "Anatomía: el nodo AV suele depender de la coronaria derecha, por eso el IAM inferior da bloqueos. Fisiología: el potencial de acción explica el ECG y dónde actúa cada fármaco, por ejemplo los betabloqueantes y el diltiazem sobre el nodo dependiente de calcio. Farmacología: control de frecuencia y anticoagulación. Y salud comunitaria: la RCP y el DEA cambian la supervivencia de la muerte súbita.",
+     "puntos_clave": [
+      "Anatomía: irrigación del nodo AV",
+      "Fisiología: potencial de acción y ECG",
+      "Farmacología: frecuencia y anticoagulación",
+      "Comunitaria: RCP y DEA"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Taquicardia regular de QRS angosto.",
+     "tipo": "diferenciales",
+     "enunciado": "Joven de 25 años con palpitaciones de inicio y fin bruscos. ECG: taquicardia regular a 190 lpm con QRS angosto. ¿Qué pensás?",
+     "esperados": [
+      "Taquicardia por reentrada nodal (TSV)",
+      "Taquicardia por vía accesoria (Wolff-Parkinson-White)",
+      "Flutter auricular 2:1"
+     ]
+    },
+    {
+     "id": "e2-arritmias-q10",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "ECG de las arritmias.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada arritmia con su hallazgo en el ECG.",
+     "pares": [
+      [
+       "Fibrilación auricular",
+       "RR irregular sin ondas P"
+      ],
+      [
+       "Flutter auricular",
+       "Ondas F en serrucho"
+      ],
+      [
+       "Mobitz I",
+       "PR que se alarga hasta una P bloqueada"
+      ],
+      [
+       "Bloqueo AV completo",
+       "Disociación AV"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "e2-valvulopatias",
+   "tipo": "patologia",
+   "titulo": "Valvulopatías: estenosis e insuficiencia aórtica y mitral",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Alteraciones de las válvulas cardíacas que impiden su apertura (estenosis) o su cierre (insuficiencia). Las más relevantes: estenosis aórtica (EA), insuficiencia mitral (IM), estenosis mitral (EM) e insuficiencia aórtica (IA).",
+     "pregunta_guia": "¿Qué diferencia una estenosis de una insuficiencia valvular?"
+    },
+    "fisiopatologia": {
+     "contenido": "Estenosis: sobrecarga de presión de la cavidad proximal (EA → hipertrofia concéntrica del VI; EM → dilatación de la aurícula izquierda, hipertensión pulmonar, FA). Insuficiencia: sobrecarga de volumen (IM e IA → dilatación e hipertrofia excéntrica). Causas: EA degenerativa calcificada en mayores y bicúspide en jóvenes; EM casi siempre reumática; IM por prolapso, isquemia, endocarditis o dilatación.",
+     "pregunta_guia": "¿Por qué la estenosis da hipertrofia concéntrica y la insuficiencia, excéntrica?"
+    },
+    "diagnostico": {
+     "contenido": "Auscultación orientada, ECG, Rx de tórax y, sobre todo, ecocardiograma Doppler, que mide área valvular, gradientes, regurgitación y función ventricular (define la gravedad). Ecocardiograma transesofágico, ergometría o cateterismo en casos seleccionados.",
+     "pregunta_guia": "¿Qué estudio confirma y gradúa la valvulopatía?"
+    },
+    "clinica": {
+     "contenido": "EA: angina, síncope de esfuerzo e insuficiencia cardíaca; soplo sistólico eyectivo en foco aórtico irradiado al cuello; pulso parvus et tardus. IM: disnea; soplo holosistólico en el ápex irradiado a la axila. EM: disnea, hemoptisis, FA; retumbo diastólico con chasquido de apertura. IA: soplo diastólico aspirativo, pulso saltón y presión diferencial amplia.",
+     "pregunta_guia": "¿Cómo reconocés cada una al auscultar?"
+    },
+    "tratamiento": {
+     "contenido": "El tratamiento definitivo es mecánico: reemplazo valvular quirúrgico o percutáneo (TAVI en la EA de alto riesgo o edad avanzada), reparación mitral, valvuloplastia con balón en la EM. Está indicado sobre todo en la valvulopatía grave sintomática o con disfunción ventricular (verificar con la guía vigente). Tratamiento médico: síntomas de IC (diuréticos), control de la FA y anticoagulación; en la EA cuidado con vasodilatadores y deshidratación.",
+     "pregunta_guia": "¿Cuándo indicás cirugía y qué podés hacer con fármacos?"
+    },
+    "complicaciones": {
+     "contenido": "Insuficiencia cardíaca, FA y embolias (sobre todo EM), endocarditis infecciosa, muerte súbita en la EA grave, hipertensión pulmonar. En prótesis mecánicas: trombosis y sangrado por la anticoagulación.",
+     "pregunta_guia": "¿Qué complicaciones tienen?"
+    },
+    "prevencion": {
+     "contenido": "Prevención de la fiebre reumática: tratar la faringitis estreptocócica con penicilina (prevención primaria) y profilaxis secundaria en quien ya tuvo fiebre reumática. Salud bucal y profilaxis de endocarditis en grupos de alto riesgo (verificar con la guía vigente). Seguimiento ecocardiográfico de las valvulopatías moderadas.",
+     "pregunta_guia": "¿Cómo se previene la valvulopatía reumática?"
+    },
+    "integracion": {
+     "contenido": "Fisiología: ciclo cardíaco, ruidos y soplos. Patología: calcificación y fiebre reumática. Infectología: estreptococo y endocarditis. Cirugía: reemplazo valvular. Salud comunitaria: prevención de la fiebre reumática.",
+     "pregunta_guia": "¿Qué materias se juntan en las valvulopatías?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 78 años con dos episodios de síncope al caminar rápido y angina de esfuerzo. Soplo sistólico rudo en foco aórtico irradiado a carótidas; pulso carotídeo lento y débil.",
+    "diferenciales_esperados": [
+     "Estenosis aórtica grave",
+     "Miocardiopatía hipertrófica obstructiva",
+     "Cardiopatía isquémica con arritmia ventricular"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-valvulopatias-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué diferencia una estenosis de una insuficiencia valvular?",
+     "respuesta_modelo": "En la estenosis la válvula no se abre bien: hay un obstáculo al flujo y la cavidad que está antes tiene que generar más presión. En la insuficiencia la válvula no cierra bien: parte de la sangre vuelve hacia atrás y la cavidad recibe más volumen. Las cuatro más importantes son la estenosis y la insuficiencia de las válvulas aórtica y mitral.",
+     "puntos_clave": [
+      "Estenosis: no abre, obstáculo",
+      "Sobrecarga de presión",
+      "Insuficiencia: no cierra, reflujo",
+      "Sobrecarga de volumen",
+      "Aórtica y mitral"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame la fisiopatología de la estenosis aórtica y por qué da angina, síncope e insuficiencia cardíaca.",
+     "respuesta_modelo": "La válvula aórtica calcificada obliga al ventrículo izquierdo a vencer una gran resistencia: aparece una sobrecarga de presión y una hipertrofia concéntrica. Esa hipertrofia aumenta el consumo de oxígeno y comprime la microcirculación, y la perfusión coronaria cae: angina aun sin lesiones coronarias. Con el esfuerzo, la vasodilatación periférica no se compensa porque el gasto está fijo por la estenosis: la presión cae y aparece el síncope. Con el tiempo el ventrículo rígido y luego agotado lleva a la insuficiencia cardíaca, que marca muy mal pronóstico sin reemplazo valvular.",
+     "puntos_clave": [
+      "Sobrecarga de presión",
+      "Hipertrofia concéntrica",
+      "Angina por desbalance de O₂",
+      "Síncope: gasto fijo",
+      "IC: mal pronóstico sin reemplazo"
+     ],
+     "repregunta": "¿Por qué los vasodilatadores son peligrosos en la EA grave?"
+    },
+    {
+     "id": "e2-valvulopatias-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué estudio confirma una valvulopatía y qué mide?",
+     "respuesta_modelo": "El ecocardiograma Doppler transtorácico. Muestra la anatomía de la válvula, mide el área valvular y los gradientes en las estenosis, cuantifica la regurgitación en las insuficiencias y evalúa el tamaño y la función de los ventrículos y la presión pulmonar. Con eso gradúo la gravedad y decido el momento de la cirugía. El transesofágico lo reservo para ver mejor la mitral, buscar endocarditis o planificar una intervención.",
+     "puntos_clave": [
+      "Ecocardiograma Doppler",
+      "Área y gradientes",
+      "Cuantifica la regurgitación",
+      "Función ventricular y presión pulmonar",
+      "Transesofágico en casos seleccionados"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Describime el soplo de la estenosis aórtica, de la insuficiencia mitral y de la estenosis mitral.",
+     "respuesta_modelo": "La estenosis aórtica da un soplo sistólico eyectivo, rudo, en el foco aórtico, que irradia al cuello, con pulso parvus et tardus. La insuficiencia mitral, un soplo holosistólico en el ápex que irradia a la axila. La estenosis mitral, un retumbo diastólico en el ápex, precedido por un chasquido de apertura y con refuerzo presistólico si está en ritmo sinusal. La insuficiencia aórtica, un soplo diastólico aspirativo en el borde esternal izquierdo, con pulso saltón.",
+     "puntos_clave": [
+      "EA: sistólico eyectivo, irradia al cuello",
+      "IM: holosistólico apical a la axila",
+      "EM: retumbo diastólico y chasquido",
+      "IA: diastólico aspirativo y pulso saltón"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Criterios: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Cuándo indicás el reemplazo de una válvula aórtica estenótica y cómo se hace?",
+     "respuesta_modelo": "Cuando la estenosis es grave y da síntomas, angina, síncope o insuficiencia cardíaca, o cuando es grave y el ventrículo empieza a fallar aunque no haya síntomas. El reemplazo puede ser quirúrgico o percutáneo con TAVI, que se prefiere en mayores o en pacientes de alto riesgo quirúrgico; lo decide un equipo cardiológico. No hay un fármaco que frene la estenosis: el tratamiento médico solo alivia síntomas.",
+     "puntos_clave": [
+      "Grave y sintomática",
+      "Grave con disfunción del VI",
+      "Quirúrgico o TAVI",
+      "Decisión de equipo",
+      "Sin fármaco que la frene"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones tiene la estenosis mitral?",
+     "respuesta_modelo": "La aurícula izquierda se dilata y aparece fibrilación auricular, con alto riesgo de embolias y ACV; por eso en la estenosis mitral con FA se anticoagula con antagonistas de la vitamina K. La presión se transmite hacia atrás: congestión pulmonar, hemoptisis, hipertensión pulmonar y, al final, falla del ventrículo derecho. También endocarditis.",
+     "puntos_clave": [
+      "Dilatación auricular y FA",
+      "Embolias y ACV",
+      "Anticoagular con anti-vitamina K",
+      "Hipertensión pulmonar",
+      "Falla derecha"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previene la valvulopatía reumática?",
+     "respuesta_modelo": "Previniendo la fiebre reumática: tratar bien la faringitis por estreptococo del grupo A con penicilina es la prevención primaria. Quien ya tuvo fiebre reumática recibe profilaxis secundaria con penicilina benzatínica durante años para evitar nuevos brotes que dañen las válvulas. Es una enfermedad ligada a la pobreza y al hacinamiento, así que también es un problema de salud pública.",
+     "puntos_clave": [
+      "Fiebre reumática",
+      "Tratar la faringitis estreptocócica",
+      "Profilaxis secundaria con penicilina",
+      "Determinantes sociales"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame las valvulopatías con tres materias.",
+     "respuesta_modelo": "Fisiología: el ciclo cardíaco explica en qué momento suena cada soplo. Infectología: el estreptococo del grupo A explica la fiebre reumática y las válvulas dañadas favorecen la endocarditis. Cirugía: el reemplazo valvular es el único tratamiento que cambia la historia natural. Y salud comunitaria: tratar la faringitis es prevención.",
+     "puntos_clave": [
+      "Fisiología: ciclo y soplos",
+      "Infectología: fiebre reumática y endocarditis",
+      "Cirugía: reemplazo",
+      "Comunitaria: tratar faringitis"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Soplo diastólico apical.",
+     "tipo": "diferenciales",
+     "enunciado": "Mujer de 35 años con disnea, FA y un retumbo diastólico apical. ¿Qué diferenciales considerás?",
+     "esperados": [
+      "Estenosis mitral reumática",
+      "Mixoma auricular izquierdo",
+      "Insuficiencia aórtica (soplo de Austin Flint)"
+     ]
+    },
+    {
+     "id": "e2-valvulopatias-q10",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Soplos clásicos.",
+     "tipo": "opcion_multiple",
+     "enunciado": "Soplo holosistólico en el ápex que irradia a la axila. ¿Qué valvulopatía es?",
+     "opciones": [
+      {
+       "texto": "Insuficiencia mitral",
+       "correcta": true,
+       "explicacion": "Correcto."
+      },
+      {
+       "texto": "Estenosis aórtica",
+       "correcta": false,
+       "explicacion": "Es sistólico eyectivo en foco aórtico, irradiado al cuello."
+      },
+      {
+       "texto": "Estenosis mitral",
+       "correcta": false,
+       "explicacion": "Es diastólico."
+      },
+      {
+       "texto": "Insuficiencia aórtica",
+       "correcta": false,
+       "explicacion": "Es diastólico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "e2-shock",
+   "tipo": "patologia",
+   "titulo": "Shock: hipovolémico, cardiogénico, distributivo y obstructivo",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Insuficiencia circulatoria aguda con hipoperfusión tisular que lleva a disoxia celular. Suele haber hipotensión (PAS < 90 o PAM < 65 mmHg), lactato elevado y signos de hipoperfusión: oliguria, alteración de la conciencia, piel fría y moteada, relleno capilar lento (verificar con la guía vigente).",
+     "pregunta_guia": "¿Qué es el shock y cómo se reconoce?"
+    },
+    "fisiopatologia": {
+     "contenido": "PAM = gasto cardíaco × resistencia vascular sistémica; el gasto depende de la precarga, la contractilidad y la poscarga. Hipovolémico: cae la precarga (hemorragia, pérdidas). Cardiogénico: falla la bomba (IAM extenso). Distributivo: cae la resistencia por vasodilatación (sepsis, anafilaxia, neurogénico). Obstructivo: algo impide el llenado o la eyección (TEP masivo, taponamiento, neumotórax a tensión). La hipoperfusión lleva a metabolismo anaerobio, lactato y falla de órganos.",
+     "pregunta_guia": "¿Qué determinante falla en cada tipo de shock?"
+    },
+    "diagnostico": {
+     "contenido": "Clínica + lactato + gases + función de órganos. Para el tipo: examen (yugulares, pulmones, piel fría o caliente), ecografía a pie de cama (función del VI, VD dilatado, derrame pericárdico, vena cava, líquido libre, neumotórax), ECG, troponina. Perfil hemodinámico: hipovolémico y cardiogénico con resistencias altas y piel fría; distributivo con resistencias bajas y piel caliente al inicio; obstructivo y cardiogénico con yugulares ingurgitadas.",
+     "pregunta_guia": "¿Cómo distinguís el tipo de shock al lado de la cama?"
+    },
+    "clinica": {
+     "contenido": "Taquicardia, hipotensión, taquipnea, oliguria, confusión, piel fría y sudorosa con relleno capilar lento (o caliente en el distributivo inicial), moteado. Pistas por tipo: sangrado o deshidratación; dolor torácico y crepitantes; fiebre o foco infeccioso; urticaria y broncoespasmo; yugulares ingurgitadas con pulmones limpios (obstructivo).",
+     "pregunta_guia": "¿Qué signos de hipoperfusión buscás?"
+    },
+    "tratamiento": {
+     "contenido": "Reanimación inmediata (vía aérea, oxígeno, accesos) y tratar la causa. Hipovolémico: cristaloides y, si es hemorrágico, hemoderivados y control del sangrado. Distributivo séptico: cristaloides, antibióticos y noradrenalina para una PAM de 65 mmHg (verificar con la guía vigente). Anafiláctico: adrenalina intramuscular. Cardiogénico: revascularización si es por IAM, inotrópicos (dobutamina), vasopresor si hace falta, evitar sobrecarga de volumen. Obstructivo: pericardiocentesis, descompresión del neumotórax, trombólisis en el TEP masivo.",
+     "pregunta_guia": "¿Qué tratamiento corresponde a cada tipo?"
+    },
+    "complicaciones": {
+     "contenido": "Falla multiorgánica: insuficiencia renal aguda, SDRA, falla hepática, encefalopatía, CID, isquemia intestinal; paro cardíaco y muerte. Complicaciones del tratamiento: sobrecarga de volumen, arritmias por vasopresores.",
+     "pregunta_guia": "¿Qué pasa si el shock no se revierte?"
+    },
+    "prevencion": {
+     "contenido": "Reconocimiento y tratamiento precoz de sus causas: control del sangrado y del trauma, reposición en diarreas y deshidratación, sepsis tratada a tiempo, reperfusión rápida del IAM, adrenalina autoinyectable en alérgicos graves, prevención de la trombosis venosa.",
+     "pregunta_guia": "¿Cómo se previene el shock?"
+    },
+    "integracion": {
+     "contenido": "Fisiología: gasto cardíaco y resistencia vascular. Farmacología: vasopresores e inotrópicos. Cirugía: hemorragia y trauma. Infectología: sepsis. Clínica: IAM y TEP.",
+     "pregunta_guia": "¿Qué materias se juntan en el shock?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 30 años, víctima de un accidente de moto, pálido, frío y confuso. FC 130 lpm, TA 80/50 mmHg. Abdomen distendido y doloroso.",
+    "diferenciales_esperados": [
+     "Shock hipovolémico hemorrágico",
+     "Shock obstructivo por neumotórax a tensión o taponamiento",
+     "Shock neurogénico por lesión medular"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-shock-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Definime shock.",
+     "respuesta_modelo": "Es una insuficiencia circulatoria aguda en la que el aporte de oxígeno no alcanza para las necesidades de los tejidos: hay hipoperfusión y disoxia celular. Lo reconozco por la combinación de hipotensión, en general PAS menor de 90 o PAM menor de 65, lactato elevado y signos de hipoperfusión: oliguria, alteración de la conciencia, piel fría y moteada y relleno capilar lento. La hipotensión no es obligatoria al principio: un paciente puede estar en shock compensado.",
+     "puntos_clave": [
+      "Insuficiencia circulatoria aguda",
+      "Hipoperfusión y disoxia celular",
+      "Hipotensión y lactato elevado",
+      "Signos de hipoperfusión",
+      "Puede haber shock compensado"
+     ]
+    },
+    {
+     "id": "e2-shock-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Clasificame el shock según el determinante hemodinámico que falla.",
+     "respuesta_modelo": "La presión media depende del gasto cardíaco y de la resistencia vascular, y el gasto, de la precarga, la contractilidad y la poscarga. En el hipovolémico cae la precarga por hemorragia o pérdidas. En el cardiogénico falla la contractilidad, típicamente por un infarto extenso. En el distributivo cae la resistencia por vasodilatación, como en la sepsis, la anafilaxia o la lesión medular. En el obstructivo algo impide el llenado o la eyección: TEP masivo, taponamiento cardíaco o neumotórax a tensión.",
+     "puntos_clave": [
+      "PAM = GC × RVS",
+      "Hipovolémico: precarga",
+      "Cardiogénico: contractilidad",
+      "Distributivo: resistencia",
+      "Obstructivo: llenado o eyección"
+     ],
+     "repregunta": "¿Cómo se ve cada uno en la ecografía?"
+    },
+    {
+     "id": "e2-shock-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo diferenciás el tipo de shock al lado de la cama?",
+     "respuesta_modelo": "Con el examen y la ecografía. Si la piel está fría y las yugulares planas pienso en hipovolémico; si está fría con yugulares ingurgitadas y crepitantes, cardiogénico; si está caliente al inicio, con pulsos amplios y fiebre o urticaria, distributivo; y si hay yugulares ingurgitadas con pulmones limpios, obstructivo. La ecografía a pie de cama muestra la función del ventrículo izquierdo, un ventrículo derecho dilatado en el TEP, el derrame pericárdico, la vena cava colapsada o plena, líquido libre y el neumotórax. Sumo lactato, gases, ECG y troponina.",
+     "puntos_clave": [
+      "Piel fría o caliente",
+      "Yugulares planas o ingurgitadas",
+      "Ecografía a pie de cama",
+      "Lactato, gases, ECG, troponina"
+     ]
+    },
+    {
+     "id": "e2-shock-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué signos de hipoperfusión buscás en un paciente en shock?",
+     "respuesta_modelo": "Taquicardia y taquipnea, hipotensión, oliguria, alteración de la conciencia, piel fría, pálida y sudorosa con relleno capilar mayor de dos o tres segundos y piel moteada, sobre todo en las rodillas. Y en el laboratorio, lactato elevado. Son los mismos que uso para evaluar si la reanimación está funcionando.",
+     "puntos_clave": [
+      "Taquicardia y taquipnea",
+      "Oliguria",
+      "Conciencia alterada",
+      "Relleno capilar lento y moteado",
+      "Lactato elevado"
+     ]
+    },
+    {
+     "id": "e2-shock-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Metas y dosis: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "Contame el tratamiento de cada tipo de shock.",
+     "respuesta_modelo": "En todos, reanimación inmediata: oxígeno, accesos venosos, monitoreo, y tratar la causa. En el hipovolémico, cristaloides y, si es hemorrágico, hemoderivados y control del sangrado. En el séptico, cristaloides, antibióticos tempranos, control del foco y noradrenalina para una PAM de 65. En el anafiláctico, adrenalina intramuscular. En el cardiogénico, revascularización si es por un infarto, dobutamina como inotrópico, vasopresor si la presión no alcanza y cuidado con el volumen. En el obstructivo, resolver la obstrucción: pericardiocentesis, descompresión del neumotórax o trombólisis en el TEP masivo.",
+     "puntos_clave": [
+      "Reanimación y causa",
+      "Hipovolémico: volumen y sangre",
+      "Séptico: antibiótico y noradrenalina",
+      "Anafiláctico: adrenalina IM",
+      "Cardiogénico: reperfusión e inotrópico",
+      "Obstructivo: resolver la obstrucción"
+     ]
+    },
+    {
+     "id": "e2-shock-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué es la falla multiorgánica en el shock?",
+     "respuesta_modelo": "Es la disfunción progresiva de varios órganos por la hipoperfusión, la inflamación y la reperfusión: insuficiencia renal aguda, síndrome de distrés respiratorio agudo, falla hepática, encefalopatía, coagulación intravascular diseminada e isquemia intestinal. Cuantos más órganos fallan, mayor es la mortalidad; por eso el tiempo hasta revertir el shock es clave.",
+     "puntos_clave": [
+      "Varios órganos",
+      "Renal, pulmonar, hepático, cerebral",
+      "CID e isquemia intestinal",
+      "Más órganos, más mortalidad",
+      "El tiempo es clave"
+     ]
+    },
+    {
+     "id": "e2-shock-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previene el shock?",
+     "respuesta_modelo": "Tratando a tiempo sus causas: control del sangrado en el trauma, reposición precoz en las diarreas y la deshidratación, sobre todo en niños y mayores, reconocimiento temprano de la sepsis, reperfusión rápida del infarto, adrenalina autoinyectable en quien tuvo anafilaxia y profilaxis de la trombosis en pacientes internados.",
+     "puntos_clave": [
+      "Control del sangrado",
+      "Rehidratación precoz",
+      "Sepsis temprana",
+      "Reperfusión del IAM",
+      "Adrenalina autoinyectable"
+     ]
+    },
+    {
+     "id": "e2-shock-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame el shock con tres materias.",
+     "respuesta_modelo": "Fisiología: el gasto cardíaco y la resistencia vascular explican la clasificación. Farmacología: la noradrenalina sube la resistencia por receptores alfa y la dobutamina mejora la contractilidad por beta 1. Cirugía: el shock hemorrágico se resuelve controlando el sangrado. E Infectología: la sepsis es la causa más frecuente de shock distributivo.",
+     "puntos_clave": [
+      "Fisiología: GC y RVS",
+      "Farmacología: noradrenalina y dobutamina",
+      "Cirugía: hemorragia",
+      "Infectología: sepsis"
+     ]
+    },
+    {
+     "id": "e2-shock-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Yugulares altas con pulmones limpios: shock obstructivo.",
+     "tipo": "diferenciales",
+     "enunciado": "Paciente con hipotensión, yugulares ingurgitadas y pulmones limpios. ¿Qué causas de shock tenés que pensar?",
+     "esperados": [
+      "Taponamiento cardíaco",
+      "Tromboembolismo pulmonar masivo",
+      "Neumotórax a tensión"
+     ]
+    },
+    {
+     "id": "e2-shock-q10",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Perfiles hemodinámicos.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada tipo de shock con su perfil.",
+     "pares": [
+      [
+       "Hipovolémico",
+       "Precarga baja, resistencia alta"
+      ],
+      [
+       "Cardiogénico",
+       "Gasto bajo, presiones de llenado altas"
+      ],
+      [
+       "Distributivo",
+       "Resistencia baja"
+      ],
+      [
+       "Obstructivo",
+       "Impedimento al llenado o la eyección"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-antianginosos",
+   "tipo": "habilidad",
+   "titulo": "Antianginosos: nitratos, betabloqueantes y bloqueantes cálcicos",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e2-angina"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-consumo-o2-miocardico"
+   ],
+   "ficha": {
+    "definicion": "Los antianginosos alivian la isquemia bajando la demanda de O₂ o aumentando la oferta: nitratos (venodilatación, menos precarga), betabloqueantes (menos frecuencia y contractilidad) y bloqueantes cálcicos (vasodilatación; los no dihidropiridínicos también bajan la frecuencia).",
+    "cadena": [
+     "Causa: desbalance entre demanda y oferta de O₂",
+     "Mecanismo: bajar precarga, frecuencia o contractilidad, o vasodilatar",
+     "Consecuencia clínica: menos episodios de angina"
+    ],
+    "puntos_clave": [
+     "Nitratos: donan óxido nítrico → GMPc → venodilatación",
+     "Efectos adversos de nitratos: cefalea, hipotensión, tolerancia",
+     "Nunca nitratos con inhibidores de PDE5 (sildenafil): hipotensión grave",
+     "Betabloqueantes: bajan la frecuencia y alargan la diástole",
+     "Verapamilo y diltiazem: no combinar con betabloqueantes (bradicardia, bloqueo)"
+    ],
+    "perla_oral": "Los nitratos alivian la angina sobre todo por venodilatación: baja la precarga, baja la tensión parietal y baja el consumo de O₂.",
+    "error_frecuente": "Pensar que los nitratos actúan principalmente dilatando las coronarias.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: tratamiento de la isquemia miocárdica",
+     "Flórez, Farmacología humana: fármacos antianginosos"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-antianginosos-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo alivian la angina los nitratos y por qué no se combinan con sildenafil?",
+     "respuesta_modelo": "Los nitratos liberan óxido nítrico, que activa la guanilato ciclasa del músculo liso y aumenta el GMPc: el músculo se relaja. Actúan sobre todo en las venas: baja el retorno venoso, la precarga y la tensión de la pared, y así baja el consumo de oxígeno; también dilatan coronarias epicárdicas y alivian el vasoespasmo. El sildenafil inhibe la fosfodiesterasa 5, que degrada el GMPc: juntos, el GMPc se acumula y producen una hipotensión grave que puede ser fatal.",
+     "puntos_clave": [
+      "Óxido nítrico → GMPc",
+      "Venodilatación: menos precarga",
+      "Menos tensión parietal y consumo de O₂",
+      "Sildenafil inhibe la PDE5",
+      "Juntos: hipotensión grave"
+     ]
+    },
+    {
+     "id": "farmaco1-antianginosos-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Mecanismos antianginosos.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada fármaco con su mecanismo antianginoso principal.",
+     "pares": [
+      [
+       "Nitroglicerina",
+       "Baja la precarga"
+      ],
+      [
+       "Atenolol",
+       "Baja frecuencia y contractilidad"
+      ],
+      [
+       "Amlodipina",
+       "Vasodilatación arterial"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco1-antianginosos-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Ojo con los bloqueantes cálcicos no dihidropiridínicos.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué combinación es peligrosa en un paciente con angina?",
+     "opciones": [
+      {
+       "texto": "Verapamilo + betabloqueante",
+       "correcta": true,
+       "explicacion": "Correcto: suman bradicardia y bloqueo AV."
+      },
+      {
+       "texto": "Amlodipina + betabloqueante",
+       "correcta": false,
+       "explicacion": "Es una combinación útil: la dihidropiridina no frena el nodo."
+      },
+      {
+       "texto": "Aspirina + estatina",
+       "correcta": false,
+       "explicacion": "Es la base de la prevención."
+      },
+      {
+       "texto": "Nitrato + betabloqueante",
+       "correcta": false,
+       "explicacion": "Se complementan: el betabloqueante evita la taquicardia refleja."
+      }
+     ]
+    },
+    {
+     "id": "farmaco1-antianginosos-q4",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "Verdadero: por eso se deja un intervalo libre de nitrato, habitualmente nocturno.",
+     "tipo": "vf",
+     "enunciado": "El uso continuo de nitratos sin intervalo libre puede producir tolerancia.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-control-frecuencia-antiarritmicos",
+   "tipo": "habilidad",
+   "titulo": "Control de frecuencia y antiarrítmicos",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e2-arritmias"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-potencial-accion-cardiaco"
+   ],
+   "ficha": {
+    "definicion": "En la FA se controla la frecuencia frenando el nodo AV (betabloqueantes, bloqueantes cálcicos no dihidropiridínicos, digoxina) o se busca el ritmo sinusal con antiarrítmicos (amiodarona, flecainida) o cardioversión.",
+    "cadena": [
+     "Causa: muchos impulsos auriculares llegan al nodo AV",
+     "Mecanismo: frenar el nodo o estabilizar la membrana",
+     "Consecuencia clínica: baja la frecuencia o vuelve el ritmo sinusal"
+    ],
+    "puntos_clave": [
+     "Betabloqueantes: primera línea para la frecuencia",
+     "Diltiazem y verapamilo: no en IC con FE reducida",
+     "Digoxina: útil en IC o sedentarios; ventana terapéutica estrecha",
+     "Amiodarona: eficaz pero tóxica (tiroides, pulmón, hígado)",
+     "Flecainida: no en cardiopatía estructural"
+    ],
+    "perla_oral": "Para la frecuencia freno el nodo; para el ritmo cambio la aurícula: son estrategias distintas con fármacos distintos.",
+    "error_frecuente": "Usar verapamilo en una taquicardia de QRS ancho (si es ventricular puede producir colapso).",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: fármacos antiarrítmicos",
+     "Flórez, Farmacología humana: antiarrítmicos"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-control-frecuencia-antiarritmicos-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Precauciones clásicas.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada fármaco con su efecto adverso o precaución.",
+     "pares": [
+      [
+       "Amiodarona",
+       "Hipo o hipertiroidismo"
+      ],
+      [
+       "Digoxina",
+       "Intoxicación con náuseas y visión amarilla"
+      ],
+      [
+       "Verapamilo",
+       "Contraindicado en IC con FE reducida"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco1-control-frecuencia-antiarritmicos-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué diferencia hay entre controlar la frecuencia y controlar el ritmo en la FA?",
+     "respuesta_modelo": "Controlar la frecuencia es aceptar que la aurícula fibrila pero evitar que el ventrículo vaya rápido: freno el nodo AV con betabloqueantes, diltiazem o verapamilo, o digoxina. Controlar el ritmo es intentar volver a ritmo sinusal y mantenerlo, con cardioversión eléctrica o farmacológica y antiarrítmicos como amiodarona o flecainida, o con ablación. En los dos casos la anticoagulación se decide por el riesgo embólico, no por la estrategia elegida.",
+     "puntos_clave": [
+      "Frecuencia: frenar el nodo AV",
+      "Ritmo: volver a sinusal",
+      "Fármacos distintos para cada una",
+      "Ablación como opción de ritmo",
+      "Anticoagulación según riesgo, no según estrategia"
+     ]
+    },
+    {
+     "id": "farmaco1-control-frecuencia-antiarritmicos-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: la hipopotasemia favorece la unión de la digoxina a la bomba Na⁺/K⁺.",
+     "tipo": "vf",
+     "enunciado": "La digoxina tiene una ventana terapéutica estrecha y su toxicidad aumenta con la hipopotasemia.",
+     "correcta": true
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-vasopresores-inotropicos",
+   "tipo": "habilidad",
+   "titulo": "Vasopresores e inotrópicos",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e2-shock",
+    "e3-sepsis"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-funcion-ventricular"
+   ],
+   "ficha": {
+    "definicion": "Los vasopresores suben la resistencia vascular (noradrenalina, sobre todo α1; vasopresina) y los inotrópicos aumentan la contractilidad (dobutamina, β1). La adrenalina hace ambas cosas y es el fármaco de la anafilaxia.",
+    "cadena": [
+     "Causa: presión insuficiente para perfundir los órganos",
+     "Mecanismo: vasoconstricción (α1, V1) o más contractilidad (β1)",
+     "Consecuencia clínica: sube la PAM o el gasto cardíaco"
+    ],
+    "puntos_clave": [
+     "Noradrenalina: vasopresor de primera línea en el shock séptico",
+     "Vasopresina: se suma para ahorrar noradrenalina",
+     "Dobutamina: inotrópico en el shock cardiogénico",
+     "Adrenalina IM: primera línea en la anafilaxia",
+     "Efectos adversos: arritmias, isquemia periférica e intestinal"
+    ],
+    "perla_oral": "Vasopresor para la resistencia, inotrópico para la bomba: primero preguntá qué falla.",
+    "error_frecuente": "Usar vasopresores sin haber repuesto volumen en el hipovolémico.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: agonistas adrenérgicos",
+     "Surviving Sepsis Campaign (verificar con la guía vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-vasopresores-inotropicos-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Elección según el tipo de shock.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada fármaco con su uso principal.",
+     "pares": [
+      [
+       "Noradrenalina",
+       "Shock séptico"
+      ],
+      [
+       "Dobutamina",
+       "Shock cardiogénico"
+      ],
+      [
+       "Adrenalina IM",
+       "Anafilaxia"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco1-vasopresores-inotropicos-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Inotrópico β1.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Sobre qué receptor actúa principalmente la dobutamina?",
+     "opciones": [
+      {
+       "texto": "β1 adrenérgico",
+       "correcta": true,
+       "explicacion": "Correcto: aumenta la contractilidad."
+      },
+      {
+       "texto": "α1 adrenérgico",
+       "correcta": false,
+       "explicacion": "Es el principal de la noradrenalina."
+      },
+      {
+       "texto": "V1 de vasopresina",
+       "correcta": false,
+       "explicacion": "Es el de la vasopresina."
+      },
+      {
+       "texto": "D1 dopaminérgico",
+       "correcta": false,
+       "explicacion": "No es su blanco principal."
+      }
+     ]
+    },
+    {
+     "id": "farmaco1-vasopresores-inotropicos-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Metas: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Por qué la noradrenalina es el vasopresor de primera línea en el shock séptico?",
+     "respuesta_modelo": "Porque el problema principal del shock séptico es la vasodilatación: cae la resistencia vascular. La noradrenalina actúa sobre todo en receptores alfa 1 y sube la resistencia y la presión media, con algo de efecto beta 1 que sostiene el gasto, y produce menos arritmias que la dopamina. Se usa para lograr una PAM de alrededor de 65 mmHg después de, o junto con, la reposición de volumen, y si no alcanza se suma vasopresina.",
+     "puntos_clave": [
+      "Vasodilatación del séptico",
+      "α1: sube la resistencia",
+      "Algo de β1",
+      "Menos arritmias que dopamina",
+      "PAM 65; sumar vasopresina"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-ciclo-cardiaco-soplos",
+   "tipo": "habilidad",
+   "titulo": "Ciclo cardíaco, ruidos y soplos",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e2-valvulopatias"
+   ],
+   "requiere": [],
+   "integra": [],
+   "ficha": {
+    "definicion": "El ciclo cardíaco alterna sístole y diástole. El primer ruido (R1) es el cierre de las válvulas mitral y tricúspide; el segundo (R2), el de la aórtica y la pulmonar. Los soplos sistólicos suenan entre R1 y R2 y los diastólicos entre R2 y R1.",
+    "cadena": [
+     "Causa: válvula estrecha o que no cierra",
+     "Mecanismo: flujo turbulento en un momento del ciclo",
+     "Consecuencia clínica: soplo con un tiempo, foco e irradiación característicos"
+    ],
+    "puntos_clave": [
+     "R1: cierre mitral y tricúspide (inicio de la sístole)",
+     "R2: cierre aórtico y pulmonar (inicio de la diástole)",
+     "Sístole: abiertas aórtica y pulmonar; cerradas las AV",
+     "Diástole: abiertas mitral y tricúspide",
+     "Estenosis aórtica e insuficiencia mitral: sistólicos; estenosis mitral e insuficiencia aórtica: diastólicos"
+    ],
+    "perla_oral": "Para saber cuándo suena un soplo pensá qué válvula debería estar abierta y cuál cerrada en ese momento.",
+    "error_frecuente": "Decir que R1 es el cierre de las semilunares.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: el corazón como bomba; ruidos cardíacos",
+     "Argente–Álvarez, Semiología médica: auscultación cardíaca"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-ciclo-cardiaco-soplos-q1",
+     "tronco": "Fisiología",
+     "faceta": "clinica",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Sístole: abren semilunares; diástole: abren AV.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada valvulopatía con el momento de su soplo.",
+     "pares": [
+      [
+       "Estenosis aórtica",
+       "Sistólico"
+      ],
+      [
+       "Insuficiencia mitral",
+       "Sistólico"
+      ],
+      [
+       "Estenosis mitral",
+       "Diastólico"
+      ],
+      [
+       "Insuficiencia aórtica",
+       "Diastólico"
+      ]
+     ]
+    },
+    {
+     "id": "fisiologia-ciclo-cardiaco-soplos-q2",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué la estenosis aórtica da un soplo sistólico y la estenosis mitral uno diastólico?",
+     "respuesta_modelo": "Porque cada válvula estenótica hace ruido cuando la sangre la atraviesa abierta. La aórtica se abre en la sístole, cuando el ventrículo eyecta: el flujo turbulento a través de una válvula estrecha produce un soplo sistólico. La mitral se abre en la diástole, cuando la aurícula vacía en el ventrículo: si está estrecha, el soplo es diastólico. Con las insuficiencias es al revés: suenan cuando la válvula debería estar cerrada.",
+     "puntos_clave": [
+      "Estenosis suena con la válvula abierta",
+      "Aórtica abre en sístole",
+      "Mitral abre en diástole",
+      "Insuficiencias: cuando debería estar cerrada"
+     ]
+    },
+    {
+     "id": "fisiologia-ciclo-cardiaco-soplos-q3",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "R1 marca el inicio de la sístole.",
+     "tipo": "completar",
+     "enunciado": "El primer ruido cardíaco corresponde al cierre de las válvulas mitral y ____.",
+     "respuestas_aceptadas": [
+      "tricúspide",
+      "tricuspide"
+     ]
+    }
+   ]
+  }
+ ]
+}

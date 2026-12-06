@@ -1,0 +1,1157 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 2,
+  "total": 3,
+  "bloque": "Clínica y Terapéutica"
+ },
+ "semana": {
+  "numero": 3,
+  "eje": "E2",
+  "titulo": "Cardiovascular: hipertensión, crisis, aterosclerosis e insuficiencia cardíaca"
+ },
+ "nodos": [
+  {
+   "slug": "e2-hta",
+   "tipo": "patologia",
+   "titulo": "Hipertensión arterial",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Elevación sostenida de la presión arterial. Las guías europeas y el consenso argentino la definen como ≥140/90 mmHg en consultorio, confirmada en varias visitas o con MAPA/AMPA; la guía estadounidense usa ≥130/80 (verificar con la guía vigente). Es primaria (esencial) en la gran mayoría y secundaria cuando hay una causa identificable.",
+     "pregunta_guia": "¿Qué es la hipertensión arterial y cómo se confirma el diagnóstico?"
+    },
+    "fisiopatologia": {
+     "contenido": "PAM = gasto cardíaco × resistencia periférica. En la esencial se combinan más tono simpático, activación del SRAA, retención de sodio por el riñón (presión-natriuresis desplazada), rigidez arterial y factores genéticos y ambientales (sal, obesidad, alcohol, sedentarismo). La presión sostenida remodela arteriolas y ventrículo izquierdo y daña órganos blanco.",
+     "pregunta_guia": "¿Qué mecanismos sostienen la presión elevada y por qué daña órganos?"
+    },
+    "diagnostico": {
+     "contenido": "Medición correcta (reposo, brazalete adecuado, ambos brazos, varias tomas) y confirmación fuera del consultorio (MAPA o AMPA) para descartar guardapolvo blanco y detectar hipertensión enmascarada. Evaluación inicial: laboratorio (glucemia, perfil lipídico, creatinina con filtrado, ionograma, orina con albuminuria), ECG y fondo de ojo; ecocardiograma según caso. Buscar causa secundaria si es joven, grave, resistente o de inicio brusco.",
+     "pregunta_guia": "¿Cómo confirmás la hipertensión y qué estudios pedís de entrada?"
+    },
+    "clinica": {
+     "contenido": "Habitualmente asintomática: 'asesina silenciosa'. Se detecta en controles. Los síntomas aparecen por daño de órgano blanco (disnea por insuficiencia cardíaca, angina, déficit neurológico, claudicación) o en crisis. Pistas de causa secundaria: hipopotasemia (hiperaldosteronismo), crisis de cefalea, sudoración y palpitaciones (feocromocitoma), ronquido y somnolencia (apnea), soplo abdominal (renovascular).",
+     "pregunta_guia": "¿Cómo se presenta y qué datos te hacen pensar en una hipertensión secundaria?"
+    },
+    "tratamiento": {
+     "contenido": "Cambios de estilo de vida para todos: menos sal, descenso de peso, actividad física, menos alcohol, dejar de fumar. Fármacos de primera línea: IECA o ARA II, bloqueantes cálcicos dihidropiridínicos y diuréticos tiazídicos o similares; las guías actuales sugieren empezar con combinación en dosis bajas, idealmente en un solo comprimido (verificar con la guía vigente). Betabloqueantes si hay indicación específica (cardiopatía isquémica, IC, FA). No combinar IECA con ARA II; ambos contraindicados en el embarazo.",
+     "pregunta_guia": "¿Con qué tratás, por qué esos fármacos y no otros?"
+    },
+    "complicaciones": {
+     "contenido": "Corazón: hipertrofia del VI, cardiopatía isquémica, insuficiencia cardíaca, FA. Cerebro: ACV isquémico y hemorrágico, demencia vascular. Riñón: nefroesclerosis y enfermedad renal crónica. Retina: retinopatía hipertensiva. Arterias: aneurisma y disección de aorta, enfermedad arterial periférica. Crisis hipertensivas.",
+     "pregunta_guia": "¿Qué pasa si no se trata?"
+    },
+    "prevencion": {
+     "contenido": "Poblacional: reducción del sodio en alimentos procesados, actividad física, control del peso, ambientes libres de humo. Individual: medir la presión a todo adulto en cada consulta y periódicamente; estrategia de riesgo cardiovascular global (en Argentina, iniciativa HEARTS de OPS/OMS (verificar con la guía vigente)). Adherencia y seguimiento en atención primaria.",
+     "pregunta_guia": "¿Cómo se previene y detecta a nivel poblacional?"
+    },
+    "integracion": {
+     "contenido": "Fisiología: SRAA y presión-natriuresis. Histología: aparato yuxtaglomerular y pared arterial. Patología: arteriolosclerosis e hipertrofia concéntrica. Farmacología: IECA, ARA II, bloqueantes cálcicos, tiazidas. Oftalmología: fondo de ojo. Salud comunitaria: tamizaje y adherencia.",
+     "pregunta_guia": "¿Qué materias te ayudan a entender este caso?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 52 años, chofer, obeso y fumador, con presión de 156/98 mmHg en dos consultas. Sin síntomas. Potasio en sangre de 3,1 mEq/L sin diuréticos.",
+    "diferenciales_esperados": [
+     "Hipertensión esencial",
+     "Hiperaldosteronismo primario",
+     "Síndrome de apnea del sueño"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-hta-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Umbrales según guía: verificar la vigente.",
+     "tipo": "oral",
+     "enunciado": "Definime hipertensión arterial y decime cómo confirmás el diagnóstico.",
+     "respuesta_modelo": "Es la elevación sostenida de la presión arterial: en consultorio, 140/90 mmHg o más según el consenso argentino y las guías europeas; la guía estadounidense baja el umbral a 130/80. Una sola toma no alcanza: la confirmo en varias consultas con técnica correcta o, mejor, con monitoreo ambulatorio (MAPA) o domiciliario (AMPA), que además detectan el guardapolvo blanco y la hipertensión enmascarada. Después la clasifico en primaria o secundaria.",
+     "puntos_clave": [
+      "Elevación sostenida",
+      "≥140/90 en consultorio (130/80 en la guía de EE. UU.)",
+      "Varias tomas con buena técnica",
+      "MAPA o AMPA",
+      "Primaria vs secundaria"
+     ]
+    },
+    {
+     "id": "e2-hta-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame la fisiopatología de la hipertensión esencial.",
+     "respuesta_modelo": "La presión media depende del gasto cardíaco y de la resistencia periférica. En la esencial no hay una sola causa: el riñón necesita más presión para eliminar el sodio (la curva presión-natriuresis se desplaza), hay más actividad simpática y del sistema renina-angiotensina-aldosterona, y las arterias se vuelven más rígidas. Sobre una base genética actúan la sal, la obesidad, el alcohol y el sedentarismo. Con el tiempo la presión remodela las arteriolas y el ventrículo izquierdo, y eso perpetúa la hipertensión y daña los órganos blanco.",
+     "puntos_clave": [
+      "PAM = GC × RVP",
+      "Presión-natriuresis desplazada",
+      "Simpático y SRAA",
+      "Rigidez arterial",
+      "Remodelado y daño de órgano blanco"
+     ],
+     "repregunta": "¿Por qué la sal sube la presión en algunas personas y en otras no?"
+    },
+    {
+     "id": "e2-hta-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Tenés un paciente recién diagnosticado. ¿Qué estudios pedís y para qué?",
+     "respuesta_modelo": "Pido estudios para tres cosas: buscar daño de órgano blanco, estimar el riesgo cardiovascular y detectar causas secundarias. Laboratorio con glucemia, perfil lipídico, creatinina con filtrado estimado, ionograma (el potasio bajo orienta a hiperaldosteronismo) y orina con cociente albúmina/creatinina. ECG para hipertrofia o arritmias. Fondo de ojo. Ecocardiograma si sospecho hipertrofia o insuficiencia cardíaca. Si es joven, grave, resistente o de comienzo brusco, voy a buscar causas secundarias.",
+     "puntos_clave": [
+      "Daño de órgano blanco",
+      "Riesgo cardiovascular global",
+      "Laboratorio con potasio y albuminuria",
+      "ECG y fondo de ojo",
+      "Buscar secundaria si hay pistas"
+     ]
+    },
+    {
+     "id": "e2-hta-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué se dice que la hipertensión es una 'asesina silenciosa' y qué pistas te hacen pensar en una causa secundaria?",
+     "respuesta_modelo": "Porque casi siempre es asintomática: se descubre en un control o cuando ya dañó un órgano, con angina, disnea, un ACV o insuficiencia renal. Pienso en una causa secundaria si aparece en un joven, es grave o resistente a tres fármacos, empeora de golpe, o hay pistas: hipopotasemia (hiperaldosteronismo), crisis de cefalea con sudoración y palpitaciones (feocromocitoma), ronquido y somnolencia diurna (apnea del sueño), soplo abdominal o caída del filtrado con IECA (estenosis renal), o rasgos cushingoides.",
+     "puntos_clave": [
+      "Asintomática",
+      "Se detecta en controles o por daño de órgano",
+      "Joven, grave o resistente",
+      "Hipopotasemia, crisis adrenérgicas, apnea",
+      "Soplo abdominal o caída del filtrado con IECA"
+     ]
+    },
+    {
+     "id": "e2-hta-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Esquema inicial y objetivos: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Cómo tratás a un hipertenso y por qué elegís esos fármacos?",
+     "respuesta_modelo": "Siempre cambios de estilo de vida: menos sal, bajar de peso, actividad física, menos alcohol y dejar de fumar. En fármacos uso los de primera línea, que demostraron reducir eventos: IECA o ARA II, bloqueantes cálcicos dihidropiridínicos y diuréticos tiazídicos o similares. Las guías actuales sugieren empezar con dos en dosis bajas, en un solo comprimido, porque se logra el objetivo más rápido y mejora la adherencia. Los betabloqueantes los dejo para cuando hay otra indicación, como cardiopatía isquémica o insuficiencia cardíaca. No combino IECA con ARA II y no los uso en el embarazo.",
+     "puntos_clave": [
+      "Estilo de vida",
+      "IECA/ARA II, bloqueante cálcico, tiazida",
+      "Combinación en un comprimido",
+      "Betabloqueante si hay indicación",
+      "No IECA + ARA II; no en embarazo"
+     ],
+     "repregunta": "¿Qué controlás en el laboratorio después de empezar un IECA?"
+    },
+    {
+     "id": "e2-hta-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Nombrame el daño de órgano blanco de la hipertensión.",
+     "respuesta_modelo": "En el corazón, hipertrofia del ventrículo izquierdo, cardiopatía isquémica, insuficiencia cardíaca y fibrilación auricular. En el cerebro, ACV isquémico y hemorrágico y deterioro cognitivo. En el riñón, nefroesclerosis con albuminuria y enfermedad renal crónica. En la retina, retinopatía hipertensiva. En las arterias, aneurisma y disección de aorta y enfermedad arterial periférica. Y en cualquier momento, una crisis hipertensiva.",
+     "puntos_clave": [
+      "Corazón: HVI, isquemia, IC, FA",
+      "Cerebro: ACV y demencia",
+      "Riñón: nefroesclerosis",
+      "Retina",
+      "Aorta y arterias periféricas"
+     ]
+    },
+    {
+     "id": "e2-hta-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Programas vigentes en Argentina: verificar.",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previene y se detecta la hipertensión a nivel poblacional?",
+     "respuesta_modelo": "Con medidas para toda la población: menos sodio en los alimentos procesados, promoción de la actividad física y del peso saludable, ambientes libres de humo. Y con tamizaje: medir la presión a todo adulto en las consultas, sin esperar síntomas. En el primer nivel se usa el enfoque de riesgo cardiovascular global y protocolos simples de tratamiento, como la iniciativa HEARTS, con seguimiento y trabajo sobre la adherencia.",
+     "puntos_clave": [
+      "Menos sodio en alimentos",
+      "Actividad física y peso",
+      "Medir la presión a todo adulto",
+      "Riesgo cardiovascular global",
+      "Seguimiento y adherencia en APS"
+     ]
+    },
+    {
+     "id": "e2-hta-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la hipertensión con tres materias.",
+     "respuesta_modelo": "Desde la fisiología, el sistema renina-angiotensina-aldosterona y la presión-natriuresis explican por qué sube la presión y dónde actúan los fármacos. Desde la patología, la arteriolosclerosis y la hipertrofia concéntrica explican el daño de órgano blanco. Desde la farmacología, los IECA y ARA II bloquean ese sistema, las tiazidas eliminan sodio y los bloqueantes cálcicos relajan el músculo liso. Y desde salud comunitaria, el tamizaje y la adherencia deciden si el tratamiento sirve en la vida real.",
+     "puntos_clave": [
+      "Fisiología: SRAA y natriuresis",
+      "Patología: arteriolosclerosis e HVI",
+      "Farmacología: dónde actúa cada grupo",
+      "Comunitaria: tamizaje y adherencia"
+     ]
+    },
+    {
+     "id": "e2-hta-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Joven con hipertensión grave: buscar causa secundaria.",
+     "tipo": "diferenciales",
+     "enunciado": "Mujer de 34 años con presión de 170/105 mmHg, crisis de cefalea, sudoración y palpitaciones. ¿Qué hipertensiones secundarias pensás?",
+     "esperados": [
+      "Feocromocitoma",
+      "Hiperaldosteronismo primario",
+      "Hipertensión renovascular (displasia fibromuscular)"
+     ]
+    },
+    {
+     "id": "e2-hta-q10",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Hipertensión con hipopotasemia espontánea: pensar en hiperaldosteronismo.",
+     "tipo": "opcion_multiple",
+     "enunciado": "Hipertenso con potasio de 3,0 mEq/L sin diuréticos. ¿Qué sospechás primero?",
+     "opciones": [
+      {
+       "texto": "Hiperaldosteronismo primario",
+       "correcta": true,
+       "explicacion": "Correcto: la aldosterona retiene sodio y elimina potasio."
+      },
+      {
+       "texto": "Feocromocitoma",
+       "correcta": false,
+       "explicacion": "Da crisis adrenérgicas, no hipopotasemia típica."
+      },
+      {
+       "texto": "Coartación de aorta",
+       "correcta": false,
+       "explicacion": "Diferencia de pulsos y presión entre brazos y piernas."
+      },
+      {
+       "texto": "Hipotiroidismo",
+       "correcta": false,
+       "explicacion": "Puede dar hipertensión diastólica, no hipopotasemia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "e2-crisis-hipertensiva",
+   "tipo": "patologia",
+   "titulo": "Crisis hipertensiva (urgencia y emergencia)",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Elevación grave de la presión arterial (en general ≥180/110-120 mmHg (verificar con la guía vigente)). Es emergencia si hay daño agudo de órgano blanco y urgencia si no lo hay. La diferencia no es el número sino el daño agudo.",
+     "pregunta_guia": "¿Qué diferencia una urgencia de una emergencia hipertensiva?"
+    },
+    "fisiopatologia": {
+     "contenido": "Un aumento brusco de la resistencia vascular (por ejemplo, por suspensión del tratamiento, simpaticomiméticos o activación del SRAA) supera la autorregulación: en las arteriolas aparecen daño endotelial y necrosis fibrinoide, con isquemia, edema e hiperperfusión. En el cerebro, la falla de la autorregulación produce edema (encefalopatía hipertensiva).",
+     "pregunta_guia": "¿Qué pasa en las arteriolas y en la autorregulación durante una emergencia?"
+    },
+    "diagnostico": {
+     "contenido": "Medir bien y repetir. Buscar daño agudo: examen neurológico, fondo de ojo (hemorragias, exudados, papiledema), auscultación y signos de edema pulmonar, pulsos. Estudios: ECG y troponina, creatinina y orina, hemograma con frotis (anemia hemolítica microangiopática), Rx de tórax; imagen cerebral si hay foco neurológico; angiotomografía si se sospecha disección; test de embarazo en mujer en edad fértil.",
+     "pregunta_guia": "¿Cómo buscás el daño agudo de órgano blanco?"
+    },
+    "clinica": {
+     "contenido": "Urgencia: presión muy alta con síntomas inespecíficos o sin síntomas. Emergencia: encefalopatía hipertensiva (cefalea, confusión, convulsiones), ACV, síndrome coronario agudo, edema agudo de pulmón, disección aórtica (dolor desgarrante), insuficiencia renal aguda, eclampsia.",
+     "pregunta_guia": "¿Qué cuadros configuran una emergencia hipertensiva?"
+    },
+    "tratamiento": {
+     "contenido": "Urgencia: descenso gradual en horas a días con fármacos orales y control ambulatorio cercano; no usar nifedipina sublingual (descensos bruscos e impredecibles). Emergencia: internación en unidad cerrada, fármacos intravenosos titulables (labetalol, nitroglicerina, nitroprusiato, nicardipina, esmolol) y descenso controlado: en general no más del 25 % en la primera hora; excepciones: disección aórtica (bajar rápido la sistólica y la frecuencia) y ACV (metas propias) (verificar con la guía vigente).",
+     "pregunta_guia": "¿Por qué no bajás la presión de golpe y cuáles son las excepciones?"
+    },
+    "complicaciones": {
+     "contenido": "Por la crisis: ACV, IAM, edema pulmonar, disección, insuficiencia renal aguda, muerte. Por el tratamiento: hipoperfusión cerebral, coronaria o renal si se baja demasiado rápido, porque la autorregulación está desplazada en el hipertenso crónico.",
+     "pregunta_guia": "¿Qué riesgos tiene la crisis y qué riesgos tiene tratarla mal?"
+    },
+    "prevencion": {
+     "contenido": "Adherencia al tratamiento crónico (la suspensión es causa frecuente), control de interacciones (AINE, descongestivos), evitar cocaína y anfetaminas, seguimiento estrecho de hipertensos graves y de embarazadas con hipertensión.",
+     "pregunta_guia": "¿Cómo se previenen las crisis?"
+    },
+    "integracion": {
+     "contenido": "Fisiología: autorregulación del flujo cerebral y renal. Patología: necrosis fibrinoide. Farmacología: fármacos IV de vida media corta. Ginecología: preeclampsia y eclampsia. Cirugía: disección aórtica. Oftalmología: papiledema y hemorragias en llama.",
+     "pregunta_guia": "¿Qué otras materias aparecen en una emergencia hipertensiva?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 58 años, hipertenso que abandonó la medicación, llega con presión de 220/130 mmHg, cefalea intensa, confusión y vómitos. Fondo de ojo con papiledema.",
+    "diferenciales_esperados": [
+     "Encefalopatía hipertensiva",
+     "ACV hemorrágico",
+     "Hipertensión endocraneana por otra causa (tumor)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-crisis-hipertensiva-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Umbrales orientativos: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Qué diferencia una urgencia de una emergencia hipertensiva?",
+     "respuesta_modelo": "Las dos son elevaciones graves de la presión, en general por encima de 180 de sistólica o 110-120 de diastólica. La diferencia no es el número sino el daño agudo de órgano blanco: si hay daño agudo, por ejemplo encefalopatía, ACV, síndrome coronario, edema de pulmón, disección o falla renal aguda, es una emergencia y se trata en internación con fármacos intravenosos. Si no hay daño agudo es una urgencia y la presión se baja de forma gradual, en horas o días, con fármacos orales.",
+     "puntos_clave": [
+      "Presión muy elevada en ambas",
+      "Emergencia = daño agudo de órgano blanco",
+      "Ejemplos de daño agudo",
+      "Emergencia: internación y IV",
+      "Urgencia: descenso gradual oral"
+     ],
+     "repregunta": "¿Y si el paciente está asintomático con 200/120?"
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "amarilla",
+     "dificultad": 3,
+     "explicacion": "Metas de descenso: verificar.",
+     "tipo": "oral",
+     "enunciado": "¿Por qué no hay que bajar la presión de golpe en un hipertenso crónico?",
+     "respuesta_modelo": "Porque la autorregulación del flujo cerebral, coronario y renal está desplazada hacia la derecha: esos órganos se acostumbraron a perfundirse con presiones altas. Si la presión baja bruscamente a valores 'normales', quedan por debajo de su límite inferior de autorregulación y se produce isquemia: ACV, infarto o falla renal. Por eso en la emergencia se baja de forma controlada, en general no más del 25 % en la primera hora, y en la urgencia en forma gradual con fármacos orales.",
+     "puntos_clave": [
+      "Autorregulación desplazada a la derecha",
+      "Órganos adaptados a presiones altas",
+      "Bajada brusca = isquemia",
+      "No más del 25 % en la primera hora",
+      "Urgencia: gradual"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Llega un paciente con 210/125 mmHg. ¿Cómo evaluás si hay daño agudo de órgano blanco?",
+     "respuesta_modelo": "Con el interrogatorio y el examen dirigidos a cada órgano: síntomas neurológicos y examen neurológico, dolor torácico o dorsal, disnea y crepitantes, oliguria, y fondo de ojo buscando hemorragias, exudados o papiledema. Pido ECG y troponina, creatinina, orina, hemograma con frotis para descartar hemólisis microangiopática y Rx de tórax. Si hay foco neurológico, imagen cerebral; si el dolor es desgarrante o hay asimetría de pulsos, angiotomografía para disección; y en una mujer en edad fértil, test de embarazo por eclampsia.",
+     "puntos_clave": [
+      "Examen neurológico y fondo de ojo",
+      "ECG y troponina",
+      "Creatinina, orina y frotis",
+      "Rx de tórax",
+      "Imagen dirigida y test de embarazo"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Nombrame las presentaciones de una emergencia hipertensiva.",
+     "respuesta_modelo": "La encefalopatía hipertensiva, con cefalea, confusión, vómitos o convulsiones; el ACV isquémico o hemorrágico; el síndrome coronario agudo; el edema agudo de pulmón; la disección aórtica, con dolor desgarrante que migra; la insuficiencia renal aguda; y en la embarazada, la preeclampsia grave y la eclampsia.",
+     "puntos_clave": [
+      "Encefalopatía hipertensiva",
+      "ACV",
+      "SCA y edema de pulmón",
+      "Disección aórtica",
+      "IRA y eclampsia"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Fármacos y metas: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Cómo tratás una emergencia hipertensiva y cuáles son las excepciones a la regla de descenso?",
+     "respuesta_modelo": "Interno en una unidad cerrada con monitoreo, idealmente con presión invasiva, y uso fármacos intravenosos de acción corta y titulables, como labetalol, nitroglicerina, nitroprusiato, nicardipina o esmolol, elegidos según el órgano afectado. La regla general es bajar no más del 25 % en la primera hora y después llevar progresivamente a valores más seguros. Las excepciones: en la disección aórtica bajo rápido la sistólica y la frecuencia cardíaca para frenar la progresión; en el ACV sigo metas propias según sea isquémico, candidato a trombólisis, o hemorrágico; y en la eclampsia uso sulfato de magnesio y antihipertensivos seguros en el embarazo.",
+     "puntos_clave": [
+      "Unidad cerrada y monitoreo",
+      "Fármacos IV titulables",
+      "≤25 % en la primera hora",
+      "Disección: bajar rápido",
+      "ACV y eclampsia: reglas propias"
+     ],
+     "repregunta": "¿Por qué no usarías nifedipina sublingual en una urgencia?"
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones tiene la crisis y cuáles tiene su tratamiento?",
+     "respuesta_modelo": "La crisis puede producir ACV, infarto, edema de pulmón, disección, falla renal aguda y muerte. El tratamiento también tiene riesgos: si bajo demasiado rápido produzco isquemia cerebral, coronaria o renal por la autorregulación desplazada. Por eso el objetivo es bajar de forma controlada y vigilar el estado neurológico, el ECG y la diuresis.",
+     "puntos_clave": [
+      "ACV, IAM, edema de pulmón",
+      "Disección y falla renal",
+      "Descenso brusco = isquemia",
+      "Monitoreo neurológico, ECG y diuresis"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previenen las crisis hipertensivas?",
+     "respuesta_modelo": "Sobre todo con buena adherencia al tratamiento crónico, porque abandonar la medicación es una de las causas más frecuentes. También revisando fármacos que suben la presión, como AINE o descongestivos, evitando cocaína y anfetaminas, y con seguimiento estrecho de los hipertensos graves y de las embarazadas con hipertensión.",
+     "puntos_clave": [
+      "Adherencia",
+      "AINE y descongestivos",
+      "Drogas simpaticomiméticas",
+      "Seguimiento de hipertensos graves",
+      "Embarazadas hipertensas"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la emergencia hipertensiva con tres materias.",
+     "respuesta_modelo": "Fisiología: la autorregulación del flujo cerebral explica la encefalopatía y por qué no bajo de golpe. Patología: la necrosis fibrinoide de las arteriolas es la lesión de la emergencia. Farmacología: elijo fármacos intravenosos de vida media corta para poder titular. Y aparece en Ginecología con la eclampsia y en Cirugía con la disección aórtica.",
+     "puntos_clave": [
+      "Fisiología: autorregulación",
+      "Patología: necrosis fibrinoide",
+      "Farmacología: IV titulables",
+      "Ginecología y Cirugía"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Dolor torácico con crisis: la disección no se puede perder.",
+     "tipo": "diferenciales",
+     "enunciado": "Varón de 64 años, hipertenso, con presión de 200/115 mmHg y dolor torácico desgarrante que irradia al dorso. ¿Qué diferenciales tenés que descartar?",
+     "esperados": [
+      "Disección aórtica",
+      "Síndrome coronario agudo",
+      "Tromboembolismo pulmonar"
+     ]
+    },
+    {
+     "id": "e2-crisis-hipertensiva-q10",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: produce descensos bruscos e impredecibles; la urgencia se trata con descenso gradual por vía oral.",
+     "tipo": "vf",
+     "enunciado": "En la urgencia hipertensiva se recomienda nifedipina sublingual para bajar rápido la presión.",
+     "correcta": false
+    }
+   ]
+  },
+  {
+   "slug": "e2-aterosclerosis",
+   "tipo": "patologia",
+   "titulo": "Aterosclerosis",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Enfermedad inflamatoria crónica de la íntima de arterias de grande y mediano calibre, con placas de lípidos, células inflamatorias, músculo liso y tejido fibroso. Es la base de la cardiopatía isquémica, el ACV isquémico y la enfermedad arterial periférica.",
+     "pregunta_guia": "¿Qué es la aterosclerosis y qué enfermedades produce?"
+    },
+    "fisiopatologia": {
+     "contenido": "Disfunción endotelial → ingreso y oxidación de LDL en la íntima → monocitos que se vuelven macrófagos y células espumosas (estría grasa) → migración de músculo liso y colágeno (placa fibroadiposa). La placa puede estrechar la luz (isquemia por demanda) o romperse/erosionarse y trombosarse (síndromes agudos). Factores de riesgo: LDL elevado, tabaco, hipertensión, diabetes, edad, sexo masculino, antecedentes familiares, obesidad y sedentarismo.",
+     "pregunta_guia": "¿Cómo se forma la placa y qué la vuelve peligrosa?"
+    },
+    "diagnostico": {
+     "contenido": "Asintomática por años: se estima el riesgo cardiovascular global con tablas (factores de riesgo, perfil lipídico, glucemia, presión). Para buscar enfermedad: índice tobillo-brazo, eco Doppler carotídeo, pruebas de isquemia, score de calcio coronario y angiografía según el territorio.",
+     "pregunta_guia": "¿Cómo estimás el riesgo y cómo buscás la enfermedad?"
+    },
+    "clinica": {
+     "contenido": "Depende del territorio y del mecanismo: coronario (angina, IAM, muerte súbita), cerebral (AIT, ACV), periférico (claudicación intermitente, isquemia crítica), aorta (aneurisma), renal (hipertensión renovascular), mesentérico (angina abdominal).",
+     "pregunta_guia": "¿Cómo se manifiesta según el territorio afectado?"
+    },
+    "tratamiento": {
+     "contenido": "Control de factores de riesgo para todos: dejar de fumar, dieta, actividad física, control de presión y glucemia. Estatinas según riesgo y nivel de LDL; en prevención secundaria, de alta intensidad con metas de LDL bajas (verificar con la guía vigente). Antiagregación con aspirina en prevención secundaria. Revascularización (angioplastia o cirugía) según territorio y síntomas.",
+     "pregunta_guia": "¿Qué tratamiento reduce eventos y por qué?"
+    },
+    "complicaciones": {
+     "contenido": "Rotura o erosión de la placa con trombosis (IAM, ACV), embolia de material ateromatoso, estenosis progresiva con isquemia crónica, debilitamiento de la pared con aneurisma (sobre todo aorta abdominal).",
+     "pregunta_guia": "¿Qué complicaciones tiene la placa?"
+    },
+    "prevencion": {
+     "contenido": "Primaria: alimentación saludable, actividad física, no fumar, control de presión, glucemia y colesterol desde edades tempranas. Tamizaje de dislipemia y estimación del riesgo en adultos. Secundaria: estatina, aspirina, rehabilitación y control estricto de factores de riesgo.",
+     "pregunta_guia": "¿Cómo se previene a nivel individual y poblacional?"
+    },
+    "integracion": {
+     "contenido": "Histología: íntima y endotelio. Bioquímica: lipoproteínas y HMG-CoA reductasa. Patología: placa estable y vulnerable. Farmacología: estatinas y antiagregantes. Cirugía: endarterectomía y bypass. Salud comunitaria: control del tabaco.",
+     "pregunta_guia": "¿Qué materias te permiten entender la aterosclerosis?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Varón de 66 años, fumador y diabético, consulta por dolor en las pantorrillas al caminar dos cuadras que cede al detenerse. Pulsos pedios débiles.",
+    "diferenciales_esperados": [
+     "Enfermedad arterial periférica (claudicación intermitente)",
+     "Estenosis del canal lumbar (claudicación neurogénica)",
+     "Insuficiencia venosa crónica"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-aterosclerosis-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Definime aterosclerosis.",
+     "respuesta_modelo": "Es una enfermedad inflamatoria crónica de la íntima de las arterias de grande y mediano calibre, en la que se forman placas con lípidos, células inflamatorias, músculo liso y tejido fibroso. Es silenciosa por años y es la base de la cardiopatía isquémica, del ACV isquémico y de la enfermedad arterial periférica.",
+     "puntos_clave": [
+      "Inflamatoria crónica",
+      "Íntima de arterias grandes y medianas",
+      "Placa con lípidos, inflamación y fibrosis",
+      "Base de cardiopatía isquémica, ACV y EAP"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Contame cómo se forma una placa de ateroma.",
+     "respuesta_modelo": "Empieza con la disfunción del endotelio por la presión, el tabaco, la hiperglucemia o el LDL elevado. El LDL entra a la íntima y se oxida; los monocitos se adhieren, pasan a la pared, se transforman en macrófagos y fagocitan ese LDL hasta volverse células espumosas: es la estría grasa. Después migran células musculares lisas que producen colágeno y se forma una capa fibrosa sobre un núcleo lipídico: la placa fibroadiposa. Si la placa crece, estrecha la luz; si se inflama y su capa fibrosa se adelgaza, puede romperse y trombosarse.",
+     "puntos_clave": [
+      "Disfunción endotelial",
+      "LDL oxidado en la íntima",
+      "Macrófagos y células espumosas",
+      "Músculo liso y capa fibrosa",
+      "Estenosis o rotura con trombo"
+     ],
+     "repregunta": "¿Qué factores de riesgo podés modificar?"
+    },
+    {
+     "id": "e2-aterosclerosis-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Tablas en uso en Argentina: verificar.",
+     "tipo": "oral",
+     "enunciado": "¿Cómo estimás el riesgo cardiovascular de un paciente sin síntomas?",
+     "respuesta_modelo": "Con el riesgo cardiovascular global: junto edad, sexo, tabaquismo, presión, diabetes y colesterol, y uso tablas validadas, como las de la OPS/OMS, para estimar la probabilidad de un evento a 10 años. Eso define cuán intensivo es el tratamiento. Si el riesgo es intermedio o hay dudas, puedo buscar enfermedad subclínica con el índice tobillo-brazo, el eco Doppler carotídeo o el score de calcio coronario.",
+     "puntos_clave": [
+      "Riesgo cardiovascular global",
+      "Tablas validadas (OPS/OMS)",
+      "Define la intensidad del tratamiento",
+      "Índice tobillo-brazo, Doppler, calcio coronario"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se manifiesta la aterosclerosis según el territorio?",
+     "respuesta_modelo": "En las coronarias, angina, infarto o muerte súbita. En las carótidas y arterias cerebrales, AIT y ACV isquémico. En los miembros inferiores, claudicación intermitente y, si avanza, dolor de reposo y úlceras. En la aorta abdominal, aneurisma. En las arterias renales, hipertensión renovascular y caída del filtrado. En las mesentéricas, dolor abdominal después de comer.",
+     "puntos_clave": [
+      "Coronario: angina e IAM",
+      "Cerebral: AIT y ACV",
+      "Periférico: claudicación",
+      "Aorta: aneurisma",
+      "Renal y mesentérico"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Metas de LDL: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "¿Qué tratamiento reduce eventos en la aterosclerosis y por qué?",
+     "respuesta_modelo": "Primero el control de los factores de riesgo: dejar de fumar es lo más potente, más dieta, actividad física y control de la presión y la glucemia. Las estatinas bajan el LDL, estabilizan la placa y reducen eventos; en prevención secundaria van de alta intensidad con metas de LDL bajas. La aspirina se usa en prevención secundaria, no de rutina en la primaria. Y si hay síntomas o estenosis críticas, revascularización con angioplastia o cirugía según el territorio.",
+     "puntos_clave": [
+      "Dejar de fumar y factores de riesgo",
+      "Estatinas: bajan LDL y estabilizan la placa",
+      "Alta intensidad en prevención secundaria",
+      "Aspirina en prevención secundaria",
+      "Revascularización según territorio"
+     ],
+     "repregunta": "¿Por qué no se indica aspirina a todo el mundo en prevención primaria?"
+    },
+    {
+     "id": "e2-aterosclerosis-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones puede tener una placa de ateroma?",
+     "respuesta_modelo": "Puede romperse o erosionarse y formar un trombo que ocluye la arteria: infarto o ACV. Puede embolizar material hacia ramas distales. Puede crecer y estrechar la luz, con isquemia de esfuerzo. Y puede debilitar la pared arterial y producir un aneurisma, sobre todo en la aorta abdominal.",
+     "puntos_clave": [
+      "Rotura o erosión con trombo",
+      "Embolia distal",
+      "Estenosis progresiva",
+      "Aneurisma"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previene la aterosclerosis?",
+     "respuesta_modelo": "Desde edades tempranas con alimentación saludable, actividad física, no fumar y peso adecuado. En adultos, tamizaje de presión, glucemia y colesterol y cálculo del riesgo cardiovascular global para decidir tratamiento. Y en quien ya tuvo un evento, prevención secundaria: estatina, aspirina, rehabilitación y control estricto de los factores de riesgo.",
+     "puntos_clave": [
+      "Hábitos saludables desde la infancia",
+      "No fumar",
+      "Tamizaje y riesgo global",
+      "Prevención secundaria"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la aterosclerosis con tres materias.",
+     "respuesta_modelo": "Bioquímica: el LDL y la HMG-CoA reductasa explican por qué funcionan las estatinas. Patología: la diferencia entre placa estable y vulnerable explica angina estable versus síndrome coronario agudo. Histología: todo pasa en la íntima, empezando por el endotelio. Y Salud comunitaria: el control del tabaco es la medida poblacional más efectiva.",
+     "puntos_clave": [
+      "Bioquímica: LDL y estatinas",
+      "Patología: placa estable vs vulnerable",
+      "Histología: íntima y endotelio",
+      "Comunitaria: tabaco"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "La claudicación vascular cede al detenerse de pie; la neurogénica mejora al flexionar la columna o sentarse.",
+     "tipo": "diferenciales",
+     "enunciado": "Varón de 70 años con dolor en las piernas al caminar. ¿Qué diferenciales considerás?",
+     "esperados": [
+      "Enfermedad arterial periférica",
+      "Estenosis del canal lumbar",
+      "Artrosis de cadera o rodilla"
+     ]
+    },
+    {
+     "id": "e2-aterosclerosis-q10",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Secuencia clásica de la aterogénesis.",
+     "tipo": "ordenar",
+     "enunciado": "Ordená la evolución de la lesión aterosclerótica.",
+     "pasos": [
+      "Disfunción endotelial",
+      "Estría grasa",
+      "Placa fibroadiposa",
+      "Placa complicada (rotura, trombo o calcificación)"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "e2-insuficiencia-cardiaca",
+   "tipo": "patologia",
+   "titulo": "Insuficiencia cardíaca",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Síndrome clínico con síntomas (disnea, cansancio) y signos (edemas, ingurgitación yugular, crepitantes) causado por una anomalía estructural o funcional del corazón que produce presiones de llenado elevadas y/o bajo gasto. Según la fracción de eyección: reducida (≤40 %), levemente reducida (41-49 %) y preservada (≥50 %) (verificar con la guía vigente).",
+     "pregunta_guia": "¿Qué es la insuficiencia cardíaca y cómo se clasifica por fracción de eyección?"
+    },
+    "fisiopatologia": {
+     "contenido": "La caída del gasto activa mecanismos compensadores: sistema nervioso simpático, renina-angiotensina-aldosterona y ADH, que retienen sodio y agua y vasocontraen. A corto plazo sostienen la presión; a largo plazo aumentan la poscarga, producen congestión y remodelado ventricular (fibrosis, dilatación) y empeoran la falla. Los péptidos natriuréticos son la respuesta contraria. Causas principales: cardiopatía isquémica, hipertensión, valvulopatías, miocardiopatías.",
+     "pregunta_guia": "¿Por qué los mecanismos compensadores terminan empeorando la falla?"
+    },
+    "diagnostico": {
+     "contenido": "Clínica + péptidos natriuréticos (BNP o NT-proBNP: normales hacen poco probable el diagnóstico) + ecocardiograma (fracción de eyección, estructura, válvulas). ECG (rara vez normal), Rx de tórax (cardiomegalia, congestión, derrame), laboratorio (función renal, ionograma, hemograma, TSH, ferritina). Buscar la causa y los desencadenantes de la descompensación.",
+     "pregunta_guia": "¿Cómo confirmás el diagnóstico y qué estudio define el tipo?"
+    },
+    "clinica": {
+     "contenido": "Congestión izquierda: disnea de esfuerzo, ortopnea, disnea paroxística nocturna, crepitantes, tercer ruido. Congestión derecha: ingurgitación yugular, reflujo hepatoyugular, hepatomegalia, edemas, ascitis. Bajo gasto: cansancio, frialdad, oliguria, confusión. Clase funcional NYHA I a IV. Desencadenantes de descompensación: transgresión de sal, abandono de fármacos, infecciones, FA, isquemia, AINE.",
+     "pregunta_guia": "¿Cómo se presenta y qué la descompensa?"
+    },
+    "tratamiento": {
+     "contenido": "FE reducida: cuatro pilares que bajan mortalidad: IECA/ARA II o ARNI (sacubitril-valsartán), betabloqueantes (carvedilol, bisoprolol, metoprolol de liberación prolongada, nebivolol), antagonistas de la aldosterona (espironolactona, eplerenona) e inhibidores de SGLT2 (dapagliflozina, empagliflozina) (verificar con la guía vigente). Diuréticos de asa para la congestión (alivian síntomas). Dispositivos (CDI, resincronizador) según caso. Descompensada: diuréticos IV, vasodilatadores si la presión lo permite, ventilación no invasiva en el edema pulmonar. Educación: sal, peso diario, adherencia.",
+     "pregunta_guia": "¿Qué fármacos cambian la mortalidad y cuáles solo alivian síntomas?"
+    },
+    "complicaciones": {
+     "contenido": "Arritmias y muerte súbita, fibrilación auricular, tromboembolia, síndrome cardiorrenal, hiperpotasemia e hiponatremia (por la enfermedad y los fármacos), caquexia cardíaca, edema agudo de pulmón y shock cardiogénico.",
+     "pregunta_guia": "¿Qué complicaciones y efectos adversos vigilás?"
+    },
+    "prevencion": {
+     "contenido": "Prevenir y tratar sus causas: hipertensión, diabetes, cardiopatía isquémica, alcohol. En el paciente con IC: educación (sal, peso diario, signos de alarma), vacunación antigripal y antineumocócica, rehabilitación, seguimiento en programas de IC para evitar reinternaciones.",
+     "pregunta_guia": "¿Cómo se previene la IC y sus reinternaciones?"
+    },
+    "integracion": {
+     "contenido": "Fisiología: Frank-Starling, precarga y poscarga. Patología: hipertrofia y remodelado. Farmacología: SRAA, betabloqueantes, SGLT2 y diuréticos. Clínica: semiología de la congestión. Salud comunitaria: programas de seguimiento y vacunas.",
+     "pregunta_guia": "¿Qué materias se integran en la insuficiencia cardíaca?"
+    }
+   },
+   "requiere": [],
+   "integra": [],
+   "caso_breve": {
+    "enunciado": "Mujer de 74 años, hipertensa, con disnea progresiva de 2 semanas, ortopnea de 3 almohadas y edemas en ambas piernas. Crepitantes bibasales e ingurgitación yugular.",
+    "diferenciales_esperados": [
+     "Insuficiencia cardíaca descompensada",
+     "Síndrome nefrótico o enfermedad renal",
+     "Cirrosis con hipoalbuminemia"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-insuficiencia-cardiaca-q1",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Cortes de FE: verificar la guía vigente.",
+     "tipo": "oral",
+     "enunciado": "Definime insuficiencia cardíaca y clasificala por fracción de eyección.",
+     "respuesta_modelo": "Es un síndrome clínico: síntomas como disnea y cansancio y signos como edemas, ingurgitación yugular o crepitantes, causados por una alteración estructural o funcional del corazón que eleva las presiones de llenado o baja el gasto. Según la fracción de eyección la divido en reducida, 40 % o menos; levemente reducida, entre 41 y 49 %; y preservada, 50 % o más. La clasificación importa porque los fármacos que bajan la mortalidad están probados sobre todo en la reducida.",
+     "puntos_clave": [
+      "Síndrome clínico",
+      "Alteración estructural o funcional",
+      "Presiones de llenado altas o bajo gasto",
+      "FE reducida, levemente reducida y preservada",
+      "Define el tratamiento"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q2",
+     "tronco": "Clínica médica",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Explicame por qué los mecanismos compensadores empeoran la insuficiencia cardíaca.",
+     "respuesta_modelo": "Cuando cae el gasto, el organismo lo interpreta como hipovolemia: activa el simpático, el sistema renina-angiotensina-aldosterona y la ADH. Eso aumenta la frecuencia, vasocontrae y retiene sodio y agua. A corto plazo sostiene la presión, pero a largo plazo aumenta la poscarga que el ventrículo débil tiene que vencer, produce congestión y, sobre todo, remodela el corazón: la angiotensina II, la aldosterona y las catecolaminas generan fibrosis, hipertrofia, apoptosis y dilatación. Por eso los fármacos que bloquean esos sistemas, IECA o ARNI, betabloqueantes y antagonistas de la aldosterona, son los que bajan la mortalidad.",
+     "puntos_clave": [
+      "Caída del gasto leída como hipovolemia",
+      "Simpático, SRAA y ADH",
+      "Más poscarga y congestión",
+      "Remodelado: fibrosis y dilatación",
+      "Bloquearlos baja la mortalidad"
+     ],
+     "repregunta": "¿Y los péptidos natriuréticos qué hacen en este contexto?"
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q3",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo confirmás una insuficiencia cardíaca?",
+     "respuesta_modelo": "Parto de la clínica y pido péptidos natriuréticos, BNP o NT-proBNP: si son normales, la insuficiencia cardíaca es poco probable. El estudio que define el tipo es el ecocardiograma, que mide la fracción de eyección y muestra estructura y válvulas. Sumo ECG, que casi nunca es normal, Rx de tórax con cardiomegalia, redistribución o derrame, y laboratorio con función renal, ionograma, hemograma, TSH y ferritina. Después busco la causa y los desencadenantes.",
+     "puntos_clave": [
+      "Clínica",
+      "BNP o NT-proBNP (valor negativo)",
+      "Ecocardiograma: FE",
+      "ECG y Rx de tórax",
+      "Laboratorio, causa y desencadenantes"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q4",
+     "tronco": "Clínica médica",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Diferenciame la congestión izquierda de la derecha y nombrame desencadenantes.",
+     "respuesta_modelo": "La congestión izquierda se traduce en el pulmón: disnea de esfuerzo, ortopnea, disnea paroxística nocturna, crepitantes y tercer ruido. La derecha, en la circulación sistémica: ingurgitación yugular, reflujo hepatoyugular, hepatomegalia, edemas y ascitis. Si hay bajo gasto aparecen cansancio, frialdad, oliguria y confusión. Los desencadenantes más comunes de una descompensación son la transgresión de sal, el abandono de los fármacos, infecciones, fibrilación auricular, isquemia y el uso de AINE.",
+     "puntos_clave": [
+      "Izquierda: disnea, ortopnea, DPN, crepitantes",
+      "Derecha: yugular, hepatomegalia, edemas",
+      "Bajo gasto: frialdad y oliguria",
+      "Desencadenantes: sal, abandono, infecciones, FA",
+      "AINE e isquemia"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q5",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Esquemas vigentes: verificar la guía.",
+     "tipo": "oral",
+     "enunciado": "¿Qué fármacos bajan la mortalidad en la insuficiencia cardíaca con FE reducida y qué lugar tienen los diuréticos?",
+     "respuesta_modelo": "Los cuatro pilares: un inhibidor del sistema renina-angiotensina (IECA, ARA II o, preferentemente, sacubitril-valsartán), un betabloqueante con evidencia (carvedilol, bisoprolol, metoprolol de liberación prolongada o nebivolol), un antagonista de la aldosterona (espironolactona o eplerenona) y un inhibidor de SGLT2 (dapagliflozina o empagliflozina). Todos bajan mortalidad e internaciones; se inician en dosis bajas y se titulan. Los diuréticos de asa, como la furosemida, alivian la congestión y los síntomas, pero no demostraron bajar la mortalidad. Vigilo potasio y función renal.",
+     "puntos_clave": [
+      "IECA/ARA II/ARNI",
+      "Betabloqueante con evidencia",
+      "Antagonista de aldosterona",
+      "iSGLT2",
+      "Diuréticos: síntomas, no mortalidad"
+     ],
+     "repregunta": "¿Por qué no empezás un betabloqueante en plena descompensación?"
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q6",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Qué complicaciones y efectos adversos vigilás en un paciente con insuficiencia cardíaca?",
+     "respuesta_modelo": "Arritmias ventriculares y muerte súbita, fibrilación auricular con riesgo embólico, el síndrome cardiorrenal y los trastornos del potasio y del sodio, que pueden venir de la enfermedad o de los fármacos: hiperpotasemia con IECA y antagonistas de la aldosterona, hipopotasemia con diuréticos. También el edema agudo de pulmón, el shock cardiogénico y la caquexia cardíaca.",
+     "puntos_clave": [
+      "Arritmias y muerte súbita",
+      "FA y embolia",
+      "Síndrome cardiorrenal",
+      "Potasio y sodio por fármacos",
+      "Edema de pulmón y shock"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q7",
+     "tronco": "Clínica médica",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Cómo se previenen las reinternaciones por insuficiencia cardíaca?",
+     "respuesta_modelo": "Con educación: limitar la sal, pesarse todos los días y consultar si sube de peso rápido, reconocer los signos de alarma y tomar bien los fármacos. Con vacunación antigripal y antineumocócica, rehabilitación cardiovascular, control de los factores de riesgo y seguimiento en programas o unidades de insuficiencia cardíaca, que demostraron reducir reinternaciones.",
+     "puntos_clave": [
+      "Sal y peso diario",
+      "Signos de alarma",
+      "Adherencia",
+      "Vacunas",
+      "Programas de seguimiento"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q8",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "Conectame la insuficiencia cardíaca con tres materias.",
+     "respuesta_modelo": "Fisiología: Frank-Starling y los determinantes del volumen sistólico explican la congestión y el bajo gasto. Patología: la hipertrofia y el remodelado explican cómo una hipertensión o un infarto terminan en falla. Farmacología: cada pilar bloquea un mecanismo compensador. Y salud comunitaria: los programas de seguimiento y la vacunación evitan internaciones.",
+     "puntos_clave": [
+      "Fisiología: Frank-Starling",
+      "Patología: remodelado",
+      "Farmacología: bloqueo de compensadores",
+      "Comunitaria: seguimiento y vacunas"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q9",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Disnea aguda: diferenciar cardiogénico de no cardiogénico.",
+     "tipo": "diferenciales",
+     "enunciado": "Varón de 68 años con disnea de reposo de comienzo súbito, crepitantes hasta los vértices y presión de 190/110 mmHg. ¿Qué diferenciales pensás?",
+     "esperados": [
+      "Edema agudo de pulmón cardiogénico",
+      "Neumonía grave o SDRA",
+      "Tromboembolismo pulmonar"
+     ]
+    },
+    {
+     "id": "e2-insuficiencia-cardiaca-q10",
+     "tronco": "Clínica médica",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Diuréticos: síntomas; los cuatro pilares: pronóstico.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Cuál de estos fármacos NO demostró bajar la mortalidad en la IC con FE reducida?",
+     "opciones": [
+      {
+       "texto": "Furosemida",
+       "correcta": true,
+       "explicacion": "Correcto: alivia la congestión pero no baja la mortalidad."
+      },
+      {
+       "texto": "Dapagliflozina",
+       "correcta": false,
+       "explicacion": "Los iSGLT2 bajan mortalidad cardiovascular e internaciones."
+      },
+      {
+       "texto": "Espironolactona",
+       "correcta": false,
+       "explicacion": "Bajó la mortalidad en la IC con FE reducida."
+      },
+      {
+       "texto": "Bisoprolol",
+       "correcta": false,
+       "explicacion": "Es uno de los betabloqueantes con evidencia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-antihipertensivos",
+   "tipo": "habilidad",
+   "titulo": "Antihipertensivos de primera línea",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e2-hta",
+    "e2-crisis-hipertensiva"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-regulacion-presion-arterial"
+   ],
+   "ficha": {
+    "definicion": "Los grupos de primera línea son los IECA, los ARA II, los bloqueantes cálcicos dihidropiridínicos y los diuréticos tiazídicos o similares; los betabloqueantes se reservan para indicaciones específicas.",
+    "cadena": [
+     "Causa: presión elevada por volumen, SRAA y resistencia periférica",
+     "Mecanismo: cada grupo actúa sobre un determinante (SRAA, sodio, músculo liso)",
+     "Consecuencia clínica: baja la presión y los eventos cardiovasculares"
+    ],
+    "puntos_clave": [
+     "IECA (enalapril): bloquean la ECA; tos por bradicinina, angioedema, hiperpotasemia",
+     "ARA II (losartán): bloquean el receptor AT1; sin tos",
+     "Dihidropiridinas (amlodipina): vasodilatan; edema maleolar",
+     "Tiazidas (hidroclorotiazida, clortalidona): natriuresis; hipopotasemia, hiperuricemia",
+     "IECA y ARA II contraindicados en el embarazo; no combinarlos"
+    ],
+    "perla_oral": "Cada grupo de primera línea ataca una pata de la presión: el SRAA, el sodio o el tono del músculo liso; por eso se combinan bien.",
+    "error_frecuente": "Indicar IECA + ARA II juntos: más hiperpotasemia e insuficiencia renal sin beneficio.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: fármacos antihipertensivos",
+     "Flórez, Farmacología humana: antihipertensivos",
+     "Consenso Argentino de Hipertensión Arterial (SAC/SAHA/FAC), verificar versión vigente"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-antihipertensivos-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Efectos adversos de clase.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada fármaco con su efecto adverso típico.",
+     "pares": [
+      [
+       "Enalapril",
+       "Tos seca"
+      ],
+      [
+       "Amlodipina",
+       "Edema maleolar"
+      ],
+      [
+       "Hidroclorotiazida",
+       "Hipopotasemia"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco1-antihipertensivos-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué los IECA dan tos y los ARA II no?",
+     "respuesta_modelo": "La enzima convertidora de angiotensina, además de formar angiotensina II, degrada la bradicinina. Al bloquearla, los IECA acumulan bradicinina y sustancia P en la vía aérea, y eso produce tos seca, que es su efecto adverso más frecuente, y en raros casos angioedema. Los ARA II bloquean el receptor AT1 de la angiotensina II sin tocar la enzima, así que no acumulan bradicinina: por eso son la alternativa cuando un IECA da tos.",
+     "puntos_clave": [
+      "La ECA degrada bradicinina",
+      "IECA acumulan bradicinina",
+      "Tos seca y angioedema",
+      "ARA II bloquean el receptor AT1",
+      "Alternativa ante la tos"
+     ]
+    },
+    {
+     "id": "farmaco1-antihipertensivos-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Verdadero: son fetotóxicos (alteraciones renales y oligoamnios).",
+     "tipo": "vf",
+     "enunciado": "Los IECA y los ARA II están contraindicados en el embarazo.",
+     "correcta": true
+    },
+    {
+     "id": "farmaco1-antihipertensivos-q4",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "IECA y ARA II: control de función renal y potasio.",
+     "tipo": "opcion_multiple",
+     "enunciado": "¿Qué control pedís una o dos semanas después de empezar un IECA?",
+     "opciones": [
+      {
+       "texto": "Creatinina y potasio",
+       "correcta": true,
+       "explicacion": "Correcto: pueden subir el potasio y bajar el filtrado."
+      },
+      {
+       "texto": "Hemograma",
+       "correcta": false,
+       "explicacion": "No es el control prioritario."
+      },
+      {
+       "texto": "Glucemia",
+       "correcta": false,
+       "explicacion": "No es el efecto que se vigila."
+      },
+      {
+       "texto": "Hepatograma",
+       "correcta": false,
+       "explicacion": "No es el control habitual."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farmaco1-insuficiencia-cardiaca",
+   "tipo": "habilidad",
+   "titulo": "Fármacos de la insuficiencia cardíaca",
+   "tronco": "Farmacología I",
+   "patologias": [
+    "e2-insuficiencia-cardiaca"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-funcion-ventricular"
+   ],
+   "ficha": {
+    "definicion": "En la IC con FE reducida, cuatro grupos bajan la mortalidad bloqueando los mecanismos compensadores: inhibidores del SRAA (IECA, ARA II, ARNI), betabloqueantes, antagonistas de la aldosterona e inhibidores de SGLT2. Los diuréticos de asa tratan la congestión.",
+    "cadena": [
+     "Causa: activación neurohormonal sostenida",
+     "Mecanismo: bloquearla frena el remodelado; los diuréticos sacan volumen",
+     "Consecuencia clínica: menos muertes e internaciones; menos congestión"
+    ],
+    "puntos_clave": [
+     "ARNI: sacubitril (inhibe la neprilisina, sube péptidos natriuréticos) + valsartán",
+     "Betabloqueantes con evidencia: carvedilol, bisoprolol, metoprolol succinato, nebivolol",
+     "Antagonistas de aldosterona: espironolactona (ginecomastia), eplerenona",
+     "iSGLT2: dapagliflozina, empagliflozina; también sirven sin diabetes",
+     "Furosemida: diurético de asa; síntomas, no mortalidad"
+    ],
+    "perla_oral": "En la IC los betabloqueantes se empiezan en dosis bajas con el paciente compensado y se suben de a poco: 'start low, go slow'.",
+    "error_frecuente": "Combinar un ARNI con un IECA: riesgo de angioedema; hay que esperar 36 horas entre uno y otro.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: farmacoterapia de la insuficiencia cardíaca",
+     "Consenso de Insuficiencia Cardíaca de la Sociedad Argentina de Cardiología, verificar versión vigente"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco1-insuficiencia-cardiaca-q1",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Mecanismos de los pilares de la IC.",
+     "tipo": "asociar",
+     "enunciado": "Uní cada fármaco con su mecanismo.",
+     "pares": [
+      [
+       "Sacubitril",
+       "Inhibe la neprilisina"
+      ],
+      [
+       "Espironolactona",
+       "Bloquea el receptor de aldosterona"
+      ],
+      [
+       "Dapagliflozina",
+       "Inhibe el SGLT2 renal"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco1-insuficiencia-cardiaca-q2",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 3,
+     "explicacion": "",
+     "tipo": "oral",
+     "enunciado": "¿Por qué un betabloqueante, que baja la contractilidad, mejora la insuficiencia cardíaca?",
+     "respuesta_modelo": "Porque el problema a largo plazo no es solo la contractilidad sino la estimulación simpática crónica, que es tóxica para el miocardio: produce apoptosis, fibrosis, arritmias y remodelado. El betabloqueante protege al corazón de esa sobreestimulación, baja la frecuencia y el consumo de oxígeno, reduce arritmias y, con el tiempo, el ventrículo mejora su función. Por eso se empieza en dosis bajas, con el paciente compensado, y se sube despacio: al principio puede empeorar un poco los síntomas.",
+     "puntos_clave": [
+      "Simpático crónico tóxico",
+      "Menos apoptosis, fibrosis y arritmias",
+      "Menor frecuencia y consumo de O₂",
+      "Mejora la FE con el tiempo",
+      "Dosis bajas y titulación lenta"
+     ]
+    },
+    {
+     "id": "farmaco1-insuficiencia-cardiaca-q3",
+     "tronco": "Farmacología I",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: el beneficio se demostró también en pacientes sin diabetes.",
+     "tipo": "vf",
+     "enunciado": "Los inhibidores de SGLT2 solo benefician a los pacientes con IC que además son diabéticos.",
+     "correcta": false
+    }
+   ]
+  }
+ ]
+}

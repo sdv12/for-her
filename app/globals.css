@@ -184,3 +184,46 @@
     animation: none;
   }
 }
+/* MediCampaign: la ficha del personaje flota quieta y salta de nodo en nodo al moverse. */
+@keyframes mc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes mc-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-26px) scale(1.06);
+  }
+  70% {
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+.mc-flow .react-flow__node-hero .mc-token {
+  animation: mc-float 3s ease-in-out infinite;
+}
+.mc-flow .react-flow__node-hero .mc-token.mc-hopping {
+  animation: mc-hop 0.47s ease-in-out 3;
+  filter: drop-shadow(0 0 14px rgb(255 214 120 / 0.85));
+}
+.mc-flow .react-flow__node-hero {
+  pointer-events: none;
+  transition: transform 1.4s cubic-bezier(0.45, 0, 0.25, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-flow .react-flow__node-hero .mc-token,
+  .mc-flow .react-flow__node-hero .mc-token.mc-hopping {
+    animation: none;
+    filter: none;
+  }
+  .mc-flow .react-flow__node-hero {
+    transition: none;
+  }
+}

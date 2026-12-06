@@ -1,0 +1,583 @@
+import { chain, choice, connect, decision, free, hints, opt, order, pen, pt, ref, rubric, tf } from "../../build";
+import type { Item } from "../../types";
+
+/* Misión 5.1 (Fernando, 53 años, albañil y fumador): desafíos de los ocho actos. */
+
+/* ---------------- Acto I: la guardia ---------------- */
+export const M51_ACTO1: Item[] = [
+  free({
+    id: "m51-def",
+    speaker: "vega",
+    prompt: "¿Qué es una neumonía de la comunidad y qué la diferencia de una bronquitis aguda?",
+    assesses: [{ concept: "nac-definicion", level: 2 }],
+    model: "Es una infeccion aguda del parenquima pulmonar, de los alveolos, adquirida fuera del hospital, con sintomas respiratorios, fiebre y un infiltrado nuevo en la imagen. La bronquitis aguda afecta los bronquios, no tiene infiltrado y casi siempre es viral.",
+    rubric: rubric(
+      [pt("parenquima", "Infección del parénquima o los alvéolos.", "parenquima", "alveolos"), pt("infiltrado", "Infiltrado nuevo en la imagen.", "infiltrado")],
+      [pt("bronquitis", "La bronquitis no tiene infiltrado.", "bronquitis", "bronquios")],
+    ),
+    hints: hints("¿Qué parte del pulmón se infecta?", "Los alvéolos.", "¿Qué la confirma?", "Un infiltrado en la imagen."),
+    explanation: "Sin infiltrado no hay neumonía: por eso la radiografía es parte del diagnóstico.",
+    difficulty: 1,
+    citations: [ref("sadi-nac")],
+  }),
+  chain({
+    id: "m51-cadena-herrumbre",
+    prompt: "Fernando tiene fiebre y expectoración «color óxido». Armá la cadena.",
+    assesses: [
+      { concept: "nac-etiologia", level: 3 },
+      { concept: "nac-fases", level: 2 },
+    ],
+    start: "Neumococo que llega a los alvéolos",
+    end: "Expectoración herrumbrosa y fiebre",
+    links: [
+      { id: "inflama", label: "Respuesta inflamatoria: los vasos se dilatan y pasan líquido, neutrófilos y glóbulos rojos al alvéolo" },
+      { id: "hepatizacion", label: "Hepatización roja: alvéolos llenos de exudado con glóbulos rojos" },
+      { id: "esputo", label: "Los glóbulos rojos degradados tiñen el esputo de color óxido" },
+    ],
+    traps: [{ id: "tbc", label: "El color óxido indica tuberculosis", why: "La tuberculosis da hemoptisis o esputo con sangre; el color herrumbroso es clásico de la neumonía neumocócica." }],
+    hints: hints("¿Qué pasa en el alvéolo infectado?", "Se llena de exudado.", "¿Qué células tiñen?", "Los glóbulos rojos."),
+    explanation: "El esputo herrumbroso es la traducción clínica de la hepatización roja.",
+    difficulty: 2,
+    citations: [ref("robbins-nac"), ref("mandell-nac")],
+  }),
+  chain({
+    id: "m51-cadena-pleuritico",
+    prompt: "¿Por qué le duele el costado al respirar hondo? Armá la cadena.",
+    assesses: [{ concept: "nac-dolor-pleuritico", level: 3 }],
+    start: "Consolidación del lóbulo inferior derecho que llega a la periferia",
+    end: "Dolor en puntada que aumenta con la inspiración",
+    links: [
+      { id: "pleura", label: "La inflamación alcanza la pleura" },
+      { id: "parietal", label: "Se irrita la pleura parietal, inervada por los nervios intercostales" },
+      { id: "roce", label: "Cada inspiración estira y roza las hojas inflamadas" },
+    ],
+    traps: [{ id: "visceral", label: "Duele la pleura visceral y el pulmón", why: "El pulmón y la pleura visceral no tienen fibras de dolor; duele la parietal." }],
+    hints: hints("¿Qué capa tiene dolor?", "La pleura parietal.", "¿Qué nervios la inervan?", "Los intercostales."),
+    explanation: "El dolor pleurítico localiza la inflamación en la periferia del pulmón.",
+    difficulty: 2,
+    citations: [ref("argente-nac"), ref("latarjet-nac")],
+  }),
+];
+
+export const M51_RONDA1: Item[] = [
+  choice({
+    id: "m51-r1-germen",
+    speaker: "nico",
+    prompt: "¿Cuál es el germen más frecuente de la neumonía de la comunidad?",
+    assesses: [{ concept: "nac-etiologia", level: 2 }],
+    options: [opt("neumo", "Streptococcus pneumoniae", true, "El neumococo es el más frecuente."), opt("estafilo", "Staphylococcus aureus", false, "Es menos frecuente, en grupos de riesgo o post influenza."), opt("pseudo", "Pseudomonas aeruginosa", false, "Es propio de la neumonía intrahospitalaria o de pacientes con factores de riesgo.")],
+    hints: hints("Es un coco grampositivo.", "Forma diplococos.", "Tiene vacuna.", "Neumococo."),
+    explanation: "El tratamiento empírico siempre cubre al neumococo.",
+    difficulty: 1,
+    citations: [ref("sadi-nac")],
+  }),
+  connect({
+    id: "m51-r1-atipicos",
+    speaker: "nico",
+    prompt: "Uní cada germen con una característica.",
+    assesses: [{ concept: "nac-etiologia", level: 3 }],
+    left: [
+      { id: "myco", label: "Mycoplasma pneumoniae" },
+      { id: "legio", label: "Legionella" },
+      { id: "influenza", label: "Virus influenza" },
+    ],
+    right: [
+      { id: "pared", label: "No tiene pared celular" },
+      { id: "agua", label: "Se adquiere de aguas contaminadas (aires acondicionados, torres de enfriamiento)" },
+      { id: "estacional", label: "Estacional, con vacuna anual" },
+    ],
+    pairs: [
+      ["myco", "pared"],
+      ["legio", "agua"],
+      ["influenza", "estacional"],
+    ],
+    hints: hints("¿Qué bacteria no tiene pared?", "Mycoplasma.", "¿Cuál vive en el agua?", "Legionella."),
+    explanation: "Los atípicos no responden a los betalactámicos: por eso se suma un macrólido en el internado.",
+    difficulty: 2,
+    citations: [ref("mandell-nac")],
+  }),
+  tf({
+    id: "m51-r1-bronquitis",
+    speaker: "nico",
+    prompt: "Verdadero o falso, y justificá.",
+    statement: "La bronquitis aguda de un adulto sano debe tratarse con antibióticos.",
+    answer: false,
+    assesses: [{ concept: "nac-definicion", level: 3 }],
+    model: "Falso. La bronquitis aguda casi siempre es viral y no tiene infiltrado: los antibioticos no la acortan y generan resistencias y efectos adversos.",
+    rubric: rubric([pt("viral", "Es viral.", "viral"), pt("no-atb", "Los antibióticos no sirven.", "no la acortan", "no sirven", "no se tratan")], [pt("resistencia", "Generan resistencias.", "resistencias")]),
+    hints: hints("¿Qué causa casi siempre la bronquitis?", "Virus.", "¿Sirven los antibióticos contra virus?", "No sirven."),
+    explanation: "Diferenciar bronquitis de neumonía evita antibióticos innecesarios.",
+    difficulty: 1,
+    citations: [ref("ats-idsa")],
+  }),
+];
+
+/* ---------------- Acto II: lo que trae de antes ---------------- */
+export const M51_ACTO2: Item[] = [
+  chain({
+    id: "m51-cadena-tabaco",
+    prompt: "Fernando fuma un atado por día desde los 20. ¿Por qué eso le facilita la neumonía? Armá la cadena.",
+    assesses: [{ concept: "nac-factores-riesgo", level: 3 }],
+    start: "Humo de tabaco durante 30 años",
+    end: "Más neumonías y más graves",
+    links: [
+      { id: "cilias", label: "Paraliza y destruye las cilias del epitelio bronquial" },
+      { id: "moco", label: "Aumenta el moco y se enlentece el aclaramiento mucociliar" },
+      { id: "macrofagos", label: "Altera los macrófagos alveolares: las bacterias aspiradas no se eliminan" },
+    ],
+    traps: [{ id: "inmuno", label: "El tabaco produce una inmunodeficiencia como el VIH", why: "Altera las defensas locales del pulmón, no produce una inmunodeficiencia sistémica de ese tipo." }],
+    hints: hints("¿Qué barre las bacterias de los bronquios?", "Las cilias.", "¿Qué las daña?", "El humo."),
+    explanation: "El tabaco rompe las defensas locales del pulmón: más infecciones y peor evolución.",
+    difficulty: 2,
+    citations: [ref("robbins-nac"), ref("mandell-nac")],
+  }),
+  choice({
+    id: "m51-bronquio",
+    speaker: "nico",
+    prompt: "Fernando toma alcohol los fines de semana y a veces se ahoga con la comida. ¿Hacia dónde va lo aspirado y por qué?",
+    assesses: [{ concept: "nac-anatomia", level: 3 }],
+    options: [
+      opt("derecho", "Al pulmón derecho, porque su bronquio principal es más corto, ancho y vertical", true, "Por eso las aspiraciones son más frecuentes a la derecha."),
+      opt("izquierdo", "Al pulmón izquierdo, porque es más grande", false, "El izquierdo es más chico (deja lugar al corazón)."),
+      opt("igual", "A los dos por igual", false, "La anatomía favorece el derecho."),
+    ],
+    hints: hints("¿Qué bronquio es más vertical?", "El derecho.", "¿Y en posición de pie?", "A los segmentos inferiores."),
+    explanation: "La aspiración en posición de pie va a los segmentos inferiores del pulmón derecho.",
+    difficulty: 2,
+    citations: [ref("latarjet-nac")],
+  }),
+];
+
+export const M51_RONDA2: Item[] = [
+  choice({
+    id: "m51-r2-riesgo",
+    speaker: "sofia",
+    prompt: "¿Cuáles son factores de riesgo de neumonía? Marcá todos.",
+    assesses: [{ concept: "nac-factores-riesgo", level: 2 }],
+    multiple: true,
+    options: [opt("tabaco", "Tabaquismo", true, "Daña las defensas locales."), opt("alcohol", "Alcoholismo", true, "Aspiración e inmunidad alterada."), opt("epoc", "EPOC", true, "Daño estructural y colonización."), opt("edad", "Edad avanzada", true, "Menos reserva y defensas."), opt("ejercicio", "Hacer ejercicio", false, "No es factor de riesgo.")],
+    hints: hints("Pensá en los hábitos.", "Enfermedades pulmonares.", "La edad también cuenta.", "¿Qué no tiene sentido?"),
+    explanation: "Los factores de riesgo orientan también la vacunación.",
+    difficulty: 1,
+    citations: [ref("mandell-nac")],
+  }),
+  tf({
+    id: "m51-r2-vacuna-fumador",
+    speaker: "sofia",
+    prompt: "Verdadero o falso, y justificá.",
+    statement: "Fernando, por ser fumador, tiene indicación de vacuna antineumocócica aunque no tenga 65 años.",
+    answer: true,
+    assesses: [{ concept: "nac-vacunas", level: 3 }],
+    model: "Verdadero. El tabaquismo es un factor de riesgo de enfermedad neumococica, y el calendario indica la vacuna antineumococica a adultos con factores de riesgo, ademas de la antigripal anual.",
+    rubric: rubric([pt("riesgo", "El tabaquismo es factor de riesgo.", "factor de riesgo", "tabaquismo"), pt("indica", "Se indica la vacuna.", "indica", "vacuna")]),
+    hints: hints("¿La vacuna es solo por edad?", "No, también por riesgo.", "¿El tabaco es un riesgo?", "Sí, lo es."),
+    explanation: "La vacunación por factores de riesgo es una oportunidad que se pierde seguido.",
+    difficulty: 2,
+    citations: [ref("msal-vacunas-nac")],
+    verify: ["Esquema antineumocócico vigente para adultos con factores de riesgo."],
+  }),
+];
+
+/* ---------------- Acto III: el examen ---------------- */
+export const M51_ACTO3: Item[] = [
+  chain({
+    id: "m51-cadena-hipoxemia",
+    prompt: "Fernando satura 90 % y respira 26 por minuto. Armá la cadena de su hipoxemia.",
+    assesses: [{ concept: "nac-hipoxemia", level: 3 }],
+    start: "Alvéolos del lóbulo inferior derecho llenos de exudado",
+    end: "Hipoxemia con PaCO2 baja",
+    links: [
+      { id: "perfusion", label: "Siguen perfundidos pero no se ventilan" },
+      { id: "shunt", label: "La sangre pasa sin oxigenarse: cortocircuito (relación V/Q cercana a cero)" },
+      { id: "hiperventila", label: "La hipoxemia estimula la respiración: hiperventila y baja el CO2" },
+    ],
+    traps: [{ id: "difusion", label: "El problema es un engrosamiento de la membrana alveolocapilar", why: "Eso es un trastorno de difusión (por ejemplo, fibrosis); en la neumonía el alvéolo está lleno." }],
+    hints: hints("¿Llega aire al alvéolo lleno?", "No, no es así.", "¿Y sangre?", "Sí: cortocircuito."),
+    explanation: "El cortocircuito explica por qué la hipoxemia de la neumonía mejora poco con oxígeno.",
+    difficulty: 3,
+    citations: [ref("guyton-nac")],
+  }),
+  chain({
+    id: "m51-cadena-condensacion",
+    prompt: "En la base derecha encontrás matidez, vibraciones aumentadas y soplo tubario. Armá la cadena.",
+    assesses: [{ concept: "nac-semiologia", level: 3 }],
+    start: "Alvéolos llenos de exudado, bronquios permeables",
+    end: "Síndrome de condensación",
+    links: [
+      { id: "mate", label: "El tejido sin aire suena mate a la percusión" },
+      { id: "vibraciones", label: "El sólido transmite mejor la voz: vibraciones vocales aumentadas" },
+      { id: "soplo", label: "Se escucha el ruido de los bronquios a través del pulmón sólido: soplo tubario" },
+    ],
+    traps: [{ id: "derrame", label: "Es un derrame: el líquido aumenta las vibraciones", why: "El líquido pleural aleja el pulmón y abole las vibraciones.", misconception: "nac-matidez-derrame" }],
+    hints: hints("¿Cómo suena un tejido sin aire?", "Suena mate.", "¿El sólido transmite mejor o peor la voz?", "La transmite mejor."),
+    explanation: "Condensación: matidez con vibraciones aumentadas. Derrame: matidez con vibraciones abolidas.",
+    difficulty: 3,
+    citations: [ref("argente-nac")],
+  }),
+];
+
+export const M51_RONDA3: Item[] = [
+  connect({
+    id: "m51-r3-semiologia",
+    speaker: "nico",
+    prompt: "Uní cada síndrome con sus vibraciones vocales.",
+    assesses: [{ concept: "nac-semiologia", level: 3 }],
+    left: [
+      { id: "condensacion", label: "Condensación" },
+      { id: "derrame", label: "Derrame pleural" },
+      { id: "neumotorax", label: "Neumotórax" },
+    ],
+    right: [
+      { id: "aumentadas", label: "Aumentadas, con matidez" },
+      { id: "abolidas-mate", label: "Abolidas, con matidez" },
+      { id: "abolidas-timpano", label: "Abolidas, con timpanismo" },
+    ],
+    pairs: [
+      ["condensacion", "aumentadas"],
+      ["derrame", "abolidas-mate"],
+      ["neumotorax", "abolidas-timpano"],
+    ],
+    hints: hints("¿Qué transmite mejor la voz?", "Un sólido.", "¿Qué la aleja?", "Líquido o aire en la pleura."),
+    explanation: "Las vibraciones vocales separan condensación de derrame y de neumotórax.",
+    difficulty: 2,
+    citations: [ref("argente-nac")],
+  }),
+  free({
+    id: "m51-r3-co2",
+    speaker: "nico",
+    prompt: "Los gases de Fernando: PaO2 58, PaCO2 32. ¿Por qué el CO2 está bajo y no alto?",
+    assesses: [{ concept: "nac-hipoxemia", level: 4 }],
+    model: "Porque la hipoxemia estimula los quimiorreceptores y Fernando hiperventila: elimina mas CO2 por los alveolos sanos, que lo difunden bien. Un CO2 alto indicaria agotamiento muscular o una enfermedad pulmonar previa.",
+    rubric: rubric([pt("hiperventila", "Hiperventilación compensadora.", "hiperventila"), pt("alto", "Un CO2 alto sería agotamiento.", "agotamiento")], [pt("quimio", "Quimiorreceptores.", "quimiorreceptores")], [pen("alto-siempre", "Dice que siempre está alto.", { keywords: ["siempre (esta )?alto"], misconception: "nac-hipoxemia-co2" })]),
+    hints: hints("¿Qué hace el cuerpo ante la hipoxemia?", "Respira más.", "¿Qué le pasa al CO2?", "Baja, no sube."),
+    explanation: "Hipoxemia con hipocapnia: patrón típico de la neumonía sin agotamiento.",
+    difficulty: 3,
+    citations: [ref("guyton-nac")],
+  }),
+];
+
+/* ---------------- Acto IV: los estudios y la decisión ---------------- */
+export const M51_ACTO4: Item[] = [
+  free({
+    id: "m51-curb",
+    speaker: "vega",
+    prompt: "Calculá el CURB-65 de Fernando: lúcido, urea 48 mg/dl, FR 26, TA 118/74, 53 años.",
+    assesses: [{ concept: "nac-curb65", level: 4 }],
+    model: "Tiene un punto: solo la urea elevada. No tiene confusion, la frecuencia respiratoria es menor de 30, la presion es normal y tiene menos de 65 años. CURB-65 de 1, bajo riesgo por el score.",
+    rubric: rubric([pt("uno", "CURB-65 de 1.", "1 punto", "un punto", "curb-65 de 1"), pt("urea", "Por la urea.", "urea")], [pt("bajo", "Bajo riesgo por el score.", "bajo riesgo")]),
+    hints: hints("C de confusión.", "U de urea.", "R de respiratoria ≥ 30.", "B de presión baja y 65 de edad."),
+    explanation: "El score da bajo riesgo, pero falta mirar la saturación.",
+    difficulty: 2,
+    citations: [ref("bts-curb")],
+    verify: ["Punto de corte de urea en mg/dl."],
+  }),
+  decision({
+    id: "m51-internar",
+    speaker: "nico",
+    prompt: "CURB-65 de 1, pero satura 90 % con aire. ¿Qué hacés?",
+    assesses: [
+      { concept: "nac-internacion", level: 4 },
+      { concept: "nac-curb65", level: 4 },
+    ],
+    options: [
+      { id: "internar", label: "Internar en sala con oxígeno", relevance: "clave", why: "La hipoxemia es criterio de internación aunque el score sea bajo." },
+      { id: "hemocultivos", label: "Hemocultivos y esputo antes del antibiótico", relevance: "util", why: "En el internado se buscan gérmenes sin demorar el tratamiento." },
+      { id: "casa", label: "A la casa con amoxicilina porque el CURB-65 es 1", relevance: "riesgoso", why: "Ignora la hipoxemia." },
+      { id: "uti", label: "Terapia intensiva", relevance: "innecesario", why: "No tiene criterios de gravedad mayores." },
+    ],
+    hints: hints("¿El score mira la saturación?", "No, no es así.", "¿Puede irse a la casa con 90 %?", "Necesita oxígeno."),
+    explanation: "Los scores orientan; la hipoxemia, las comorbilidades y lo social también deciden.",
+    difficulty: 3,
+    citations: [ref("sadi-nac"), ref("ats-idsa")],
+  }),
+  choice({
+    id: "m51-rx",
+    speaker: "sofia",
+    prompt: "La radiografía muestra una opacidad homogénea en el lóbulo inferior derecho con bronquios con aire en su interior. ¿Cómo se llama ese signo?",
+    assesses: [{ concept: "nac-radiografia", level: 2 }],
+    options: [opt("broncograma", "Broncograma aéreo", true, "Bronquios con aire dentro de un parénquima lleno."), opt("silueta", "Signo de la silueta", false, "Es la pérdida del borde de una estructura vecina."), opt("menisco", "Signo del menisco", false, "Es del derrame pleural.")],
+    hints: hints("¿Qué tiene aire dentro de la opacidad?", "Los bronquios.", "¿Cómo se llama eso?", "Broncograma."),
+    explanation: "El broncograma aéreo indica que el problema está en el alvéolo y los bronquios están permeables.",
+    difficulty: 1,
+    citations: [ref("sadi-nac")],
+  }),
+];
+
+export const M51_RONDA4: Item[] = [
+  order({
+    id: "m51-r4-curb-orden",
+    speaker: "nico",
+    prompt: "Ordená las letras del CURB-65.",
+    assesses: [{ concept: "nac-curb65", level: 2 }],
+    steps: [
+      { id: "c", label: "Confusión" },
+      { id: "u", label: "Urea elevada" },
+      { id: "r", label: "Frecuencia respiratoria de 30 o más" },
+      { id: "b", label: "Presión baja" },
+      { id: "e", label: "Edad de 65 o más" },
+    ],
+    hints: hints("C de confusión.", "U de urea.", "R de respiratoria.", "B de presión baja y la edad."),
+    explanation: "Cada letra suma un punto: 0-1 bajo, 2 intermedio, 3 o más grave.",
+    difficulty: 1,
+    citations: [ref("bts-curb")],
+  }),
+  tf({
+    id: "m51-r4-score",
+    speaker: "nico",
+    prompt: "Verdadero o falso, y justificá.",
+    statement: "Un CURB-65 de 0 obliga a tratar al paciente en su casa.",
+    answer: false,
+    assesses: [{ concept: "nac-curb65", level: 4 }],
+    model: "Falso. El score orienta pero no decide solo: la hipoxemia, una comorbilidad descompensada, no poder tomar la medicacion o una mala situacion social tambien indican internacion.",
+    rubric: rubric([pt("orienta", "El score orienta, no decide solo.", "orienta", "no decide"), pt("otros", "Hipoxemia u otros criterios.", "hipoxemia", "social", "comorbilidad")], [], [pen("decide", "Dice que el score decide.", { keywords: ["el score decide"], misconception: "nac-score-decide-solo" })]),
+    hints: hints("¿El score mide todo?", "No mide la saturación.", "¿Y la situación social?", "Tampoco."),
+    explanation: "Un score es una herramienta, no una orden.",
+    difficulty: 3,
+    citations: [ref("sadi-nac")],
+  }),
+  choice({
+    id: "m51-r4-hemocultivos",
+    speaker: "nico",
+    prompt: "¿A quién le pedís hemocultivos en la neumonía de la comunidad?",
+    assesses: [{ concept: "nac-internacion", level: 3 }],
+    options: [opt("internados", "A los internados, sobre todo los graves, antes del antibiótico", true, "En el ambulatorio de bajo riesgo no cambian la conducta."), opt("todos", "A todos, incluso los ambulatorios", false, "En el bajo riesgo rara vez son positivos."), opt("nadie", "A nadie: nunca dan positivo", false, "En los graves pueden identificar el germen.")],
+    hints: hints("¿Cambian la conducta en el ambulatorio?", "Casi nunca.", "¿Y en el internado?", "Sí, sobre todo si es grave."),
+    explanation: "Los estudios microbiológicos se reservan para quienes cambia la conducta.",
+    difficulty: 2,
+    citations: [ref("ats-idsa")],
+  }),
+];
+
+/* ---------------- Acto V: qué pasa adentro ---------------- */
+export const M51_ACTO5: Item[] = [
+  order({
+    id: "m51-fases",
+    prompt: "Ordená las fases anatomopatológicas de la neumonía lobar.",
+    assesses: [{ concept: "nac-fases", level: 3 }],
+    steps: [
+      { id: "congestion", label: "Congestión" },
+      { id: "roja", label: "Hepatización roja" },
+      { id: "gris", label: "Hepatización gris" },
+      { id: "resolucion", label: "Resolución" },
+    ],
+    hints: hints("Primero los vasos se dilatan.", "Después el alvéolo se llena de células rojas.", "Luego los glóbulos rojos se degradan.", "Al final se reabsorbe."),
+    explanation: "Las fases explican el esputo herrumbroso y por qué la imagen tarda semanas en limpiarse.",
+    difficulty: 2,
+    citations: [ref("robbins-nac")],
+  }),
+  free({
+    id: "m51-oxigeno-poco",
+    speaker: "vega",
+    prompt: "Con 2 litros de oxígeno Fernando pasa de 90 a 93 %. ¿Por qué sube tan poco?",
+    assesses: [{ concept: "nac-hipoxemia", level: 4 }],
+    model: "Porque es un cortocircuito: la sangre que pasa por los alveolos llenos no se pone en contacto con el oxigeno, por mas que aumente la fraccion inspirada. El oxigeno solo mejora la sangre de los alveolos sanos.",
+    rubric: rubric([pt("shunt", "Es un cortocircuito.", "cortocircuito", "shunt"), pt("contacto", "La sangre no se pone en contacto con el oxígeno.", "no se pone en contacto", "no llega")]),
+    hints: hints("¿Llega el oxígeno al alvéolo lleno?", "No, no es así.", "¿Qué alvéolos aprovechan el oxígeno?", "Los sanos."),
+    explanation: "Cuanto mayor es el cortocircuito, menos responde la saturación al oxígeno.",
+    difficulty: 3,
+    citations: [ref("guyton-nac")],
+  }),
+];
+
+export const M51_RONDA5: Item[] = [
+  choice({
+    id: "m51-r5-macrolido",
+    speaker: "nico",
+    prompt: "¿Por qué la amoxicilina no cubre a Mycoplasma?",
+    assesses: [{ concept: "nac-macrolidos", level: 3 }],
+    options: [opt("pared", "Porque Mycoplasma no tiene pared celular y la amoxicilina actúa sobre la pared", true, "Los betalactámicos inhiben la síntesis de pared."), opt("resistencia", "Porque produce betalactamasas", false, "El problema es más básico: no tiene pared."), opt("dosis", "Porque la dosis es baja", false, "No depende de la dosis.")],
+    hints: hints("¿Dónde actúan los betalactámicos?", "En la pared.", "¿Mycoplasma tiene pared?", "No, no es así."),
+    explanation: "Por eso se suma un macrólido, que actúa sobre el ribosoma.",
+    difficulty: 2,
+    citations: [ref("goodman-nac")],
+  }),
+  tf({
+    id: "m51-r5-ribosoma",
+    speaker: "nico",
+    prompt: "Verdadero o falso, y justificá.",
+    statement: "Los macrólidos inhiben la síntesis proteica bacteriana en la subunidad 50S del ribosoma.",
+    answer: true,
+    assesses: [{ concept: "nac-macrolidos", level: 2 }],
+    model: "Verdadero. Se unen a la subunidad 50s y bloquean la sintesis de proteinas; ademas alcanzan altas concentraciones dentro de las celulas, por eso cubren germenes intracelulares como Legionella.",
+    rubric: rubric([pt("50s", "Subunidad 50S.", "50s"), pt("intracelular", "Alcanzan el interior de las células.", "dentro de las celulas", "intracelular")]),
+    hints: hints("¿Qué fabrica proteínas?", "El ribosoma.", "¿Qué subunidad?", "La 50S."),
+    explanation: "Mecanismo y penetración intracelular explican su lugar en la neumonía.",
+    difficulty: 2,
+    citations: [ref("goodman-nac")],
+  }),
+];
+
+/* ---------------- Acto VI: el tratamiento ---------------- */
+export const M51_ACTO6: Item[] = [
+  decision({
+    id: "m51-atb",
+    speaker: "vega",
+    prompt: "Fernando queda internado en sala. ¿Qué tratamiento empírico indicás?",
+    assesses: [{ concept: "nac-tto-internado", level: 4 }],
+    options: [
+      { id: "beta-macro", label: "Betalactámico (ampicilina-sulbactam o ceftriaxona) + macrólido", relevance: "clave", why: "Cubre neumococo, Haemophilus y atípicos." },
+      { id: "oxigeno", label: "Oxígeno con meta de saturación", relevance: "clave", why: "Tiene hipoxemia." },
+      { id: "amoxi", label: "Amoxicilina sola", relevance: "innecesario", why: "Es para el ambulatorio de bajo riesgo; internado se suman atípicos." },
+      { id: "carba-vanco", label: "Meropenem + vancomicina", relevance: "riesgoso", why: "Espectro innecesario sin factores de riesgo: selecciona resistencias." },
+    ],
+    hints: hints("¿Qué gérmenes cubrís en el internado?", "Neumococo y atípicos.", "¿Qué grupo cubre cada uno?", "Betalactámico y macrólido."),
+    explanation: "El internado en sala recibe betalactámico más macrólido; el espectro se amplía solo con factores de riesgo.",
+    difficulty: 3,
+    citations: [ref("sadi-nac")],
+    verify: ["Esquema de la guía nacional vigente."],
+  }),
+  free({
+    id: "m51-ambulatorio",
+    speaker: "sofia",
+    prompt: "Si Fernando hubiera saturado 97 %, sin comorbilidades, ¿con qué lo tratabas en la casa y por qué?",
+    assesses: [{ concept: "nac-tto-ambulatorio", level: 3 }],
+    model: "Con amoxicilina, porque en el adulto sin comorbilidades y de bajo riesgo el germen a cubrir es el neumococo, y la amoxicilina es la primera opcion en Argentina. Con control en 48 a 72 horas y pautas de alarma.",
+    rubric: rubric([pt("amoxi", "Amoxicilina.", "amoxicilina"), pt("neumococo", "Cubre neumococo.", "neumococo")], [pt("control", "Control y pautas de alarma.", "control", "alarma")]),
+    hints: hints("¿Cuál es el germen más frecuente?", "Neumococo.", "¿Qué antibiótico oral lo cubre bien?", "Amoxicilina."),
+    explanation: "En el ambulatorio de bajo riesgo, tratamiento simple y control cercano.",
+    difficulty: 2,
+    citations: [ref("sadi-nac")],
+  }),
+];
+
+export const M51_RONDA6: Item[] = [
+  choice({
+    id: "m51-r6-saturacion",
+    speaker: "sofia",
+    prompt: "¿Cuál es la meta habitual de saturación con oxígeno en un paciente sin retención crónica de CO2?",
+    assesses: [{ concept: "nac-oxigeno", level: 2 }],
+    options: [opt("92-96", "Entre 92 y 96 %", true, "Evita la hipoxemia y el exceso de oxígeno."), opt("100", "100 %", false, "El exceso de oxígeno no suma y puede dañar."), opt("85", "85 %", false, "Es hipoxemia.")],
+    hints: hints("¿Hace falta llegar a 100?", "No, no es así.", "¿Y 85 alcanza?", "Tampoco."),
+    explanation: "Se titula el oxígeno; en retenedores crónicos de CO2 la meta es más baja.",
+    difficulty: 1,
+    citations: [ref("sadi-nac")],
+    verify: ["Metas vigentes."],
+  }),
+  tf({
+    id: "m51-r6-quinolona",
+    speaker: "sofia",
+    prompt: "Verdadero o falso, y justificá.",
+    statement: "Las quinolonas respiratorias son la primera opción para toda neumonía de la comunidad.",
+    answer: false,
+    assesses: [{ concept: "nac-tto-internado", level: 3 }],
+    model: "Falso. Son una alternativa, por ejemplo en alergicos a betalactamicos, pero no la regla: tienen efectos adversos importantes y su uso masivo genera resistencias y puede enmascarar una tuberculosis.",
+    rubric: rubric([pt("alternativa", "Son alternativa, no la regla.", "alternativa"), pt("problemas", "Efectos adversos o resistencias.", "efectos adversos", "resistencias")], [pt("tbc", "Pueden enmascarar una tuberculosis.", "tuberculosis")]),
+    hints: hints("¿Son de primera línea?", "No, no es así.", "¿Qué problemas tienen?", "Efectos adversos y resistencias."),
+    explanation: "Reservar las quinolonas protege su eficacia y evita demorar el diagnóstico de tuberculosis.",
+    difficulty: 3,
+    citations: [ref("sadi-nac"), ref("goodman-nac")],
+  }),
+];
+
+/* ---------------- Acto VII: la evolución ---------------- */
+export const M51_ACTO7: Item[] = [
+  decision({
+    id: "m51-48h",
+    speaker: "nico",
+    prompt: "A las 36 horas Fernando tiene 37,8 °C, pero respira 20 por minuto, satura 95 % con 1 litro y come bien. ¿Qué hacés con el antibiótico?",
+    assesses: [{ concept: "nac-evolucion", level: 4 }],
+    options: [
+      { id: "seguir", label: "Seguir con el mismo esquema y reevaluar a las 72 horas", relevance: "clave", why: "La fiebre puede durar 48-72 horas con el tratamiento correcto." },
+      { id: "cambiar", label: "Cambiar a meropenem por la fiebre", relevance: "riesgoso", why: "Mejora en todo lo demás: cambiar es innecesario y amplía resistencias." },
+      { id: "tac", label: "Pedir una tomografía urgente", relevance: "innecesario", why: "Está mejorando; la imagen se pide si empeora o no mejora a las 72 horas." },
+    ],
+    hints: hints("¿Está mejorando?", "Sí, en casi todo.", "¿Cuánto puede durar la fiebre?", "48-72 horas."),
+    explanation: "Se juzga la evolución global, no un solo número.",
+    difficulty: 3,
+    citations: [ref("sadi-nac")],
+  }),
+  choice({
+    id: "m51-alta",
+    speaker: "vega",
+    prompt: "Al tercer día está afebril, con saturación de 95 % sin oxígeno. ¿Qué criterios necesitás para pasar a la vía oral y dar el alta? Marcá todos.",
+    assesses: [{ concept: "nac-evolucion", level: 3 }],
+    multiple: true,
+    options: [
+      opt("afebril", "Afebril", true, "Parte de la estabilidad clínica."),
+      opt("vitales", "Frecuencia cardíaca, respiratoria y presión normales", true, "Estabilidad hemodinámica y respiratoria."),
+      opt("sat", "Buena saturación sin oxígeno", true, "No necesita oxígeno."),
+      opt("oral", "Tolera la vía oral y está lúcido", true, "Puede tomar la medicación."),
+      opt("rx", "Radiografía normal", false, "La imagen tarda semanas en limpiarse."),
+    ],
+    hints: hints("Temperatura.", "Signos vitales.", "Oxígeno.", "¿Hace falta que la placa esté limpia?"),
+    explanation: "La radiografía mejora mucho más lento que la clínica: no se usa para el alta.",
+    difficulty: 2,
+    citations: [ref("sadi-nac")],
+    verify: ["Criterios de estabilidad vigentes."],
+  }),
+];
+
+export const M51_RONDA7: Item[] = [
+  free({
+    id: "m51-r7-rx-control",
+    speaker: "sofia",
+    prompt: "¿Por qué a Fernando le pedís una radiografía de control a las 6 a 8 semanas?",
+    assesses: [{ concept: "nac-control-rx", level: 4 }],
+    model: "Porque tiene mas de 50 años y es fumador: hay que confirmar que la neumonia se resolvio y no pasar por alto un cancer de pulmon que obstruya un bronquio y se presente como neumonia.",
+    rubric: rubric([pt("riesgo", "Mayor de 50 y fumador.", "50 años", "fumador"), pt("cancer", "Descartar cáncer de pulmón.", "cancer")]),
+    hints: hints("¿Qué riesgo tiene Fernando?", "Fumador de 53 años.", "¿Qué puede esconder una neumonía?", "Un tumor."),
+    explanation: "No se repite a todos: se indica según la edad, el tabaquismo y la evolución.",
+    difficulty: 3,
+    citations: [ref("sadi-nac")],
+  }),
+  choice({
+    id: "m51-r7-derrame",
+    speaker: "sofia",
+    prompt: "Si Fernando hubiera seguido con fiebre al día 4 y apareciera un derrame, ¿qué hallazgo del líquido indica drenaje con tubo?",
+    assesses: [{ concept: "nac-derrame", level: 3 }],
+    options: [opt("pus", "Pus o pH bajo con glucosa baja", true, "Es un empiema o un derrame complicado."), opt("trasudado", "Un trasudado", false, "No es lo esperable en la neumonía y no se drena por eso."), opt("claro", "Líquido claro con pH normal", false, "Suele resolverse con el antibiótico.")],
+    hints: hints("¿Qué es un empiema?", "Pus en la pleura.", "¿Qué otros datos lo sugieren?", "pH y glucosa bajos."),
+    explanation: "El empiema no se cura solo con antibiótico: necesita drenaje.",
+    difficulty: 3,
+    citations: [ref("robbins-nac"), ref("argente-nac")],
+  }),
+  free({
+    id: "m51-r7-tabaco",
+    speaker: "sofia",
+    prompt: "Fernando dice que va a dejar de fumar «cuando pueda». ¿Qué le ofrecés antes del alta?",
+    assesses: [{ concept: "nac-tabaco", level: 4 }],
+    model: "Aprovecho la internacion como oportunidad: consejo breve y claro de dejar de fumar, evaluo su motivacion, le ofrezco tratamiento con reemplazo de nicotina, bupropion o vareniclina y seguimiento en un programa de cesacion.",
+    rubric: rubric([pt("consejo", "Consejo breve.", "consejo"), pt("tratamiento", "Tratamiento farmacológico.", "nicotina", "bupropion", "vareniclina")], [pt("seguimiento", "Seguimiento.", "seguimiento")]),
+    hints: hints("¿Es un buen momento?", "Sí, la internación motiva.", "¿Qué tratamientos hay?", "Reemplazo de nicotina y fármacos."),
+    explanation: "La cesación tabáquica es la intervención que más cambia su futuro respiratorio.",
+    difficulty: 2,
+    citations: [ref("msal-tabaco")],
+  }),
+];
+
+/* ---------------- Acto VIII: la mesa ---------------- */
+const mesa = (id: string, prompt: string, concept: string, model: string, must: ReturnType<typeof pt>[], cite: string) =>
+  free({
+    id,
+    speaker: "vega",
+    prompt,
+    long: true,
+    assesses: [{ concept, level: 5 }],
+    model,
+    rubric: rubric(must),
+    hints: hints("Ordená la respuesta.", "Definición primero.", "Después el mecanismo.", "Cerrá con la conducta."),
+    explanation: "Respuesta de oral: definición, mecanismo, consecuencia y conducta.",
+    difficulty: 4,
+    citations: [ref(cite)],
+  });
+
+export const M51_MESA: Item[] = [
+  mesa("m51-o-definir", "Definime neumonía de la comunidad y nombrame sus gérmenes.", "nac-definicion",
+    "Es una infeccion aguda del parenquima pulmonar adquirida fuera del hospital, con sintomas respiratorios, fiebre y un infiltrado nuevo en la imagen. El germen mas frecuente es el neumococo; tambien Haemophilus, virus respiratorios y los atipicos: Mycoplasma, Chlamydophila y Legionella.",
+    [pt("def", "Parénquima e infiltrado.", "parenquima", "infiltrado"), pt("neumococo", "Neumococo.", "neumococo"), pt("atipicos", "Atípicos.", "atipicos", "mycoplasma")], "sadi-nac"),
+  mesa("m51-o-fisio", "Explicame la fisiopatología de la hipoxemia en la neumonía.", "nac-hipoxemia",
+    "Los alveolos se llenan de exudado: siguen perfundidos pero no se ventilan, la relacion ventilacion perfusion es cercana a cero y la sangre pasa sin oxigenarse, es un cortocircuito. Eso produce hipoxemia que mejora poco con oxigeno, y la hiperventilacion compensadora baja la PaCO2.",
+    [pt("exudado", "Alvéolos llenos.", "exudado"), pt("shunt", "Cortocircuito.", "cortocircuito"), pt("oxigeno", "Mejora poco con oxígeno.", "mejora poco"), pt("co2", "Hiperventilación e hipocapnia.", "hiperventilacion")], "guyton-nac"),
+  mesa("m51-o-semio", "Describime el síndrome de condensación y diferencialo del derrame.", "nac-semiologia",
+    "En la condensacion hay matidez, vibraciones vocales aumentadas, soplo tubario y crepitantes, porque el pulmon solido transmite mejor el sonido. En el derrame hay matidez con vibraciones abolidas y murmullo disminuido, porque el liquido aleja el pulmon.",
+    [pt("matidez", "Matidez.", "matidez"), pt("vibraciones", "Vibraciones aumentadas vs abolidas.", "aumentadas", "abolidas"), pt("soplo", "Soplo tubario.", "soplo tubario")], "argente-nac"),
+  mesa("m51-o-decision", "¿Cómo decidís dónde se trata una neumonía?", "nac-internacion",
+    "Uso un score como el CURB-65: confusion, urea, frecuencia respiratoria, presion baja y edad de 65 o mas. Pero no decide solo: interno tambien si hay hipoxemia, comorbilidades descompensadas, no puede tomar la medicacion o la situacion social no permite cuidarlo en la casa. Los criterios de gravedad mayores indican terapia intensiva.",
+    [pt("curb", "CURB-65.", "curb-65"), pt("no-solo", "El score no decide solo.", "no decide solo"), pt("hipoxemia", "Hipoxemia y otros criterios.", "hipoxemia")], "sadi-nac"),
+  mesa("m51-o-tto", "Contame el tratamiento empírico de la neumonía según dónde se trata.", "nac-tto-internado",
+    "En el ambulatorio de bajo riesgo sin comorbilidades, amoxicilina para cubrir el neumococo. En el internado en sala, un betalactamico como ampicilina sulbactam o ceftriaxona mas un macrolido para los atipicos, con oxigeno si hay hipoxemia. El espectro se amplia solo con factores de riesgo, se reevalua a las 48 a 72 horas y se pasa a la via oral con estabilidad clinica.",
+    [pt("amoxi", "Amoxicilina ambulatorio.", "amoxicilina"), pt("beta-macro", "Betalactámico + macrólido.", "macrolido"), pt("reevaluar", "Reevaluar a las 48-72 horas.", "48 a 72"), pt("oral", "Pase a vía oral.", "via oral")], "sadi-nac"),
+  mesa("m51-o-integracion", "Integrá: ¿qué tienen en común la neumonía de Fernando y la sepsis de Elsa, y qué las previene?", "nac-vacunas",
+    "Las dos son infecciones comunes que pueden dar sepsis cuando la respuesta del huesped produce disfuncion de organos. El neumococo es la causa principal de neumonia y una causa frecuente de sepsis. Las previenen la vacuna antineumococica y la antigripal, que Elsa nunca recibio completa y que Fernando tiene indicada por fumar, y dejar de fumar.",
+    [pt("sepsis", "Ambas pueden dar sepsis.", "sepsis"), pt("vacunas", "Vacunas antineumocócica y antigripal.", "antineumococica", "antigripal"), pt("elsa", "Conexión con Elsa.", "elsa"), pt("tabaco", "Dejar de fumar.", "dejar de fumar")], "msal-vacunas-nac"),
+];

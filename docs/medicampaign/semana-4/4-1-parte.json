@@ -1,0 +1,1116 @@
+{
+ "version": 2,
+ "parte": {
+  "numero": 1,
+  "total": 3,
+  "bloque": "Bases"
+ },
+ "semana": {
+  "numero": 4,
+  "eje": "E2",
+  "titulo": "SCA, arritmias y valvulopatías: bases"
+ },
+ "nodos": [
+  {
+   "slug": "anatomia-irrigacion-coronaria",
+   "tipo": "habilidad",
+   "titulo": "Irrigación coronaria y caras del ECG",
+   "tronco": "Anatomía",
+   "patologias": [
+    "e2-iam",
+    "e2-angina"
+   ],
+   "requiere": [],
+   "integra": [
+    "anatomia-sistema-conduccion",
+    "patologia-placa-vulnerable"
+   ],
+   "ficha": {
+    "definicion": "El corazón se irriga por dos coronarias que nacen de los senos aórticos: la izquierda (tronco que se divide en descendente anterior y circunfleja) y la derecha.",
+    "cadena": [
+     "Causa: oclusión de una arteria coronaria",
+     "Mecanismo: isquemia del territorio que esa arteria irriga",
+     "Consecuencia clínica: cambios del ECG en las derivaciones que miran esa cara"
+    ],
+    "puntos_clave": [
+     "Descendente anterior: cara anterior del VI, 2/3 anteriores del tabique y ápex",
+     "Circunfleja: cara lateral del VI",
+     "Coronaria derecha: VD y cara inferior en la dominancia derecha",
+     "La dominancia la define qué arteria da la descendente posterior; la derecha es la más frecuente",
+     "Anterior V1–V4 · lateral I, aVL, V5–V6 · inferior II, III, aVF"
+    ],
+    "perla_oral": "Antes de nombrar el infarto digo la cara y la arteria: supradesnivel en II, III y aVF es cara inferior y, en la mayoría, coronaria derecha.",
+    "error_frecuente": "Confundir dominancia con tamaño: dominante es la que da la descendente posterior, no la más gruesa.",
+    "bibliografia": [
+     "Latarjet–Ruiz Liard, Anatomía humana: vasos del corazón"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "anatomia-irrigacion-coronaria-q1",
+     "tipo": "oral",
+     "tronco": "Anatomía",
+     "faceta": "integracion",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Une anatomía coronaria, sistema de conducción y clínica del IAM inferior.",
+     "enunciado": "¿Por qué un infarto de cara inferior puede presentarse con bradicardia o bloqueo AV?",
+     "respuesta_modelo": "La cara inferior suele depender de la coronaria derecha, porque en la mayoría de las personas la circulación es dominante derecha. En esos casos la coronaria derecha también irriga el nodo AV. Si se ocluye, la isquemia del nodo enlentece o bloquea la conducción. Además, la cara inferior tiene abundantes receptores vagales: su isquemia puede disparar un reflejo con bradicardia e hipotensión. Por eso, ante un IAM inferior, busco bloqueo AV, miro las derivaciones derechas por posible compromiso del VD y tengo cuidado con los nitratos.",
+     "puntos_clave": [
+      "Cara inferior → coronaria derecha (dominancia derecha)",
+      "La coronaria derecha irriga el nodo AV",
+      "Reflejo vagal desde la cara inferior",
+      "Buscar compromiso del VD"
+     ],
+     "repregunta": "¿Y por qué tenés cuidado con los nitratos si se compromete el ventrículo derecho?"
+    },
+    {
+     "id": "anatomia-irrigacion-coronaria-q2",
+     "tipo": "asociar",
+     "tronco": "Anatomía",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Correlación clásica derivación–cara–arteria.",
+     "enunciado": "Uní cada grupo de derivaciones con la cara del VI que mira.",
+     "pares": [
+      [
+       "V1–V4",
+       "Anterior"
+      ],
+      [
+       "II, III, aVF",
+       "Inferior"
+      ],
+      [
+       "I, aVL, V5–V6",
+       "Lateral"
+      ]
+     ]
+    },
+    {
+     "id": "anatomia-irrigacion-coronaria-q3",
+     "tipo": "vf",
+     "tronco": "Anatomía",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: en la mayoría la descendente posterior sale de la coronaria derecha (dominancia derecha).",
+     "enunciado": "En la mayoría de las personas la descendente posterior nace de la circunfleja.",
+     "correcta": false
+    },
+    {
+     "id": "anatomia-irrigacion-coronaria-q4",
+     "tipo": "completar",
+     "tronco": "Anatomía",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "La descendente anterior irriga los 2/3 anteriores del tabique interventricular.",
+     "enunciado": "La arteria que irriga los dos tercios anteriores del tabique interventricular es la ____.",
+     "respuestas_aceptadas": [
+      "descendente anterior",
+      "DA",
+      "interventricular anterior"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "anatomia-sistema-conduccion",
+   "tipo": "habilidad",
+   "titulo": "Sistema de conducción del corazón",
+   "tronco": "Anatomía",
+   "patologias": [
+    "e2-arritmias",
+    "e2-iam"
+   ],
+   "requiere": [],
+   "integra": [
+    "fisiologia-potencial-accion-cardiaco",
+    "anatomia-irrigacion-coronaria"
+   ],
+   "ficha": {
+    "definicion": "Tejido especializado que genera el impulso y lo conduce en orden: nódulo sinusal → nodo AV → haz de His → ramas → fibras de Purkinje.",
+    "cadena": [
+     "Causa: lesión o isquemia de una estación del sistema",
+     "Mecanismo: el impulso se enlentece o no pasa",
+     "Consecuencia clínica: bradiarritmias y bloqueos (AV o de rama)"
+    ],
+    "puntos_clave": [
+     "Nódulo sinusal: aurícula derecha, en la desembocadura de la vena cava superior",
+     "Nodo AV: en el triángulo de Koch, piso de la aurícula derecha",
+     "El retraso del nodo AV permite que la aurícula termine de llenar el ventrículo",
+     "Rama izquierda con fascículos anterior y posterior",
+     "Las fibras de Purkinje conducen más rápido que el miocardio común"
+    ],
+    "perla_oral": "El nodo AV es el único paso normal entre aurículas y ventrículos: por eso protege al ventrículo en la FA y por eso su bloqueo deja al corazón con un escape lento.",
+    "error_frecuente": "Ubicar el nodo AV en el tabique interventricular: está en la aurícula derecha, en el triángulo de Koch.",
+    "bibliografia": [
+     "Latarjet–Ruiz Liard, Anatomía humana: sistema de conducción",
+     "Guyton & Hall, Tratado de fisiología médica: excitación rítmica del corazón"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "anatomia-sistema-conduccion-q1",
+     "tipo": "ordenar",
+     "tronco": "Anatomía",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Es el recorrido normal del impulso.",
+     "enunciado": "Ordená el recorrido normal del impulso cardíaco.",
+     "pasos": [
+      "Nódulo sinusal",
+      "Vías internodales auriculares",
+      "Nodo AV",
+      "Haz de His",
+      "Ramas derecha e izquierda",
+      "Fibras de Purkinje"
+     ]
+    },
+    {
+     "id": "anatomia-sistema-conduccion-q2",
+     "tipo": "opcion_multiple",
+     "tronco": "Anatomía",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "El nodo AV está en el triángulo de Koch.",
+     "enunciado": "¿Dónde se ubica el nodo auriculoventricular?",
+     "opciones": [
+      {
+       "texto": "En el triángulo de Koch, en la aurícula derecha",
+       "correcta": true,
+       "explicacion": "Correcto: entre el seno coronario, la valva septal de la tricúspide y el tendón de Todaro."
+      },
+      {
+       "texto": "En la desembocadura de la vena cava superior",
+       "correcta": false,
+       "explicacion": "Ahí está el nódulo sinusal."
+      },
+      {
+       "texto": "En la porción muscular del tabique interventricular",
+       "correcta": false,
+       "explicacion": "Por ahí bajan las ramas, no el nodo."
+      },
+      {
+       "texto": "En la orejuela izquierda",
+       "correcta": false,
+       "explicacion": "La orejuela izquierda importa en la FA por los trombos, no por la conducción."
+      }
+     ]
+    },
+    {
+     "id": "anatomia-sistema-conduccion-q3",
+     "tipo": "oral",
+     "tronco": "Anatomía",
+     "faceta": "fisiopatologia",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "El retraso nodal es fisiológico y explica la protección ventricular en la FA.",
+     "enunciado": "Explicame para qué sirve el retraso de la conducción en el nodo AV.",
+     "respuesta_modelo": "El nodo AV conduce lento porque sus células dependen de corrientes de calcio y tienen pocas uniones de tipo gap. Ese retraso, que en el ECG corresponde a buena parte del intervalo PR, deja que la aurícula se contraiga y termine de llenar el ventrículo antes de que este se active. Además actúa como filtro: en la fibrilación auricular no deja pasar todos los impulsos y la frecuencia ventricular queda por debajo de la auricular. Por eso los fármacos que enlentecen el nodo AV, como betabloqueantes o bloqueantes cálcicos no dihidropiridínicos, controlan la frecuencia en la FA.",
+     "puntos_clave": [
+      "Conducción lenta por corrientes de calcio",
+      "Corresponde al intervalo PR",
+      "Permite el llenado ventricular por la contracción auricular",
+      "Filtra impulsos en la FA",
+      "Base del control de frecuencia"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-potencial-accion-cardiaco",
+   "tipo": "habilidad",
+   "titulo": "Potencial de acción cardíaco y ECG",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e2-arritmias",
+    "e2-iam"
+   ],
+   "requiere": [
+    "anatomia-sistema-conduccion"
+   ],
+   "integra": [
+    "farmaco2-anticoagulacion-fa"
+   ],
+   "ficha": {
+    "definicion": "El miocito ventricular tiene un potencial de acción con meseta (fases 0 a 4); las células marcapasos tienen despolarización diastólica espontánea.",
+    "cadena": [
+     "Causa: cambio en una corriente iónica (isquemia, fármaco, electrolito)",
+     "Mecanismo: se altera la despolarización o la repolarización",
+     "Consecuencia clínica: cambios del QRS, del ST o del QT y arritmias"
+    ],
+    "puntos_clave": [
+     "Fase 0 ventricular: entrada rápida de Na⁺",
+     "Fase 2 (meseta): entrada de Ca²⁺ por canales L equilibrada con salida de K⁺",
+     "Fase 3: repolarización por salida de K⁺",
+     "Nódulo sinusal: fase 4 por la corriente If y fase 0 por Ca²⁺",
+     "QRS ≈ despolarización ventricular; ST ≈ meseta; T ≈ repolarización"
+    ],
+    "perla_oral": "La meseta es lo que hace al músculo cardíaco imposible de tetanizar: el período refractario largo dura casi toda la contracción.",
+    "error_frecuente": "Decir que la fase 0 del nódulo sinusal es por sodio: en el marcapasos es por calcio.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: músculo cardíaco y excitación rítmica"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-potencial-accion-cardiaco-q1",
+     "tipo": "ordenar",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Fases 0 a 3 del potencial de acción del miocito ventricular.",
+     "enunciado": "Ordená lo que pasa en el potencial de acción del miocito ventricular.",
+     "pasos": [
+      "Entrada rápida de Na⁺ (fase 0)",
+      "Repolarización temprana breve (fase 1)",
+      "Meseta por entrada de Ca²⁺ (fase 2)",
+      "Repolarización por salida de K⁺ (fase 3)",
+      "Potencial de reposo (fase 4)"
+     ]
+    },
+    {
+     "id": "fisiologia-potencial-accion-cardiaco-q2",
+     "tipo": "vf",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Falso: en el nódulo sinusal la fase 0 depende de canales de Ca²⁺ tipo L.",
+     "enunciado": "La fase 0 del nódulo sinusal depende de la entrada rápida de sodio.",
+     "correcta": false
+    },
+    {
+     "id": "fisiologia-potencial-accion-cardiaco-q3",
+     "tipo": "completar",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 2,
+     "explicacion": "If es la corriente 'funny', de entrada, activada por hiperpolarización.",
+     "enunciado": "La corriente marcapasos If se conoce como corriente ____.",
+     "respuestas_aceptadas": [
+      "funny",
+      "divertida",
+      "graciosa"
+     ]
+    },
+    {
+     "id": "fisiologia-potencial-accion-cardiaco-q4",
+     "tipo": "oral",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Relaciona el potencial de acción con el ECG.",
+     "enunciado": "Explicame cómo se relaciona el potencial de acción ventricular con el ECG.",
+     "respuesta_modelo": "El ECG registra la suma de los potenciales de acción de muchas células. La despolarización rápida de los ventrículos (fase 0) da el QRS. Durante la meseta (fase 2) casi todas las células están en el mismo potencial, por eso el segmento ST es isoeléctrico. La repolarización (fase 3) no ocurre al mismo tiempo en todo el ventrículo y da la onda T. El intervalo QT mide cuánto dura, en conjunto, el potencial de acción ventricular. En la isquemia hay diferencias de potencial entre zona sana y lesionada durante la meseta, y eso desplaza el ST.",
+     "puntos_clave": [
+      "QRS = fase 0 ventricular",
+      "ST isoeléctrico = meseta",
+      "Onda T = repolarización",
+      "QT = duración del potencial de acción",
+      "La isquemia desplaza el ST"
+     ],
+     "repregunta": "¿Qué le pasa al QT con la hipocalcemia y por qué?"
+    }
+   ]
+  },
+  {
+   "slug": "fisiologia-consumo-o2-miocardico",
+   "tipo": "habilidad",
+   "titulo": "Consumo de O₂ miocárdico y perfusión coronaria",
+   "tronco": "Fisiología",
+   "patologias": [
+    "e2-angina",
+    "e2-iam"
+   ],
+   "requiere": [
+    "anatomia-irrigacion-coronaria"
+   ],
+   "integra": [
+    "farmaco2-antiagregacion-sca",
+    "patologia-placa-vulnerable"
+   ],
+   "ficha": {
+    "definicion": "La isquemia aparece cuando la demanda de O₂ del miocardio supera la oferta que llega por las coronarias.",
+    "cadena": [
+     "Causa: estenosis coronaria y aumento de la demanda (esfuerzo, taquicardia)",
+     "Mecanismo: la oferta no acompaña a la demanda y el subendocardio queda sin O₂",
+     "Consecuencia clínica: angina, descenso del ST y, si persiste, necrosis"
+    ],
+    "puntos_clave": [
+     "Determinantes de la demanda: frecuencia cardíaca, contractilidad y tensión parietal",
+     "Laplace: la tensión parietal sube con la presión y el radio, y baja con el espesor de la pared",
+     "El miocardio ya extrae mucho O₂ en reposo: para dar más, tiene que subir el flujo",
+     "El VI se perfunde sobre todo en diástole",
+     "El subendocardio es la zona más vulnerable"
+    ],
+    "perla_oral": "La taquicardia es doblemente mala en la isquemia: sube la demanda y acorta la diástole, que es cuando se perfunde el ventrículo izquierdo.",
+    "error_frecuente": "Poner a la hemoglobina como determinante de la demanda: es de la oferta.",
+    "bibliografia": [
+     "Guyton & Hall, Tratado de fisiología médica: flujo sanguíneo coronario"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "fisiologia-consumo-o2-miocardico-q1",
+     "tipo": "oral",
+     "tronco": "Fisiología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Base fisiológica del uso de betabloqueantes en la cardiopatía isquémica.",
+     "enunciado": "¿Por qué la taquicardia empeora la isquemia miocárdica?",
+     "respuesta_modelo": "Por dos lados. Del lado de la demanda, cada latido consume O₂: más frecuencia es más consumo. Del lado de la oferta, el ventrículo izquierdo se perfunde sobre todo en diástole, porque en sístole el músculo comprime los vasos intramurales; al subir la frecuencia, la diástole es la que más se acorta. Como el miocardio ya extrae mucho O₂ en reposo, no puede compensar extrayendo más. El resultado es isquemia, sobre todo subendocárdica. Por eso bajar la frecuencia con betabloqueantes alivia la angina.",
+     "puntos_clave": [
+      "Más frecuencia = más consumo de O₂",
+      "El VI se perfunde en diástole",
+      "La taquicardia acorta la diástole",
+      "La extracción ya es alta en reposo",
+      "Betabloqueantes bajan la frecuencia"
+     ],
+     "repregunta": "¿Qué otro determinante de la demanda bajan los betabloqueantes?"
+    },
+    {
+     "id": "fisiologia-consumo-o2-miocardico-q2",
+     "tipo": "opcion_multiple",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "La hemoglobina define cuánto O₂ llega (oferta), no cuánto se consume.",
+     "enunciado": "¿Cuál NO es un determinante del consumo de O₂ miocárdico?",
+     "opciones": [
+      {
+       "texto": "Concentración de hemoglobina",
+       "correcta": true,
+       "explicacion": "Correcto: es un determinante de la oferta."
+      },
+      {
+       "texto": "Frecuencia cardíaca",
+       "correcta": false,
+       "explicacion": "Es el determinante más importante de la demanda."
+      },
+      {
+       "texto": "Contractilidad",
+       "correcta": false,
+       "explicacion": "Más contractilidad, más consumo."
+      },
+      {
+       "texto": "Tensión parietal",
+       "correcta": false,
+       "explicacion": "Depende de la presión, el radio y el espesor (Laplace)."
+      }
+     ]
+    },
+    {
+     "id": "fisiologia-consumo-o2-miocardico-q3",
+     "tipo": "vf",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Falso: el VI se perfunde sobre todo en diástole.",
+     "enunciado": "El ventrículo izquierdo se perfunde principalmente durante la sístole.",
+     "correcta": false
+    },
+    {
+     "id": "fisiologia-consumo-o2-miocardico-q4",
+     "tipo": "completar",
+     "tronco": "Fisiología",
+     "faceta": null,
+     "prioridad": "verde",
+     "dificultad": 1,
+     "explicacion": "Ley de Laplace aplicada a la pared ventricular.",
+     "enunciado": "La relación entre tensión parietal, presión, radio y espesor de la pared es la ley de ____.",
+     "respuestas_aceptadas": [
+      "Laplace"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "patologia-placa-vulnerable",
+   "tipo": "habilidad",
+   "titulo": "Placa aterosclerótica vulnerable y trombosis",
+   "tronco": "Patología",
+   "patologias": [
+    "e2-iam",
+    "e2-angina"
+   ],
+   "requiere": [
+    "anatomia-irrigacion-coronaria"
+   ],
+   "integra": [
+    "farmaco2-antiagregacion-sca",
+    "fisiologia-consumo-o2-miocardico"
+   ],
+   "ficha": {
+    "definicion": "La placa vulnerable es la que tiene más riesgo de romperse o erosionarse y desencadenar un trombo, aunque no sea la más estenótica.",
+    "cadena": [
+     "Causa: disfunción endotelial y acumulación de LDL oxidada en la íntima",
+     "Mecanismo: inflamación que adelgaza la capa fibrosa → rotura o erosión → trombo",
+     "Consecuencia clínica: síndrome coronario agudo"
+    ],
+    "puntos_clave": [
+     "Núcleo lipídico grande y necrótico",
+     "Capa fibrosa delgada",
+     "Abundantes macrófagos y metaloproteinasas que degradan colágeno",
+     "La rotura expone factor tisular y colágeno: adhesión y agregación plaquetaria",
+     "Placa estable estenosante → angina estable; rotura + trombo → SCA"
+    ],
+    "perla_oral": "El infarto no lo hace la placa más grande sino la más inflamada: la que tiene la capa fibrosa fina.",
+    "error_frecuente": "Pensar que el IAM ocurre solo en las estenosis más graves.",
+    "bibliografia": [
+     "Robbins y Cotran, Patología estructural y funcional: vasos sanguíneos y corazón"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "patologia-placa-vulnerable-q1",
+     "tipo": "ordenar",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Secuencia de la aterogénesis hasta el SCA.",
+     "enunciado": "Ordená la secuencia de la aterosclerosis hasta el síndrome coronario agudo.",
+     "pasos": [
+      "Disfunción endotelial",
+      "Ingreso y oxidación de LDL en la íntima",
+      "Monocitos que se vuelven macrófagos y células espumosas",
+      "Placa fibroadiposa",
+      "Adelgazamiento de la capa fibrosa por inflamación",
+      "Rotura o erosión de la placa",
+      "Trombo y oclusión coronaria"
+     ]
+    },
+    {
+     "id": "patologia-placa-vulnerable-q2",
+     "tipo": "opcion_multiple",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "La capa fibrosa delgada es la marca de la placa vulnerable.",
+     "enunciado": "¿Qué característica define a una placa vulnerable?",
+     "opciones": [
+      {
+       "texto": "Capa fibrosa delgada con núcleo lipídico grande",
+       "correcta": true,
+       "explicacion": "Correcto: es la que se rompe."
+      },
+      {
+       "texto": "Calcificación extensa y capa fibrosa gruesa",
+       "correcta": false,
+       "explicacion": "Eso describe una placa más estable."
+      },
+      {
+       "texto": "Estenosis mayor al 90 %",
+       "correcta": false,
+       "explicacion": "La estenosis no define la vulnerabilidad."
+      },
+      {
+       "texto": "Ausencia de macrófagos",
+       "correcta": false,
+       "explicacion": "Al revés: la inflamación la vuelve vulnerable."
+      }
+     ]
+    },
+    {
+     "id": "patologia-placa-vulnerable-q3",
+     "tipo": "vf",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Falso: muchos IAM ocurren sobre placas con estenosis moderada pero vulnerables.",
+     "enunciado": "Las placas más estenóticas son siempre las que producen el infarto.",
+     "correcta": false
+    },
+    {
+     "id": "patologia-placa-vulnerable-q4",
+     "tipo": "oral",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Diferencia mecanismo de angina estable y SCA.",
+     "enunciado": "Explicame la diferencia de mecanismo entre la angina estable y el síndrome coronario agudo.",
+     "respuesta_modelo": "En la angina estable hay una placa estable que estrecha la luz de forma fija: en reposo el flujo alcanza, pero con el esfuerzo la demanda supera la oferta y aparece el dolor, que cede con reposo o nitratos. En el síndrome coronario agudo el problema es dinámico: una placa vulnerable se rompe o se erosiona, expone material trombogénico y se forma un trombo. Si el trombo ocluye por completo suele dar un IAM con supradesnivel del ST; si es suboclusivo, angina inestable o IAM sin supradesnivel. Por eso el tratamiento del SCA se centra en antiagregar, anticoagular y, si hace falta, reperfundir.",
+     "puntos_clave": [
+      "Angina estable: placa estable, desbalance con el esfuerzo",
+      "SCA: rotura o erosión + trombo",
+      "Trombo oclusivo → SCACEST",
+      "Trombo suboclusivo → angina inestable o SCASEST",
+      "Tratamiento: antiagregar, anticoagular, reperfundir"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "patologia-necrosis-miocardica",
+   "tipo": "habilidad",
+   "titulo": "Necrosis miocárdica y su evolución en el tiempo",
+   "tronco": "Patología",
+   "patologias": [
+    "e2-iam"
+   ],
+   "requiere": [
+    "patologia-placa-vulnerable"
+   ],
+   "integra": [
+    "fisiologia-consumo-o2-miocardico"
+   ],
+   "ficha": {
+    "definicion": "El infarto produce necrosis coagulativa del miocardio, que evoluciona en etapas previsibles hasta la cicatriz.",
+    "cadena": [
+     "Causa: isquemia sostenida",
+     "Mecanismo: necrosis coagulativa que avanza del subendocardio al epicardio",
+     "Consecuencia clínica: pérdida de función y complicaciones según el momento"
+    ],
+    "puntos_clave": [
+     "La lesión se vuelve irreversible tras unos 20–40 minutos de isquemia grave",
+     "Primeros días: necrosis coagulativa e infiltrado de neutrófilos",
+     "Alrededor de los días 3 a 7: macrófagos que remueven el tejido muerto (pared más blanda)",
+     "Desde la segunda semana: tejido de granulación",
+     "Semanas a meses: cicatriz fibrosa"
+    ],
+    "perla_oral": "Las complicaciones mecánicas del IAM se concentran en la primera semana porque es cuando los macrófagos ablandan la zona infartada y todavía no hay colágeno.",
+    "error_frecuente": "Creer que la cicatriz ya está a los pocos días.",
+    "bibliografia": [
+     "Robbins y Cotran, Patología estructural y funcional: infarto de miocardio"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "patologia-necrosis-miocardica-q1",
+     "tipo": "completar",
+     "tronco": "Patología",
+     "faceta": null,
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "La isquemia produce necrosis coagulativa (excepto en el cerebro, que es licuefactiva).",
+     "enunciado": "El tipo de necrosis del infarto de miocardio es la necrosis ____.",
+     "respuestas_aceptadas": [
+      "coagulativa",
+      "de coagulación",
+      "por coagulación"
+     ]
+    },
+    {
+     "id": "patologia-necrosis-miocardica-q2",
+     "tipo": "asociar",
+     "tronco": "Patología",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Cronología aproximada según Robbins; los tiempos son orientativos.",
+     "enunciado": "Uní cada momento del infarto con su hallazgo predominante.",
+     "pares": [
+      [
+       "Primeros días",
+       "Neutrófilos"
+      ],
+      [
+       "Días 3 a 7",
+       "Macrófagos y pared blanda"
+      ],
+      [
+       "Segunda semana",
+       "Tejido de granulación"
+      ],
+      [
+       "Meses",
+       "Cicatriz fibrosa"
+      ]
+     ]
+    },
+    {
+     "id": "patologia-necrosis-miocardica-q3",
+     "tipo": "oral",
+     "tronco": "Patología",
+     "faceta": "complicaciones",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Conecta histología del infarto con las complicaciones mecánicas.",
+     "enunciado": "¿Por qué la rotura cardíaca después de un infarto es más probable en la primera semana?",
+     "respuesta_modelo": "Porque es cuando la pared está más débil. En los primeros días los neutrófilos y después los macrófagos digieren el miocardio necrótico, pero todavía no se depositó colágeno: el tejido de granulación aparece después y la cicatriz tarda semanas. En ese intervalo la zona infartada se adelgaza y puede romperse: la pared libre (hemopericardio y taponamiento), el tabique (CIV) o un músculo papilar (insuficiencia mitral aguda). Clínicamente sospecho una complicación mecánica si aparece un soplo nuevo, hipotensión o shock en esos días.",
+     "puntos_clave": [
+      "Macrófagos remueven el tejido necrótico",
+      "Todavía no hay colágeno",
+      "Rotura de pared libre → taponamiento",
+      "Rotura del tabique → CIV",
+      "Rotura de músculo papilar → IM aguda"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "farmaco2-antiagregacion-sca",
+   "tipo": "habilidad",
+   "titulo": "Antiagregación en el síndrome coronario agudo",
+   "tronco": "Farmacología II",
+   "patologias": [
+    "e2-iam",
+    "e2-angina"
+   ],
+   "requiere": [
+    "patologia-placa-vulnerable"
+   ],
+   "integra": [
+    "farmaco2-anticoagulacion-fa"
+   ],
+   "ficha": {
+    "definicion": "En el SCA se combinan aspirina y un inhibidor del receptor P2Y12 (doble antiagregación) para frenar el trombo plaquetario.",
+    "cadena": [
+     "Causa: rotura de placa con exposición de colágeno y factor tisular",
+     "Mecanismo: activación plaquetaria por TXA₂ y ADP; los fármacos bloquean esas vías",
+     "Consecuencia clínica: menos trombosis y reinfarto, a costa de más sangrado"
+    ],
+    "puntos_clave": [
+     "AAS: inhibe COX-1 de forma irreversible → menos tromboxano A₂",
+     "La plaqueta no tiene núcleo: el efecto dura toda su vida",
+     "Clopidogrel y prasugrel: profármacos, bloqueo irreversible del P2Y12",
+     "Ticagrelor: no necesita activación y su bloqueo es reversible",
+     "Efecto adverso principal: sangrado (ticagrelor además puede dar disnea)"
+    ],
+    "perla_oral": "La aspirina deja a la plaqueta inhibida de por vida porque la plaqueta no puede volver a sintetizar COX.",
+    "error_frecuente": "Decir que el ticagrelor es una tienopiridina profármaco.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: anticoagulantes y antiplaquetarios",
+     "Flórez, Farmacología humana: fármacos antiagregantes"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco2-antiagregacion-sca-q1",
+     "tipo": "asociar",
+     "tronco": "Farmacología II",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Mecanismos de acción de los antiagregantes del SCA.",
+     "enunciado": "Uní cada fármaco con su mecanismo.",
+     "pares": [
+      [
+       "Aspirina",
+       "Inhibe COX-1 de forma irreversible"
+      ],
+      [
+       "Clopidogrel",
+       "Profármaco, bloqueo irreversible del P2Y12"
+      ],
+      [
+       "Ticagrelor",
+       "Bloqueo reversible del P2Y12 sin activación"
+      ]
+     ]
+    },
+    {
+     "id": "farmaco2-antiagregacion-sca-q2",
+     "tipo": "vf",
+     "tronco": "Farmacología II",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Verdadero: necesita activación hepática (CYP2C19 entre otras).",
+     "enunciado": "El clopidogrel es un profármaco que necesita activación hepática.",
+     "correcta": true
+    },
+    {
+     "id": "farmaco2-antiagregacion-sca-q3",
+     "tipo": "opcion_multiple",
+     "tronco": "Farmacología II",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "El ticagrelor es el que bloquea el P2Y12 de forma reversible.",
+     "enunciado": "¿Cuál de estos inhibidores del P2Y12 actúa de forma reversible?",
+     "opciones": [
+      {
+       "texto": "Ticagrelor",
+       "correcta": true,
+       "explicacion": "Correcto: no es profármaco y su unión es reversible."
+      },
+      {
+       "texto": "Clopidogrel",
+       "correcta": false,
+       "explicacion": "Bloqueo irreversible."
+      },
+      {
+       "texto": "Prasugrel",
+       "correcta": false,
+       "explicacion": "Bloqueo irreversible."
+      },
+      {
+       "texto": "Ticlopidina",
+       "correcta": false,
+       "explicacion": "Tienopiridina de bloqueo irreversible, hoy casi sin uso."
+      }
+     ]
+    },
+    {
+     "id": "farmaco2-antiagregacion-sca-q4",
+     "tipo": "oral",
+     "tronco": "Farmacología II",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Justificación de la doble antiagregación. La duración depende de la guía y del riesgo de sangrado: verificar.",
+     "enunciado": "Justificame la doble antiagregación en un infarto.",
+     "respuesta_modelo": "El SCA es un problema plaquetario: al romperse la placa, las plaquetas se adhieren, se activan y liberan tromboxano A₂ y ADP, que reclutan más plaquetas. La aspirina bloquea la vía del tromboxano y el inhibidor del P2Y12 bloquea la vía del ADP; al cortar dos caminos distintos la inhibición es mayor y baja el riesgo de reinfarto y de trombosis del stent. El precio es más sangrado, por eso la duración se ajusta al riesgo hemorrágico de cada paciente; el esquema estándar suele ser de alrededor de un año (verificar con la guía vigente).",
+     "puntos_clave": [
+      "Dos vías: tromboxano A₂ y ADP",
+      "AAS + inhibidor del P2Y12",
+      "Menos reinfarto y trombosis del stent",
+      "Más sangrado",
+      "Duración según riesgo (verificar guía)"
+     ],
+     "repregunta": "¿Y por qué no usarías ticagrelor con un anticoagulante oral si el paciente además tiene FA?"
+    }
+   ]
+  },
+  {
+   "slug": "farmaco2-anticoagulacion-fa",
+   "tipo": "habilidad",
+   "titulo": "Anticoagulación en la fibrilación auricular",
+   "tronco": "Farmacología II",
+   "patologias": [
+    "e2-arritmias"
+   ],
+   "requiere": [
+    "fisiologia-potencial-accion-cardiaco"
+   ],
+   "integra": [
+    "farmaco2-antiagregacion-sca",
+    "anatomia-sistema-conduccion"
+   ],
+   "ficha": {
+    "definicion": "En la FA se anticoagula según el riesgo embólico (CHA₂DS₂-VASc) y el riesgo de sangrado, con warfarina o anticoagulantes orales directos.",
+    "cadena": [
+     "Causa: la aurícula fibrila y pierde su contracción",
+     "Mecanismo: estasis en la orejuela izquierda → trombo (tríada de Virchow)",
+     "Consecuencia clínica: embolia, sobre todo ACV isquémico"
+    ],
+    "puntos_clave": [
+     "CHA₂DS₂-VASc: insuficiencia cardíaca, HTA, edad ≥75 (2), diabetes, ACV/AIT previo (2), enfermedad vascular, edad 65–74, sexo femenino",
+     "Warfarina: antagonista de la vitamina K (factores II, VII, IX y X), con control por RIN",
+     "Dabigatrán: inhibidor directo de la trombina",
+     "Rivaroxabán, apixabán y edoxabán: inhibidores del factor Xa",
+     "Prótesis valvular mecánica o estenosis mitral moderada-grave: warfarina, no anticoagulantes directos"
+    ],
+    "perla_oral": "En la FA el trombo nace en la orejuela izquierda por estasis: por eso el problema es embólico y la prevención es anticoagular, no antiagregar.",
+    "error_frecuente": "Usar aspirina como prevención del ACV en la FA.",
+    "bibliografia": [
+     "Goodman & Gilman, Las bases farmacológicas de la terapéutica: anticoagulantes",
+     "Consenso de la Sociedad Argentina de Cardiología sobre fibrilación auricular (verificar versión vigente)"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "farmaco2-anticoagulacion-fa-q1",
+     "tipo": "oral",
+     "tronco": "Farmacología II",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Tríada de Virchow aplicada a la FA.",
+     "enunciado": "¿Por qué la fibrilación auricular produce ACV?",
+     "respuesta_modelo": "Porque la aurícula que fibrila no se contrae de forma eficaz y la sangre se estanca, sobre todo en la orejuela izquierda, que es un fondo de saco. Estasis, más alteraciones del endocardio auricular y un estado procoagulante, completan la tríada de Virchow y se forma un trombo rico en fibrina. Si se desprende viaja por la circulación sistémica y lo más frecuente es que ocluya una arteria cerebral. Por eso la prevención es anticoagular según el riesgo, que estimo con el CHA₂DS₂-VASc y balanceo con el riesgo de sangrado.",
+     "puntos_clave": [
+      "Pérdida de la contracción auricular",
+      "Estasis en la orejuela izquierda",
+      "Tríada de Virchow",
+      "Embolia sistémica → ACV",
+      "Anticoagular según CHA₂DS₂-VASc"
+     ]
+    },
+    {
+     "id": "farmaco2-anticoagulacion-fa-q2",
+     "tipo": "opcion_multiple",
+     "tronco": "Farmacología II",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Los anticoagulantes directos no están indicados en prótesis mecánicas.",
+     "enunciado": "Paciente con FA y prótesis valvular mecánica. ¿Qué anticoagulante corresponde?",
+     "opciones": [
+      {
+       "texto": "Warfarina",
+       "correcta": true,
+       "explicacion": "Correcto: es la indicada en prótesis mecánica."
+      },
+      {
+       "texto": "Apixabán",
+       "correcta": false,
+       "explicacion": "Los anti-Xa directos no están indicados en prótesis mecánicas."
+      },
+      {
+       "texto": "Dabigatrán",
+       "correcta": false,
+       "explicacion": "Tuvo más eventos que la warfarina en prótesis mecánicas."
+      },
+      {
+       "texto": "Aspirina sola",
+       "correcta": false,
+       "explicacion": "No previene la embolia en la FA."
+      }
+     ]
+    },
+    {
+     "id": "farmaco2-anticoagulacion-fa-q3",
+     "tipo": "completar",
+     "tronco": "Farmacología II",
+     "faceta": "tratamiento",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "En la FA no valvular con warfarina el objetivo habitual es RIN 2 a 3 (verificar con la guía vigente).",
+     "enunciado": "Con warfarina en la FA no valvular, el RIN objetivo habitual es de 2 a ____.",
+     "respuestas_aceptadas": [
+      "3",
+      "tres"
+     ]
+    },
+    {
+     "id": "farmaco2-anticoagulacion-fa-q4",
+     "tipo": "asociar",
+     "tronco": "Farmacología II",
+     "faceta": null,
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Blancos de los anticoagulantes orales.",
+     "enunciado": "Uní cada anticoagulante con su blanco.",
+     "pares": [
+      [
+       "Warfarina",
+       "Factores dependientes de vitamina K"
+      ],
+      [
+       "Dabigatrán",
+       "Trombina"
+      ],
+      [
+       "Apixabán",
+       "Factor Xa"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "e2-iam",
+   "tipo": "patologia",
+   "dfdct": {
+    "definicion": {
+     "contenido": "Necrosis miocárdica por isquemia. Según la definición universal: troponina que sube o baja con al menos un valor por encima del percentil 99, más evidencia de isquemia (síntomas, cambios nuevos del ECG, ondas Q, imagen o trombo). Se divide en SCACEST y SCASEST según el ECG.",
+     "pregunta_guia": "¿Qué es un infarto y cuál es su criterio diagnóstico formal?"
+    },
+    "fisiopatologia": {
+     "contenido": "Rotura o erosión de una placa vulnerable → trombo. Oclusión completa: necrosis que avanza del subendocardio al epicardio (SCACEST). Oclusión parcial: lesión subendocárdica (SCASEST). Cuanto más tiempo, más necrosis: tiempo es músculo.",
+     "pregunta_guia": "¿Qué mecanismo produce el infarto y por qué el tiempo importa?"
+    },
+    "diagnostico": {
+     "contenido": "ECG en los primeros 10 minutos: supradesnivel del ST en 2 derivaciones contiguas (los umbrales varían por sexo, edad y derivación: verificar) o equivalentes. Troponina ultrasensible seriada. Ecocardiograma: trastornos de la motilidad. La coronariografía define la anatomía.",
+     "pregunta_guia": "¿Qué estudios confirman el infarto y en qué orden los pedís?"
+    },
+    "clinica": {
+     "contenido": "Dolor opresivo retroesternal de más de 20 minutos, irradiado a brazo izquierdo, cuello o mandíbula, con sudoración, náuseas o disnea. Presentaciones atípicas en diabéticos, mujeres y ancianos. La clasificación de Killip estima el pronóstico.",
+     "pregunta_guia": "¿Cómo se presenta y qué signos de alarma no puedo perder?"
+    },
+    "tratamiento": {
+     "contenido": "SCACEST: reperfusión urgente; angioplastia primaria si se puede hacer en tiempo, si no fibrinólisis sin contraindicaciones (ventanas: verificar con la guía vigente). Para todos: AAS + inhibidor del P2Y12, anticoagulación parenteral, estatina de alta intensidad; betabloqueante si no hay insuficiencia cardíaca ni shock; IECA. Oxígeno solo si hay hipoxemia. Nitratos para el dolor salvo hipotensión o IAM de VD.",
+     "pregunta_guia": "¿Qué tratamiento corresponde, cuándo es urgente y por qué ese y no otro?"
+    },
+    "complicaciones": {
+     "contenido": "Arritmias (la FV temprana es la principal causa de muerte prehospitalaria), insuficiencia cardíaca y shock cardiogénico, complicaciones mecánicas en la primera semana (rotura de pared libre, CIV, insuficiencia mitral por rotura de músculo papilar), pericarditis, aneurisma ventricular y trombo mural.",
+     "pregunta_guia": "¿Qué puede pasar si no se trata o se trata tarde?"
+    },
+    "prevencion": {
+     "contenido": "Primaria: control de tabaco, HTA, diabetes, dislipemia, obesidad y sedentarismo. Secundaria: doble antiagregación, estatina con meta de LDL (verificar valor vigente), betabloqueante, IECA, rehabilitación cardiovascular y cesación tabáquica. Poblacional: reconocimiento precoz del dolor y redes de derivación para reperfundir a tiempo.",
+     "pregunta_guia": "¿Cómo se evita, se detecta precozmente o se controla a nivel poblacional?"
+    },
+    "integracion": {
+     "contenido": "Anatomía: coronaria ↔ cara del ECG. Fisiología: consumo de O₂ y perfusión diastólica. Patología: placa vulnerable y cronología de la necrosis. Farmacología: antiagregantes, anticoagulantes y fibrinolíticos. Cirugía: revascularización quirúrgica en enfermedad de múltiples vasos o del tronco. Salud comunitaria: factores de riesgo y redes de reperfusión.",
+     "pregunta_guia": "¿Qué otras materias te permiten entender mejor este caso?"
+    }
+   },
+   "caso_breve": {
+    "enunciado": "Varón de 58 años, tabaquista y diabético, consulta por dolor opresivo retroesternal de 40 minutos irradiado a la mandíbula, con sudoración. TA 150/90 mmHg, FC 98 lpm.",
+    "diferenciales_esperados": [
+     "Síndrome coronario agudo (IAM)",
+     "Disección aórtica",
+     "Tromboembolismo pulmonar"
+    ]
+   },
+   "preguntas": [
+    {
+     "id": "e2-iam-q1",
+     "tipo": "oral",
+     "tronco": "Clínica médica",
+     "faceta": "definicion",
+     "prioridad": "roja",
+     "dificultad": 1,
+     "explicacion": "Definición universal del infarto.",
+     "enunciado": "Definime infarto agudo de miocardio.",
+     "respuesta_modelo": "Es la necrosis del miocardio causada por isquemia. Para diagnosticarlo necesito una lesión miocárdica aguda, es decir, troponina que sube o baja con al menos un valor por encima del percentil 99 del límite de referencia, y además evidencia de isquemia: síntomas, cambios nuevos del ECG, ondas Q patológicas, un trastorno nuevo de la motilidad en la imagen o un trombo en la coronariografía. Según el ECG lo clasifico en SCA con o sin supradesnivel del ST, porque eso cambia la conducta.",
+     "puntos_clave": [
+      "Necrosis por isquemia",
+      "Troponina con subida o bajada y un valor > p99",
+      "Evidencia clínica de isquemia",
+      "SCACEST vs SCASEST"
+     ]
+    },
+    {
+     "id": "e2-iam-q2",
+     "tipo": "oral",
+     "tronco": "Patología",
+     "faceta": "fisiopatologia",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Mecanismo y concepto de tiempo es músculo.",
+     "enunciado": "Explicame la fisiopatología del infarto con supradesnivel del ST.",
+     "respuesta_modelo": "Parte de una placa aterosclerótica vulnerable, con capa fibrosa fina e inflamación, que se rompe o se erosiona. Se expone material trombogénico, las plaquetas se adhieren y agregan, se activa la coagulación y se forma un trombo que ocluye por completo la arteria. El territorio irrigado queda sin flujo: primero sufre el subendocardio y la necrosis avanza hacia el epicardio hasta ser transmural, lo que en el ECG se ve como supradesnivel del ST. Como la necrosis progresa con los minutos, reperfundir rápido salva músculo.",
+     "puntos_clave": [
+      "Rotura o erosión de placa vulnerable",
+      "Trombo oclusivo",
+      "Necrosis del subendocardio al epicardio",
+      "Transmural = supradesnivel del ST",
+      "Tiempo es músculo"
+     ],
+     "repregunta": "¿Qué cambia en el SCASEST?"
+    },
+    {
+     "id": "e2-iam-q3",
+     "tipo": "oral",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Secuencia diagnóstica; umbrales del ST según la guía vigente.",
+     "enunciado": "Llega un paciente con dolor precordial. ¿Qué hacés para diagnosticar un infarto y en qué orden?",
+     "respuesta_modelo": "Primero un ECG de 12 derivaciones en los primeros 10 minutos: si hay supradesnivel del ST en dos derivaciones contiguas, o un equivalente, es un SCACEST y activo la reperfusión sin esperar la troponina. Si no hay supradesnivel, pido troponina ultrasensible seriada para confirmar o descartar el infarto sin supradesnivel, y repito el ECG si sigue el dolor. El ecocardiograma muestra trastornos de la motilidad y descarta complicaciones. La coronariografía define la anatomía y permite tratar.",
+     "puntos_clave": [
+      "ECG en menos de 10 minutos",
+      "Supradesnivel → reperfundir sin esperar la troponina",
+      "Troponina ultrasensible seriada",
+      "Repetir ECG",
+      "Ecocardiograma y coronariografía"
+     ]
+    },
+    {
+     "id": "e2-iam-q4",
+     "tipo": "oral",
+     "tronco": "Semiología",
+     "faceta": "clinica",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Presentación típica y atípica.",
+     "enunciado": "¿Cómo se presenta un infarto y en quiénes puede ser atípico?",
+     "respuesta_modelo": "Lo típico es un dolor opresivo retroesternal de más de 20 minutos, que no cede con el reposo, irradiado al brazo izquierdo, el cuello o la mandíbula, con sudoración, náuseas o falta de aire. Puede ser atípico en diabéticos, por la neuropatía autonómica, en mujeres y en ancianos, que pueden consultar solo por disnea, cansancio, dolor epigástrico o síncope. En el examen busco signos de insuficiencia cardíaca y los clasifico con Killip, porque define el pronóstico.",
+     "puntos_clave": [
+      "Dolor opresivo de más de 20 minutos",
+      "Irradiación típica",
+      "Síntomas neurovegetativos",
+      "Atípico en diabéticos, mujeres y ancianos",
+      "Killip"
+     ]
+    },
+    {
+     "id": "e2-iam-q5",
+     "tipo": "oral",
+     "tronco": "Farmacología II",
+     "faceta": "tratamiento",
+     "prioridad": "roja",
+     "dificultad": 3,
+     "explicacion": "Conducta del SCACEST. Las ventanas de tiempo dependen de la guía: verificar.",
+     "enunciado": "Tenés un SCACEST de 2 horas de evolución. ¿Qué hacés y por qué ese tratamiento y no otro?",
+     "respuesta_modelo": "La prioridad es reperfundir. La angioplastia primaria es de elección si se puede hacer dentro del tiempo que marca la guía; si no, fibrinólisis, siempre que no haya contraindicaciones, y después derivación a un centro con hemodinamia. Al mismo tiempo doy aspirina y un inhibidor del P2Y12, anticoagulación parenteral y estatina de alta intensidad. Betabloqueante si no hay insuficiencia cardíaca ni shock. Oxígeno solo si hay hipoxemia, porque de rutina no mejora la evolución. Nitratos para el dolor salvo hipotensión o compromiso del VD. Elijo la angioplastia sobre la fibrinólisis porque abre más arterias y con menos sangrado grave, pero el tiempo manda.",
+     "puntos_clave": [
+      "Reperfusión urgente",
+      "Angioplastia primaria si llega a tiempo; si no, fibrinólisis",
+      "AAS + P2Y12 + anticoagulación + estatina",
+      "Oxígeno solo si hay hipoxemia",
+      "Cuidado con nitratos en hipotensión o IAM de VD"
+     ],
+     "repregunta": "Nombrame contraindicaciones absolutas de la fibrinólisis."
+    },
+    {
+     "id": "e2-iam-q6",
+     "tipo": "oral",
+     "tronco": "Clínica médica",
+     "faceta": "complicaciones",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "Complicaciones por momento de aparición.",
+     "enunciado": "Contame las complicaciones del infarto ordenadas por cuándo aparecen.",
+     "respuesta_modelo": "En las primeras horas, las arritmias: la fibrilación ventricular es la principal causa de muerte antes de llegar al hospital, y en el IAM inferior los bloqueos AV. También la insuficiencia cardíaca y el shock cardiogénico, según cuánto músculo se perdió. En la primera semana, las complicaciones mecánicas: rotura de pared libre con taponamiento, comunicación interventricular e insuficiencia mitral aguda por rotura de músculo papilar, que se sospechan con un soplo nuevo o shock. Pericarditis en los primeros días o, más tarde, el síndrome de Dressler. A largo plazo, aneurisma ventricular, trombo mural e insuficiencia cardíaca crónica.",
+     "puntos_clave": [
+      "Primeras horas: FV y bloqueos",
+      "Insuficiencia cardíaca y shock cardiogénico",
+      "Primera semana: complicaciones mecánicas",
+      "Pericarditis y Dressler",
+      "Tardías: aneurisma y trombo mural"
+     ]
+    },
+    {
+     "id": "e2-iam-q7",
+     "tipo": "oral",
+     "tronco": "Salud Comunitaria II",
+     "faceta": "prevencion",
+     "prioridad": "amarilla",
+     "dificultad": 1,
+     "explicacion": "Prevención en tres niveles. La meta de LDL depende de la guía: verificar.",
+     "enunciado": "¿Cómo prevenís el infarto a nivel individual y poblacional?",
+     "respuesta_modelo": "En prevención primaria trabajo los factores de riesgo modificables: tabaco, hipertensión, diabetes, dislipemia, obesidad y sedentarismo. En prevención secundaria, después de un infarto: doble antiagregación, estatina de alta intensidad con una meta de LDL baja según la guía vigente, betabloqueante, IECA, rehabilitación cardiovascular y dejar de fumar. A nivel poblacional, educar para reconocer el dolor y consultar rápido, y tener redes que permitan reperfundir a tiempo.",
+     "puntos_clave": [
+      "Factores de riesgo modificables",
+      "Prevención secundaria farmacológica",
+      "Rehabilitación cardiovascular",
+      "Cesación tabáquica",
+      "Redes y reconocimiento precoz"
+     ]
+    },
+    {
+     "id": "e2-iam-q8",
+     "tipo": "oral",
+     "tronco": "Clínica médica",
+     "faceta": "integracion",
+     "prioridad": "amarilla",
+     "dificultad": 2,
+     "explicacion": "El tribunal pide conectar con al menos 3 materias.",
+     "enunciado": "Conectame el infarto con tres materias distintas.",
+     "respuesta_modelo": "Desde la anatomía, cada coronaria irriga una cara del corazón y por eso el ECG me dice qué arteria se ocluyó: inferior es en general la coronaria derecha. Desde la patología, la placa vulnerable explica por qué se forma el trombo y la cronología de la necrosis explica por qué las roturas aparecen en la primera semana. Desde la farmacología, los antiagregantes bloquean las vías del tromboxano y del ADP, y la fibrinólisis disuelve la fibrina del trombo. Y desde salud comunitaria, la prevención de los factores de riesgo y las redes para reperfundir a tiempo.",
+     "puntos_clave": [
+      "Anatomía: coronaria ↔ cara del ECG",
+      "Patología: placa y necrosis",
+      "Farmacología: antiagregantes y fibrinolíticos",
+      "Salud comunitaria: prevención y redes"
+     ]
+    },
+    {
+     "id": "e2-iam-q9",
+     "tipo": "diferenciales",
+     "tronco": "Clínica médica",
+     "faceta": "diagnostico",
+     "prioridad": "roja",
+     "dificultad": 2,
+     "explicacion": "Ante dolor torácico agudo, primero se descartan las causas que matan.",
+     "enunciado": "Mujer de 66 años con dolor torácico intenso de comienzo brusco hace una hora. ¿Qué tres diagnósticos graves tenés que descartar primero?",
+     "esperados": [
+      "Síndrome coronario agudo",
+      "Disección aórtica",
+      "Tromboembolismo pulmonar"
+     ]
+    }
+   ]
+  }
+ ]
+}

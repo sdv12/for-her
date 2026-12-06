@@ -14,12 +14,6 @@ import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, 
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
 const NEXT_CAMPAIGNS = [
-  "Embarazo normal",
-  "Neumonía aguda de la comunidad",
-  "Diarrea aguda y SUH",
-  "Abdomen agudo",
-  "Cardiopatía isquémica",
-  "ITS y sífilis",
   "Tuberculosis",
   "Politraumatismo",
   "Anemias",
