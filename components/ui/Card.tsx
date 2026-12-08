@@ -13,7 +13,7 @@ export function Card({
   className,
   ...props
 }: React.ComponentProps<"div"> & { tone?: Tone }) {
-  return <div className={cn("rounded-card p-5", TONES[tone], className)} {...props} />;
+  return <div className={cn("ui-card rounded-card p-5", `ui-card-${tone}`, TONES[tone], className)} {...props} />;
 }
 
 /** Encabezado chico de tarjeta: kicker opcional + título. */

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../lib/tokens.css";
+@import "../lib/tokens-general.css";
 
 /* dark: de Tailwind sigue a data-theme, no a prefers-color-scheme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

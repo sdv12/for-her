@@ -24,7 +24,8 @@ export function buttonClasses({
   className,
 }: { variant?: Variant; size?: Size; className?: string } = {}) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-btn font-semibold whitespace-nowrap",
+    "ui-btn inline-flex items-center justify-center gap-2 rounded-btn font-semibold whitespace-nowrap",
+    `ui-btn-${variant}`,
     "transition-[background-color,filter,color] duration-150 select-none",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:size-[18px] [&_svg]:shrink-0",

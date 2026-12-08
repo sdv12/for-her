@@ -1,0 +1,139 @@
+/*
+ * Antibocha (modo general): misma estructura que For her, otra cara.
+ * Cuaderno de apuntes con stickers: fondo crema punteado, violeta + verde lima, bordes de tinta y sombras duras.
+ * Solo aplica con data-perfil="general" en <html>; For her no cambia.
+ * Contrastes (AA): ink y muted sobre bg/surface/sunken ≥ 4,5:1; accent-ink sobre accent ≥ 4,5:1.
+ */
+
+[data-perfil="general"] {
+  --bg: #fff6e5;
+  --surface: #fffdf8;
+  --sunken: #fcecca;
+  --ink: #1f1633;
+  --muted: #5a4e6e;
+  --line: #e6d3ae;
+  --accent: #7c3aed;
+  --accent-ink: #ffffff;
+  --accent-soft: #ece3ff;
+  --accent-text: #6225d6;
+  --sage: #1c8a4b;
+  --sage-soft: #d6f3e0;
+  --honey: #a86200;
+  --honey-soft: #ffe7b3;
+  --hero: #2a1858;
+  --hero-ink: #fff6e5;
+  --hero-accent: #c9f04a;
+  --sticker: #1f1633;
+  --dots: #ead9b6;
+
+  --shadow-float: 5px 5px 0 #1f1633;
+  --backdrop: rgb(31 22 51 / 0.5);
+}
+
+[data-perfil="general"][data-theme="dark"] {
+  --bg: #15101f;
+  --surface: #1e1730;
+  --sunken: #2a2142;
+  --ink: #f4eefc;
+  --muted: #b6a9cd;
+  --line: #3b2f58;
+  --accent: #a985ff;
+  --accent-ink: #160d29;
+  --accent-soft: #3a2a66;
+  --accent-text: #c4aaff;
+  --sage: #5fd38f;
+  --sage-soft: #173a29;
+  --honey: #f5c25a;
+  --honey-soft: #3d3019;
+  --hero: #2c1d5c;
+  --hero-ink: #f4eefc;
+  --hero-accent: #c9f04a;
+  --sticker: #000000;
+  --dots: #2a2142;
+
+  --shadow-float: 5px 5px 0 #000000;
+  --backdrop: rgb(4 2 10 / 0.65);
+}
+
+[data-perfil="general"] body {
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+[data-perfil="general"] :is(h1, h2, h3, .font-display) {
+  font-family: var(--font-lilita), var(--font-nunito), ui-sans-serif, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+/* Tarjetas como stickers: borde de tinta y sombra dura. */
+[data-perfil="general"] .ui-card-surface {
+  border: 2px solid var(--sticker);
+  box-shadow: 4px 4px 0 var(--sticker);
+}
+[data-perfil="general"] .ui-card-hero {
+  border: 2px solid var(--sticker);
+  box-shadow: 5px 5px 0 var(--sticker);
+}
+[data-perfil="general"] .ui-card-sunken {
+  border: 2px dashed var(--line);
+}
+
+/* Tarjetas y botones armados a mano (border-line) con el mismo trazo. */
+[data-perfil="general"] :is(.rounded-card, .rounded-card-sm).border-line {
+  border-width: 2px;
+  border-color: var(--sticker);
+  box-shadow: 3px 3px 0 var(--sticker);
+}
+[data-perfil="general"] .rounded-btn.border-line:not(.ui-btn) {
+  border-width: 2px;
+  border-color: var(--sticker);
+}
+[data-perfil="general"][data-theme="dark"] :is(.rounded-card, .rounded-card-sm, .rounded-btn).border-line,
+[data-perfil="general"][data-theme="dark"] :is(.ui-card-surface, .ui-card-hero, .ui-btn-primary, .ui-btn-secondary) {
+  border-color: #4a3b70;
+}
+
+/* Botones que se hunden al apretar. */
+[data-perfil="general"] .ui-btn-primary,
+[data-perfil="general"] .ui-btn-secondary {
+  border: 2px solid var(--sticker);
+  box-shadow: 3px 3px 0 var(--sticker);
+  transition:
+    transform 120ms,
+    box-shadow 120ms,
+    background-color 150ms;
+}
+[data-perfil="general"] .ui-btn-primary:hover,
+[data-perfil="general"] .ui-btn-secondary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--sticker);
+}
+[data-perfil="general"] .ui-btn-primary:active,
+[data-perfil="general"] .ui-btn-secondary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--sticker);
+}
+
+/* Lo que se elige (chips del inicio, opciones apretadas) también con borde de tinta. */
+[data-perfil="general"] button[aria-pressed="true"] {
+  border-color: var(--sticker);
+  box-shadow: 2px 2px 0 var(--sticker);
+}
+
+/* Texto seleccionado en verde lima, como resaltador. */
+[data-perfil="general"] ::selection {
+  background: #c9f04a;
+  color: #1f1633;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-perfil="general"] .ui-btn {
+    transition: none;
+  }
+  [data-perfil="general"] .ui-btn:hover,
+  [data-perfil="general"] .ui-btn:active {
+    transform: none;
+  }
+}
