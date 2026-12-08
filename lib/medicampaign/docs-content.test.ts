@@ -51,3 +51,19 @@ describe.each(weeks)("docs/medicampaign/%s", (dir) => {
     for (const [slug, s] of facets) expect(facetsMastered([...s]), `${slug}: ${[...s].join(", ")}`).toBe(true);
   });
 });
+
+/* Los prompts para la IA (docs/medicampaign/prompts-ia.md): el ejemplo tiene que cumplir el contrato y los troncos del prompt tienen que ser los de la app. */
+describe("docs/medicampaign/prompts-ia.md", () => {
+  const md = readFileSync(new URL("prompts-ia.md", ROOT), "utf8");
+  it("el ejemplo mínimo entra por el Briefing", () => {
+    const block = md.split("```json").at(-1)?.split("```")[0];
+    expect(block).toBeTruthy();
+    const r = parseImport(block!);
+    expect(r.ok ? [] : r.errors).toEqual([]);
+  });
+  it("lista exactamente los troncos de la app", () => {
+    const line = md.split("\n").find((l) => l.startsWith('"tronco" va escrito EXACTAMENTE'))!;
+    const listed = line.split(":").slice(1).join(":").split("|").map((s) => s.trim());
+    expect(listed.sort()).toEqual([...ALL_TRUNKS].sort());
+  });
+});
