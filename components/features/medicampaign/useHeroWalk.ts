@@ -26,6 +26,8 @@ export function useHeroWalk({ spot, edges, home, dest, level, look }: { spot: (s
   const [facing, setFacing] = useState<1 | -1>(1);
   const [pose, setPose] = useState<HeroPose>("idle");
   const [hop, setHop] = useState(false);
+  // De espaldas mientras sube (se aleja de la cámara); al llegar se da vuelta.
+  const [back, setBack] = useState(false);
   const at = useRef(home);
   const posRef = useRef(pos);
   const run = useRef(0);
@@ -50,6 +52,7 @@ export function useHeroWalk({ spot, edges, home, dest, level, look }: { spot: (s
           const dist = Math.hypot(to.x - from.x, to.y - from.y);
           const dur = still ? 0 : Math.min(1500, Math.max(320, (dist / SPEED) * 1000));
           if (Math.abs(to.x - from.x) > 4) setFacing(to.x < from.x ? -1 : 1);
+          setBack(!still && to.y < from.y - 4);
           setMs(dur);
           setPos(to);
           posRef.current = to;
@@ -58,6 +61,7 @@ export function useHeroWalk({ spot, edges, home, dest, level, look }: { spot: (s
           at.current = slug;
         }
         setWalking(false);
+        setBack(false);
         setFacing(1);
         if (!still) {
           setHop(true);
@@ -89,5 +93,5 @@ export function useHeroWalk({ spot, edges, home, dest, level, look }: { spot: (s
     return () => clearInterval(id);
   }, [walking, level, look]);
 
-  return { pos, ms, walking, facing, pose, hop };
+  return { pos, ms, walking, facing, pose, hop, back };
 }

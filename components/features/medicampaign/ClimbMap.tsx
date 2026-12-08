@@ -361,7 +361,7 @@ export function ClimbMap({
         {/* El personaje */}
         <Stand x={hero.pos.x} y={hero.pos.y} className="pointer-events-none" style={{ transition: `left ${hero.ms}ms linear, top ${hero.ms}ms linear`, zIndex: 5 }}>
           <div title={heroName}>
-            <VoxelHero level={level} height={heroH} walking={hero.walking} facing={hero.facing} pose={hero.pose} jumping={hero.hop} look={look} label={heroName} />
+            <VoxelHero level={level} height={heroH} walking={hero.walking} facing={hero.facing} pose={hero.back ? "idle" : hero.pose} back={hero.back} jumping={hero.hop} look={look} label={heroName} />
           </div>
         </Stand>
       </div>

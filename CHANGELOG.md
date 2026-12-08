@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.46.0 — 2026-12-08
+
+- **El personaje se ve de espaldas cuando sube por el tablero:** nuca, espalda del guardapolvo y la mochila a la vista; al llegar se da vuelta de frente.
+
 ## v0.45.0 — 2026-12-08
 
 - **El árbol de la semana es un tablero en perspectiva:** se arranca abajo en la plataforma de inicio y se sube por Bases, Patologías y Clínica hasta el trofeo «Meta de la semana» (muestra cuántas patologías dominaste). Cada tema está sobre una plataforma de piedra con un aro de luz según su estado, unida por caminos que se encienden al avanzar.

@@ -39,6 +39,7 @@ export function VoxelHero({
   walking = false,
   facing = 1,
   pose = "idle",
+  back = false,
   look,
   onClick,
   label,
@@ -50,6 +51,8 @@ export function VoxelHero({
   walking?: boolean;
   facing?: 1 | -1;
   pose?: HeroPose;
+  /** De espaldas (cuando se aleja, por ejemplo al subir por el tablero). */
+  back?: boolean;
   look?: McLook;
   onClick?: () => void;
   label: string;
@@ -68,6 +71,60 @@ export function VoxelHero({
       style={{ width: (height * 200) / 300, height, transform: facing === -1 ? "scaleX(-1)" : undefined }}
     >
       <span aria-hidden className="mc-figure-shadow absolute bottom-[1%] left-1/2 h-[6%] w-[62%] -translate-x-1/2 rounded-[50%] bg-black/30 blur-[3px]" />
+      {back ? (
+        <svg viewBox="0 0 200 300" className="mc-figure-body absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+          {/* Piernas */}
+          <g className="mc-fig-leg-l">
+            <Box x={66} y={214} w={30} h={62} c={shade(o.pants, -0.05)} />
+            <Box x={62} y={272} w={36} h={14} c={o.shoes} />
+          </g>
+          <g className="mc-fig-leg-r">
+            <Box x={104} y={214} w={30} h={62} c={shade(o.pants, -0.05)} />
+            <Box x={100} y={272} w={36} h={14} c={o.shoes} />
+          </g>
+          {/* Espalda: remera o guardapolvo entero */}
+          <Box x={60} y={126} w={80} h={94} d={8} c={shade(o.top, -0.08)} />
+          {o.coat !== "none" && <Box x={56} y={126} w={88} h={o.coat === "long" ? 134 : 100} d={8} c={shade(COAT, -0.04)} />}
+          {o.coat !== "none" && <rect x={98} y={o.coat === "long" ? 200 : 180} width={4} height={o.coat === "long" ? 60 : 46} fill={shade(COAT, -0.18)} />}
+          {has("toga") && <Box x={62} y={126} w={76} h={40} d={6} c={f.via} />}
+          {/* Brazos */}
+          <g className="mc-fig-arm-l">
+            <Box x={34} y={130} w={24} h={78} d={6} c={shade(o.coat !== "none" ? COAT : o.top, -0.06)} />
+            <Box x={36} y={206} w={20} h={18} d={5} c={shade(SKIN, -0.06)} />
+          </g>
+          <g className="mc-fig-arm-r">
+            <Box x={144} y={130} w={24} h={78} d={6} c={shade(o.coat !== "none" ? COAT : o.top, -0.06)} />
+            <Box x={146} y={206} w={20} h={18} d={5} c={shade(SKIN, -0.06)} />
+          </g>
+          {/* Mochila (estudiante), bien a la vista */}
+          {has("mochila") && (
+            <>
+              <rect x={70} y={126} width={10} height={20} fill="#8a5a12" />
+              <rect x={120} y={126} width={10} height={20} fill="#8a5a12" />
+              <Box x={62} y={140} w={76} h={72} d={10} c="#c98a2a" />
+              <Box x={66} y={142} w={68} h={24} d={6} c="#a86f1c" />
+              <rect x={94} y={160} width={12} height={8} fill="#e8c26a" />
+              <Box x={74} y={180} w={52} h={24} d={5} c="#b57a22" />
+            </>
+          )}
+          {/* Cuello */}
+          <Box x={88} y={112} w={24} h={16} d={4} c={shade(SKIN, -0.12)} />
+          {/* Cabeza de atrás: todo pelo, con la nuca */}
+          <g className="mc-fig-head">
+            <Box x={52} y={26} w={96} h={90} d={12} c={shade(SKIN, -0.08)} />
+            <rect x={44} y={62} width={10} height={20} fill={shade(SKIN, -0.16)} />
+            <rect x={146} y={62} width={10} height={20} fill={shade(SKIN, -0.16)} />
+            <Box x={50} y={14} w={100} h={84} d={12} c={HAIR} />
+            {[56, 70, 84, 98, 112, 126].map((x, i) => (
+              <rect key={x} x={x + (i % 2) * 3} y={8 - (i % 3) * 3} width={14} height={12} fill={shade(HAIR, i % 2 ? 0.1 : -0.1)} />
+            ))}
+            {[60, 80, 100, 120].map((x, i) => (
+              <rect key={`m${x}`} x={x} y={42 + (i % 2) * 14} width={16} height={10} fill={shade(HAIR, i % 2 ? -0.12 : 0.08)} />
+            ))}
+            <rect x={58} y={92} width={84} height={8} fill={shade(HAIR, 0.18)} />
+          </g>
+        </svg>
+      ) : (
       <svg viewBox="0 0 200 300" className="mc-figure-body absolute inset-0 h-full w-full overflow-visible" aria-hidden>
         {/* Mochila (estudiante) */}
         {has("mochila") && <Box x={52} y={128} w={96} h={86} d={10} c="#e0a43c" />}
@@ -172,6 +229,7 @@ export function VoxelHero({
           <rect x={110} y={97} width={6} height={4} fill="#8a4a35" />
         </g>
       </svg>
+      )}
     </button>
   );
 }
