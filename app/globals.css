@@ -147,6 +147,10 @@
     stroke-dashoffset: 0;
   }
 }
+.mc-ignite-path {
+  stroke-dasharray: 900;
+  animation: mc-ignite 1.3s ease-out forwards;
+}
 .mc-flow .react-flow__edge.mc-ignite .react-flow__edge-path {
   stroke-dasharray: 900;
   animation: mc-ignite 1.3s ease-out forwards;
@@ -186,6 +190,7 @@
     mc-burst 1.1s ease-out 2;
 }
 @media (prefers-reduced-motion: reduce) {
+  .mc-ignite-path,
   .mc-flow .react-flow__edge.mc-ignite .react-flow__edge-path {
     animation: none;
     stroke-dasharray: none;

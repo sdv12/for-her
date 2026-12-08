@@ -1,9 +1,7 @@
 "use client";
 
-import "@xyflow/react/dist/style.css";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Background, BackgroundVariant, Controls, ReactFlow, type Edge } from "@xyflow/react";
 import { ChevronLeft, ChevronRight, CircleHelp, ClipboardList, CloudFog, Flag, FlaskConical, X } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
@@ -12,6 +10,7 @@ import { ADVANCE_WEEK_COST, isRevealed, nextAdvanceable, today } from "@/lib/med
 import { buildGraph, masteryOf } from "@/lib/medicampaign/graph";
 import { heroTarget, identity } from "@/lib/medicampaign/hero";
 import { weekLayout } from "@/lib/medicampaign/layout";
+import { climbLayout, START } from "@/lib/medicampaign/climb";
 import { levelOf } from "@/lib/medicampaign/progression";
 import { TEST_WEEK } from "@/lib/medicampaign/load-test";
 import { SEED, seedWeek } from "@/lib/medicampaign/seed";
@@ -20,15 +19,9 @@ import { advanceCampaignWeek, campaignOf, loadCampaignTestWeek, openCampaignNode
 import { useDB } from "@/lib/mock/store";
 import { NodePanel } from "./NodePanel";
 import { GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
-import { TreeWalker } from "./TreeWalker";
+import { ClimbMap } from "./ClimbMap";
 import { RobotBuddy } from "./VoxelHero";
-import { ariaFor, GHOST_LANE, LabelNode, laneColor, PATHOLOGY_LANE, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
-
-const nodeTypes = {
-  skill: SkillNode,
-  pathology: PathologyNode,
-  label: LabelNode,
-};
+import { GHOST_LANE, laneColor, PATHOLOGY_LANE, type McNodeData } from "./nodes";
 
 const PRIORITY_DOT = {
   roja: "#ef7b6c",
@@ -63,87 +56,36 @@ export function WeekTree({ num }: { num: number }) {
   const graph = buildGraph(state);
   const layout = weekLayout(state, num, now, graph);
 
-  const flow = (() => {
-    // Franjas de color por materia (y para Patologías / Otras semanas), de arriba hasta debajo del último nodo.
-    const bottom = Math.max(0, ...layout.nodes.map((n) => n.y + (n.node.kind === "patologia" ? 190 : 150)));
-    const laneOf = (l: (typeof layout.labels)[number]) => (l.kind === "trunk" ? laneColor(l.text, ALL_TRUNKS) : l.text === "Patologías" ? PATHOLOGY_LANE : l.text === "Otras semanas" ? GHOST_LANE : "#4f9dff");
-    const nodes: Array<McFlowNode | LabelFlowNode> = layout.labels.map((l) => ({
-      id: l.id,
-      type: "label",
-      position: { x: l.x, y: l.y },
-      data: { text: l.text, kind: l.kind, width: l.width, color: laneOf(l), lane: l.kind === "trunk" || l.text === "Patologías" || l.text === "Otras semanas" ? bottom - 34 : null },
-      draggable: false,
-      selectable: false,
-      focusable: false,
-      zIndex: -1,
-      style: { pointerEvents: "none" },
-    }));
-    for (const n of layout.nodes) {
-      const p = graph.progress.get(n.slug);
-      const facetsWithContent = n.node.dfdct ? (FACETS.filter((f) => n.node.dfdct?.[f]) as Facet[]) : [];
-      const width = 180;
-      const data: McNodeData = {
-        ...n,
-        lane: n.role === "ghost" ? GHOST_LANE : n.node.kind === "patologia" ? PATHOLOGY_LANE : laneColor(n.node.trunk, ALL_TRUNKS),
-        selected: selected === n.slug,
-        mastery: masteryOf(state, n.slug),
-        facetsDone: p?.facets_done ?? [],
-        facetsWithContent,
-        weekLabel: n.node.week_num ? `Semana ${n.node.week_num}` : null,
-      };
-      nodes.push({
-        id: n.slug,
-        type: n.node.kind === "patologia" ? "pathology" : "skill",
-        position: { x: n.x - width / 2, y: n.y },
-        data,
-        draggable: false,
-        ariaLabel: ariaFor(data),
-        className: anim.mastered === n.slug ? "mc-mastered" : anim.opened === n.slug ? "mc-opened" : anim.unlocked.includes(n.slug) ? "mc-unlocked" : undefined,
-      });
-    }
-    // Las líneas de integración aparecen al tocar un nodo; sus conexiones se resaltan y el resto se atenúa.
-    const touches = (e: { source: string; target: string }) => !!selected && (e.source === selected || e.target === selected);
-    // Los atajos (A→C cuando ya existe A→B→C) solo aparecen al tocar uno de sus extremos: el mapa muestra el camino paso a paso.
-    const xOf = new Map(layout.nodes.filter((n) => n.node.kind !== "patologia").map((n) => [n.slug, n.x]));
-    const edges: Edge[] = layout.edges
-      .filter((e) => (e.kind === "requiere" && !e.shortcut) || touches(e))
-      .map((e) => {
-        const vertical = xOf.has(e.source) && xOf.get(e.source) === xOf.get(e.target);
-        return {
-        id: e.id,
-        source: e.source,
-        target: e.target,
-        sourceHandle: vertical ? "b" : "r",
-        targetHandle: vertical ? "t" : "l",
-        type: vertical ? "straight" : "default",
-        focusable: false,
-        className: e.lit && anim.ignite.includes(e.source) ? "mc-ignite" : undefined,
-        style:
-          e.kind === "integra"
-            ? {
-                stroke: "#ffb15c",
-                strokeWidth: 2.5,
-                strokeDasharray: "6 7",
-                opacity: 0.9,
-              }
-            : {
-                stroke: e.lit ? "#ffc24a" : touches(e) ? "#5ab8ff" : "#5574ad",
-                strokeWidth: e.lit || touches(e) ? 5 : 4,
-                strokeLinecap: "round",
-                opacity: selected && !touches(e) ? 0.3 : 1,
-                filter: e.lit ? "drop-shadow(0 0 6px rgb(255 194 74 / 0.8))" : touches(e) ? "drop-shadow(0 0 6px rgb(90 184 255 / 0.85))" : undefined,
-              },
-        };
-      });
-    return { nodes, edges };
-  })();
+  // Datos de cada nodo para el tablero y el panel.
+  const nodeData = new Map<string, McNodeData>();
+  for (const n of layout.nodes) {
+    const p = graph.progress.get(n.slug);
+    nodeData.set(n.slug, {
+      ...n,
+      lane: n.role === "ghost" ? GHOST_LANE : n.node.kind === "patologia" ? PATHOLOGY_LANE : laneColor(n.node.trunk, ALL_TRUNKS),
+      selected: selected === n.slug,
+      mastery: masteryOf(state, n.slug),
+      facetsDone: p?.facets_done ?? [],
+      facetsWithContent: n.node.dfdct ? (FACETS.filter((f) => n.node.dfdct?.[f]) as Facet[]) : [],
+      weekLabel: n.node.week_num ? `Semana ${n.node.week_num}` : null,
+    });
+  }
+  // El tablero se recalcula solo si cambian los nodos, sus estados o las conexiones (si no, la cámara se reinicia en cada render).
+  const climbKey = JSON.stringify([layout.nodes.map((n) => [n.slug, n.view.state]), layout.edges.map((e) => [e.id, e.lit])]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const climb = useMemo(() => climbLayout(layout), [climbKey]);
+  // Lo que no es camino (atajos e integraciones) se ve solo al tocar un nodo.
+  const extraEdges = layout.edges.filter((e) => e.kind === "integra" || e.shortcut);
 
-  // El personaje: está en el nodo actual (el último que tocó) y camina hasta el que elijas.
-  const here = heroTarget(layout.nodes, graph.progress);
-  const walkEdges = layout.edges.filter((e) => e.kind === "requiere");
-  const hereNode = here ? graph.nodes.get(here) : null;
+  // El personaje: arranca en el inicio y queda en el último nodo que tocó; camina hasta el que elijas.
+  const touched = layout.nodes.some((n) => n.role !== "ghost" && graph.progress.has(n.slug));
+  const here = (touched && heroTarget(layout.nodes, graph.progress)) || START;
+  const hereNode = here !== START ? graph.nodes.get(here) : null;
+  const pats = layout.nodes.filter((n) => n.node.kind === "patologia" && n.role !== "ghost");
+  const goal = { done: pats.filter((n) => n.view.state === "dominado").length, total: pats.length };
 
-  const sel = flow.nodes.find((n) => n.id === selected && n.type !== "label") as McFlowNode | undefined;
+  const selData = selected ? nodeData.get(selected) : undefined;
+  const sel = selData ? { id: selected!, data: selData } : undefined;
   const titleOf = (s: string) => graph.nodes.get(s)?.title ?? s;
 
   const animate = (next: { opened?: string; mastered?: string; ignite: string[]; unlocked: string[] }) => {
@@ -185,7 +127,7 @@ export function WeekTree({ num }: { num: number }) {
   const [robotOpen, setRobotOpen] = useState(true);
 
   return (
-    <GameStage wide className="bg-[#dfeaf3]">
+    <GameStage wide className="bg-[#0b1833]">
       <GameTopBar db={db} state={state} now={now} />
 
       {/* Cabecera: banner de la semana */}
@@ -196,11 +138,11 @@ export function WeekTree({ num }: { num: number }) {
             Semana {num} · Fase {phase.num} · {phase.name}
             {t.week?.num === num && <span className="rounded-sm bg-[#ffd35c] px-1.5 text-[10px] text-[#0a1530]">Esta semana</span>}
           </p>
-          <h1 className="mt-1 truncate text-xl leading-tight font-black text-[#0a1530] desk:text-2xl">
+          <h1 className="mt-1 truncate text-xl leading-tight font-black text-[#ffffff] desk:text-2xl">
             {week.eje_codes.length ? `${week.eje_codes.join(" + ")} · ` : ""}
             {week.title}
           </h1>
-          <p className="truncate text-xs font-bold text-[#33405a] desk:text-sm">
+          <p className="truncate text-xs font-bold text-[#9fb3d6] desk:text-sm">
             {fmt(week.date_from, "d 'de' MMMM")} al {fmt(week.date_to, "d 'de' MMMM")} · {week.materias_activas.slice(0, 4).join(" · ")}
             {week.materias_activas.length > 4 ? " · …" : ""}
           </p>
@@ -219,39 +161,25 @@ export function WeekTree({ num }: { num: number }) {
 
       {revealed ? (
         <div className="relative z-0 mt-3 flex min-h-0 flex-1 gap-4 px-3 pb-3 desk:px-5 desk:pb-4">
-          <div className="mc-flow relative min-h-0 flex-1 overflow-hidden rounded-[22px] border-4 border-[#0a1530] bg-[radial-gradient(ellipse_at_30%_20%,#1b3666_0%,#11254a_45%,#0a1833_100%)] shadow-[0_6px_0_#0a1530]">
-            <ReactFlow
-              // Se vuelve a encuadrar cuando cambia qué nodos hay (semana nueva o contenido cargado).
-              key={`${num}:${layout.nodes.map((n) => n.slug).join(",")}`}
-              nodes={flow.nodes}
-              edges={flow.edges}
-              nodeTypes={nodeTypes}
-              fitView
-              fitViewOptions={{ padding: 0.14, maxZoom: 1.1 }}
-              minZoom={0.3}
-              maxZoom={1.8}
-              nodesDraggable={false}
-              nodesConnectable={false}
-              elementsSelectable
-              proOptions={{ hideAttribution: true }}
-              onNodeClick={(_, n) => n.type !== "label" && n.id !== "hero" && setSelected(n.id)}
-              onPaneClick={() => setSelected(null)}
-              aria-label={`Árbol de habilidades de la semana ${num}`}
-            >
-              <Background variant={BackgroundVariant.Dots} gap={24} size={1.6} color="#35507f" bgColor="transparent" />
-              <Controls showInteractive={false} position="bottom-right" />
-              {here && (
-                <TreeWalker
-                  nodes={layout.nodes}
-                  edges={walkEdges}
-                  home={here}
-                  dest={selected}
-                  level={levelOf(state.player.xp).level}
-                  look={state.player.look}
-                  name={`${identity(state.player).name}${hereNode ? ` está en ${hereNode.title}` : ""}`}
-                />
-              )}
-            </ReactFlow>
+          <div className="mc-flow relative min-h-0 flex-1 overflow-hidden rounded-[22px] border-4 border-[#24427a] bg-[radial-gradient(ellipse_at_50%_35%,#1d3a6e_0%,#11254a_50%,#081530_100%)] shadow-[0_0_0_4px_#0a1530,0_10px_30px_rgb(0_0_0/0.45)]">
+            <ClimbMap
+              key={num}
+              climb={climb}
+              data={nodeData}
+              extraEdges={extraEdges}
+              selected={selected}
+              onSelect={setSelected}
+              anim={anim}
+              home={here}
+              level={levelOf(state.player.xp).level}
+              look={state.player.look}
+              heroName={`${identity(state.player).name}${hereNode ? ` está en ${hereNode.title}` : ""}`}
+              goal={goal}
+              onGoal={() => {
+                setSelected(null);
+                setMissions(true);
+              }}
+            />
 
             {/* Botones del mapa */}
             <div className="absolute top-3 left-3 z-10 flex gap-2 wide:hidden">
@@ -370,12 +298,14 @@ export function WeekTree({ num }: { num: number }) {
               </button>
             </div>
             <ul className="mt-3 flex flex-col gap-2.5 text-sm font-semibold">
-              <li>Tocá un nodo para ver qué es, qué requiere y qué desbloquea.</li>
+              <li>Arrancás abajo, en el inicio, y subís hasta el trofeo: la meta es dominar las patologías de la semana.</li>
+              <li>Arrastrá el tablero (o usá la rueda) para moverte; el botón de la mira vuelve al personaje.</li>
+              <li>Tocá un nodo para ver qué es, qué requiere y qué desbloquea: el personaje camina hasta ahí.</li>
               <li>Los dorados que laten están disponibles: se abren por 1 punto.</li>
               <li>Los grises están bloqueados: dominá sus requisitos o usá un atajo por 2 puntos.</li>
               <li>Los azules están abiertos para estudiar; los verdes, dominados; los de metal, repasados a tiempo.</li>
               <li>Las patologías tienen un anillo de 8 partes: una por faceta DFDCT.</li>
-              <li>Las líneas punteadas unen temas de distintas materias.</li>
+              <li>Al tocar un nodo aparecen sus otras conexiones: las punteadas unen temas de distintas materias.</li>
             </ul>
           </div>
         </div>
@@ -388,18 +318,18 @@ export function WeekTree({ num }: { num: number }) {
 
 function Missions({ troncales }: { troncales: Array<{ texto: string; prioridad: keyof typeof PRIORITY_DOT }> }) {
   return (
-    <section aria-label="Temas troncales" className="flex max-h-full flex-col overflow-hidden rounded-[20px] border-4 border-[#0a1530] bg-[#e8edf3] text-[#0a1530] shadow-[0_6px_0_#0a1530]">
-      <p className="border-b-2 border-[#0a1530]/15 px-4 py-3 text-sm font-black tracking-wide uppercase">Temas de la semana</p>
+    <section aria-label="Temas troncales" className="flex max-h-full flex-col overflow-hidden rounded-[20px] border-[3px] border-[#24427a] bg-[#0f2142] text-[#f2f6ff] shadow-[0_0_0_3px_#0a1530,0_10px_30px_rgb(0_0_0/0.4)]">
+      <p className="border-b-2 border-[#24427a] px-4 py-3 text-sm font-black tracking-wide uppercase">Temas de la semana</p>
       <ul className="flex flex-col gap-2 overflow-y-auto p-3">
         {troncales.map((tr, i) => (
-          <li key={i} className="flex items-start gap-2.5 rounded-lg border-2 border-[#0a1530] bg-[#ffffff] px-3 py-2 text-[13px] leading-snug font-semibold shadow-[0_2px_0_#0a1530]">
+          <li key={i} className="flex items-start gap-2.5 rounded-lg border-2 border-[#2b4170] bg-[#132a52] px-3 py-2 text-[13px] leading-snug font-semibold">
             <span aria-hidden className="mt-1 size-3 shrink-0 rotate-45 border-2 border-[#0a1530]" style={{ background: PRIORITY_DOT[tr.prioridad] }} />
             <span className="sr-only">{PRIORITY_WORD[tr.prioridad]}: </span>
             <span>{tr.texto}</span>
           </li>
         ))}
       </ul>
-      <p className="flex flex-wrap gap-x-3 gap-y-1 border-t-2 border-[#0a1530]/15 px-4 py-2 text-[11px] font-bold text-[#33405a]">
+      <p className="flex flex-wrap gap-x-3 gap-y-1 border-t-2 border-[#24427a] px-4 py-2 text-[11px] font-bold text-[#9fb3d6]">
         {(Object.keys(PRIORITY_DOT) as Array<keyof typeof PRIORITY_DOT>).map((k) => (
           <span key={k} className="inline-flex items-center gap-1.5">
             <span aria-hidden className="size-2.5 rotate-45 border border-[#0a1530]" style={{ background: PRIORITY_DOT[k] }} />

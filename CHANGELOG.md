@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.45.0 — 2026-12-08
+
+- **El árbol de la semana es un tablero en perspectiva:** se arranca abajo en la plataforma de inicio y se sube por Bases, Patologías y Clínica hasta el trofeo «Meta de la semana» (muestra cuántas patologías dominaste). Cada tema está sobre una plataforma de piedra con un aro de luz según su estado, unida por caminos que se encienden al avanzar.
+- Los botones, carteles y el personaje se paran sobre el tablero; el personaje camina de plataforma en plataforma y la cámara lo acompaña. Se puede arrastrar, usar la rueda y el zoom; la mira vuelve al personaje.
+- Panel del tema y «Temas de la semana» en azul marino.
+
 ## v0.44.0 — 2026-12-08
 
 - **Ramas del árbol ordenadas:** el mapa dibuja solo el camino paso a paso (las conexiones directas que ya tienen otro camino aparecen al tocar uno de sus extremos), cada columna se ordena según sus conexiones para que las líneas vayan derechas y las conexiones dentro de una misma materia bajan rectas.

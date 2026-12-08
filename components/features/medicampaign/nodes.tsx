@@ -1,7 +1,5 @@
 "use client";
 
-import { memo } from "react";
-import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { Check, Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { LayoutNode } from "@/lib/medicampaign/layout";
@@ -38,10 +36,7 @@ export const TRUNK_SHORT: Record<string, string> = {
 };
 
 export type McNodeData = LayoutNode & { lane: string; selected: boolean; mastery: number; facetsDone: Facet[]; facetsWithContent: Facet[]; weekLabel: string | null };
-export type McFlowNode = Node<McNodeData, "skill" | "pathology">;
-export type LabelData = { text: string; kind: "sector" | "trunk"; width: number; color: string; lane: number | null };
-
-/* Color de la franja de cada materia (mapa azul marino). */
+/* Color de cada materia en el tablero. */
 const LANE_PALETTE = ["#4f9dff", "#2fd3b8", "#ffb534", "#b98bff", "#ff7aa8", "#7bd84f", "#ff8a4c", "#5fd0ff"];
 export const PATHOLOGY_LANE = "#ffc24a";
 export const GHOST_LANE = "#7d8fb3";
@@ -49,7 +44,8 @@ export function laneColor(trunk: string | null | undefined, order: readonly stri
   const i = trunk ? order.indexOf(trunk) : -1;
   return i < 0 ? GHOST_LANE : LANE_PALETTE[i % LANE_PALETTE.length];
 }
-export type LabelFlowNode = Node<LabelData, "label">;
+
+export const PATHOLOGY_SIZE: Record<number, number> = { 1: 104, 2: 92, 3: 80 };
 
 const STATE_LABEL = { niebla: "en niebla", bloqueado: "bloqueado", disponible: "disponible", abierto: "abierto", dominado: "dominado" } as const;
 
@@ -115,7 +111,7 @@ export function DfdctRing({ size, done, withContent, className, onSegment, activ
 /* Estilo juego: botón grueso con borde tinta y sombra abajo, color por estado. */
 const INK = "#0a1530";
 
-function Disc({ d, size }: { d: McNodeData; size: number }) {
+export function Disc({ d, size }: { d: McNodeData; size: number }) {
   const { view } = d;
   const metal = view.metal ? METAL_COLOR[view.metal] : null;
   const fog = view.state === "niebla";
@@ -166,71 +162,3 @@ function Disc({ d, size }: { d: McNodeData; size: number }) {
   );
 }
 
-function Caption({ d }: { d: McNodeData }) {
-  if (d.view.state === "niebla") return <p className="mt-3 w-[180px] text-center text-sm font-bold text-[#8fa3c7]">{d.weekLabel ?? "En niebla"}</p>;
-  const locked = d.view.state === "bloqueado";
-  return (
-    <div className="mt-3 flex w-[180px] flex-col items-center">
-      <p
-        className={cn("line-clamp-3 rounded-lg border-2 bg-[#0c1b38]/95 px-2.5 py-1.5 text-center text-[13px] leading-snug font-bold shadow-[0_4px_12px_rgb(0_0_0/0.35)]", locked ? "text-[#a9b8d4]" : "text-[#f2f6ff]")}
-        style={{ borderColor: locked ? "#33476e" : d.lane, boxShadow: !locked && d.selected ? `0 0 14px ${d.lane}` : undefined }}
-      >
-        {d.node.title}
-      </p>
-      {d.role === "ghost" && d.weekLabel && <p className="mt-1 text-xs font-bold text-[#8fb6ff]">{d.weekLabel}</p>}
-    </div>
-  );
-}
-
-const handleStyle = { opacity: 0, width: 1, height: 1, minWidth: 0, minHeight: 0, border: 0 };
-
-export const SkillNode = memo(function SkillNode({ data }: NodeProps<McFlowNode>) {
-  return (
-    <div className="flex w-[180px] flex-col items-center">
-      <Handle id="l" type="target" position={Position.Left} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
-      <Handle id="t" type="target" position={Position.Top} style={handleStyle} isConnectable={false} />
-      <Disc d={data} size={72} />
-      <Handle id="r" type="source" position={Position.Right} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
-      <Handle id="b" type="source" position={Position.Bottom} style={handleStyle} isConnectable={false} />
-      <Caption d={data} />
-    </div>
-  );
-});
-
-export const PATHOLOGY_SIZE: Record<number, number> = { 1: 112, 2: 94, 3: 78 };
-
-export const PathologyNode = memo(function PathologyNode({ data }: NodeProps<McFlowNode>) {
-  const size = PATHOLOGY_SIZE[data.node.level ?? 3] ?? 78;
-  return (
-    <div className="flex w-[180px] flex-col items-center">
-      <Handle id="l" type="target" position={Position.Left} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
-      <Disc d={data} size={size} />
-      <Handle id="r" type="source" position={Position.Right} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
-      <Caption d={data} />
-    </div>
-  );
-});
-
-export const LabelNode = memo(function LabelNode({ data }: NodeProps<LabelFlowNode>) {
-  const pill = (
-    <span className="rounded-full border-2 px-4 py-1 text-[13px] font-black tracking-[0.1em] whitespace-nowrap uppercase" style={{ borderColor: data.color, color: data.color, background: `${data.color}1f`, boxShadow: `0 0 14px ${data.color}40` }}>
-      {data.text}
-    </span>
-  );
-  return (
-    <div style={{ width: data.width }} className="pointer-events-none relative">
-      {data.lane !== null && (
-        <div aria-hidden className="absolute top-[34px] right-2 left-2 rounded-[18px] border" style={{ height: data.lane, borderColor: `${data.color}2e`, background: `linear-gradient(180deg, ${data.color}26 0%, ${data.color}0f 45%, ${data.color}05 100%)` }} />
-      )}
-      {data.kind === "sector" && data.lane === null ? (
-        <div className="flex justify-center">
-          <span className="border-2 border-[#0a1530] bg-[#3b82f6] px-6 py-1 text-sm font-black tracking-[0.14em] whitespace-nowrap text-[#ffffff] uppercase shadow-[0_0_16px_rgb(59_130_246/0.6)]" style={{ clipPath: "polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%)" }}>
-            {data.text}
-          </span>
-        </div>
-      ) : (
-        <div className="relative flex justify-center pt-[50px]">{pill}</div>
-      )}
-    </div>
-  );
-});

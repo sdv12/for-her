@@ -1,36 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ViewportPortal } from "@xyflow/react";
-import { heroRoute, heroScale, rankIndex } from "@/lib/medicampaign/hero";
-import type { LayoutNode } from "@/lib/medicampaign/layout";
+import { heroRoute, rankIndex } from "@/lib/medicampaign/hero";
 import type { McLook } from "@/lib/medicampaign/types";
-import { PATHOLOGY_SIZE } from "./nodes";
-import { VoxelHero, type HeroPose } from "./VoxelHero";
+import type { HeroPose } from "./VoxelHero";
 
-const SPEED = 240; // px del mapa por segundo
+const SPEED = 260; // unidades del tablero por segundo
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+export type Spot = { x: number; y: number };
+
 /**
- * El personaje en el árbol: se para al lado del nodo donde está y, cuando tocás otro, camina hasta él
- * siguiendo las líneas, nodo por nodo. Mientras espera, mira alrededor, saluda o lee la planilla.
+ * El personaje en el árbol: se para en el nodo donde está y, cuando tocás otro, camina hasta él
+ * siguiendo los caminos, nodo por nodo. Mientras espera, mira alrededor, saluda o lee la planilla.
  */
-export function TreeWalker({ nodes, edges, home, dest, level, look, name }: { nodes: LayoutNode[]; edges: Array<{ source: string; target: string }>; home: string; dest: string | null; level: number; look: McLook | undefined; name: string }) {
-  const height = Math.round(120 * heroScale(level));
-  const width = (height * 2) / 3;
-  const spot = (slug: string) => {
-    const n = nodes.find((x) => x.slug === slug);
-    if (!n) return null;
-    const disc = n.node.kind === "patologia" ? (PATHOLOGY_SIZE[n.node.level ?? 3] ?? 78) : 72;
-    // A la izquierda del nodo, con los pies a la altura de la base del botón.
-    return { x: n.x - disc / 2 - width - 6, y: n.y + disc + 6 - height };
-  };
+export function useHeroWalk({ spot, edges, home, dest, level, look }: { spot: (slug: string) => Spot | null; edges: Array<{ source: string; target: string }>; home: string; dest: string | null; level: number; look: McLook | undefined }) {
   const spotRef = useRef(spot);
   useEffect(() => {
     spotRef.current = spot;
   });
 
-  const [pos, setPos] = useState(() => spot(home) ?? { x: 0, y: 0 });
+  const [pos, setPos] = useState<Spot>(() => spot(home) ?? { x: 0, y: 0 });
   const [ms, setMs] = useState(0);
   const [walking, setWalking] = useState(false);
   const [facing, setFacing] = useState<1 | -1>(1);
@@ -40,7 +30,7 @@ export function TreeWalker({ nodes, edges, home, dest, level, look, name }: { no
   const posRef = useRef(pos);
   const run = useRef(0);
 
-  // Caminar hasta un nodo, tramo por tramo siguiendo las líneas.
+  // Caminar hasta un nodo, tramo por tramo siguiendo los caminos.
   const walkTo = useRef((goal: string) => {
     void goal;
   });
@@ -99,16 +89,5 @@ export function TreeWalker({ nodes, edges, home, dest, level, look, name }: { no
     return () => clearInterval(id);
   }, [walking, level, look]);
 
-  return (
-    <ViewportPortal>
-      <div
-        title={name}
-        className="pointer-events-none absolute top-0 left-0"
-        style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, transition: `transform ${ms}ms linear`, zIndex: 1000 }}
-      >
-        <span aria-hidden className="absolute -bottom-1 left-1/2 h-4 w-20 -translate-x-1/2 rounded-[50%] bg-[#5ab8ff]/35 shadow-[0_0_20px_#5ab8ff]" />
-        <VoxelHero level={level} height={height} walking={walking} facing={facing} pose={pose} jumping={hop} look={look} label={name} />
-      </div>
-    </ViewportPortal>
-  );
+  return { pos, ms, walking, facing, pose, hop };
 }
