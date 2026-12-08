@@ -1,4 +1,5 @@
 import { FocusPill } from "@/components/features/foco/FocusPill";
+import { InicioGate } from "@/components/features/inicio/InicioGate";
 import { FocusRuntime } from "@/components/features/foco/FocusRuntime";
 import { PwaRuntime } from "@/components/shell/InstallApp";
 import { QuickAddProvider } from "@/components/shell/QuickAdd";
@@ -19,6 +20,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <MobileTabBar />
         <FocusRuntime />
         <PwaRuntime />
+        <InicioGate />
       </QuickAddProvider>
     </ToastProvider>
   );

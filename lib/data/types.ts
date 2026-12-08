@@ -15,6 +15,8 @@ export type Profile = {
   exam_date: ISODate | null;
   daily_goal_min: number;
   theme: "system" | "light" | "dark";
+  /** Modo general: materias aprobadas y las que está preparando (ids de lib/programa/carrera). Falta = todavía no pasó por el inicio. */
+  carrera?: { aprobadas: string[]; rinde: string[] };
 };
 
 export type Subject = Row & { name: string; color: SubjectColor; sort: number };

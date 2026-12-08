@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Download, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { InstallCard, UpdateAppButton } from "@/components/shell/InstallApp";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { VersionTag } from "@/components/shell/VersionTag";
-import { APP } from "@/lib/perfil";
-import { Button } from "@/components/ui/Button";
+import { APP, IS_GENERAL } from "@/lib/perfil";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { TextField } from "@/components/ui/Field";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -86,6 +87,20 @@ export function SettingsView() {
       {header}
       <div className="mx-auto flex max-w-3xl flex-col gap-5">
         <ProfileForm key={db.profile.exam_date + String(db.profile.daily_goal_min) + db.profile.display_name} profile={db.profile} onSaved={() => toast({ message: "Guardado." })} />
+
+        {IS_GENERAL && (
+          <Card className="flex flex-wrap items-center justify-between gap-3 p-5 desk:p-6">
+            <div>
+              <h2 className="text-lg font-semibold">Tus materias</h2>
+              <p className="text-sm text-muted">
+                {db.profile.carrera ? `${db.profile.carrera.aprobadas.length} aprobadas · ${db.profile.carrera.rinde.length} rindiendo` : "Todavía no las elegiste."}
+              </p>
+            </div>
+            <Link href="/inicio" className={buttonClasses()}>
+              Cambiar materias
+            </Link>
+          </Card>
+        )}
 
         <Card className="p-5 desk:p-6">
           <h2 className="text-lg font-semibold">Apariencia</h2>

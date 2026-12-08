@@ -13,6 +13,7 @@ import type { DB } from "@/lib/data/types";
 import { fold } from "@/lib/plan-import/dates";
 import { addMateriasToTemario, findSubjectFor } from "@/lib/mock/actions/programa";
 import { useDB } from "@/lib/mock/store";
+import { estadoMateria } from "@/lib/programa/carrera";
 import { casesForMateria } from "@/lib/programa/match";
 import { materiasByYear, OTRAS_MATERIAS, YEAR_LABEL } from "@/lib/programa/materias";
 import type { Materia } from "@/lib/programa/types";
@@ -91,6 +92,7 @@ export function MateriasView() {
 
 function MateriaCard({ m, db, played }: { m: Materia; db: DB | null; played: Set<string> }) {
   const cov = temarioCoverage(db, m);
+  const estado = estadoMateria(db?.profile.carrera, m.id);
   const cases = m.match.all ? null : casesForMateria(m);
   const solved = cases?.filter((c) => played.has(c.id)).length ?? 0;
   return (
@@ -100,7 +102,11 @@ function MateriaCard({ m, db, played }: { m: Materia; db: DB | null; played: Set
           <h3 className="text-[17px] leading-snug font-semibold">{m.name}</h3>
           {m.official !== m.name && <p className="text-xs text-muted">{m.official}</p>}
         </div>
-        <Chip tone="neutral">{m.unidades.length} unidades</Chip>
+        <span className="flex shrink-0 flex-col items-end gap-1">
+          {estado === "rinde" && <Chip tone="accent">La rendís</Chip>}
+          {estado === "aprobada" && <Chip tone="sage">Aprobada</Chip>}
+          <Chip tone="neutral">{m.unidades.length} unidades</Chip>
+        </span>
       </div>
       <p className="line-clamp-2 text-sm text-muted">{m.nucleos}</p>
       <div className="mt-auto flex flex-col gap-1.5">

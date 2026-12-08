@@ -2,6 +2,7 @@
 
 import type { DB, ISODate, RouteState, Subject } from "@/lib/data/types";
 import { fold } from "@/lib/plan-import/dates";
+import { normalizarCarrera } from "@/lib/programa/carrera";
 import { getMateria, MATERIAS } from "@/lib/programa/materias";
 import type { Materia } from "@/lib/programa/types";
 import { routeMonday } from "@/lib/programa/ruta";
@@ -92,4 +93,16 @@ export function toggleDayCheck(key: string): boolean {
     db.day_checks = (has ? list.filter((k) => k !== key) : [...list, key]).filter((k) => k.slice(0, 10) >= cutoff);
     return !has;
   });
+}
+
+/** Inicio del modo general: guarda qué aprobó y qué rinde; suma al Temario las materias troncales que rinde. */
+export function saveCarrera(aprobadas: string[], rinde: string[], examDate: string | null) {
+  const carrera = normalizarCarrera(aprobadas, rinde);
+  mutate((db) => {
+    db.profile.carrera = carrera;
+    if (examDate !== undefined) db.profile.exam_date = examDate || null;
+  });
+  const conContenido = carrera.rinde.filter((id) => getMateria(id));
+  if (conContenido.length) addMateriasToTemario(conContenido);
+  return carrera;
 }
