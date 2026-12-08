@@ -11,13 +11,16 @@ Separarlos evita que la IA «se bugee»: el mensaje de cada semana queda corto, 
 
 ## Cómo usarlos
 
-1. **Abrí un chat nuevo** y pegá el **Prompt 1** entero. La IA tiene que contestar solo «Listo. Mandame la semana y la parte.»
+Lo más fácil es copiarlos desde la app, en **Campaña › Briefing › «1 · Pedile el contenido a la IA»**:
+
+1. **Abrí un chat nuevo** en la IA que quieras. Tocá **«Copiar prompt de contexto»**, pegalo y mandalo. La IA tiene que contestar solo «Listo. Mandame la semana y la parte.»
    - Si usás proyectos o instrucciones fijas (Proyectos de ChatGPT o de Claude, GPT personalizado, Gem de Gemini), pegalo ahí una sola vez y te ahorrás este paso.
    - Conviene **un chat por semana**: los chats muy largos son los que más se traban.
-2. En la app, abrí **Campaña › Briefing** y tocá **«Copiar datos para ChatGPT»**. Copia el bloque con la semana, los temas, las patologías con su slug y los nodos que ya existen. Sirve igual para cualquier IA.
-3. Pegá el **Prompt 2**, reemplazá `[DATOS DE LA SEMANA]` por ese bloque y poné el número de parte. Mandalo.
-4. Copiá la respuesta y pegala en **Briefing › Importar contenido**. La app repara lo menor (bloques ```json, comillas tipográficas, comas finales), valida y muestra la vista previa.
-5. Repetí los pasos 3 y 4 con la **parte 2** y la **parte 3**. La app fusiona las partes.
+2. Tocá **«Parte 1»**. Copia el Prompt 2 con la parte y los datos de la semana ya adentro (semana, temas, patologías con su slug y nodos que ya existen). Pegalo y mandalo.
+3. Copiá la respuesta y pegala en **Briefing › Importar contenido**. La app repara lo menor (bloques ```json, comillas tipográficas, comas finales), valida y muestra la vista previa.
+4. Repetí los pasos 2 y 3 con **«Parte 2»** y **«Parte 3»**. La app fusiona las partes y marca cuáles ya importaste.
+
+Si preferís armarlo a mano, **«Copiar solo los datos de la semana»** copia el bloque que va en `[DATOS DE LA SEMANA]`.
 
 Si la respuesta termina con `"faltan": [...]` con algo adentro, la IA dejó nodos para otra tanda: mandale **SEGUÍ** (abajo, en «Si algo sale mal») e importá también esa respuesta.
 
@@ -43,7 +46,9 @@ AHORA NO GENERES NADA. Leé todo y respondé solamente: Listo. Mandame la semana
 - Cada nodo "habilidad" lleva entre 6 y 10 preguntas: al menos 3 "oral", 1 "opcion_multiple", 1 "vf", 1 "completar" y, si el tema lo permite, 1 "ordenar" y 1 "asociar".
 - Cada nodo "patologia" lleva al menos 1 "oral" por cada faceta DFDCT que completes y 1 "diferenciales".
 - Las "oral" son lo que pregunta la mesa: "¿por qué…?", "explicame…", "¿cómo se relaciona…?". La respuesta modelo dura de 1 a 2 minutos dicha en voz alta, con la estructura definición → mecanismo → consecuencia → conducta. Llevan de 3 a 6 "puntos_clave" cortos y verificables. Agregá "repregunta" cuando un tribunal real la haría.
-- "requiere": los nodos clínicos dependen de los de bases. "integra": conectá con nodos de otras materias o de otras semanas.
+- "requiere": los nodos clínicos dependen de los de bases. "integra": conectá con nodos de otras materias o de otras semanas. Sin ciclos: si A requiere B, B no puede requerir A.
+- "patologias" de un nodo "habilidad": SOLO las 1 o 2 patologías que ese tema sostiene directamente, nunca todas las de la semana. En Bases funciona como llave: una patología se abre recién cuando domino todas las habilidades de Bases que la nombran.
+- Preguntas de un nodo "patologia": SIEMPRE con "faceta" (nunca null); la de tipo "diferenciales" va con "diagnostico". El juego evalúa cada faceta solo con sus preguntas, y una patología se domina con al menos 6 de las 8 facetas, siempre incluidas "fisiopatologia" y "tratamiento". Ideal: 2 preguntas por faceta, una "oral" y una cerrada.
 - Usá SOLO slugs que existan: los de PATOLOGÍAS y NODOS EXISTENTES que te paso con cada semana, o los que creás en la misma respuesta o en partes anteriores de esta conversación. No dupliques un nodo existente con otro slug.
 
 ══════════ 3. FORMATO EXACTO (contrato versión 2) ══════════
@@ -79,6 +84,7 @@ Nodo "habilidad" (tema de UNA materia):
   },
   "preguntas": [ … ]
 }
+El "slug" de una habilidad empieza por la materia (anatomia-, fisiologia-, farmaco2-, comunitaria-, integracion-…). NUNCA empieza con "e" o "s" seguidas de un número y un guion (como "e2-" o "s4-"), ni con "eje-": esos son nodos del plan y la app descarta una habilidad con ese slug.
 "tronco" va escrito EXACTAMENTE como uno de estos: Anatomía | Fisiología | Histología | Bioquímica | Patología | Clínica médica | Semiología | Infectología | Farmacología I | Farmacología II | Cirugía | Traumatología | Pediatría | Ginecología | Dermatología | Oftalmología | Neurología | Salud mental | Salud Comunitaria I | Salud Comunitaria II | Salud Comunitaria III
 
 Nodo "patologia" (ya existe en la app: completalo con SU slug exacto de la lista PATOLOGÍAS):
@@ -103,7 +109,7 @@ Nodo "patologia" (ya existe en la app: completalo con SU slug exacto de la lista
 "dfdct" y "caso_breve" se pueden omitir si esa parte no los pide; si ponés una faceta, lleva "contenido" y "pregunta_guia".
 
 Preguntas. TODAS llevan estos 7 campos:
-  "id": slug del nodo + "-q" + número (ej. "e2-iam-q1"), único en toda la semana
+  "id": slug del nodo + "-p" + número de parte + "-q" + número (ej. "e2-iam-p2-q1"; en la parte 3, "e2-iam-p3-q1"). La app descarta EN SILENCIO una pregunta cuyo id ya existe, y las patologías reciben preguntas en varias partes: por eso el id lleva la parte.
   "tipo": uno de los 7 de abajo
   "tronco": la materia (de la lista de troncos)
   "faceta": "definicion" | "fisiopatologia" | "diagnostico" | "clinica" | "tratamiento" | "complicaciones" | "prevencion" | "integracion" | null
@@ -126,24 +132,27 @@ Y además, según el tipo:
 4. "version" es el número 2. "dificultad" y "numero" son números, no textos. "correcta" es true o false, no texto.
 5. Ningún texto obligatorio puede quedar vacío ("").
 6. Si una comilla doble va dentro de un texto, escapala (\") o usá comillas simples ' dentro del texto.
-7. Un mismo "id" de pregunta no se repite.
+7. Un mismo "id" de pregunta no se repite: siempre slug + "-p" + parte + "-q" + número.
 
 ══════════ 5. TAMAÑO: QUE NUNCA SE CORTE ══════════
 - Máximo 4 nodos por respuesta. Si la parte necesita más, mandá los 4 primeros COMPLETOS y anotá los demás en "faltan".
-- Cuando te escriba SEGUÍ, mandá un JSON NUEVO y completo, con la misma "parte" y "semana", que traiga solo los nodos de "faltan". Seguí la numeración de ids donde quedó.
+- Cuando te escriba SEGUÍ, mandá un JSON NUEVO y completo, con la misma "parte" y "semana", que traiga solo los nodos de "faltan". Los ids siguen la misma regla (con la misma parte).
 - Preferí menos nodos bien hechos a muchos a medias. Nunca cortes un JSON por la mitad.
 
 ══════════ 6. ANTES DE RESPONDER, REVISÁ ══════════
 - ¿Empieza con { y termina con }? ¿Las llaves y corchetes cierran?
 - ¿Cada opcion_multiple tiene 4 opciones y 1 sola correcta?
 - ¿Cada completar tiene ____ en el enunciado?
-- ¿Los slugs de patología son EXACTOS a los de la lista?
+- ¿Los slugs de patología son EXACTOS a los de la lista? ¿Ninguna habilidad empieza con "e2-", "s4-" o "eje-"?
+- ¿Todos los ids llevan "-p" + la parte de este pedido?
+- ¿Todas las preguntas de los nodos "patologia" tienen "faceta"?
+- ¿Cada habilidad nombra en "patologias" solo 1 o 2 patologías?
 - ¿"semana.numero", "semana.eje" y "parte" son los de este pedido?
 
 ══════════ 7. COMANDOS CORTOS QUE TE VOY A MANDAR ══════════
 - SEGUÍ → los nodos de "faltan", en un JSON nuevo con el mismo formato.
 - CORREGÍ: <errores que marca la app> → devolvé el MISMO JSON corregido, completo y válido.
-- PROFUNDIZÁ: <materia> · <tema> · integrá con: <slugs> → 1 nodo "habilidad" nuevo, mismo formato; "parte": { "numero": 1, "total": 1, "bloque": "Extra" }.
+- PROFUNDIZÁ: <materia> · <tema> · integrá con: <slugs> → 1 nodo "habilidad" nuevo, mismo formato; "parte": { "numero": 1, "total": 1, "bloque": "Extra" } y ids con "-px-" en lugar de "-p1-" (ej. "farmaco2-anticoagulacion-fa-px-q1").
 ````
 
 ---
@@ -161,8 +170,8 @@ Generá SOLO esta parte, con el formato y las reglas del principio. Respondé ú
 
 Qué lleva cada parte (hacé solo la que pedí arriba):
 - PARTE 1 · "Bases": nodos "habilidad" de Anatomía, Fisiología, Histología, Bioquímica y Patología que sostienen las patologías de la semana. Entre 2 y 4 por materia, solo lo que el tribunal pregunta para estas patologías.
-- PARTE 2 · "Clínica y Terapéutica": para CADA patología de la lista, su nodo "patologia" con su slug exacto y las 8 facetas DFDCT. Además, nodos "habilidad" de las materias clínicas activas de la semana (Clínica médica, Semiología, Farmacología I y II, Cirugía, Infectología, etc.) con "requiere" hacia los nodos de Bases.
-- PARTE 3 · "Comunitaria e integración": nodos "habilidad" de Salud Comunitaria (prevención, epidemiología, tamizaje, vigilancia, programas del Ministerio de Salud de la Nación). 1 o 2 nodos integradores que crucen 3 o más materias. Un "caso_breve" con 3 diferenciales esperados en el nodo "patologia" de cada patología marcada como roja. Una ronda de preguntas de prioridad "roja" repartidas en esos nodos.
+- PARTE 2 · "Clínica y Terapéutica": para CADA patología de la lista, su nodo "patologia" con su slug exacto, las 8 facetas DFDCT y preguntas en al menos 6 facetas (siempre "fisiopatologia" y "tratamiento"). Además, nodos "habilidad" de las materias clínicas activas de la semana (Clínica médica, Semiología, Farmacología I y II, Cirugía, Infectología, etc.) con "requiere" hacia los nodos de Bases.
+- PARTE 3 · "Comunitaria e integración": nodos "habilidad" de Salud Comunitaria (prevención, epidemiología, tamizaje, vigilancia, programas del Ministerio de Salud de la Nación). 1 o 2 nodos integradores que crucen 3 o más materias. Un "caso_breve" con 3 diferenciales esperados en el nodo "patologia" de cada patología marcada como roja. Una ronda de preguntas de prioridad "roja" repartidas en esos nodos, cada una con su "faceta".
 
 Recordá:
 - "semana.numero" y "semana.eje" salen de la primera línea de los datos.
@@ -233,13 +242,13 @@ Muestra la forma con un solo nodo y una pregunta de cada tipo. Un test de la app
         "bibliografia": ["Latarjet–Ruiz Liard: arterias coronarias"]
       },
       "preguntas": [
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q1", "tipo": "oral", "tronco": "Anatomía", "faceta": "integracion", "prioridad": "roja", "dificultad": 2, "explicacion": "Une anatomía con ECG.", "enunciado": "¿Por qué un infarto inferior suele deberse a la coronaria derecha?", "respuesta_modelo": "Porque en la mayoría de las personas la coronaria derecha da la descendente posterior e irriga la cara inferior; su oclusión produce isquemia de esa cara y cambios en DII, DIII y aVF.", "puntos_clave": ["coronaria derecha", "cara inferior", "DII, DIII y aVF"], "repregunta": "¿Y qué pasa con el nodo sinusal?" },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q2", "tipo": "opcion_multiple", "tronco": "Anatomía", "faceta": null, "prioridad": "amarilla", "dificultad": 1, "explicacion": "Territorio de la descendente anterior.", "enunciado": "¿Qué arteria irriga la cara anterior del ventrículo izquierdo?", "opciones": [ { "texto": "Descendente anterior", "correcta": true, "explicacion": "Rama de la coronaria izquierda." }, { "texto": "Coronaria derecha", "correcta": false, "explicacion": "Suele irrigar la cara inferior." }, { "texto": "Circunfleja", "correcta": false, "explicacion": "Irriga la cara lateral." }, { "texto": "Marginal derecha", "correcta": false, "explicacion": "Irriga el ventrículo derecho." } ] },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q3", "tipo": "vf", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 1, "explicacion": "Nacen de los senos aórticos.", "enunciado": "Las coronarias nacen de la arteria pulmonar.", "correcta": false },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q4", "tipo": "completar", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 1, "explicacion": "La circunfleja recorre el surco auriculoventricular izquierdo.", "enunciado": "La arteria circunfleja es rama de la coronaria ____.", "respuestas_aceptadas": ["izquierda", "coronaria izquierda"] },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q5", "tipo": "ordenar", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 2, "explicacion": "Recorrido de la sangre.", "enunciado": "Ordená el recorrido de la sangre hasta el miocardio anterior.", "pasos": ["Aorta ascendente", "Coronaria izquierda", "Descendente anterior", "Miocardio de la cara anterior"] },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q6", "tipo": "asociar", "tronco": "Anatomía", "faceta": null, "prioridad": "amarilla", "dificultad": 2, "explicacion": "Arteria y cara.", "enunciado": "Asociá cada arteria con la cara que irriga.", "pares": [["Descendente anterior", "Cara anterior"], ["Circunfleja", "Cara lateral"], ["Coronaria derecha", "Cara inferior"]] },
-        { "id": "anatomia-irrigacion-coronaria-ejemplo-q7", "tipo": "diferenciales", "tronco": "Anatomía", "faceta": "diagnostico", "prioridad": "amarilla", "dificultad": 2, "explicacion": "Dolor torácico agudo.", "enunciado": "Varón de 60 años con dolor torácico opresivo de 30 minutos. ¿Qué tres diagnósticos pensás primero?", "esperados": ["Síndrome coronario agudo", "Disección aórtica", "Tromboembolismo pulmonar"] }
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q1", "tipo": "oral", "tronco": "Anatomía", "faceta": "integracion", "prioridad": "roja", "dificultad": 2, "explicacion": "Une anatomía con ECG.", "enunciado": "¿Por qué un infarto inferior suele deberse a la coronaria derecha?", "respuesta_modelo": "Porque en la mayoría de las personas la coronaria derecha da la descendente posterior e irriga la cara inferior; su oclusión produce isquemia de esa cara y cambios en DII, DIII y aVF.", "puntos_clave": ["coronaria derecha", "cara inferior", "DII, DIII y aVF"], "repregunta": "¿Y qué pasa con el nodo sinusal?" },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q2", "tipo": "opcion_multiple", "tronco": "Anatomía", "faceta": null, "prioridad": "amarilla", "dificultad": 1, "explicacion": "Territorio de la descendente anterior.", "enunciado": "¿Qué arteria irriga la cara anterior del ventrículo izquierdo?", "opciones": [ { "texto": "Descendente anterior", "correcta": true, "explicacion": "Rama de la coronaria izquierda." }, { "texto": "Coronaria derecha", "correcta": false, "explicacion": "Suele irrigar la cara inferior." }, { "texto": "Circunfleja", "correcta": false, "explicacion": "Irriga la cara lateral." }, { "texto": "Marginal derecha", "correcta": false, "explicacion": "Irriga el ventrículo derecho." } ] },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q3", "tipo": "vf", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 1, "explicacion": "Nacen de los senos aórticos.", "enunciado": "Las coronarias nacen de la arteria pulmonar.", "correcta": false },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q4", "tipo": "completar", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 1, "explicacion": "La circunfleja recorre el surco auriculoventricular izquierdo.", "enunciado": "La arteria circunfleja es rama de la coronaria ____.", "respuestas_aceptadas": ["izquierda", "coronaria izquierda"] },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q5", "tipo": "ordenar", "tronco": "Anatomía", "faceta": null, "prioridad": "verde", "dificultad": 2, "explicacion": "Recorrido de la sangre.", "enunciado": "Ordená el recorrido de la sangre hasta el miocardio anterior.", "pasos": ["Aorta ascendente", "Coronaria izquierda", "Descendente anterior", "Miocardio de la cara anterior"] },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q6", "tipo": "asociar", "tronco": "Anatomía", "faceta": null, "prioridad": "amarilla", "dificultad": 2, "explicacion": "Arteria y cara.", "enunciado": "Asociá cada arteria con la cara que irriga.", "pares": [["Descendente anterior", "Cara anterior"], ["Circunfleja", "Cara lateral"], ["Coronaria derecha", "Cara inferior"]] },
+        { "id": "anatomia-irrigacion-coronaria-ejemplo-p1-q7", "tipo": "diferenciales", "tronco": "Anatomía", "faceta": "diagnostico", "prioridad": "amarilla", "dificultad": 2, "explicacion": "Dolor torácico agudo.", "enunciado": "Varón de 60 años con dolor torácico opresivo de 30 minutos. ¿Qué tres diagnósticos pensás primero?", "esperados": ["Síndrome coronario agudo", "Disección aórtica", "Tromboembolismo pulmonar"] }
       ]
     }
   ],
