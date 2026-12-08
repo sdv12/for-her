@@ -32,6 +32,8 @@ export type LayoutEdge = {
   kind: "requiere" | "integra";
   /** Encendida: el requisito ya está dominado (o la patología abierta). */
   lit: boolean;
+  /** Atajo: ya se llega de source a target por otro camino de requiere; se dibuja solo al tocar uno de los dos. */
+  shortcut?: boolean;
 };
 
 export type LayoutLabel = { id: string; text: string; x: number; y: number; kind: "sector" | "trunk"; width: number };
@@ -138,12 +140,57 @@ export function weekLayout(state: MedicampaignState, weekNum: number, now: Date 
   const TOP = 90;
   const maxH = Math.max(0, ...cols.map((c) => c.items.length * c.rowH));
   const nodes: LayoutNode[] = [];
+  // De izquierda a derecha: cada columna se ordena por la altura promedio de lo que la conecta con las columnas ya ubicadas,
+  // así las líneas van lo más derechas posible (las habilidades respetan primero la profundidad de requiere).
+  const placedY = new Map<string, number>();
+  const neighbors = (s: string) => edges.filter((e) => e.source === s || e.target === s).map((e) => (e.source === s ? e.target : e.source));
+  const bary = (s: string) => {
+    const ys = neighbors(s)
+      .map((o) => placedY.get(o))
+      .filter((y): y is number => y !== undefined);
+    return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : null;
+  };
   for (const c of cols) {
     const offset = (maxH - c.items.length * c.rowH) / 2;
-    c.items.forEach((n, i) => {
-      nodes.push({ slug: n.slug, x: c.x, y: TOP + offset + i * c.rowH, role: c.role, node: n, view: viewOf(g, state, n.slug, now) });
+    const b = new Map(c.items.map((n) => [n.slug, bary(n.slug)]));
+    let items = c.items;
+    if ([...b.values()].some((v) => v !== null)) {
+      if (c.role === "habilidad") {
+        items = [...c.items].sort((x, y) => depthOf(x.slug) - depthOf(y.slug) || (b.get(x.slug) ?? Infinity) - (b.get(y.slug) ?? Infinity));
+      } else {
+        const linked = c.items.filter((n) => b.get(n.slug) !== null).sort((x, y) => b.get(x.slug)! - b.get(y.slug)!);
+        const loose = c.items.filter((n) => b.get(n.slug) === null);
+        const half = Math.floor(loose.length / 2);
+        items = [...loose.slice(0, half), ...linked, ...loose.slice(half)];
+      }
+    }
+    items.forEach((n, i) => {
+      const y = TOP + offset + i * c.rowH;
+      placedY.set(n.slug, y);
+      nodes.push({ slug: n.slug, x: c.x, y, role: c.role, node: n, view: viewOf(g, state, n.slug, now) });
     });
   }
 
+  markShortcuts(edges);
   return { nodes, edges, labels, empty: skills.length === 0 };
+}
+
+/** Reducción transitiva: marca como atajo cada requiere A→B si B ya se alcanza desde A por un camino más largo. */
+export function markShortcuts(edges: LayoutEdge[]): void {
+  const req = edges.filter((e) => e.kind === "requiere");
+  const out = new Map<string, string[]>();
+  for (const e of req) out.set(e.source, [...(out.get(e.source) ?? []), e.target]);
+  const reachesAvoiding = (from: string, to: string, skip: LayoutEdge) => {
+    const seen = new Set<string>([from]);
+    const stack = (out.get(from) ?? []).filter((t) => t !== skip.target);
+    while (stack.length) {
+      const n = stack.pop()!;
+      if (n === to) return true;
+      if (seen.has(n)) continue;
+      seen.add(n);
+      stack.push(...(out.get(n) ?? []));
+    }
+    return false;
+  };
+  for (const e of req) e.shortcut = reachesAvoiding(e.source, e.target, e);
 }

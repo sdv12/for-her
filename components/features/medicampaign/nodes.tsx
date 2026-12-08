@@ -187,9 +187,11 @@ const handleStyle = { opacity: 0, width: 1, height: 1, minWidth: 0, minHeight: 0
 export const SkillNode = memo(function SkillNode({ data }: NodeProps<McFlowNode>) {
   return (
     <div className="flex w-[180px] flex-col items-center">
-      <Handle type="target" position={Position.Left} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
+      <Handle id="l" type="target" position={Position.Left} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
+      <Handle id="t" type="target" position={Position.Top} style={handleStyle} isConnectable={false} />
       <Disc d={data} size={72} />
-      <Handle type="source" position={Position.Right} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
+      <Handle id="r" type="source" position={Position.Right} style={{ ...handleStyle, top: 36 }} isConnectable={false} />
+      <Handle id="b" type="source" position={Position.Bottom} style={handleStyle} isConnectable={false} />
       <Caption d={data} />
     </div>
   );
@@ -201,9 +203,9 @@ export const PathologyNode = memo(function PathologyNode({ data }: NodeProps<McF
   const size = PATHOLOGY_SIZE[data.node.level ?? 3] ?? 78;
   return (
     <div className="flex w-[180px] flex-col items-center">
-      <Handle type="target" position={Position.Left} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
+      <Handle id="l" type="target" position={Position.Left} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
       <Disc d={data} size={size} />
-      <Handle type="source" position={Position.Right} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
+      <Handle id="r" type="source" position={Position.Right} style={{ ...handleStyle, top: size / 2 }} isConnectable={false} />
       <Caption d={data} />
     </div>
   );

@@ -103,13 +103,19 @@ export function WeekTree({ num }: { num: number }) {
     }
     // Las líneas de integración aparecen al tocar un nodo; sus conexiones se resaltan y el resto se atenúa.
     const touches = (e: { source: string; target: string }) => !!selected && (e.source === selected || e.target === selected);
+    // Los atajos (A→C cuando ya existe A→B→C) solo aparecen al tocar uno de sus extremos: el mapa muestra el camino paso a paso.
+    const xOf = new Map(layout.nodes.filter((n) => n.node.kind !== "patologia").map((n) => [n.slug, n.x]));
     const edges: Edge[] = layout.edges
-      .filter((e) => e.kind === "requiere" || touches(e))
-      .map((e) => ({
+      .filter((e) => (e.kind === "requiere" && !e.shortcut) || touches(e))
+      .map((e) => {
+        const vertical = xOf.has(e.source) && xOf.get(e.source) === xOf.get(e.target);
+        return {
         id: e.id,
         source: e.source,
         target: e.target,
-        type: "default",
+        sourceHandle: vertical ? "b" : "r",
+        targetHandle: vertical ? "t" : "l",
+        type: vertical ? "straight" : "default",
         focusable: false,
         className: e.lit && anim.ignite.includes(e.source) ? "mc-ignite" : undefined,
         style:
@@ -121,13 +127,14 @@ export function WeekTree({ num }: { num: number }) {
                 opacity: 0.9,
               }
             : {
-                stroke: e.lit ? "#ffc24a" : touches(e) ? "#5ab8ff" : "#3f5888",
+                stroke: e.lit ? "#ffc24a" : touches(e) ? "#5ab8ff" : "#5574ad",
                 strokeWidth: e.lit || touches(e) ? 5 : 4,
                 strokeLinecap: "round",
                 opacity: selected && !touches(e) ? 0.3 : 1,
                 filter: e.lit ? "drop-shadow(0 0 6px rgb(255 194 74 / 0.8))" : touches(e) ? "drop-shadow(0 0 6px rgb(90 184 255 / 0.85))" : undefined,
               },
-      }));
+        };
+      });
     return { nodes, edges };
   })();
 

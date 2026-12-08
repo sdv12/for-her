@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.44.0 — 2026-12-08
+
+- **Ramas del árbol ordenadas:** el mapa dibuja solo el camino paso a paso (las conexiones directas que ya tienen otro camino aparecen al tocar uno de sus extremos), cada columna se ordena según sus conexiones para que las líneas vayan derechas y las conexiones dentro de una misma materia bajan rectas.
+
 ## v0.43.0 — 2026-12-08
 
 - **Mapa del árbol más claro, estilo juego:** fondo azul marino con puntitos (sin cuadrícula), una franja de color por materia con su nombre arriba, Patologías en dorado, nombres de los temas en cajitas oscuras con el borde del color de su materia, nodos que brillan según el estado, líneas más finas que se encienden en dorado o celeste y una plataforma de luz bajo el personaje.
