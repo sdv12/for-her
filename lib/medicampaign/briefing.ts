@@ -73,7 +73,7 @@ export function parseImport(text: string): ParseResult {
   try {
     json = JSON.parse(raw);
   } catch (e) {
-    return { ok: false, errors: [`No es un JSON válido: ${(e as Error).message}. Pedile a ChatGPT: "Devolvé solo el JSON corregido, completo y válido."`] };
+    return { ok: false, errors: [`No es un JSON válido: ${(e as Error).message}. Pedile a la IA: CORREGÍ: y pegale este error.`] };
   }
   const r = importSchema.safeParse(json);
   if (r.success) return { ok: true, data: r.data, raw };
@@ -127,6 +127,7 @@ export function previewImport(state: MedicampaignState, data: ImportJson): Impor
   const inFile = new Set(data.nodos.map((n) => n.slug));
   const existingQ = new Set(state.questions.map((q) => q.ext_id));
   const seenQ = new Set<string>();
+  const dupIds: string[] = [];
   const week = seedWeek(data.semana.numero);
   if (week && !week.eje_codes.includes(data.semana.eje as EjeCode) && week.eje_codes.length) p.warnings.push(`La semana ${week.num} es del eje ${week.eje_codes.join("+")}, pero el JSON dice ${data.semana.eje}.`);
 
@@ -146,9 +147,12 @@ export function previewImport(state: MedicampaignState, data: ImportJson): Impor
     for (const r of [...("requiere" in n ? n.requiere : []), ...("integra" in n ? n.integra : [])]) {
       if (!known(state, r) && !inFile.has(r)) p.warnings.push(`"${n.slug}" apunta a "${r}", que todavía no existe: queda pendiente.`);
     }
+    const noFacet = n.tipo === "patologia" ? n.preguntas.filter((q) => !q.faceta).length : 0;
+    if (noFacet) p.warnings.push(`"${n.slug}" trae ${noFacet} ${noFacet === 1 ? "pregunta" : "preguntas"} sin faceta: no cuentan para dominar la patología.`);
     for (const q of n.preguntas) {
       if (existingQ.has(q.id) || seenQ.has(q.id)) {
         p.questionsSkipped++;
+        dupIds.push(q.id);
         continue;
       }
       seenQ.add(q.id);
@@ -158,6 +162,7 @@ export function previewImport(state: MedicampaignState, data: ImportJson): Impor
       p.byFacet[f] = (p.byFacet[f] ?? 0) + 1;
     }
   }
+  if (dupIds.length) p.warnings.push(`${dupIds.length} ${dupIds.length === 1 ? "pregunta tiene un id que ya existe" : "preguntas tienen ids que ya existen"} (${dupIds.slice(0, 3).join(", ")}${dupIds.length > 3 ? "…" : ""}): no se importan. Si son nuevas, pedile a la IA ids con la parte ("-p2-q1").`);
   // Ciclos: se simulan sobre las aristas que quedarían.
   const edges = [...state.edges, ...data.nodos.flatMap((n) => ("requiere" in n ? n.requiere : []).map((to) => ({ from_slug: n.slug, to_slug: to, kind: "requiere" as const, pending: false })))];
   for (const e of cycleBreakers(edges)) p.warnings.push(`Ciclo en "requiere": se corta ${e.from_slug} → ${e.to_slug}.`);

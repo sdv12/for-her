@@ -14,6 +14,7 @@ import { today } from "@/lib/medicampaign/calendar";
 import { SEED, seedNode, seedWeek } from "@/lib/medicampaign/seed";
 import { FACET_LABEL, type Facet } from "@/lib/medicampaign/types";
 import { applyCampaignImport, campaignOf } from "@/lib/mock/actions/medicampaign";
+import { CONTEXT_PROMPT, weekPrompt } from "@/lib/medicampaign/prompts";
 import { useDB } from "@/lib/mock/store";
 import { GOLD } from "./nodes";
 import { PlayerFooter } from "./PlayerFooter";
@@ -39,7 +40,7 @@ export function Briefing({ num: numProp }: { num?: number }) {
 
   const [text, setText] = useState("");
   const [parsed, setParsed] = useState<ParseResult | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const [updateFichas, setUpdateFichas] = useState(false);
   const [createUnknown, setCreateUnknown] = useState(false);
   const preview: ImportPreview | null = parsed?.ok ? previewImport(state, parsed.data) : null;
@@ -54,15 +55,16 @@ export function Briefing({ num: numProp }: { num?: number }) {
     : [];
   const matchKey = (m: BankMatch) => `${m.bankId}|${m.node}`;
 
-  const copy = async () => {
+  const copy = async (key: string, value: string, message: string) => {
     try {
-      await navigator.clipboard.writeText(chatgptData(state, num));
-      setCopied(true);
-      toast({ message: "Copiado. Pegalo en [DATOS DE LA SEMANA] de tu plantilla." });
+      await navigator.clipboard.writeText(value);
+      setCopied(key);
+      toast({ message });
     } catch {
       toast({ message: "No se pudo copiar: el navegador no dio permiso." });
     }
   };
+  const done = (n: number) => parts.some((p) => p.part === n);
 
   const loadFile = async (f: File | undefined) => {
     if (!f) return;
@@ -145,12 +147,46 @@ export function Briefing({ num: numProp }: { num?: number }) {
 
         <div className="flex flex-col gap-4">
           <DarkPanel label="Contenido de la semana">
-            <Title>1 · Pedile el contenido a ChatGPT</Title>
-            <p className="text-sm text-[#c9d7ee]">Copiá los datos y pegalos en tu plantilla, una vez por parte (Bases, Clínica y Terapéutica, Comunitaria e integración).</p>
-            <button type="button" onClick={copy} className="mt-3 inline-flex h-12 items-center gap-2 rounded-full px-5 font-bold text-[#0a1530]" style={{ background: GOLD }}>
-              {copied ? <Check aria-hidden className="size-5" /> : <ClipboardCopy aria-hidden className="size-5" />}
-              Copiar datos para ChatGPT
+            <Title>1 · Pedile el contenido a la IA</Title>
+            <p className="text-sm text-[#c9d7ee]">Sirve con ChatGPT, Claude, Gemini u otra. Abrí un chat nuevo, pegá primero el prompt de contexto y después cada parte, de a una. Cada parte ya lleva los datos de la semana adentro.</p>
+            <button
+              type="button"
+              onClick={() => copy("contexto", CONTEXT_PROMPT, "Prompt de contexto copiado. Pegalo al empezar el chat: la IA tiene que contestar «Listo».")}
+              className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#e7b54a] px-5 font-bold text-[#f3d27a] hover:bg-[#1b2f5c]"
+            >
+              {copied === "contexto" ? <Check aria-hidden className="size-5" /> : <ClipboardCopy aria-hidden className="size-5" />}
+              Copiar prompt de contexto
             </button>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {([1, 2, 3] as const).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => copy(`parte-${n}`, weekPrompt(chatgptData(state, num), n), `Parte ${n} copiada. Pegala en el chat y después importá la respuesta acá abajo.`)}
+                  className="inline-flex h-auto min-h-12 flex-col items-center justify-center rounded-2xl px-3 py-2 text-center font-bold text-[#0a1530]"
+                  style={{ background: GOLD }}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    {copied === `parte-${n}` ? <Check aria-hidden className="size-4" /> : <ClipboardCopy aria-hidden className="size-4" />}
+                    Parte {n}
+                  </span>
+                  <span className="text-xs font-semibold">
+                    {["Bases", "Clínica y Terapéutica", "Comunitaria e integración"][n - 1]}
+                    {done(n) ? " · importada" : ""}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => copy("datos", chatgptData(state, num), "Datos copiados. Van en [DATOS DE LA SEMANA].")}
+              className="mt-3 text-sm font-semibold text-[#93c0ff] underline underline-offset-4"
+            >
+              {copied === "datos" ? "Datos copiados" : "Copiar solo los datos de la semana"}
+            </button>
+            <p className="mt-2 text-[13px] text-[#a9bcdb]">
+              Si la respuesta trae «faltan» con algo adentro, escribile SEGUÍ e importá también esa. Si la app marca errores, mandale CORREGÍ: y pegale los errores.
+            </p>
           </DarkPanel>
 
           <DarkPanel label="Importar contenido">
@@ -161,7 +197,7 @@ export function Briefing({ num: numProp }: { num?: number }) {
               </p>
             )}
             <label htmlFor="mc-json" className="text-sm text-[#c9d7ee]">
-              Pegá la respuesta de ChatGPT (aunque traiga texto o ```json alrededor):
+              Pegá la respuesta de la IA (aunque traiga texto o ```json alrededor):
             </label>
             <textarea
               id="mc-json"

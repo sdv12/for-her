@@ -109,3 +109,32 @@ export const HERO_LINES = [
   "Un repaso a tiempo vale más que tres horas de relectura.",
   "Hoy un nodo. Mañana otro. Así se llega.",
 ];
+
+/**
+ * Camino que recorre el personaje entre dos nodos del árbol, siguiendo las líneas (en cualquier sentido).
+ * Incluye origen y destino; si no hay camino, va directo.
+ */
+export function heroRoute(from: string, to: string, edges: Array<{ source: string; target: string }>): string[] {
+  if (from === to) return [from];
+  const adj = new Map<string, string[]>();
+  for (const e of edges) {
+    adj.set(e.source, [...(adj.get(e.source) ?? []), e.target]);
+    adj.set(e.target, [...(adj.get(e.target) ?? []), e.source]);
+  }
+  const prev = new Map<string, string>([[from, from]]);
+  const queue = [from];
+  while (queue.length) {
+    const cur = queue.shift()!;
+    if (cur === to) break;
+    for (const n of adj.get(cur) ?? []) {
+      if (!prev.has(n)) {
+        prev.set(n, cur);
+        queue.push(n);
+      }
+    }
+  }
+  if (!prev.has(to)) return [from, to];
+  const path = [to];
+  while (path[0] !== from) path.unshift(prev.get(path[0])!);
+  return path;
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildGraph } from "./graph";
-import { frameOf, heroScale, heroTarget, identity } from "./hero";
+import { frameOf, heroRoute, heroScale, heroTarget, identity } from "./hero";
 import { weekLayout } from "./layout";
 import { loadTestWeek } from "./load-test";
 import { onMastered } from "./srs";
@@ -27,5 +27,21 @@ describe("personaje", () => {
     expect(heroTarget(l.nodes, buildGraph(s).progress)).toBe("anatomia-sistema-conduccion");
     onMastered(s.node_progress[1], new Date(NOW.getTime() + 60_000));
     expect(heroTarget(l.nodes, buildGraph(s).progress)).toBe("anatomia-irrigacion-coronaria");
+  });
+});
+
+describe("heroRoute", () => {
+  const edges = [
+    { source: "a", target: "b" },
+    { source: "b", target: "c" },
+    { source: "d", target: "c" },
+  ];
+  it("sigue las líneas en cualquier sentido", () => {
+    expect(heroRoute("a", "d", edges)).toEqual(["a", "b", "c", "d"]);
+    expect(heroRoute("d", "a", edges)).toEqual(["d", "c", "b", "a"]);
+  });
+  it("va directo si no hay camino y se queda si es el mismo nodo", () => {
+    expect(heroRoute("a", "z", edges)).toEqual(["a", "z"]);
+    expect(heroRoute("a", "a", edges)).toEqual(["a"]);
   });
 });

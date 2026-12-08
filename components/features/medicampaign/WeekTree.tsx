@@ -1,7 +1,7 @@
 "use client";
 
 import "@xyflow/react/dist/style.css";
-import { memo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Background, BackgroundVariant, Controls, ReactFlow, type Edge } from "@xyflow/react";
 import { ChevronLeft, ChevronRight, CircleHelp, ClipboardList, CloudFog, Flag, FlaskConical, X } from "lucide-react";
@@ -10,39 +10,24 @@ import { es } from "date-fns/locale";
 import { useToast } from "@/components/ui/Toast";
 import { ADVANCE_WEEK_COST, isRevealed, nextAdvanceable, today } from "@/lib/medicampaign/calendar";
 import { buildGraph, masteryOf } from "@/lib/medicampaign/graph";
-import { heroScale, heroTarget, identity } from "@/lib/medicampaign/hero";
+import { heroTarget, identity } from "@/lib/medicampaign/hero";
 import { weekLayout } from "@/lib/medicampaign/layout";
 import { levelOf } from "@/lib/medicampaign/progression";
 import { TEST_WEEK } from "@/lib/medicampaign/load-test";
 import { SEED, seedWeek } from "@/lib/medicampaign/seed";
-import { FACETS, type Facet, type McLook } from "@/lib/medicampaign/types";
+import { FACETS, type Facet } from "@/lib/medicampaign/types";
 import { advanceCampaignWeek, campaignOf, loadCampaignTestWeek, openCampaignNode } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { NodePanel } from "./NodePanel";
 import { GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
-import { RobotBuddy, VoxelHero } from "./VoxelHero";
-import { ariaFor, PATHOLOGY_SIZE, LabelNode, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
-
-type HeroData = {
-  look: McLook | undefined;
-  level: number;
-  height: number;
-  walking: boolean;
-  name: string;
-};
-const HeroNode = memo(function HeroNode({ data }: { data: HeroData }) {
-  return (
-    <div title={data.name} className="pointer-events-none">
-      <VoxelHero level={data.level} height={data.height} walking={data.walking} look={data.look} label={data.name} />
-    </div>
-  );
-});
+import { TreeWalker } from "./TreeWalker";
+import { RobotBuddy } from "./VoxelHero";
+import { ariaFor, LabelNode, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
 
 const nodeTypes = {
   skill: SkillNode,
   pathology: PathologyNode,
   label: LabelNode,
-  hero: HeroNode,
 };
 
 const PRIORITY_DOT = {
@@ -70,8 +55,6 @@ export function WeekTree({ num }: { num: number }) {
     unlocked: string[];
   }>({ ignite: [], unlocked: [] });
   const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [walking, setWalking] = useState(false);
-  const walkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const state = campaignOf(db);
   const week = seedWeek(num)!;
   const [now] = useState(() => new Date());
@@ -114,36 +97,6 @@ export function WeekTree({ num }: { num: number }) {
     }
     // Las líneas de integración aparecen al tocar un nodo; sus conexiones se resaltan y el resto se atenúa.
     const touches = (e: { source: string; target: string }) => !!selected && (e.source === selected || e.target === selected);
-    // El personaje se para a la izquierda del nodo actual (el último que tocó) y camina cuando cambia.
-    const here = heroTarget(layout.nodes, graph.progress);
-    const at = layout.nodes.find((n) => n.slug === here);
-    if (at) {
-      const level = levelOf(state.player.xp).level;
-      const height = Math.round(120 * heroScale(level));
-      const width = (height * 2) / 3;
-      const disc = at.node.kind === "patologia" ? (PATHOLOGY_SIZE[at.node.level ?? 3] ?? 78) : 72;
-      // Parado a la izquierda del nodo, con los pies a la altura de la base del botón.
-      nodes.push({
-        id: "hero",
-        type: "hero",
-        position: {
-          x: at.x - disc / 2 - width - 6,
-          y: at.y + disc + 6 - height,
-        },
-        data: {
-          look: state.player.look,
-          level,
-          height,
-          walking,
-          name: `${identity(state.player).name} está en ${at.node.title}`,
-        },
-        draggable: false,
-        selectable: false,
-        focusable: false,
-        zIndex: 20,
-      } as unknown as McFlowNode);
-    }
-
     const edges: Edge[] = layout.edges
       .filter((e) => e.kind === "requiere" || touches(e))
       .map((e) => ({
@@ -171,6 +124,11 @@ export function WeekTree({ num }: { num: number }) {
     return { nodes, edges };
   })();
 
+  // El personaje: está en el nodo actual (el último que tocó) y camina hasta el que elijas.
+  const here = heroTarget(layout.nodes, graph.progress);
+  const walkEdges = layout.edges.filter((e) => e.kind === "requiere");
+  const hereNode = here ? graph.nodes.get(here) : null;
+
   const sel = flow.nodes.find((n) => n.id === selected && n.type !== "label") as McFlowNode | undefined;
   const titleOf = (s: string) => graph.nodes.get(s)?.title ?? s;
 
@@ -178,9 +136,6 @@ export function WeekTree({ num }: { num: number }) {
     if (animTimer.current) clearTimeout(animTimer.current);
     setAnim(next);
     // Camina mientras se traslada (la transición del nodo dura 1,4 s).
-    setWalking(true);
-    if (walkTimer.current) clearTimeout(walkTimer.current);
-    walkTimer.current = setTimeout(() => setWalking(false), 1400);
     animTimer.current = setTimeout(() => setAnim({ ignite: [], unlocked: [] }), 3200);
   };
 
@@ -271,6 +226,17 @@ export function WeekTree({ num }: { num: number }) {
             >
               <Background variant={BackgroundVariant.Lines} gap={56} lineWidth={2} color="#bcd4e3" />
               <Controls showInteractive={false} position="bottom-right" />
+              {here && (
+                <TreeWalker
+                  nodes={layout.nodes}
+                  edges={walkEdges}
+                  home={here}
+                  dest={selected}
+                  level={levelOf(state.player.xp).level}
+                  look={state.player.look}
+                  name={`${identity(state.player).name}${hereNode ? ` está en ${hereNode.title}` : ""}`}
+                />
+              )}
             </ReactFlow>
 
             {/* Botones del mapa */}

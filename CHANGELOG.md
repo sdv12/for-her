@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.42.0 — 2026-12-08
+
+- **El personaje camina por el árbol:** al tocar un nodo va hasta él siguiendo las conexiones, nodo por nodo, mirando hacia donde va; salta al llegar y, mientras espera, mira alrededor, saluda o lee la planilla. Lleva el vestuario elegido.
+- **Briefing para cualquier IA:** botones «Copiar prompt de contexto» y «Parte 1/2/3» (con los datos de la semana adentro), más «Copiar solo los datos». Los prompts están en docs/medicampaign/prompts-ia.md.
+- **Prompts compatibles con la app:** ids de preguntas con la parte (no se pierden preguntas entre partes), faceta obligatoria en las preguntas de patología, 1–2 patologías por habilidad y slugs por materia.
+- La vista previa avisa si hay preguntas de patología sin faceta o ids repetidos.
+
 ## v0.41.0 — 2026-12-06
 
 - **El árbol de cada semana tiene el mismo estilo que el hub:** misma barra superior y barra inferior de la campaña (con «Árbol» activa), cabecera tipo banner, mapa de baldosas con caminos gruesos, nodos como botones de juego (dorado disponible, azul abierto, verde dominado, metal repasado, gris bloqueado), el personaje voxel parado en el nodo actual y el robot avisando cuando falta el contenido.

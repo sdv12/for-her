@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseImport } from "./briefing";
+import { CONTEXT_PROMPT, WEEK_PROMPT, weekPrompt } from "./prompts";
 import { facetsMastered } from "./challenge";
 import { SEED, seedNode } from "./seed";
 import { ALL_TRUNKS, type Facet } from "./types";
@@ -65,5 +66,19 @@ describe("docs/medicampaign/prompts-ia.md", () => {
     const line = md.split("\n").find((l) => l.startsWith('"tronco" va escrito EXACTAMENTE'))!;
     const listed = line.split(":").slice(1).join(":").split("|").map((s) => s.trim());
     expect(listed.sort()).toEqual([...ALL_TRUNKS].sort());
+  });
+});
+
+describe("prompts del Briefing", () => {
+  const md = readFileSync(new URL("prompts-ia.md", ROOT), "utf8");
+  it("son los mismos que muestra docs/medicampaign/prompts-ia.md", () => {
+    const blocks = [...md.matchAll(/````text\n([\s\S]*?)\n````/g)].map((m) => m[1]);
+    expect(blocks).toEqual([CONTEXT_PROMPT, WEEK_PROMPT]);
+  });
+  it("el de la semana sale con la parte y los datos adentro", () => {
+    const p = weekPrompt("SEMANA 4 · datos", 2);
+    expect(p.startsWith("PARTE 2 de 3")).toBe(true);
+    expect(p).toContain("SEMANA 4 · datos");
+    expect(p).not.toContain("[DATOS DE LA SEMANA]");
   });
 });
