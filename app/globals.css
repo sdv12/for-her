@@ -118,15 +118,19 @@
   box-shadow: 0 3px 0 #0a1530;
 }
 .mc-flow .react-flow__controls-button {
-  background: #ffffff;
+  background: #16305c;
   border-color: #0a1530;
-  color: #0a1530;
-  fill: #0a1530;
+  color: #e6efff;
+  fill: #e6efff;
   width: 34px;
   height: 34px;
 }
 .mc-flow .react-flow__controls-button:hover {
-  background: #f5f7fa;
+  background: #21427a;
+}
+/* El mapa siempre es azul marino: que la librería no ponga su fondo oscuro (#141414) según el tema del sistema. */
+.mc-flow .react-flow {
+  --xy-background-color: transparent;
 }
 .mc-flow .react-flow__attribution {
   background: transparent;

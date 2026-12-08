@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.43.0 — 2026-12-08
+
+- **Mapa del árbol más claro, estilo juego:** fondo azul marino con puntitos (sin cuadrícula), una franja de color por materia con su nombre arriba, Patologías en dorado, nombres de los temas en cajitas oscuras con el borde del color de su materia, nodos que brillan según el estado, líneas más finas que se encienden en dorado o celeste y una plataforma de luz bajo el personaje.
+- Arreglo: con el sistema en modo oscuro, el mapa ya no se ve negro con cuadrícula.
+
 ## v0.42.0 — 2026-12-08
 
 - **El personaje camina por el árbol:** al tocar un nodo va hasta él siguiendo las conexiones, nodo por nodo, mirando hacia donde va; salta al llegar y, mientras espera, mira alrededor, saluda o lee la planilla. Lleva el vestuario elegido.

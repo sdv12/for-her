@@ -37,9 +37,18 @@ export const TRUNK_SHORT: Record<string, string> = {
   "Salud Comunitaria III": "C3",
 };
 
-export type McNodeData = LayoutNode & { selected: boolean; mastery: number; facetsDone: Facet[]; facetsWithContent: Facet[]; weekLabel: string | null };
+export type McNodeData = LayoutNode & { lane: string; selected: boolean; mastery: number; facetsDone: Facet[]; facetsWithContent: Facet[]; weekLabel: string | null };
 export type McFlowNode = Node<McNodeData, "skill" | "pathology">;
-export type LabelData = { text: string; kind: "sector" | "trunk"; width: number };
+export type LabelData = { text: string; kind: "sector" | "trunk"; width: number; color: string; lane: number | null };
+
+/* Color de la franja de cada materia (mapa azul marino). */
+const LANE_PALETTE = ["#4f9dff", "#2fd3b8", "#ffb534", "#b98bff", "#ff7aa8", "#7bd84f", "#ff8a4c", "#5fd0ff"];
+export const PATHOLOGY_LANE = "#ffc24a";
+export const GHOST_LANE = "#7d8fb3";
+export function laneColor(trunk: string | null | undefined, order: readonly string[]): string {
+  const i = trunk ? order.indexOf(trunk) : -1;
+  return i < 0 ? GHOST_LANE : LANE_PALETTE[i % LANE_PALETTE.length];
+}
 export type LabelFlowNode = Node<LabelData, "label">;
 
 const STATE_LABEL = { niebla: "en niebla", bloqueado: "bloqueado", disponible: "disponible", abierto: "abierto", dominado: "dominado" } as const;
@@ -117,7 +126,7 @@ function Disc({ d, size }: { d: McNodeData; size: number }) {
   const ghost = d.role === "ghost";
   const isPat = d.node.kind === "patologia";
   const background = fog
-    ? "#c9d6e2"
+    ? "#26365a"
     : metal
       ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${metal} 45%, ${metal} 100%)`
       : mastered
@@ -126,8 +135,9 @@ function Disc({ d, size }: { d: McNodeData; size: number }) {
           ? "linear-gradient(180deg, #ffd46b 0%, #f5a425 60%, #e58a12 100%)"
           : open
             ? "linear-gradient(180deg, #6aa5ff 0%, #3b82f6 100%)"
-            : "linear-gradient(180deg, #b7c6d6 0%, #9fb3c8 100%)";
+            : "linear-gradient(180deg, #8195b3 0%, #5d7194 100%)";
   const inner = isPat && !fog ? size - 22 : size;
+  const glow = ghost || fog || locked ? null : open ? "rgb(90 170 255 / 0.75)" : available ? "rgb(255 190 70 / 0.7)" : mastered ? "rgb(110 230 160 / 0.6)" : null;
   return (
     <div className={cn("mc-disc relative flex shrink-0 items-center justify-center rounded-full transition", available && !ghost && "mc-pulse", view.review && "opacity-60")} style={{ width: size, height: size }}>
       {isPat && !fog && (
@@ -136,18 +146,18 @@ function Disc({ d, size }: { d: McNodeData; size: number }) {
         </span>
       )}
       <span
-        className={cn("relative flex items-center justify-center rounded-full", d.selected && "ring-4 ring-[#3b82f6] ring-offset-2 ring-offset-[#ffffff]")}
+        className={cn("relative flex items-center justify-center rounded-full", d.selected && "ring-4 ring-[#7cc4ff] ring-offset-2 ring-offset-[#0c1b38]")}
         style={{
           width: inner,
           height: inner,
           background,
           border: `${ghost ? "3px dashed" : "4px solid"} ${fog ? "#9fb3c8" : INK}`,
-          boxShadow: isPat && !fog ? "inset 0 -5px 0 rgb(0 0 0 / 0.18)" : `0 6px 0 ${fog ? "#9fb3c8" : INK}, inset 0 -5px 0 rgb(0 0 0 / 0.18)`,
+          boxShadow: [isPat && !fog ? null : `0 6px 0 ${fog ? "#33476e" : INK}`, "inset 0 -5px 0 rgb(0 0 0 / 0.18)", glow ? `0 0 22px ${glow}` : null].filter(Boolean).join(", "),
           opacity: fog ? 0.75 : 1,
         }}
       >
         {open && !isPat && <ProgressRing size={inner - 8} pct={d.mastery} color="#ffd35c" />}
-        <span className={cn("relative font-black", isPat ? "text-lg" : "text-base", open ? "text-[#ffffff] [text-shadow:0_2px_0_#0a1530]" : fog ? "text-[#6f86ad]" : "text-[#0a1530]")}>
+        <span className={cn("relative font-black", isPat ? "text-lg" : "text-base", open ? "text-[#ffffff] [text-shadow:0_2px_0_#0a1530]" : fog ? "text-[#6f86ad]" : locked ? "text-[#dbe4f3]" : "text-[#0a1530]")}>
           {fog ? "?" : locked ? <Lock aria-hidden className="size-5" /> : mastered && !metal ? <Check aria-hidden className="size-6" strokeWidth={3} /> : isPat ? d.node.level ? `N${d.node.level}` : "•" : (TRUNK_SHORT[d.node.trunk ?? ""] ?? "•")}
         </span>
       </span>
@@ -157,11 +167,17 @@ function Disc({ d, size }: { d: McNodeData; size: number }) {
 }
 
 function Caption({ d }: { d: McNodeData }) {
-  if (d.view.state === "niebla") return <p className="mt-3 w-[180px] text-center text-sm font-bold text-[#5b6b86]">{d.weekLabel ?? "En niebla"}</p>;
+  if (d.view.state === "niebla") return <p className="mt-3 w-[180px] text-center text-sm font-bold text-[#8fa3c7]">{d.weekLabel ?? "En niebla"}</p>;
+  const locked = d.view.state === "bloqueado";
   return (
     <div className="mt-3 flex w-[180px] flex-col items-center">
-      <p className={cn("line-clamp-2 rounded-lg border-2 border-[#0a1530] px-2 py-1 text-center text-[13px] leading-tight font-black shadow-[0_3px_0_#0a1530]", d.view.state === "bloqueado" ? "bg-[#e8edf3] text-[#33405a]" : "bg-[#ffffff] text-[#0a1530]")}>{d.node.title}</p>
-      {d.role === "ghost" && d.weekLabel && <p className="mt-1 text-xs font-bold text-[#2759b0]">{d.weekLabel}</p>}
+      <p
+        className={cn("line-clamp-3 rounded-lg border-2 bg-[#0c1b38]/95 px-2.5 py-1.5 text-center text-[13px] leading-snug font-bold shadow-[0_4px_12px_rgb(0_0_0/0.35)]", locked ? "text-[#a9b8d4]" : "text-[#f2f6ff]")}
+        style={{ borderColor: locked ? "#33476e" : d.lane, boxShadow: !locked && d.selected ? `0 0 14px ${d.lane}` : undefined }}
+      >
+        {d.node.title}
+      </p>
+      {d.role === "ghost" && d.weekLabel && <p className="mt-1 text-xs font-bold text-[#8fb6ff]">{d.weekLabel}</p>}
     </div>
   );
 }
@@ -194,15 +210,25 @@ export const PathologyNode = memo(function PathologyNode({ data }: NodeProps<McF
 });
 
 export const LabelNode = memo(function LabelNode({ data }: NodeProps<LabelFlowNode>) {
-  return data.kind === "sector" ? (
-    <div style={{ width: data.width }} className="flex justify-center">
-      <span className="border-[3px] border-[#0a1530] bg-[#3b82f6] px-6 py-1 text-sm font-black tracking-[0.14em] whitespace-nowrap text-[#ffffff] uppercase shadow-[0_4px_0_#0a1530]" style={{ clipPath: "polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%)" }}>
-        {data.text}
-      </span>
-    </div>
-  ) : (
-    <div style={{ width: data.width }} className="pt-8 text-center text-[15px] font-black text-[#33405a] uppercase">
+  const pill = (
+    <span className="rounded-full border-2 px-4 py-1 text-[13px] font-black tracking-[0.1em] whitespace-nowrap uppercase" style={{ borderColor: data.color, color: data.color, background: `${data.color}1f`, boxShadow: `0 0 14px ${data.color}40` }}>
       {data.text}
+    </span>
+  );
+  return (
+    <div style={{ width: data.width }} className="pointer-events-none relative">
+      {data.lane !== null && (
+        <div aria-hidden className="absolute top-[34px] right-2 left-2 rounded-[18px] border" style={{ height: data.lane, borderColor: `${data.color}2e`, background: `linear-gradient(180deg, ${data.color}26 0%, ${data.color}0f 45%, ${data.color}05 100%)` }} />
+      )}
+      {data.kind === "sector" && data.lane === null ? (
+        <div className="flex justify-center">
+          <span className="border-2 border-[#0a1530] bg-[#3b82f6] px-6 py-1 text-sm font-black tracking-[0.14em] whitespace-nowrap text-[#ffffff] uppercase shadow-[0_0_16px_rgb(59_130_246/0.6)]" style={{ clipPath: "polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%)" }}>
+            {data.text}
+          </span>
+        </div>
+      ) : (
+        <div className="relative flex justify-center pt-[50px]">{pill}</div>
+      )}
     </div>
   );
 });

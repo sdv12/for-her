@@ -15,14 +15,14 @@ import { weekLayout } from "@/lib/medicampaign/layout";
 import { levelOf } from "@/lib/medicampaign/progression";
 import { TEST_WEEK } from "@/lib/medicampaign/load-test";
 import { SEED, seedWeek } from "@/lib/medicampaign/seed";
-import { FACETS, type Facet } from "@/lib/medicampaign/types";
+import { ALL_TRUNKS, FACETS, type Facet } from "@/lib/medicampaign/types";
 import { advanceCampaignWeek, campaignOf, loadCampaignTestWeek, openCampaignNode } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { NodePanel } from "./NodePanel";
 import { GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
 import { TreeWalker } from "./TreeWalker";
 import { RobotBuddy } from "./VoxelHero";
-import { ariaFor, LabelNode, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
+import { ariaFor, GHOST_LANE, LabelNode, laneColor, PATHOLOGY_LANE, PathologyNode, SkillNode, type LabelFlowNode, type McFlowNode, type McNodeData } from "./nodes";
 
 const nodeTypes = {
   skill: SkillNode,
@@ -64,14 +64,19 @@ export function WeekTree({ num }: { num: number }) {
   const layout = weekLayout(state, num, now, graph);
 
   const flow = (() => {
+    // Franjas de color por materia (y para Patologías / Otras semanas), de arriba hasta debajo del último nodo.
+    const bottom = Math.max(0, ...layout.nodes.map((n) => n.y + (n.node.kind === "patologia" ? 190 : 150)));
+    const laneOf = (l: (typeof layout.labels)[number]) => (l.kind === "trunk" ? laneColor(l.text, ALL_TRUNKS) : l.text === "Patologías" ? PATHOLOGY_LANE : l.text === "Otras semanas" ? GHOST_LANE : "#4f9dff");
     const nodes: Array<McFlowNode | LabelFlowNode> = layout.labels.map((l) => ({
       id: l.id,
       type: "label",
       position: { x: l.x, y: l.y },
-      data: { text: l.text, kind: l.kind, width: l.width },
+      data: { text: l.text, kind: l.kind, width: l.width, color: laneOf(l), lane: l.kind === "trunk" || l.text === "Patologías" || l.text === "Otras semanas" ? bottom - 34 : null },
       draggable: false,
       selectable: false,
       focusable: false,
+      zIndex: -1,
+      style: { pointerEvents: "none" },
     }));
     for (const n of layout.nodes) {
       const p = graph.progress.get(n.slug);
@@ -79,6 +84,7 @@ export function WeekTree({ num }: { num: number }) {
       const width = 180;
       const data: McNodeData = {
         ...n,
+        lane: n.role === "ghost" ? GHOST_LANE : n.node.kind === "patologia" ? PATHOLOGY_LANE : laneColor(n.node.trunk, ALL_TRUNKS),
         selected: selected === n.slug,
         mastery: masteryOf(state, n.slug),
         facetsDone: p?.facets_done ?? [],
@@ -109,16 +115,17 @@ export function WeekTree({ num }: { num: number }) {
         style:
           e.kind === "integra"
             ? {
-                stroke: "#b0640a",
+                stroke: "#ffb15c",
                 strokeWidth: 2.5,
                 strokeDasharray: "6 7",
                 opacity: 0.9,
               }
             : {
-                stroke: e.lit ? "#f5a425" : touches(e) ? "#3b82f6" : "#7d8fa6",
-                strokeWidth: e.lit || touches(e) ? 7 : 6,
+                stroke: e.lit ? "#ffc24a" : touches(e) ? "#5ab8ff" : "#3f5888",
+                strokeWidth: e.lit || touches(e) ? 5 : 4,
                 strokeLinecap: "round",
-                opacity: selected && !touches(e) ? 0.35 : 1,
+                opacity: selected && !touches(e) ? 0.3 : 1,
+                filter: e.lit ? "drop-shadow(0 0 6px rgb(255 194 74 / 0.8))" : touches(e) ? "drop-shadow(0 0 6px rgb(90 184 255 / 0.85))" : undefined,
               },
       }));
     return { nodes, edges };
@@ -205,7 +212,7 @@ export function WeekTree({ num }: { num: number }) {
 
       {revealed ? (
         <div className="relative z-0 mt-3 flex min-h-0 flex-1 gap-4 px-3 pb-3 desk:px-5 desk:pb-4">
-          <div className="mc-flow relative min-h-0 flex-1 overflow-hidden rounded-[22px] border-4 border-[#0a1530] bg-[#cfe3ee] shadow-[0_6px_0_#0a1530]">
+          <div className="mc-flow relative min-h-0 flex-1 overflow-hidden rounded-[22px] border-4 border-[#0a1530] bg-[radial-gradient(ellipse_at_30%_20%,#1b3666_0%,#11254a_45%,#0a1833_100%)] shadow-[0_6px_0_#0a1530]">
             <ReactFlow
               // Se vuelve a encuadrar cuando cambia qué nodos hay (semana nueva o contenido cargado).
               key={`${num}:${layout.nodes.map((n) => n.slug).join(",")}`}
@@ -224,7 +231,7 @@ export function WeekTree({ num }: { num: number }) {
               onPaneClick={() => setSelected(null)}
               aria-label={`Árbol de habilidades de la semana ${num}`}
             >
-              <Background variant={BackgroundVariant.Lines} gap={56} lineWidth={2} color="#bcd4e3" />
+              <Background variant={BackgroundVariant.Dots} gap={24} size={1.6} color="#35507f" bgColor="transparent" />
               <Controls showInteractive={false} position="bottom-right" />
               {here && (
                 <TreeWalker

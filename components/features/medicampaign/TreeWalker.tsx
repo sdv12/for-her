@@ -106,6 +106,7 @@ export function TreeWalker({ nodes, edges, home, dest, level, look, name }: { no
         className="pointer-events-none absolute top-0 left-0"
         style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, transition: `transform ${ms}ms linear`, zIndex: 1000 }}
       >
+        <span aria-hidden className="absolute -bottom-1 left-1/2 h-4 w-20 -translate-x-1/2 rounded-[50%] bg-[#5ab8ff]/35 shadow-[0_0_20px_#5ab8ff]" />
         <VoxelHero level={level} height={height} walking={walking} facing={facing} pose={pose} jumping={hop} look={look} label={name} />
       </div>
     </ViewportPortal>
