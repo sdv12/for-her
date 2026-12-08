@@ -58,8 +58,8 @@ export function revealedWeeks(state: MedicampaignState, now: Date = new Date()):
 /** La siguiente semana que se puede adelantar (una por vez, en orden). */
 export function nextAdvanceable(state: MedicampaignState, now: Date = new Date()): number | null {
   const shown = revealedWeeks(state, now);
-  const n = (shown.length ? shown[shown.length - 1] : 0) + 1;
-  return n <= SEED.weeks.length ? n : null;
+  const last = shown.length ? shown[shown.length - 1] : 0;
+  return SEED.weeks.find((w) => w.num > last)?.num ?? null;
 }
 
 /** Bloques de mañana y noche del día según la distribución del plan. */

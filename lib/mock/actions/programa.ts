@@ -99,7 +99,8 @@ export function toggleDayCheck(key: string): boolean {
 export function saveCarrera(aprobadas: string[], rinde: string[], examDate: string | null) {
   const carrera = normalizarCarrera(aprobadas, rinde);
   mutate((db) => {
-    db.profile.carrera = carrera;
+    // Desde cuándo corre su campaña: se fija la primera vez y se mantiene si después cambia las materias.
+    db.profile.carrera = { ...carrera, desde: db.profile.carrera?.desde ?? new Date().toISOString().slice(0, 10) };
     if (examDate !== undefined) db.profile.exam_date = examDate || null;
   });
   const conContenido = carrera.rinde.filter((id) => getMateria(id));

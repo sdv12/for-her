@@ -57,7 +57,7 @@ const backupSchema = z.object({
     exam_date: z.string().nullable(),
     daily_goal_min: z.number(),
     theme: z.enum(["system", "light", "dark"]),
-    carrera: z.object({ aprobadas: z.array(z.string()), rinde: z.array(z.string()) }).optional(),
+    carrera: z.object({ aprobadas: z.array(z.string()), rinde: z.array(z.string()), desde: z.string().optional() }).optional(),
   }),
   route: z.object({ start: z.string().nullable(), done: z.array(z.string()) }).optional(),
   day_checks: z.array(z.string()).optional(),

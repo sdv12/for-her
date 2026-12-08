@@ -117,8 +117,10 @@ export function WeekTree({ num }: { num: number }) {
     });
   };
 
-  const prev = num > 1 ? num - 1 : null;
-  const next = num < SEED.weeks.length ? num + 1 : null;
+  // Vecinas en la lista activa (en el modo general las semanas no son correlativas).
+  const idx = SEED.weeks.findIndex((w) => w.num === num);
+  const prev = idx > 0 ? SEED.weeks[idx - 1].num : null;
+  const next = idx >= 0 && idx < SEED.weeks.length - 1 ? SEED.weeks[idx + 1].num : null;
   const t = today(now);
   const phase = SEED.phases.find((p) => p.num === week.phase_num)!;
 
