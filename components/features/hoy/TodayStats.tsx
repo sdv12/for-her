@@ -8,6 +8,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Sheet } from "@/components/ui/Sheet";
 import { cn } from "@/lib/cn";
 import { useExamDate } from "@/lib/mock/exam-date";
+import { EXAM } from "@/lib/perfil";
 import type { TodayView } from "@/lib/today";
 
 type Tone = "accent" | "sage" | "honey";
@@ -94,7 +95,7 @@ function ExamDateSheet({ onClose }: { onClose: () => void }) {
           type="date"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          hint="Si todavía no la sabés, dejala vacía: se muestra “Marzo 2027”."
+          hint={`Si todavía no la sabés, dejala vacía: se muestra «${EXAM.sinFecha}».`}
           autoFocus
         />
         <div className={cn("flex gap-2")}>

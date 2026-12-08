@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { APP } from "@/lib/perfil";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -15,10 +16,10 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: { default: "For her", template: "%s · For her" },
-  description: "Estudio activo para el examen oral integrador.",
-  applicationName: "For her",
-  appleWebApp: { capable: true, title: "For her", statusBarStyle: "default" },
+  title: { default: APP.name, template: `%s · ${APP.name}` },
+  description: APP.description,
+  applicationName: APP.name,
+  appleWebApp: { capable: true, title: APP.name, statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

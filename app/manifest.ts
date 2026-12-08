@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { APP } from "@/lib/perfil";
 
 /** PWA instalable en la compu y el celular; el service worker (public/sw.js) la hace abrir sin internet. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/hoy",
-    name: "For her",
-    short_name: "For her",
-    description: "Estudio activo para el examen oral integrador: plan, tarjetas, simulacro y tribunal.",
+    name: APP.name,
+    short_name: APP.name,
+    description: APP.description,
     lang: "es-AR",
     start_url: "/hoy",
     scope: "/",

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { profileInput, type ProfileInput } from "@/lib/data/schemas";
 import type { DB, Profile } from "@/lib/data/types";
 import { emptyCampaign } from "@/lib/medicampaign/types";
+import { APP } from "@/lib/perfil";
 import { BASE_SUBJECT_COLORS } from "@/lib/subjects";
 import { getDB, mutate, newRow, replaceDB, resetDB } from "../store";
 
@@ -74,7 +75,7 @@ export function readBackup(text: string): { ok: true; db: DB; counts: Record<str
   }
   const data = (raw as { app?: string; data?: unknown })?.app === "for-her" ? (raw as { data: unknown }).data : raw;
   const parsed = backupSchema.safeParse(data);
-  if (!parsed.success) return { ok: false, error: "No parece un respaldo de For her (falta información o está incompleto)." };
+  if (!parsed.success) return { ok: false, error: `No parece un respaldo de ${APP.name} (falta información o está incompleto).` };
   const db = parsed.data as unknown as DB;
   return {
     ok: true,

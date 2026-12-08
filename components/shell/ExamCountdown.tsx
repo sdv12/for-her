@@ -4,6 +4,7 @@ import { useId } from "react";
 import { daysUntilExam } from "@/lib/dates";
 import { useExamDate } from "@/lib/mock/exam-date";
 import { cn } from "@/lib/cn";
+import { EXAM } from "@/lib/perfil";
 
 /** Bloque "Examen oral integrador": días que faltan + fecha editable. */
 export function ExamCountdown({ className }: { className?: string }) {
@@ -12,14 +13,14 @@ export function ExamCountdown({ className }: { className?: string }) {
   const days = daysUntilExam(date);
 
   return (
-    <section aria-label="Examen oral integrador" className={cn("rounded-card bg-sunken p-4", className)}>
-      <p className="text-xs font-semibold tracking-wide text-muted uppercase">Examen oral integrador</p>
+    <section aria-label={EXAM.label} className={cn("rounded-card bg-sunken p-4", className)}>
+      <p className="text-xs font-semibold tracking-wide text-muted uppercase">{EXAM.label}</p>
 
       <p className="mt-1.5 flex items-baseline gap-1.5" aria-live="polite">
         {!hydrated ? (
           <span className="font-display text-4xl font-semibold text-muted/40">·</span>
         ) : days === null ? (
-          <span className="font-display text-2xl font-semibold tracking-[-0.02em]">Marzo 2027</span>
+          <span className="font-display text-2xl font-semibold tracking-[-0.02em]">{EXAM.sinFecha}</span>
         ) : days === 0 ? (
           <span className="font-display text-2xl font-semibold tracking-[-0.02em]">Es hoy</span>
         ) : (

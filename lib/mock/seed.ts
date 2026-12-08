@@ -3,6 +3,7 @@ import type { DB, ExamQuestion, Mistake, PlanDay, PlanWeek, StudyLog, SyllabusTo
 import { dateForWeekday } from "@/lib/plan-import/dates";
 import { kindFromMode } from "@/lib/plan";
 import { BASE_SUBJECT_COLORS } from "@/lib/subjects";
+import { IS_GENERAL } from "@/lib/perfil";
 
 /*
  * Seed de desarrollo (sección 9 del spec) en versión mock.
@@ -66,6 +67,7 @@ const WEEKS: WeekSeed[] = [
 const DONE_DATES = new Set(["2026-10-01", "2026-10-02"]);
 
 export function buildSeed(now: Date = new Date()): DB {
+  if (IS_GENERAL) return buildEmpty(now);
   const ts = now.toISOString();
   const row = () => ({ id: crypto.randomUUID(), created_at: ts, updated_at: ts });
 
@@ -243,6 +245,31 @@ export function buildSeed(now: Date = new Date()): DB {
     study_logs,
     focus_sessions: [],
     syllabus_topics,
+    case_attempts: [],
+  };
+}
+
+/** Arranque del modo general: sin plan ni datos de ejemplo; solo las materias base para ordenar lo que se cargue. */
+export function buildEmpty(now: Date = new Date()): DB {
+  const ts = now.toISOString();
+  const subjects = Object.entries(BASE_SUBJECT_COLORS).map(([name, color], i) => ({ id: crypto.randomUUID(), created_at: ts, updated_at: ts, name, color, sort: i }));
+  return {
+    version: 1,
+    profile: { display_name: null, exam_date: null, daily_goal_min: 60, theme: "system" },
+    subjects,
+    plans: [],
+    plan_phases: [],
+    plan_weeks: [],
+    plan_days: [],
+    tasks: [],
+    cards: [],
+    card_reviews: [],
+    exam_questions: [],
+    simulations: [],
+    mistakes: [],
+    study_logs: [],
+    focus_sessions: [],
+    syllabus_topics: [],
     case_attempts: [],
   };
 }

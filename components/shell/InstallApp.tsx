@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
+import { APP } from "@/lib/perfil";
 import { initPwa, promptInstall, updateApp, useInstall } from "@/lib/install";
 
 /** Se monta una vez en el layout: registra el service worker y escucha el aviso de instalación. */
@@ -24,7 +25,7 @@ export function InstallButton({ className }: { className?: string }) {
       type="button"
       onClick={async () => {
         if (await promptInstall())
-          toast({ message: "Listo: For her quedó instalada." });
+          toast({ message: `Listo: ${APP.name} quedó instalada.` });
       }}
       className={cn(
         "inline-flex min-h-11 items-center gap-2 rounded-btn px-3 text-sm font-semibold text-ink hover:bg-sunken",
@@ -85,10 +86,10 @@ export function InstallCard() {
             variant="primary"
             onClick={async () => {
               if (await promptInstall())
-                toast({ message: "Listo: For her quedó instalada." });
+                toast({ message: `Listo: ${APP.name} quedó instalada.` });
             }}
           >
-            <Download aria-hidden /> Instalar For her
+            <Download aria-hidden /> Instalar {APP.name}
           </Button>
         </div>
       )}

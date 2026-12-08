@@ -6,6 +6,7 @@ import { Download, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { InstallCard, UpdateAppButton } from "@/components/shell/InstallApp";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { VersionTag } from "@/components/shell/VersionTag";
+import { APP } from "@/lib/perfil";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { TextField } from "@/components/ui/Field";
@@ -138,7 +139,7 @@ export function SettingsView() {
         <div className="flex flex-col items-center gap-1">
           <UpdateAppButton />
           <p className="text-center text-sm text-muted">
-            For her · <VersionTag inline />
+            {APP.name} · <VersionTag inline />
           </p>
         </div>
       </div>

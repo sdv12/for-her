@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/Toast";
 import { playChime } from "@/lib/chime";
+import { APP } from "@/lib/perfil";
 import { FOCUS_MODES, formatClock, plannedSeconds, remainingSeconds } from "@/lib/focus";
 import { getFocus, setFocusMode, useFocus, useNow } from "@/lib/focus-store";
 import { recordFocusSession } from "@/lib/mock/actions/focus";
@@ -40,7 +41,7 @@ export function FocusRuntime() {
 
     const message = wasFocus ? `Bloque terminado: sumé ${minutesLogged} min. Tomate 5 minutos.` : "Terminó la pausa. ¿Otro bloque?";
     if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
-      new Notification("For her", { body: message, tag: "forher-focus" });
+      new Notification(APP.name, { body: message, tag: "forher-focus" });
     }
     toast({ message, actions: [{ label: "Ir a Foco", onClick: () => router.push("/foco") }], duration: 10000 });
   }, [focus.status, remaining, toast, router]);

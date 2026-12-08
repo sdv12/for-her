@@ -18,21 +18,25 @@ import type { ImportOptions } from "@/lib/plan-import/schema";
 import type { PlanDraft } from "@/lib/plan-import/types";
 import { PlanPreview } from "./PlanPreview";
 import { BlankSource, DocxSource, JsonSource, MaestroSource } from "./sources";
+import { IS_GENERAL } from "@/lib/perfil";
 
 type Source = "maestro" | "docx" | "json" | "blank";
 
-const SOURCES = [
+const ALL_SOURCES = [
   { value: "maestro", label: "Plan maestro" },
   { value: "docx", label: "Subir .docx" },
   { value: "json", label: "Pegar JSON" },
   { value: "blank", label: "En blanco" },
 ] as const;
 
+// El plan maestro es el del examen de reingreso de For her: en el modo general no se ofrece.
+const SOURCES = IS_GENERAL ? ALL_SOURCES.filter((s) => s.value !== "maestro") : ALL_SOURCES;
+
 export function ImportWizard() {
   const db = useDB();
   const router = useRouter();
   const toast = useToast();
-  const [source, setSource] = useState<Source>("maestro");
+  const [source, setSource] = useState<Source>(IS_GENERAL ? "docx" : "maestro");
   const [draft, setDraft] = useState<PlanDraft | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [mode, setMode] = useState<ImportOptions["mode"]>("replace");
