@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.47.0 — 2026-12-09
+
+- **Cuatro campañas nuevas de MediQuest, completas en ocho actos:** 10.1 Tuberculosis (Javier, 35 años: la tos que no se va), 11.1 Politraumatismo (Facundo, 28 años: la moto), 12.1 Insuficiencia cardíaca (Ramón, 72 años: no puede acostarse) y 13.1 Anemias (Patricia, 47 años: siempre cansada). Cada una con desafíos, debates con Nico y Sofía, escaleras del porqué y oral final con el Dr. Vega.
+- Base del modo alumnos «Antibocha» (sitio aparte): inicio por materias aprobadas, semanas de campaña según lo que se rinde y estética propia. En For her no cambia nada visible.
+
 ## v0.46.0 — 2026-12-08
 
 - **El personaje se ve de espaldas cuando sube por el tablero:** nuca, espalda del guardapolvo y la mochila a la vista; al llegar se da vuelta de frente.
