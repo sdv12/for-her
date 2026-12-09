@@ -9,9 +9,11 @@ import { HTA } from "./content/hta";
 import { ITS } from "./content/its";
 import { NAC } from "./content/nac";
 import { SEPSIS } from "./content/sepsis";
+import { TBC } from "./content/tbc";
+import { TRAUMA } from "./content/trauma";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 
