@@ -13,4 +13,12 @@ describe("preguntas rápidas del robot", () => {
   it("cambian de un día a otro", () => {
     expect(quickQuestions(items, "2026-12-07").map((q) => q.id)).not.toEqual(quickQuestions(items, "2026-12-06").map((q) => q.id));
   });
+  it("los retos extra traen preguntas distintas a las del día y entre sí", () => {
+    const r0 = quickQuestions(items, "2026-12-06", QUICK_PER_DAY, 0).map((q) => q.id);
+    const r1 = quickQuestions(items, "2026-12-06", QUICK_PER_DAY, 1).map((q) => q.id);
+    const r2 = quickQuestions(items, "2026-12-06", QUICK_PER_DAY, 2).map((q) => q.id);
+    expect(r1).toHaveLength(QUICK_PER_DAY);
+    expect(new Set([...r0, ...r1, ...r2]).size).toBe(QUICK_PER_DAY * 3);
+    expect(r0).toEqual(quickQuestions(items, "2026-12-06").map((q) => q.id));
+  });
 });

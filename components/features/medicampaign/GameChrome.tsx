@@ -7,6 +7,7 @@ import type { DB } from "@/lib/data/types";
 import { grimorio } from "@/lib/medicampaign/challenge";
 import { frameOf } from "@/lib/medicampaign/hero";
 import { levelOf, rankOf } from "@/lib/medicampaign/progression";
+import { energyBonusToday } from "@/lib/medicampaign/rewards";
 import type { MedicampaignState } from "@/lib/medicampaign/types";
 
 /** Forma de botón hexagonal del juego. */
@@ -57,7 +58,8 @@ export function GameTopBar({ db, state, now, className }: { db: DB | null; state
   const { level, into, need } = levelOf(state.player.xp);
   const f = frameOf(level);
   const goal = db?.profile.daily_goal_min ?? 120;
-  const focusMin = focusMinutesToday(db, now);
+  // Energía del día: minutos de Foco más lo ganado en retos extra y el cofre. Sin tope: pasado el objetivo, suma como extra.
+  const focusMin = focusMinutesToday(db, now) + energyBonusToday(state, now.toLocaleDateString("sv"));
   return (
     <div className={cn("relative z-10 grid grid-cols-[auto_1.3fr_1fr_1fr] items-center gap-3 bg-[#93a9c4]/40 p-3 pl-4 backdrop-blur-sm desk:gap-5 desk:p-4", className)}>
       <Link href="/campaign/pj" aria-label={`Nivel ${level}, ${rankOf(level)}: ${into} de ${need} XP`} className="flex items-center">
@@ -68,7 +70,12 @@ export function GameTopBar({ db, state, now, className }: { db: DB | null; state
           <span className="block h-full" style={{ width: `${Math.round((into / need) * 100)}%`, background: "#3b82f6" }} />
         </span>
       </Link>
-      <TopStat icon={Zap} value={`${Math.min(focusMin, goal)}/${goal}`} label="Minutos de foco de hoy sobre tu objetivo" color="#f5d04b" />
+      <TopStat
+        icon={Zap}
+        value={focusMin > goal ? `${goal}+${focusMin - goal}` : `${focusMin}/${goal}`}
+        label={focusMin > goal ? `Objetivo cumplido y ${focusMin - goal} de energía extra hoy` : "Energía de hoy (Foco, retos y cofre) sobre tu objetivo"}
+        color={focusMin > goal ? "#ffe27a" : "#f5d04b"}
+      />
       <TopStat icon={Coins} value={state.player.skill_points} label="Puntos de habilidad" color="#f0b43c" />
       <TopStat icon={Gem} value={grimorio(state).length} label="Perlas del Grimorio" color="#4fd18b" />
     </div>

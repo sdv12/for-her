@@ -16,6 +16,7 @@ import { grant, granted, REWARDS, touchStreak, xpForAnswer } from "@/lib/medicam
 import { emptyCampaign, type AttemptResult, type Facet, type Metal, type McAttempt, type McLook, type MedicampaignState } from "@/lib/medicampaign/types";
 import { norm } from "@/lib/medicampaign/seed/parse";
 import { QUICK_XP } from "@/lib/medicampaign/quick";
+import { chestOpened, chestRef, claimable, comboBonus, dailyMissions, ENERGY_PER_EXTRA, missionRef, rollChest, type ChestPrize, type MissionId } from "@/lib/medicampaign/rewards";
 import { createCard } from "./cards";
 import { getDB, mutate, newRow, touch } from "../store";
 
@@ -164,12 +165,36 @@ export function saveCampaignLook(look: McLook) {
 }
 
 /** Pregunta rápida del robot: suma XP una sola vez por pregunta y día. */
-export function answerQuickQuestion(ref: string, ok: boolean): { xp: number; levelsUp: number } {
+/** Pregunta del robot. `combo`: aciertos seguidos contando esta; `extra`: es de un reto extra (el acierto carga energía). */
+export function answerQuickQuestion(ref: string, ok: boolean, opts: { combo?: number; extra?: boolean } = {}): { xp: number; bonus: number; energy: number; levelsUp: number } {
   return mutateCampaign((c) => {
-    if (granted(c, "pregunta", ref)) return { xp: 0, levelsUp: 0 };
-    const xp = ok ? QUICK_XP.ok : QUICK_XP.fail;
-    const { levelsUp } = grant(c, "pregunta", ref, xp);
+    if (granted(c, "pregunta", ref)) return { xp: 0, bonus: 0, energy: 0, levelsUp: 0 };
+    const bonus = ok ? comboBonus(opts.combo ?? 0) : 0;
+    const xp = (ok ? QUICK_XP.ok : QUICK_XP.fail) + bonus;
+    const energy = ok && opts.extra ? ENERGY_PER_EXTRA : 0;
+    const { levelsUp } = grant(c, "pregunta", ref, xp, 0, new Date(), energy);
     touchStreak(c.player, new Date());
-    return { xp, levelsUp };
+    return { xp, bonus, energy, levelsUp };
+  });
+}
+
+/** Abre el cofre del día (una vez). Devuelve el premio o null si ya estaba abierto. */
+export function openDailyChest(dateKey: string): ChestPrize | null {
+  return mutateCampaign((c) => {
+    if (chestOpened(c, dateKey)) return null;
+    const prize = rollChest(dateKey, c.player.streak);
+    grant(c, "cofre", chestRef(dateKey), prize.kind === "xp" ? prize.amount : 0, prize.kind === "puntos" ? prize.amount : 0, new Date(), prize.kind === "energia" ? prize.amount : 0);
+    touchStreak(c.player, new Date());
+    return prize;
+  });
+}
+
+/** Reclama una misión del día cumplida. false si no se puede. */
+export function claimMission(dateKey: string, id: MissionId, focusMin: number): boolean {
+  return mutateCampaign((c) => {
+    const m = dailyMissions(c, dateKey, focusMin).find((x) => x.id === id);
+    if (!m || !claimable(m)) return false;
+    grant(c, "mision", missionRef(dateKey, id), m.xp, m.points);
+    return true;
   });
 }

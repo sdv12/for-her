@@ -90,9 +90,9 @@ function syncPlayer(p: McPlayer, xpDelta: number, pointsDelta: number): { levels
 }
 
 /** Suma XP (y puntos, si corresponde) dejando registro. Devuelve cuántos niveles subió. */
-export function grant(state: MedicampaignState, source: XpSource, ref: string, amount: number, points = 0, now: Date = new Date()): { levelsUp: number } {
+export function grant(state: MedicampaignState, source: XpSource, ref: string, amount: number, points = 0, now: Date = new Date(), energy = 0): { levelsUp: number } {
   const ts = now.toISOString();
-  state.xp_events.push({ id: crypto.randomUUID(), source, ref, amount, points, created_at: ts });
+  state.xp_events.push({ id: crypto.randomUUID(), source, ref, amount, points, ...(energy ? { energy } : {}), created_at: ts });
   const r = syncPlayer(state.player, amount, points);
   if (r.levelsUp > 0) {
     state.xp_events.push({ id: crypto.randomUUID(), source: "nivel", ref: String(state.player.level), amount: 0, points: r.levelsUp * REWARDS.puntosPorNivel, created_at: ts });

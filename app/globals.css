@@ -559,3 +559,44 @@
     transition: none;
   }
 }
+
+/* MediCampaign: cofre que late, se sacude al abrirse y premios que aparecen de golpe. */
+@keyframes mc-chest-idle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  50% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+@keyframes mc-chest-shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-9deg) scale(1.05);
+  }
+  40%,
+  80% {
+    transform: rotate(9deg) scale(1.1);
+  }
+}
+.mc-chest-idle {
+  animation: mc-chest-idle 1.4s ease-in-out infinite;
+}
+.mc-chest-shake {
+  animation: mc-chest-shake 0.35s ease-in-out infinite;
+}
+.mc-pop-in {
+  animation: mc-pop 0.5s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-chest-idle,
+  .mc-chest-shake,
+  .mc-pop-in {
+    animation: none;
+  }
+}

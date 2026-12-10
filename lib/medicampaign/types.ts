@@ -291,10 +291,11 @@ export type McPlayer = {
 
 export type McLook = { outfit: number; hidden: string[] };
 
-export type XpSource = "pregunta" | "lectura" | "desafio" | "repaso" | "jefe" | "briefing" | "nivel" | "conquista" | "gasto";
+export type XpSource = "pregunta" | "lectura" | "desafio" | "repaso" | "jefe" | "briefing" | "nivel" | "conquista" | "gasto" | "cofre" | "mision";
 
 /** Libro de XP y puntos: auditable y recalculable. amount es XP; points son puntos de habilidad (+/-). */
-export type McXpEvent = { id: string; source: XpSource; ref: string; amount: number; points: number; created_at: Timestamp };
+/** `energy`: minutos de energía extra del día (retos y cofre), que se suman a los de Foco. */
+export type McXpEvent = { id: string; source: XpSource; ref: string; amount: number; points: number; energy?: number; created_at: Timestamp };
 
 export type McAchievement = { code: string; unlocked_at: Timestamp };
 

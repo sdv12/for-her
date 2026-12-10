@@ -33,10 +33,15 @@ function toQuick(it: Item): QuickQuestion | null {
   return null;
 }
 
-/** Las preguntas del día: siempre las mismas para una fecha, distintas entre días. */
-export function quickQuestions(items: Item[], dateKey: string, n = QUICK_PER_DAY): QuickQuestion[] {
+/** Todas las preguntas posibles, en el orden del día: siempre el mismo para una fecha, distinto entre días. */
+export function quickPool(items: Item[], dateKey: string): QuickQuestion[] {
   const pool = items.map(toQuick).filter((q): q is QuickQuestion => q !== null && q.prompt.length < 240);
-  return [...pool].sort((a, b) => hash(dateKey + a.id) - hash(dateKey + b.id)).slice(0, n);
+  return pool.sort((a, b) => hash(dateKey + a.id) - hash(dateKey + b.id));
+}
+
+/** Las preguntas del día (ronda 0) o de un reto extra (ronda 1, 2…): nunca se repiten dentro del mismo día. */
+export function quickQuestions(items: Item[], dateKey: string, n = QUICK_PER_DAY, round = 0): QuickQuestion[] {
+  return quickPool(items, dateKey).slice(round * n, (round + 1) * n);
 }
 
 export const quickRef = (dateKey: string, id: string) => `rapida:${dateKey}:${id}`;

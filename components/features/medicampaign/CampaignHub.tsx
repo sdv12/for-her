@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Lock, Mic, Settings, Shirt, X } from "lucide-react";
+import { BookOpenText, BriefcaseMedical, ClipboardList, Coins, Gift, Lock, Mic, Settings, Shirt, Target, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isRevealed, today } from "@/lib/medicampaign/calendar";
 import { grimorio } from "@/lib/medicampaign/challenge";
@@ -12,12 +12,13 @@ import { EQUIPMENT, frameOf, HERO_LINES, heroTarget, rankIndex, SCENES, sceneOf 
 import { weekLayout } from "@/lib/medicampaign/layout";
 import { levelOf, RANKS, rankOf } from "@/lib/medicampaign/progression";
 import { SEED } from "@/lib/medicampaign/seed";
+import { chestOpened, claimable, dailyMissions } from "@/lib/medicampaign/rewards";
 import { dueNodes } from "@/lib/medicampaign/srs";
 import { campaignOf } from "@/lib/mock/actions/medicampaign";
 import { useDB } from "@/lib/mock/store";
 import { RANK_ICONS } from "./Hero";
-import { GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
-import { QuickQuiz, Wardrobe } from "./HubPanels";
+import { focusMinutesToday, GameBottomNav, GameStage, GameTopBar, HEX } from "./GameChrome";
+import { DailyChest, DailyMissions, QuickQuiz, Wardrobe } from "./HubPanels";
 import { defaultLook, RobotBuddy, VoxelHero, type HeroPose } from "./VoxelHero";
 import { ROOM_OBJECTS, VoxelRoom, type RoomObject } from "./VoxelRoom";
 
@@ -109,7 +110,7 @@ export function CampaignHub() {
   }, [hero]);
   const [jump, setJump] = useState(false);
   const [bubble, setBubble] = useState<{ who: "hero" | "robot"; text: string } | null>(null);
-  const [panel, setPanel] = useState<"quiz" | "ropa" | null>(null);
+  const [panel, setPanel] = useState<"quiz" | "ropa" | "cofre" | "misiones" | null>(null);
   const [roomsOpen, setRoomsOpen] = useState(false);
   const idx = useRef({ hero: 0, robot: 0 });
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -175,6 +176,16 @@ export function CampaignHub() {
   };
 
   const RankIcon = RANK_ICONS[r];
+  // Premios del día: cofre sin abrir y misiones listas para reclamar (los globitos rojos).
+  const focusMin = focusMinutesToday(db, now);
+  const chestReady = !chestOpened(state, dateKey);
+  const toClaim = dailyMissions(state, dateKey, focusMin).filter(claimable).length;
+  const celebrateHero = () => {
+    setJump(false);
+    requestAnimationFrame(() => setJump(true));
+    later(() => setJump(false), 800);
+    strike("wave", 1800);
+  };
 
   if (!db) return <div className="h-[70dvh] rounded-[28px] bg-[#cfe3ee]" />;
 
@@ -204,6 +215,15 @@ export function CampaignHub() {
             <Link key={x.label} href={x.href} aria-label={x.label} title={x.label} className="flex size-12 items-center justify-center rounded-lg bg-[#5b6475]/85 text-[#ffffff] shadow-md hover:bg-[#46505f]">
               <x.icon aria-hidden className="size-6" />
             </Link>
+          ))}
+          {[
+            { id: "misiones" as const, icon: Target, label: "Misiones del día", tone: "#7cd3ff", badge: toClaim, glow: toClaim > 0 },
+            { id: "cofre" as const, icon: Gift, label: chestReady ? "Cofre del día: listo para abrir" : "Cofre del día (ya abierto)", tone: chestReady ? "#ffd35c" : "#9aa5b8", badge: chestReady ? 1 : 0, glow: chestReady },
+          ].map((x) => (
+            <button key={x.id} type="button" onClick={() => setPanel(x.id)} aria-label={x.label} title={x.label} className={cn("relative flex size-12 items-center justify-center rounded-lg border-2 border-[#0a1530] text-[#0a1530] shadow-[0_3px_0_#0a1530]", x.glow && "mc-chest-idle")} style={{ background: x.tone }}>
+              <x.icon aria-hidden className="size-6" />
+              {x.badge ? <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full border-2 border-[#0a1530] bg-[#ef5f6c] px-1 text-[11px] font-black text-[#ffffff]">{x.badge}</span> : null}
+            </button>
           ))}
         </div>
 
@@ -270,6 +290,8 @@ export function CampaignHub() {
           />
         )}
         {panel === "ropa" && <Wardrobe level={level} look={look} onClose={() => setPanel(null)} />}
+        {panel === "cofre" && <DailyChest state={state} dateKey={dateKey} onClose={() => setPanel(null)} onPrize={celebrateHero} />}
+        {panel === "misiones" && <DailyMissions state={state} dateKey={dateKey} focusMin={focusMin} onClose={() => setPanel(null)} onClaim={celebrateHero} />}
 
         {/* Elegir sala (semana) */}
         {roomsOpen && (
