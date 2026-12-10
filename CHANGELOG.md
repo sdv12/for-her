@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.48.0 — 2026-12-10
+
+- **Dos campañas nuevas de MediQuest, completas en ocho actos:** 14.1 Cirrosis (Gabriel, 54 años: la panza que crece; ascitis, peritonitis bacteriana espontánea, encefalopatía y várices) y 15.1 ACV (Carmen, 68 años: se le cayó la taza; código ACV, trombolisis y trombectomía, fibrilación auricular y anticoagulación). Cada una con desafíos, debates con Nico y Sofía, escaleras del porqué y oral final con el Dr. Vega.
+
 ## v0.47.0 — 2026-12-09
 
 - **Cuatro campañas nuevas de MediQuest, completas en ocho actos:** 10.1 Tuberculosis (Javier, 35 años: la tos que no se va), 11.1 Politraumatismo (Facundo, 28 años: la moto), 12.1 Insuficiencia cardíaca (Ramón, 72 años: no puede acostarse) y 13.1 Anemias (Patricia, 47 años: siempre cansada). Cada una con desafíos, debates con Nico y Sofía, escaleras del porqué y oral final con el Dr. Vega.
