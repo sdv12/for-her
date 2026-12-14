@@ -15,9 +15,14 @@ import { NAC } from "./content/nac";
 import { SEPSIS } from "./content/sepsis";
 import { TBC } from "./content/tbc";
 import { TRAUMA } from "./content/trauma";
+import { ERC } from "./content/erc";
+import { ASMA } from "./content/asma";
+import { IRA } from "./content/ira";
+import { ONCO } from "./content/onco";
+import { MUJER } from "./content/mujer";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 
