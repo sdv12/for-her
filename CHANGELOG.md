@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.50.0 — 2026-12-14
+
+- **Cinco campañas nuevas de MediQuest, completas en ocho actos:** 16.1 Enfermedad renal crónica (Andrés, 58 años), 17.1 Asma (Camila, 21 años: no le alcanza el aire), 18.1 Infecciones respiratorias en pediatría (Francesca, 16 meses: respira rápido), 19.1 Bases de oncología (Carlos, 74 años: tos, sangre y 8 kilos menos) y 20.1 Cánceres de la mujer (Laura, 42 años: un bulto en la mama). Cada una con desafíos, debates, escaleras del porqué y oral final con el Dr. Vega.
+
 ## v0.49.0 — 2026-12-10
 
 - **La energía del día no tiene tope:** pasado el objetivo sigue sumando como extra («60+15»).
