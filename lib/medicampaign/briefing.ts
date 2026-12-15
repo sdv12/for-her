@@ -176,6 +176,8 @@ export type ApplyOptions = {
   createUnknown?: boolean;
   /** Preguntas reales del banco confirmadas en la vista previa: se suman como orales del nodo. */
   bank?: Array<{ question: ExamQuestion; node: string }>;
+  /** Contenido incluido en la app: se anota el archivo y no se guarda el JSON crudo (ocupa lugar y ya está en el archivo). */
+  bundle?: { path: string; hash: string };
 };
 export type ApplyResult = { report: ImportPreview; briefingPoints: boolean };
 
@@ -241,13 +243,17 @@ export function applyImport(state: MedicampaignState, data: ImportJson, raw: str
     state.edges = state.edges.filter((e) => !(e.kind === "requiere" && e.from_slug === b.from_slug && e.to_slug === b.to_slug));
   }
 
-  state.imports.push({ id: crypto.randomUUID(), week_num: week, part: data.parte.numero, total_parts: data.parte.total, raw, status: "aplicado", report: { nodes_new: report.nodesNew, nodes_merged: report.nodesMerged, questions_new: report.questionsNew, questions_skipped: report.questionsSkipped, warnings: report.warnings }, created_at: ts });
+  state.imports.push({ id: crypto.randomUUID(), week_num: week, part: data.parte.numero, total_parts: data.parte.total, raw: opts.bundle ? "" : raw, ...(opts.bundle ? { bundle: opts.bundle.path, bundle_hash: opts.bundle.hash } : {}), status: "aplicado", report: { nodes_new: report.nodesNew, nodes_merged: report.nodesMerged, questions_new: report.questionsNew, questions_skipped: report.questionsSkipped, warnings: report.warnings }, created_at: ts });
   const briefingPoints = completeBriefing(state, week, now);
   return { report, briefingPoints };
 }
 
 /** Partes ya importadas de una semana ("1 de 3", "2 de 3"…). */
 export function importedParts(state: MedicampaignState, week: number): Array<{ part: number; total: number; at: string }> {
-  return state.imports.filter((i) => i.week_num === week && i.status === "aplicado").map((i) => ({ part: i.part, total: i.total_parts, at: i.created_at }));
+  const seen = new Set<number>();
+  return state.imports
+    .filter((i) => i.week_num === week && i.status === "aplicado")
+    .filter((i) => !seen.has(i.part) && !!seen.add(i.part))
+    .map((i) => ({ part: i.part, total: i.total_parts, at: i.created_at }));
 }
 

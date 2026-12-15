@@ -6,20 +6,29 @@ import { facetsMastered } from "./challenge";
 import { SEED, seedNode } from "./seed";
 import { ALL_TRUNKS, type Facet } from "./types";
 
-/* Contenido semanal guardado en docs/medicampaign/semana-N/*.json: tiene que entrar por el Briefing sin errores. */
+/* Contenido semanal incluido en la app (public/contenido/campaign/semana-N/*.json): se aplica solo al abrirla, así que tiene que entrar sin errores. */
+const CONTENT = new URL("../../public/contenido/campaign/", import.meta.url);
 const ROOT = new URL("../../docs/medicampaign/", import.meta.url);
-const weeks = readdirSync(ROOT).filter((d) => /^semana-\d+$/.test(d));
+const weeks = readdirSync(CONTENT).filter((d) => /^semana-\d+$/.test(d));
 
-describe.each(weeks)("docs/medicampaign/%s", (dir) => {
-  const files = readdirSync(new URL(`${dir}/`, ROOT)).filter((f) => f.endsWith(".json")).sort();
+describe("public/contenido/campaign", () => {
+  it("el índice está al día (si falla: node scripts/contenido.mjs)", async () => {
+    const { indexText } = await import("../../scripts/contenido.mjs");
+    expect(readFileSync(new URL("index.json", CONTENT), "utf8")).toBe(indexText());
+  });
+});
+
+describe.each(weeks)("public/contenido/campaign/%s", (dir) => {
+  const files = readdirSync(new URL(`${dir}/`, CONTENT)).filter((f) => f.toLowerCase().endsWith(".json")).sort();
   const parts = files.map((f) => {
-    const r = parseImport(readFileSync(new URL(`${dir}/${f}`, ROOT), "utf8"));
+    const r = parseImport(readFileSync(new URL(`${dir}/${f}`, CONTENT), "utf8"));
     return { f, r };
   });
 
-  it.each(files)("%s cumple el contrato", (f) => {
+  it.each(files)("%s cumple el contrato y es de esta semana", (f) => {
     const { r } = parts.find((p) => p.f === f)!;
     expect(r.ok ? [] : r.errors).toEqual([]);
+    if (r.ok) expect(r.data.semana.numero).toBe(Number(dir.slice(7)));
   });
 
   it("patologías del plan, troncos válidos e ids únicos", () => {

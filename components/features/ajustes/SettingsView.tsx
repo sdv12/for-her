@@ -133,7 +133,7 @@ export function SettingsView() {
             </Button>
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-btn border border-line bg-surface px-4 text-[15px] font-semibold hover:bg-sunken has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text">
               <Upload aria-hidden className="size-[18px]" /> Restaurar un respaldo
-              <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => (onBackupFile(e.target.files?.[0]), (e.target.value = ""))} />
+              <input type="file" className="sr-only" onChange={(e) => (onBackupFile(e.target.files?.[0]), (e.target.value = ""))} />
             </label>
           </div>
           {fileError && (

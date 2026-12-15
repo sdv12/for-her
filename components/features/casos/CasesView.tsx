@@ -20,6 +20,8 @@ import { matchesCase } from "@/lib/programa/match";
 import { getMateria, MATERIAS } from "@/lib/programa/materias";
 import { PatientIcon, Stars } from "./bits";
 
+const PAGE = 24;
+
 type Filters = {
   level: CaseLevel | 0;
   band: AgeBand | "";
@@ -58,7 +60,13 @@ function matchesState(state: Filters["state"], best: CaseAttempt | undefined) {
 export function CasesView({ initialEje = "", initialMateria = "" }: { initialEje?: string; initialMateria?: string }) {
   const db = useDB();
   const router = useRouter();
-  const [f, setF] = useState<Filters>({ ...INITIAL, eje: initialEje, materia: initialMateria });
+  const [f, setFilters] = useState<Filters>({ ...INITIAL, eje: initialEje, materia: initialMateria });
+  // De a tandas: mostrar los 838 casos juntos hacía una página kilométrica (sobre todo en el celular).
+  const [shown, setShown] = useState(PAGE);
+  const setF = (next: Filters) => {
+    setFilters(next);
+    setShown(PAGE);
+  };
   const eje = f.eje ? getEje(f.eje) : undefined;
   const materia = f.materia ? getMateria(f.materia) : undefined;
 
@@ -198,12 +206,22 @@ export function CasesView({ initialEje = "", initialMateria = "" }: { initialEje
           </div>
         ) : (
           <ul className="grid gap-3 desk:grid-cols-2">
-            {list.map((c) => (
+            {list.slice(0, shown).map((c) => (
               <li key={c.id}>
                 <CaseCard c={c} best={best.get(c.id)} />
               </li>
             ))}
           </ul>
+        )}
+        {list.length > shown && (
+          <div className="flex flex-col items-center gap-1">
+            <Button variant="secondary" onClick={() => setShown(shown + PAGE)}>
+              Ver {Math.min(PAGE, list.length - shown)} casos más
+            </Button>
+            <p className="text-xs text-muted">
+              Mostrando {shown} de {list.length}
+            </p>
+          </div>
         )}
 
         <p className="flex items-start gap-2 text-xs text-muted">

@@ -7,6 +7,7 @@
 
 import type { DB } from "@/lib/data/types";
 import { applyImport, type ApplyOptions, type ApplyResult } from "@/lib/medicampaign/briefing";
+import { applyContentFile, CONTENT_INDEX, pendingFiles, type ContentIndex } from "@/lib/medicampaign/bundled";
 import type { ImportJson } from "@/lib/medicampaign/contract";
 import { advanceWeek, applyChallenge, challengePassed } from "@/lib/medicampaign/challenge";
 import { buildGraph, openNode, unlockedBy, type OpenResult } from "@/lib/medicampaign/graph";
@@ -82,6 +83,38 @@ export function loadCampaignTestWeek() {
 export function applyCampaignImport(data: ImportJson, raw: string, opts: Omit<ApplyOptions, "bank"> & { bank?: Array<{ bankId: string; node: string }> }): ApplyResult {
   const bank = (opts.bank ?? []).map((b) => ({ question: getDB().exam_questions.find((q) => q.id === b.bankId)!, node: b.node })).filter((b) => b.question);
   return mutateCampaign((c) => applyImport(c, data, raw, { ...opts, bank }));
+}
+
+/**
+ * Aplica el contenido incluido en la app que falte. Sin conexión usa la copia del service worker;
+ * si no hay ninguna, no hace nada y lo intenta la próxima vez.
+ */
+export async function syncCampaignContent(fetcher: typeof fetch = fetch): Promise<{ weeks: number[]; questions: number; errors: string[] }> {
+  const out = { weeks: [] as number[], questions: 0, errors: [] as string[] };
+  let index: ContentIndex;
+  try {
+    const res = await fetcher(CONTENT_INDEX, { cache: "no-cache" });
+    if (!res.ok) return out;
+    index = (await res.json()) as ContentIndex;
+  } catch {
+    return out;
+  }
+  for (const file of pendingFiles(campaignOf(getDB()), index)) {
+    let text: string;
+    try {
+      const res = await fetcher(file.path);
+      if (!res.ok) continue;
+      text = await res.text();
+    } catch {
+      continue;
+    }
+    const r = mutateCampaign((c) => applyContentFile(c, file, text));
+    if (r.ok) {
+      if (!out.weeks.includes(r.week)) out.weeks.push(r.week);
+      out.questions += r.questions;
+    } else out.errors.push(`${file.path}: ${r.errors[0]}`);
+  }
+  return out;
 }
 
 /** "Lo leí": +5 XP una sola vez por nodo y cuenta para la racha. Devuelve si dio XP. */

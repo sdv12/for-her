@@ -80,22 +80,22 @@ export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { miss
   ].sort((a, b) => a.n - b.n);
 
   return (
-    <header className="flex flex-wrap items-center gap-x-3 gap-y-3 wide:flex-nowrap">
+    <header className="flex flex-wrap items-center gap-x-2 gap-y-2.5 desk:gap-x-3 desk:gap-y-3 wide:flex-nowrap">
       <Link href="/casos" aria-label="Volver a MediQuest" className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#24407a] bg-[#12234a] text-[#ffffff] hover:bg-[#17306a]">
         <ArrowLeft aria-hidden className="size-5" />
       </Link>
       {campaign && (
-        <div title={`Campaña: ${campaign.title}`} className="flex min-w-0 items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-4 py-2.5 font-bold wide:flex-1">
+        <div title={`Campaña: ${campaign.title}`} className="flex min-w-0 flex-1 basis-0 items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-3 py-2.5 text-sm font-bold desk:flex-none desk:basis-auto desk:px-4 desk:text-base wide:flex-1">
           <Target aria-hidden className="size-5 shrink-0 text-[#b9a8ff]" />
           <span className="truncate">Campaña: {campaign.title}</span>
         </div>
       )}
-      <ol aria-label="Actos de la misión" className="flex shrink-0 flex-wrap items-center gap-1">
+      <ol aria-label="Actos de la misión" className="order-last flex w-full min-w-0 items-center desk:order-none desk:w-auto desk:shrink-0 desk:gap-1">
         {acts.map((a, i) => {
           const current = a.index === st.act;
           const ready = a.index >= 0;
           return (
-            <li key={a.id} className="flex items-center gap-1">
+            <li key={a.id} className={cn("flex min-w-0 items-center gap-0.5 desk:gap-1", i < acts.length - 1 && "flex-1 desk:flex-none")}>
               <button
                 type="button"
                 disabled={!a.open || current}
@@ -104,7 +104,7 @@ export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { miss
                 title={a.title}
                 onClick={() => onGo(a.first)}
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-full border-2 text-xs font-extrabold transition-colors",
+                  "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold transition-colors",
                   current
                     ? "border-[#93c0ff] bg-[#ffffff] text-[#12234a]"
                     : a.done
@@ -116,12 +116,12 @@ export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { miss
               >
                 {a.done && !current ? <Check aria-hidden className="size-4" strokeWidth={3} /> : !a.open && !current ? null : toRoman(a.n)}
               </button>
-              {i < acts.length - 1 && <span aria-hidden className={cn("h-0.5 w-2.5", a.done ? "bg-[#2fb36f]" : "bg-[#3b5488]")} />}
+              {i < acts.length - 1 && <span aria-hidden className={cn("h-0.5 min-w-0.5 flex-1 desk:w-2.5 desk:flex-none", a.done ? "bg-[#2fb36f]" : "bg-[#3b5488]")} />}
             </li>
           );
         })}
       </ol>
-      <div className="flex items-center gap-4 desk:ml-auto wide:shrink-0">
+      <div className="flex items-center gap-2 desk:ml-auto desk:gap-4 wide:shrink-0">
         <button
           type="button"
           onClick={onReset}
@@ -135,10 +135,10 @@ export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { miss
           <Sparkles aria-hidden className="size-6 text-[#ffd166]" />
           <div className="flex flex-col leading-tight">
             <strong className="text-lg">{xp} XP</strong>
-            <span className="text-xs text-[#a9bcdb]">Experiencia</span>
+            <span className="hidden text-xs text-[#a9bcdb] desk:inline">Experiencia</span>
           </div>
         </div>
-        <div className="flex items-center gap-2.5 border-l border-[#24407a] pl-4">
+        <div className="hidden items-center gap-2.5 border-l border-[#24407a] pl-4 desk:flex">
           <PlayerAvatar size={42} />
           <div className="flex flex-col leading-tight">
             <strong>{player}</strong>
@@ -160,7 +160,7 @@ export function CaseBanner({ mission, st }: { mission: Mission; st: MissionState
         <ClipboardList aria-hidden className="size-[18px]" />
         Caso clínico {mission.code}
       </span>
-      <p className="min-w-60 flex-1 font-display text-lg font-semibold">
+      <p className="min-w-0 flex-1 basis-full font-display text-base font-semibold desk:min-w-60 desk:basis-auto desk:text-lg">
         {mission.patient.name}, {edad(mission.patient.age)} · Acto {toRoman(actNumber(mission, st.act))}: {act.title}
       </p>
       <span className="inline-flex items-center gap-2 rounded-xl bg-[#d4e3ff] px-3 py-2 text-sm font-extrabold text-[#1e56b8]">

@@ -3,7 +3,8 @@
 import { edad } from "@/lib/mediquest/edad";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Check, ClipboardList, Lock, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ClipboardList, LayoutGrid, Lock, RotateCcw, Trophy, Users } from "lucide-react";
+import { DESKTOP_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { cn } from "@/lib/cn";
 import { premark } from "@/lib/mediquest/grade";
 import { CAMPAIGNS, CONCEPTS, DEBATES, ITEMS, LADDERS, MISSIONS, missionConcepts } from "@/lib/mediquest/index";
@@ -52,6 +53,8 @@ import {
 } from "./MissionLayout";
 import { Bubble, btn, CategoryBadge, Chip, ConfidencePicker, GameShell, LightPanel, PatientIllustration, SPEAKERS } from "./ui";
 
+type MobileTab = "historia" | "equipo" | "escenas" | "progreso" | "biblioteca";
+
 /** Diagnóstico de cada misión, para la calibración de las hipótesis iniciales. */
 const SECTION_LABEL: Record<FactSection, string> = {
   motivo: "Motivo de consulta",
@@ -76,6 +79,8 @@ export function MissionPlayer({ id }: { id: string }) {
   const mission = MISSIONS[id];
   const [focusItem, setFocusItem] = useState<string | null>(null);
   const [gain, setGain] = useState<{ xp: number; levels: number } | null>(null);
+  const isDesk = useMediaQuery(DESKTOP_QUERY);
+  const [tab, setTab] = useState<MobileTab | null>(null);
 
   if (!db) return <GameShell>Cargando…</GameShell>;
   const progressData = progressOf(db);
@@ -139,6 +144,78 @@ export function MissionPlayer({ id }: { id: string }) {
     save(moved);
   }
 
+  const scenePanel = (
+    <ScenePanel
+      key={`${scene.id}-${st.act}-${st.scene}`}
+      mission={mission}
+      scene={scene}
+      st={st}
+      focusItem={activeItem}
+      setFocusItem={(i) => {
+        setFocusItem(i);
+        setGain(null);
+      }}
+      gain={gain}
+      blocking={blocking}
+      onGraded={graded}
+      onSave={save}
+      onNext={next}
+    />
+  );
+
+  // Celular: el desafío primero y el resto en pestañas que se abren de a una (sin una pila de paneles abajo).
+  if (!isDesk) {
+    const tabs: Array<{ id: MobileTab; label: string; icon: typeof Users }> = [
+      { id: "historia", label: "Historia", icon: ClipboardList },
+      { id: "equipo", label: "Equipo", icon: Users },
+      { id: "escenas", label: "Escenas", icon: LayoutGrid },
+      { id: "progreso", label: "Progreso", icon: Trophy },
+      { id: "biblioteca", label: "Temas", icon: BookOpen },
+    ];
+    return (
+      <GameShell>
+        <MissionHeader mission={mission} st={st} xp={progressData.xp} player={db.profile.display_name?.trim() || "Vos"} onGo={go} onReset={() => confirmReset(id)} />
+        <div className="mt-3 flex min-w-0 flex-col gap-3">
+          <CaseBanner mission={mission} st={st} />
+          {scenePanel}
+          {hintsOpen && activeItem && <HintPanel used={st.hints[activeItem] ?? 0} onHint={() => save(takeHint(st, activeItem).state)} />}
+          {key.id && key.resolved && <ConceptCard conceptId={key.id} resolved scene={scene} patient={mission.patient.name} />}
+          <nav aria-label="Más del caso" className="grid grid-cols-5 gap-1 rounded-[18px] border border-[#24407a] bg-[#12234a] p-1">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={tab === t.id}
+                onClick={() => setTab(tab === t.id ? null : t.id)}
+                className={cn("flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] px-0.5 text-[11px] font-bold", tab === t.id ? "bg-[#ffffff] text-[#12234a]" : "text-[#c9d7ee] hover:bg-[#1b2f5c]")}
+              >
+                <t.icon aria-hidden className="size-5" />
+                <span className="max-w-full truncate">{t.label}</span>
+              </button>
+            ))}
+          </nav>
+          {tab === "historia" && <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />}
+          {tab === "equipo" && <TeamPanel team={teamTexts(scene, st)} />}
+          {tab === "escenas" && <SceneTiles mission={mission} st={st} onGo={(sid) => (go(sid), setTab(null))} />}
+          {tab === "progreso" && (
+            <>
+              <ProgressPanel mission={mission} st={st} />
+              <PerformancePanel ratio={masteryRatio(progressData.mastery, concepts)} xp={progressData.xp} />
+            </>
+          )}
+          {tab === "biblioteca" && (
+            <LibraryPanel
+              title={`Biblioteca del acto ${toRoman(actNumber(mission, st.act))}`}
+              note={`${actConceptIds.length} conceptos de este acto (${concepts.length} en toda la misión).`}
+              concepts={actConceptIds}
+              mastery={progressData.mastery}
+            />
+          )}
+        </div>
+      </GameShell>
+    );
+  }
+
   return (
     <GameShell>
       <MissionHeader mission={mission} st={st} xp={progressData.xp} player={db.profile.display_name?.trim() || "Vos"} onGo={go} onReset={() => confirmReset(id)} />
@@ -161,22 +238,7 @@ export function MissionPlayer({ id }: { id: string }) {
 
           {/* Desafío y concepto clave, lado a lado en la compu. */}
           <div className="order-1 grid gap-4 desk:order-none desk:grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] wide:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] wide:gap-5 desk:items-start">
-            <ScenePanel
-              key={`${scene.id}-${st.act}-${st.scene}`}
-              mission={mission}
-              scene={scene}
-              st={st}
-              focusItem={activeItem}
-              setFocusItem={(i) => {
-                setFocusItem(i);
-                setGain(null);
-              }}
-              gain={gain}
-              blocking={blocking}
-              onGraded={graded}
-              onSave={save}
-              onNext={next}
-            />
+            {scenePanel}
             <ConceptCard conceptId={key.id} resolved={key.resolved} scene={scene} patient={mission.patient.name} />
           </div>
 

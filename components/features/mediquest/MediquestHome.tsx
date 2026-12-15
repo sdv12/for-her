@@ -1,6 +1,7 @@
 "use client";
 
 import { edad } from "@/lib/mediquest/edad";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Lock, Repeat, RotateCcw, Stethoscope } from "lucide-react";
 import { CASES } from "@/lib/cases";
@@ -57,7 +58,7 @@ export function MediquestHome() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <Chip tone="violet">Campaña</Chip>
-                    <h2 className="mt-1 font-display text-2xl font-semibold">{c.title}</h2>
+                    <h2 className="mt-1 font-display text-xl font-semibold desk:text-2xl">{c.title}</h2>
                   </div>
                   <div className="w-48">
                     <p className="mb-1 text-xs font-bold text-[#4a5f7e]">Dominio de la campaña</p>
@@ -71,15 +72,19 @@ export function MediquestHome() {
                   const done = st?.done.length ?? 0;
                   const finished = st ? isFinished(m, st) : false;
                   return (
-                    <article key={mid} className="flex flex-col gap-4 rounded-[18px] border border-[#d8e3f1] p-3 desk:flex-row">
-                      <div className="w-full shrink-0 overflow-hidden rounded-xl desk:w-36">
+                    <article key={mid} className="flex gap-3 rounded-[18px] border border-[#d8e3f1] p-3 desk:gap-4">
+                      {/* Celular: retrato chico al costado. Compu: la ilustración completa. */}
+                      {m.patient.avatar && (
+                        <Image src={`/pacientes/${m.patient.avatar}.webp`} alt="" width={128} height={128} className="size-16 shrink-0 self-start rounded-full bg-[#cfe0f5] desk:hidden" />
+                      )}
+                      <div className="hidden w-36 shrink-0 overflow-hidden rounded-xl desk:block">
                         <PatientIllustration look={m.patient.look} avatar={m.patient.avatar} label={`${m.patient.name}, ${edad(m.patient.age)}`} />
                       </div>
-                      <div className="flex flex-1 flex-col gap-2">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5 desk:gap-2">
                         <span className="text-xs font-extrabold tracking-wide text-[#4a5f7e] uppercase">Caso {m.code}</span>
-                        <h3 className="font-display text-xl font-semibold">{m.title}</h3>
+                        <h3 className="font-display text-lg leading-snug font-semibold desk:text-xl">{m.title}</h3>
                         <p className="text-sm text-[#4a5f7e]">{m.patient.complaint}</p>
-                        <p className="text-sm">
+                        <p className="hidden text-sm desk:block">
                           {m.acts.length} actos jugables ({total} escenas)
                           {m.pendingActs.length > 0 ? ` · ${m.pendingActs.length} en preparación` : ""}
                         </p>
@@ -98,7 +103,7 @@ export function MediquestHome() {
                     </article>
                   );
                 })}
-                <p className="flex items-center gap-2 text-sm text-[#4a5f7e]">
+                <p className="hidden items-center gap-2 text-sm text-[#4a5f7e] desk:flex">
                   <Lock aria-hidden className="size-4" /> Las próximas misiones de la campaña se desbloquean a medida que se cargan y que dominás sus prerrequisitos.
                 </p>
               </LightPanel>

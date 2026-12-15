@@ -17,7 +17,7 @@ Reglas:
 | Marca «For her» | `app/layout.tsx`, `app/manifest.ts`, `components/shell/Logo.tsx`, `InstallApp.tsx`, `FocusRuntime.tsx`, `SettingsView.tsx` | Nombre propio del modo general, tomado de la configuración |
 | Datos iniciales: «Cronograma examen integrador», 5 semanas de octubre 2026 con días ya hechos | `lib/mock/seed.ts` (`buildSeed`) | Arrancar vacío y pasar por la pantalla de inicio (elegir materias) |
 | Plan maestro del examen de reingreso FCM-UNC (24 semanas, 4 fases) | `lib/plan-maestro.ts`, `docs/plan-maestro.md`, `components/features/plan-import/sources.tsx` | Fuera del modo general: es tu situación, no la de cualquier alumno |
-| MediCampaign: semillas armadas sobre tu plan maestro | `lib/medicampaign/seed/plan-maestro.json`, `semana-4.json`, `docs/medicampaign/semana-1…5` | El recorrido semanal se arma a partir de las materias elegidas (ver D) |
+| MediCampaign: semillas armadas sobre tu plan maestro | `lib/medicampaign/seed/plan-maestro.json`, `semana-4.json`, `public/contenido/campaign/semana-1…5` | El recorrido semanal se arma a partir de las materias elegidas (ver D) |
 
 ## B. General: ya sirve a cualquier alumno
 

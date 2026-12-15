@@ -37,6 +37,7 @@ export function Briefing({ num: numProp }: { num?: number }) {
   const week = seedWeek(num)!;
   const phase = SEED.phases.find((p) => p.num === week.phase_num)!;
   const parts = importedParts(state, num);
+  const bundled = [...new Set(state.imports.filter((i) => i.week_num === num && i.bundle && i.status === "aplicado").map((i) => i.part))].sort((a, b) => a - b);
 
   const [text, setText] = useState("");
   const [parsed, setParsed] = useState<ParseResult | null>(null);
@@ -191,10 +192,16 @@ export function Briefing({ num: numProp }: { num?: number }) {
 
           <DarkPanel label="Importar contenido">
             <Title>2 · Importar contenido</Title>
-            {parts.length > 0 && (
+            {bundled.length > 0 ? (
               <p className="mb-2 text-sm text-[#9be7b8]">
-                Ya importaste: {parts.map((p) => `parte ${p.part} de ${p.total}`).join(", ")}.
+                Esta semana ya viene incluida en la app ({bundled.map((p) => `parte ${p}`).join(", ")}): se carga sola en todos tus dispositivos y anda sin internet. Pegar o subir un JSON acá es opcional.
               </p>
+            ) : (
+              parts.length > 0 && (
+                <p className="mb-2 text-sm text-[#9be7b8]">
+                  Ya importaste: {parts.map((p) => `parte ${p.part} de ${p.total}`).join(", ")}.
+                </p>
+              )
             )}
             <label htmlFor="mc-json" className="text-sm text-[#c9d7ee]">
               Pegá la respuesta de la IA (aunque traiga texto o ```json alrededor):
@@ -218,7 +225,8 @@ export function Briefing({ num: numProp }: { num?: number }) {
               <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#24407a] px-4 text-sm font-bold hover:bg-[#1b2f5c]">
                 <FileUp aria-hidden className="size-4" />
                 Subir .json
-                <input type="file" accept=".json,application/json,text/plain" className="sr-only" onChange={(e) => loadFile(e.target.files?.[0])} />
+                {/* Sin filtro de tipo: en Android el filtro deja los .json en gris. */}
+                <input type="file" className="sr-only" onChange={(e) => (loadFile(e.target.files?.[0]), (e.target.value = ""))} />
               </label>
             </div>
 

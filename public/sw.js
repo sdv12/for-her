@@ -63,6 +63,8 @@ const FILES = [
 
 // Netlify mete un comentario promocional dentro del <head>; React 19 lo ve como un nodo de más
 // y descarta el HTML del servidor (error #418). Se saca antes de entregar la página.
+const CONTENT_INDEX = "/contenido/campaign/index.json";
+
 const NETLIFY_COMMENT = /\s*<!--\s*This site is hosted on Netlify[\s\S]*?-->\s*/;
 async function clean(res) {
   const type = res.headers.get("content-type") || "";
@@ -114,6 +116,22 @@ self.addEventListener("install", (event) => {
           } catch {}
         }),
       );
+      // Contenido de campaña incluido (public/contenido/campaign): el índice y cada JSON.
+      try {
+        const res = await fetch(CONTENT_INDEX, { cache: "no-store" });
+        if (res.ok) {
+          await cache.put(CONTENT_INDEX, res.clone());
+          const { files } = await res.json();
+          await Promise.all(
+            files.map(async (f) => {
+              try {
+                const r = await fetch(f.path);
+                if (r.ok) await cache.put(f.path, r);
+              } catch {}
+            }),
+          );
+        }
+      } catch {}
       await self.skipWaiting();
     })(),
   );
@@ -153,6 +171,23 @@ self.addEventListener("fetch", (event) => {
           return res;
         } catch {
           return (await cache.match(key)) || (await cache.match("/hoy")) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Contenido de campaña: internet primero (así llegan los cambios); sin conexión, la copia guardada.
+  if (url.pathname.startsWith("/contenido/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        try {
+          const res = await fetch(req);
+          if (res.ok) cache.put(url.pathname, res.clone());
+          return res;
+        } catch {
+          return (await cache.match(url.pathname)) || Response.error();
         }
       })(),
     );

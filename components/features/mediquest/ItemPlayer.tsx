@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Check, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check } from "lucide-react";
 import { seededShuffle } from "@/lib/cases/engine";
 import { cn } from "@/lib/cn";
 import { grade, premark } from "@/lib/mediquest/grade";
@@ -238,6 +238,16 @@ type AreaSet = {
 };
 
 const field = "w-full rounded-xl border border-[#cfd9ea] bg-[#ffffff] px-3 py-2.5 text-[15px] text-[#0e1c33] focus-visible:outline-3 focus-visible:outline-[#93c0ff]";
+/** Borde y fondo de cada pareja en «unir». */
+const PAIR_COLORS: Array<[string, string]> = [
+  ["#2f6fe0", "#e3edff"],
+  ["#d9822b", "#fff0dd"],
+  ["#2fb36f", "#e0f6ea"],
+  ["#c0398a", "#fbe3f1"],
+  ["#7a4fd6", "#ece6ff"],
+  ["#1a9aa8", "#dcf4f6"],
+];
+
 const choice = (on: boolean) =>
   cn("w-full min-h-11 rounded-xl border px-3 py-2 text-left text-[15px]", on ? "border-[#6c4ce0] bg-[#ece6ff] text-[#3b2596]" : "border-[#d8e3f1] bg-[#ffffff] text-[#0e1c33] hover:border-[#6c4ce0]");
 
@@ -370,52 +380,76 @@ function AnswerArea({ item, state, set }: { item: Item; state: AreaState; set: A
       );
     }
     case "conectar": {
-      const usedLeft = new Set(state.pairs.map(([a]) => a));
-      const usedRight = new Set(state.pairs.map(([, b]) => b));
-      const label = (list: Array<{ id: string; label: string }>, id: string) => list.find((x) => x.id === id)?.label;
+      // Dos columnas lado a lado también en el celular. Cada pareja lleva el mismo color y número en los dos lados;
+      // tocar un elemento ya unido deshace esa unión.
+      const pairOfLeft = new Map(state.pairs.map(([a], i) => [a, i]));
+      const pairOfRight = new Map(state.pairs.map(([, b], i) => [b, i]));
+      const undo = (i: number) => set.setPairs(state.pairs.filter((_, k) => k !== i));
+      const cell = (i: number | undefined, picked: boolean) =>
+        cn(
+          "flex min-h-12 w-full items-start gap-1.5 rounded-xl border-2 px-2 py-2 text-left text-[14px] leading-snug desk:px-3 desk:text-[15px]",
+          i !== undefined ? "" : picked ? "border-[#6c4ce0] bg-[#ece6ff] text-[#3b2596]" : "border-[#d8e3f1] bg-[#ffffff] text-[#0e1c33] hover:border-[#6c4ce0]",
+        );
+      const tint = (i: number | undefined) => (i === undefined ? undefined : { borderColor: PAIR_COLORS[i % PAIR_COLORS.length][0], background: PAIR_COLORS[i % PAIR_COLORS.length][1], color: "#0e1c33" });
+      const badge = (i: number | undefined) =>
+        i === undefined ? null : (
+          <span aria-hidden className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-[#ffffff]" style={{ background: PAIR_COLORS[i % PAIR_COLORS.length][0] }}>
+            {i + 1}
+          </span>
+        );
+      const rightLabel = (id: string) => item.right.find((r) => r.id === id)?.label ?? "";
       return (
-        <div className="flex flex-col gap-3">
-          <p className="text-sm text-[#4a5f7e]">Tocá un elemento de la izquierda y después su pareja de la derecha.</p>
-          <div className="grid gap-3 desk:grid-cols-2">
-            <div role="group" aria-label="Columna izquierda" className="flex flex-col gap-1.5">
-              {item.left.map((l) => (
-                <button key={l.id} type="button" disabled={usedLeft.has(l.id)} aria-pressed={state.leftPick === l.id} className={cn(choice(state.leftPick === l.id), usedLeft.has(l.id) && "opacity-40")} onClick={() => set.setLeftPick(l.id)}>
-                  {l.label}
-                </button>
-              ))}
+        <div className="flex flex-col gap-2.5">
+          <p className="text-sm text-[#4a5f7e]">
+            {state.leftPick ? "Ahora tocá su pareja en la columna derecha." : "Tocá un elemento de la izquierda y después su pareja de la derecha. Tocá una unión para deshacerla."}
+          </p>
+          <div className="grid grid-cols-2 items-start gap-2 desk:gap-3">
+            <div role="group" aria-label="Columna izquierda" className="flex min-w-0 flex-col gap-1.5">
+              {item.left.map((l) => {
+                const i = pairOfLeft.get(l.id);
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    aria-pressed={state.leftPick === l.id}
+                    aria-label={i !== undefined ? `${l.label}, unido con ${rightLabel(state.pairs[i][1])}. Tocá para deshacer.` : undefined}
+                    className={cell(i, state.leftPick === l.id)}
+                    style={tint(i)}
+                    onClick={() => (i !== undefined ? undo(i) : set.setLeftPick(state.leftPick === l.id ? null : l.id))}
+                  >
+                    {badge(i)}
+                    <span className="min-w-0 break-words">{l.label}</span>
+                  </button>
+                );
+              })}
             </div>
-            <div role="group" aria-label="Columna derecha" className="flex flex-col gap-1.5">
-              {item.right.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  disabled={!state.leftPick || usedRight.has(r.id)}
-                  className={cn(choice(false), usedRight.has(r.id) && "opacity-40")}
-                  onClick={() => {
-                    if (!state.leftPick) return;
-                    set.setPairs([...state.pairs, [state.leftPick, r.id]]);
-                    set.setLeftPick(null);
-                  }}
-                >
-                  {r.label}
-                </button>
-              ))}
+            <div role="group" aria-label="Columna derecha" className="flex min-w-0 flex-col gap-1.5">
+              {item.right.map((r) => {
+                const i = pairOfRight.get(r.id);
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    disabled={i === undefined && !state.leftPick}
+                    className={cn(cell(i, false), i === undefined && !state.leftPick && "opacity-70")}
+                    style={tint(i)}
+                    onClick={() => {
+                      if (i !== undefined) return undo(i);
+                      if (!state.leftPick) return;
+                      set.setPairs([...state.pairs, [state.leftPick, r.id]]);
+                      set.setLeftPick(null);
+                    }}
+                  >
+                    {badge(i)}
+                    <span className="min-w-0 break-words">{r.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-          {state.pairs.length > 0 && (
-            <ul className="flex flex-col gap-1.5" aria-label="Tus uniones">
-              {state.pairs.map(([a, b]) => (
-                <li key={a} className="flex items-center gap-2 rounded-xl bg-[#f3f6fc] px-3 py-2 text-sm">
-                  <span className="flex-1">
-                    <strong>{label(item.left, a)}</strong> → {label(item.right, b)}
-                  </span>
-                  <button type="button" aria-label="Deshacer unión" className={btn("ghost", "min-h-9 px-2")} onClick={() => set.setPairs(state.pairs.filter(([x]) => x !== a))}>
-                    <X aria-hidden className="size-4" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="text-xs font-semibold text-[#4a5f7e]" aria-live="polite">
+            {state.pairs.length} de {item.left.length} unidas
+          </p>
         </div>
       );
     }

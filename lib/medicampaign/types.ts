@@ -312,8 +312,11 @@ export type McImport = {
   week_num: number;
   part: number;
   total_parts: number;
-  /** JSON tal cual se pegó (ya reparado). */
+  /** JSON tal cual se pegó (ya reparado). Vacío si vino incluido en la app (se vuelve a leer del archivo). */
   raw: string;
+  /** Si vino de public/contenido/campaign: ruta del archivo y hash del contenido aplicado. */
+  bundle?: string;
+  bundle_hash?: string;
   status: "aplicado" | "descartado";
   report: McImportReport;
   created_at: Timestamp;
