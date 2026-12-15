@@ -107,7 +107,7 @@ export function BoardView() {
         </EmptyState>
       ) : (
         <div className="flex flex-col gap-4">
-          <div role="group" aria-label="Filtros" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 desk:mx-0 desk:flex-wrap desk:px-0">
+          <div role="group" aria-label="Filtros" className="flex flex-wrap gap-1.5 desk:gap-2">
             {(
               [
                 ["todas", "Todas"],

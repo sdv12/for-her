@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "@/components/ui/Fold";
 import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -64,13 +65,7 @@ export function MateriasView() {
         </p>
 
         {materiasByYear().map(({ year, materias }) => (
-          <section key={year} aria-labelledby={`anio-${year}`} className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id={`anio-${year}`} className="text-xl font-semibold">
-                {YEAR_LABEL[year]}
-              </h2>
-              <p className="text-xs text-muted">También en este año: {OTRAS_MATERIAS[year].join(" · ")}</p>
-            </div>
+          <Fold key={year} id={`anio-${year}`} title={YEAR_LABEL[year]} aside={`También en este año: ${OTRAS_MATERIAS[year].join(" · ")}`} count={materias.length}>
             <ul className="grid gap-3 desk:grid-cols-2">
               {materias.map((m) => (
                 <li key={m.id}>
@@ -78,7 +73,7 @@ export function MateriasView() {
                 </li>
               ))}
             </ul>
-          </section>
+          </Fold>
         ))}
 
         <Card tone="sunken" className="text-sm text-muted">

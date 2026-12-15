@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "@/components/ui/Fold";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, ChevronRight, Circle } from "lucide-react";
@@ -29,8 +30,8 @@ export function ProgramaHeader({ actions }: { actions?: React.ReactNode }) {
   return (
     <>
       <PageHeader kicker="Planificar" title="Programa integrado" backHref="/mas" backLabel="Volver a Más" actions={actions} />
-      <nav aria-label="Vistas del programa" className="-mx-4 mb-6 overflow-x-auto px-4 desk:mx-0 desk:px-0">
-        <ul className="flex gap-1.5 pb-1">
+      <nav aria-label="Vistas del programa" className="mb-5 desk:mb-6">
+        <ul className="grid grid-cols-2 gap-1.5 desk:flex">
           {TABS.map((t) => {
             const active = tabActive(pathname, t.href);
             return (
@@ -39,7 +40,7 @@ export function ProgramaHeader({ actions }: { actions?: React.ReactNode }) {
                   href={t.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors",
+                    "flex min-h-10 items-center justify-center rounded-full px-3 text-center text-sm font-semibold transition-colors desk:inline-flex desk:min-h-11 desk:px-4 desk:whitespace-nowrap",
                     active ? "bg-ink text-surface" : "bg-sunken text-muted hover:text-ink",
                   )}
                 >
@@ -110,11 +111,8 @@ export function CaseLinks({ cases, played, max = 6, moreHref }: { cases: Clinica
 
 export function Section({ title, children, className, id }: { title: string; children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section aria-labelledby={id} className={cn("flex flex-col gap-3", className)}>
-      <h2 id={id} className="text-lg font-semibold">
-        {title}
-      </h2>
+    <Fold title={title} id={id} className={className} headingClassName="text-lg font-semibold">
       {children}
-    </section>
+    </Fold>
   );
 }

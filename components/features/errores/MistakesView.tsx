@@ -125,7 +125,7 @@ export function MistakesView({ openNew = false }: { openNew?: boolean }) {
                 Abiertos <span className="tabular text-muted">· {data.open.length}</span>
               </h2>
             </div>
-            <div role="group" aria-label="Filtrar por origen" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 desk:mx-0 desk:flex-wrap desk:px-0">
+            <div role="group" aria-label="Filtrar por origen" className="flex flex-wrap gap-1.5 desk:gap-2">
               {ORIGINS.map(([value, label]) => (
                 <Pill key={value} selected={origin === value} onClick={() => setOrigin(value)}>
                   {label}

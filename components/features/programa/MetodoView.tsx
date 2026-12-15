@@ -55,8 +55,24 @@ export function MetodoView() {
         </Section>
 
         <Section title="La semana tipo" id="semana">
-          <div className="overflow-x-auto rounded-card border border-line bg-surface">
-            <table className="w-full min-w-[32rem] text-left text-[15px]">
+          {/* Celular: un bloque por día (la tabla de tres columnas no entra a lo ancho). */}
+          <ul className="divide-y divide-line rounded-card border border-line bg-surface desk:hidden">
+            {SEMANA_TIPO.map((d) => (
+              <li key={d.day} className="px-3 py-2.5 text-sm">
+                <p className="font-semibold">{d.day}</p>
+                <p className="mt-0.5">
+                  <span className="text-muted">Mañana: </span>
+                  {d.morning}
+                </p>
+                <p>
+                  <span className="text-muted">Noche: </span>
+                  {d.night}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden rounded-card border border-line bg-surface desk:block">
+            <table className="w-full text-left text-[15px]">
               <caption className="sr-only">Qué se estudia cada día, a la mañana y a la noche</caption>
               <thead className="bg-sunken text-sm text-muted">
                 <tr>

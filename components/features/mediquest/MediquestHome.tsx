@@ -2,6 +2,8 @@
 
 import { edad } from "@/lib/mediquest/edad";
 import Image from "next/image";
+import { Fold } from "@/components/ui/Fold";
+import { DESKTOP_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import Link from "next/link";
 import { ArrowRight, Lock, Repeat, RotateCcw, Stethoscope } from "lucide-react";
 import { CASES } from "@/lib/cases";
@@ -15,17 +17,11 @@ import { confirmReset } from "./MissionPlayer";
 import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, Portrait } from "./ui";
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
-const NEXT_CAMPAIGNS = [
-  "Tuberculosis",
-  "Politraumatismo",
-  "Anemias",
-  "Cánceres de la mujer",
-  "Estados hipertensivos del embarazo",
-  "Fracturas",
-];
+const NEXT_CAMPAIGNS = ["Estados hipertensivos del embarazo", "Fracturas"];
 
 export function MediquestHome() {
   const db = useDB();
+  const isDesk = useMediaQuery(DESKTOP_QUERY);
   if (!db) return <GameShell>Cargando…</GameShell>;
   const p = progressOf(db);
   const queue = reviewQueue(p.mastery);
@@ -53,18 +49,10 @@ export function MediquestHome() {
 
         <div className="grid gap-5 desk:grid-cols-[minmax(0,1fr)_320px]">
           <div className="flex min-w-0 flex-col gap-5">
-            {CAMPAIGNS.map((c) => (
-              <LightPanel key={c.id} label={`Campaña ${c.title}`} className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <Chip tone="violet">Campaña</Chip>
-                    <h2 className="mt-1 font-display text-xl font-semibold desk:text-2xl">{c.title}</h2>
-                  </div>
-                  <div className="w-48">
-                    <p className="mb-1 text-xs font-bold text-[#4a5f7e]">Dominio de la campaña</p>
-                    <Bar value={masteryRatio(p.mastery, c.missions.flatMap(missionConcepts))} color="#2bb5a8" label={`Dominio de ${c.title}`} />
-                  </div>
-                </div>
+            {CAMPAIGNS.map((c) => {
+              const dominio = masteryRatio(p.mastery, c.missions.flatMap(missionConcepts));
+              const cards = (
+                <>
                 {c.missions.map((mid) => {
                   const m = MISSIONS[mid];
                   const st = p.missions[mid];
@@ -103,11 +91,34 @@ export function MediquestHome() {
                     </article>
                   );
                 })}
-                <p className="hidden items-center gap-2 text-sm text-[#4a5f7e] desk:flex">
-                  <Lock aria-hidden className="size-4" /> Las próximas misiones de la campaña se desbloquean a medida que se cargan y que dominás sus prerrequisitos.
-                </p>
-              </LightPanel>
-            ))}
+                </>
+              );
+              // Celular: cada campaña plegada (nombre, dominio y cantidad de casos); se abre la que se quiere jugar.
+              if (!isDesk)
+                return (
+                  <Fold key={c.id} tone="white" title={c.title} sub={`Dominio ${Math.round(dominio * 100)} %`} count={c.missions.length}>
+                    {cards}
+                  </Fold>
+                );
+              return (
+                <LightPanel key={c.id} label={`Campaña ${c.title}`} className="flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <Chip tone="violet">Campaña</Chip>
+                      <h2 className="mt-1 font-display text-xl font-semibold desk:text-2xl">{c.title}</h2>
+                    </div>
+                    <div className="w-48">
+                      <p className="mb-1 text-xs font-bold text-[#4a5f7e]">Dominio de la campaña</p>
+                      <Bar value={dominio} color="#2bb5a8" label={`Dominio de ${c.title}`} />
+                    </div>
+                  </div>
+                  {cards}
+                  <p className="flex items-center gap-2 text-sm text-[#4a5f7e]">
+                    <Lock aria-hidden className="size-4" /> Las próximas misiones de la campaña se desbloquean a medida que se cargan y que dominás sus prerrequisitos.
+                  </p>
+                </LightPanel>
+              );
+            })}
 
             <DarkPanel label="Próximas campañas">
               <h2 className="font-display text-lg font-semibold">Próximas campañas</h2>
@@ -123,7 +134,7 @@ export function MediquestHome() {
             </DarkPanel>
           </div>
 
-          <aside className="flex flex-col gap-5" aria-label="Repaso y conceptos">
+          <aside className="order-first flex flex-col gap-3 desk:order-none desk:gap-5" aria-label="Repaso y conceptos">
             <LightPanel label="Repaso del día">
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
                 <Repeat aria-hidden className="size-5" /> Repaso del día
@@ -138,7 +149,13 @@ export function MediquestHome() {
               </Link>
             </LightPanel>
 
-            <ConceptMap missions={CAMPAIGNS.flatMap((c) => c.missions).map((mid) => MISSIONS[mid])} mastery={p.mastery} />
+            {isDesk ? (
+              <ConceptMap missions={CAMPAIGNS.flatMap((c) => c.missions).map((mid) => MISSIONS[mid])} mastery={p.mastery} />
+            ) : (
+              <Fold tone="white" title="Mapa de conceptos" sub="Qué dominás de cada misión">
+                <ConceptMap missions={CAMPAIGNS.flatMap((c) => c.missions).map((mid) => MISSIONS[mid])} mastery={p.mastery} />
+              </Fold>
+            )}
 
             <DarkPanel label="Casos rápidos">
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold">

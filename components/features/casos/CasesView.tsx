@@ -111,36 +111,36 @@ export function CasesView({ initialEje = "", initialMateria = "" }: { initialEje
       />
 
       <div className="flex flex-col gap-5">
-        <Card className="flex flex-col gap-4 desk:flex-row desk:items-center">
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-honey-soft text-ink">
-            <Trophy aria-hidden className="size-6" />
+        <Card className="flex flex-wrap items-center gap-x-3 gap-y-3 p-4 desk:flex-nowrap desk:gap-4">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-honey-soft text-ink desk:size-12">
+            <Trophy aria-hidden className="size-5 desk:size-6" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-muted">Tu rango</p>
-            <p className="font-display text-2xl font-semibold tracking-[-0.02em]">{rank.title}</p>
+            <p className="font-display text-xl font-semibold tracking-[-0.02em] desk:text-2xl">{rank.title}</p>
             <ProgressBar label="Progreso al próximo rango" value={rank.progress} max={1} tone="honey" className="mt-2" />
             <p className="mt-1 text-xs text-muted">
               <span className="tabular">{xp}</span> de experiencia
               {rank.next ? ` · ${rank.next.at - xp} para ${rank.next.title}` : " · rango máximo"}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4 text-center desk:w-64">
+          <div className="grid w-full grid-cols-2 gap-4 text-center desk:w-64">
             <div>
-              <p className="tabular font-display text-3xl font-semibold">
+              <p className="tabular font-display text-2xl font-semibold desk:text-3xl">
                 {best.size}
                 <span className="text-lg text-muted">/{CASES.length}</span>
               </p>
               <p className="text-xs text-muted">casos resueltos</p>
             </div>
             <div>
-              <p className="tabular font-display text-3xl font-semibold">{[...best.values()].reduce((n, a) => n + a.stars_dx + a.stars_studies + a.stars_management, 0)}</p>
+              <p className="tabular font-display text-2xl font-semibold desk:text-3xl">{[...best.values()].reduce((n, a) => n + a.stars_dx + a.stars_studies + a.stars_management, 0)}</p>
               <p className="text-xs text-muted">estrellas</p>
             </div>
           </div>
         </Card>
 
         <section aria-label="Filtros" className="flex flex-col gap-3">
-          <div role="group" aria-label="Nivel" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 desk:mx-0 desk:flex-wrap desk:px-0">
+          <div role="group" aria-label="Nivel" className="flex flex-wrap gap-1.5 desk:gap-2">
             <Pill selected={f.level === 0} onClick={() => setF({ ...f, level: 0 })}>
               Todos los niveles
             </Pill>
@@ -205,7 +205,7 @@ export function CasesView({ initialEje = "", initialMateria = "" }: { initialEje
             </Button>
           </div>
         ) : (
-          <ul className="grid gap-3 desk:grid-cols-2">
+          <ul className="grid gap-2 desk:grid-cols-2 desk:gap-3">
             {list.slice(0, shown).map((c) => (
               <li key={c.id}>
                 <CaseCard c={c} best={best.get(c.id)} />
@@ -239,7 +239,7 @@ function CaseCard({ c, best }: { c: ClinicalCase; best: CaseAttempt | undefined 
   return (
     <Link
       href={`/casos/${c.id}`}
-      className="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-4 transition-colors hover:bg-sunken desk:p-5"
+      className="flex h-full flex-col gap-2 rounded-card border border-line bg-surface p-3 transition-colors hover:bg-sunken desk:gap-3 desk:p-5"
     >
       <div className="flex items-start gap-3">
         <PatientIcon patient={c.patient} />
@@ -251,7 +251,7 @@ function CaseCard({ c, best }: { c: ClinicalCase; best: CaseAttempt | undefined 
         </div>
         <Chip tone={c.level >= 3 ? "accent" : "neutral"}>{LEVEL_LABEL[c.level]}</Chip>
       </div>
-      <p className="line-clamp-2 text-sm text-ink/85">{c.intro}</p>
+      <p className="line-clamp-1 text-sm text-ink/85 desk:line-clamp-2">{c.intro}</p>
       <div className="mt-auto flex flex-wrap items-center gap-2">
         <Chip tone={c.frequency === "raro" || c.frequency === "poco-frecuente" ? "honey" : "sage"}>{FREQUENCY_LABEL[c.frequency]}</Chip>
         {best ? (

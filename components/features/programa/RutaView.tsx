@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "@/components/ui/Fold";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarPlus, ChevronDown, Moon, RotateCcw, Stethoscope, Sun } from "lucide-react";
@@ -50,10 +51,7 @@ export function RutaView() {
     <>
       <ProgramaHeader />
       <div className="flex flex-col gap-7">
-        <section aria-labelledby="fases" className="flex flex-col gap-3">
-          <h2 id="fases" className="text-xl font-semibold">
-            Cuatro fases, un primer ciclo de 12 semanas
-          </h2>
+        <Fold id="fases" title="Cuatro fases, un primer ciclo de 12 semanas" count={FASES.length}>
           <ol className="grid gap-3 desk:grid-cols-4">
             {FASES.map((f) => (
               <li key={f.num} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
@@ -71,7 +69,7 @@ export function RutaView() {
             ))}
           </ol>
           <p className="text-sm text-muted">Después se repite con más profundidad, priorizando errores y temas débiles.</p>
-        </section>
+        </Fold>
 
         <Card className="flex flex-col gap-4 p-5 desk:p-6">
           {db && start && pos && !moving ? (

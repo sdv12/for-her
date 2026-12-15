@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "@/components/ui/Fold";
 import { useMemo } from "react";
 import Link from "next/link";
 import { Lightbulb } from "lucide-react";
@@ -38,10 +39,7 @@ export function EjesView() {
           </div>
         </Card>
 
-        <section aria-labelledby="ejes" className="flex flex-col gap-3">
-          <h2 id="ejes" className="text-xl font-semibold">
-            Diez ejes clínicos integradores
-          </h2>
+        <Fold id="ejes" title="Diez ejes clínicos integradores" count={EJES_PRINCIPALES.length} defaultOpen>
           <ul className="grid gap-3 desk:grid-cols-2">
             {EJES_PRINCIPALES.map((e) => (
               <li key={e.id}>
@@ -49,15 +47,9 @@ export function EjesView() {
               </li>
             ))}
           </ul>
-        </section>
+        </Fold>
 
-        <section aria-labelledby="complementarios" className="flex flex-col gap-3">
-          <div>
-            <h2 id="complementarios" className="text-xl font-semibold">
-              Problemas complementarios
-            </h2>
-            <p className="text-sm text-muted">Para que el estudio no quede concentrado solo en diabetes, infecciones y enfermedad cardiovascular.</p>
-          </div>
+        <Fold id="complementarios" title="Problemas complementarios" sub="Para que el estudio no quede concentrado solo en diabetes, infecciones y enfermedad cardiovascular." count={COMPLEMENTARIOS.length}>
           <ul className="grid gap-3 desk:grid-cols-2">
             {COMPLEMENTARIOS.map((e) => (
               <li key={e.id}>
@@ -65,7 +57,7 @@ export function EjesView() {
               </li>
             ))}
           </ul>
-        </section>
+        </Fold>
 
         <p className="text-xs text-muted">
           La priorización es orientativa: responde al potencial de integración, no a una estadística de preguntas de examen. Validala con los programas y

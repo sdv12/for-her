@@ -47,7 +47,7 @@ export function MobileBoard({ columns, onOpen, onMove }: Props) {
           {tab === "dominado" ? "Lo que domines va a aparecer acá." : `No hay tareas en ${STATUS_LABEL[tab]}.`}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2">
           {items.map((item) => {
             const next = neighborStatus(item.task.status, 1);
             const prev = neighborStatus(item.task.status, -1);
@@ -56,15 +56,15 @@ export function MobileBoard({ columns, onOpen, onMove }: Props) {
                 <TaskCard
                   item={item}
                   onOpen={() => onOpen(item.task.id)}
-                  className="p-4"
+                  className="p-3"
                   footer={
                     next ? (
-                      <Button variant="secondary" className="mt-3 w-full justify-between" onClick={() => onMove(item.task.id, next)}>
+                      <Button variant="secondary" className="mt-2 min-h-9 w-full justify-between py-1 text-sm" onClick={() => onMove(item.task.id, next)}>
                         Pasar a {STATUS_LABEL[next]} <ArrowRight aria-hidden />
                       </Button>
                     ) : (
                       prev && (
-                        <Button variant="ghost" className="mt-3 w-full justify-between text-muted" onClick={() => onMove(item.task.id, prev)}>
+                        <Button variant="ghost" className="mt-2 min-h-9 w-full justify-between py-1 text-sm text-muted" onClick={() => onMove(item.task.id, prev)}>
                           <ArrowLeft aria-hidden /> Volver a {STATUS_LABEL[prev]}
                         </Button>
                       )

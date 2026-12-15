@@ -129,7 +129,7 @@ function Game({ c, round, onRetry }: { c: ClinicalCase; round: number; onRetry: 
     <>
       <PageHeader kicker={`Caso clínico · ${LEVEL_LABEL[c.level]}`} title={patientLabel(c.patient)} backHref="/casos/rapidos" backLabel="Volver a casos rápidos" />
 
-      <ol aria-label="Etapas del caso" className="-mx-4 mb-5 flex gap-1.5 overflow-x-auto px-4 pb-1 desk:mx-0 desk:flex-wrap desk:px-0">
+      <ol aria-label="Etapas del caso" className="mb-5 flex flex-wrap gap-1.5">
         {STEPS.map((s, i) => {
           const Icon = s.icon;
           return (

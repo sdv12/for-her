@@ -48,6 +48,8 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Ninguna pantalla se corre de costado: si algo se pasa de ancho, se recorta en vez de habilitar scroll horizontal. */
+    overflow-x: clip;
   }
 
   body {
@@ -55,6 +57,22 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    /* Palabras o enlaces largos parten la línea en vez de empujar el ancho. */
+    overflow-wrap: break-word;
+  }
+
+  /* Celular: todo lo medido en rem (letras, espacios, botones) un poco más chico para que entre más por pantalla.
+     Los campos de texto quedan en 16 px: con menos, el iPhone hace zoom al escribir. */
+  @media (max-width: 859.98px) {
+    html {
+      font-size: 93.75%;
+    }
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
   }
 
   h1,

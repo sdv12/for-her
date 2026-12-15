@@ -16,6 +16,8 @@ import { FACET_LABEL, type Facet } from "@/lib/medicampaign/types";
 import { applyCampaignImport, campaignOf } from "@/lib/mock/actions/medicampaign";
 import { CONTEXT_PROMPT, weekPrompt } from "@/lib/medicampaign/prompts";
 import { useDB } from "@/lib/mock/store";
+import { Fold } from "@/components/ui/Fold";
+import { DESKTOP_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { GOLD } from "./nodes";
 import { PlayerFooter } from "./PlayerFooter";
 
@@ -28,6 +30,7 @@ function Title({ children }: { children: React.ReactNode }) {
 
 export function Briefing({ num: numProp }: { num?: number }) {
   const db = useDB();
+  const isDesk = useMediaQuery(DESKTOP_QUERY);
   const toast = useToast();
   const router = useRouter();
   const state = campaignOf(db);
@@ -104,7 +107,8 @@ export function Briefing({ num: numProp }: { num?: number }) {
       </header>
 
       <div className="grid gap-4 wide:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-4">
+        {isDesk ? (
+          <div className="flex flex-col gap-4">
           <DarkPanel label="Temas troncales">
             <Title>Temas troncales</Title>
             <ul className="flex flex-col gap-2">
@@ -144,7 +148,52 @@ export function Briefing({ num: numProp }: { num?: number }) {
             <Title>Misión secundaria · Tip ForHer</Title>
             <p className="text-[15px] text-[#dbe6f7]">{week.tip}</p>
           </DarkPanel>
-        </div>
+          </div>
+        ) : (
+          <Fold tone="dark" title="Lo que entra esta semana" sub="Temas troncales, patologías, materias, plantilla y misión secundaria">
+            <div className="flex flex-col gap-3">
+          <DarkPanel label="Temas troncales">
+            <Title>Temas troncales</Title>
+            <ul className="flex flex-col gap-2">
+              {week.troncales.map((tr, i) => (
+                <li key={i} className="flex gap-2.5 text-[15px] text-[#dbe6f7]">
+                  <span aria-hidden className="mt-1.5 size-3 shrink-0 rotate-45 rounded-[2px]" style={{ background: DOT[tr.prioridad] }} />
+                  <span>
+                    <span className="sr-only">{tr.prioridad}: </span>
+                    {tr.texto}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </DarkPanel>
+          <div className="grid gap-4 desk:grid-cols-2">
+            <DarkPanel label="Patologías">
+              <Title>Patologías</Title>
+              <ul className="flex flex-col gap-1.5 text-[15px]">
+                {week.patologias.map((s) => (
+                  <li key={s}>
+                    {seedNode(s)?.title ?? s}
+                    {seedNode(s)?.level && <span className="ml-1.5 text-xs text-[#a9bcdb]">N{seedNode(s)!.level}</span>}
+                  </li>
+                ))}
+              </ul>
+            </DarkPanel>
+            <DarkPanel label="Materias activas">
+              <Title>Materias activas</Title>
+              <p className="text-[15px] text-[#dbe6f7]">{week.materias_activas.join(" · ")}</p>
+            </DarkPanel>
+          </div>
+          <DarkPanel label="Plantilla DFDCT">
+            <Title>Plantilla DFDCT de la semana</Title>
+            <p className="text-[15px] text-[#dbe6f7]">{week.dfdct_example}</p>
+          </DarkPanel>
+          <DarkPanel label="Misión secundaria" className="border-[#e7b54a]/50">
+            <Title>Misión secundaria · Tip ForHer</Title>
+            <p className="text-[15px] text-[#dbe6f7]">{week.tip}</p>
+          </DarkPanel>
+            </div>
+          </Fold>
+        )}
 
         <div className="flex flex-col gap-4">
           <DarkPanel label="Contenido de la semana">

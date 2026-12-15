@@ -134,7 +134,7 @@ export function QuestionsView({ openNew }: { openNew: boolean }) {
                 className="min-h-11 w-full rounded-full border border-line bg-surface pr-4 pl-10 text-[15px] text-ink placeholder:text-muted focus-visible:border-accent-text focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:outline-none"
               />
             </div>
-            <div role="group" aria-label="Filtros" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 desk:mx-0 desk:flex-wrap desk:px-0">
+            <div role="group" aria-label="Filtros" className="flex flex-wrap gap-1.5 desk:gap-2">
               <Pill selected={onlyHigh} onClick={() => setOnlyHigh((v) => !v)}>
                 Solo prioridad alta
               </Pill>

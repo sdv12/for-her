@@ -42,7 +42,7 @@ export function Pill({
       type={type}
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold whitespace-nowrap",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap desk:min-h-11 desk:gap-2 desk:px-4",
         "transition-colors duration-150",
         selected
           ? "border-ink bg-ink text-canvas"

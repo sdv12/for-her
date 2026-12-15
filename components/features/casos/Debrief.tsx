@@ -119,7 +119,7 @@ export function Debrief({ c, outcome, picks, onRetry }: { c: ClinicalCase; outco
         </p>
       </Card>
 
-      <div role="tablist" aria-label="Secciones de la resolución" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 desk:mx-0 desk:px-0">
+      <div role="tablist" aria-label="Secciones de la resolución" className="flex flex-wrap gap-1.5">
         {TABS.filter((t) => t.id !== "tribunal" || !!c.debrief.tribunal?.length).map((t) => (
           <button
             key={t.id}
