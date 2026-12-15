@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.50.1 — 2026-12-14
+
+- **Sin conexión:** ahora se guardan las 20 misiones de MediQuest y los retratos de los pacientes al instalar la app, aunque nunca las hayas abierto con internet.
+- Dice «1 año» en vez de «1 años», y los mensajes de la familia y de enfermería muestran «Familiar» y «Enfermería».
+
 ## v0.50.0 — 2026-12-14
 
 - **Cinco campañas nuevas de MediQuest, completas en ocho actos:** 16.1 Enfermedad renal crónica (Andrés, 58 años), 17.1 Asma (Camila, 21 años: no le alcanza el aire), 18.1 Infecciones respiratorias en pediatría (Francesca, 16 meses: respira rápido), 19.1 Bases de oncología (Carlos, 74 años: tos, sangre y 8 kilos menos) y 20.1 Cánceres de la mujer (Laura, 42 años: un bulto en la mama). Cada una con desafíos, debates, escaleras del porqué y oral final con el Dr. Vega.
