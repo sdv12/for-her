@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.51.1 — 2026-12-15
+
+- **Misiones en la compu:** en pantallas medianas (como 1280 px) la escena ocupa todo el ancho y el concepto clave va debajo; en pantallas grandes sigue en tres columnas. El nombre de la campaña ya no se aplasta.
+
 ## v0.51.0 — 2026-12-15
 
 - **El contenido de la campaña viene incluido en la app:** las semanas 1 a 5 se cargan solas al abrirla, en cualquier dispositivo y sin internet. Ya no hace falta pegar ni subir el JSON (sigue estando, como opción).
