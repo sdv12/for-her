@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.52.0 — 2026-12-15
+
+- **Celular sin scroll horizontal** en ninguna pantalla: los filtros y las pestañas bajan de línea en vez de correrse al costado.
+- **Menos scroll vertical:** las secciones largas (Programa, campañas de MediQuest, mapa de conceptos, «Lo que entra esta semana») son acordeones que se abren al tocarlos. En la compu se ven como antes.
+- **Letra un poco más chica en el celular**; los campos de texto quedan en 16 px para que no haga zoom.
+- La semana tipo del Método es una lista por día; tarjetas del Tablero y de Casos rápidos más compactas.
+
 ## v0.51.1 — 2026-12-15
 
 - **Misiones en la compu:** en pantallas medianas (como 1280 px) la escena ocupa todo el ancho y el concepto clave va debajo; en pantallas grandes sigue en tres columnas. El nombre de la campaña ya no se aplasta.
