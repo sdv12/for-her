@@ -6,6 +6,7 @@
  * baldosas de colores, progreso por actos, pista violeta y rendimiento.
  */
 
+import { edad } from "@/lib/mediquest/edad";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, Lightbulb, Lock, RotateCcw, Sparkles, Target, Trophy } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -160,7 +161,7 @@ export function CaseBanner({ mission, st }: { mission: Mission; st: MissionState
         Caso clínico {mission.code}
       </span>
       <p className="min-w-60 flex-1 font-display text-lg font-semibold">
-        {mission.patient.name}, {mission.patient.age} años · Acto {toRoman(actNumber(mission, st.act))}: {act.title}
+        {mission.patient.name}, {edad(mission.patient.age)} · Acto {toRoman(actNumber(mission, st.act))}: {act.title}
       </p>
       <span className="inline-flex items-center gap-2 rounded-xl bg-[#d4e3ff] px-3 py-2 text-sm font-extrabold text-[#1e56b8]">
         <Target aria-hidden className="size-[18px]" />

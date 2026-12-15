@@ -1,5 +1,6 @@
 "use client";
 
+import { edad } from "@/lib/mediquest/edad";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Check, ClipboardList, Lock, RotateCcw } from "lucide-react";
@@ -151,7 +152,7 @@ export function MissionPlayer({ id }: { id: string }) {
 
             <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)] desk:gap-3 wide:grid-cols-[240px_minmax(0,1.3fr)_minmax(0,1fr)]">
               <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
-                <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${mission.patient.age} años`} />
+                <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${edad(mission.patient.age)}`} />
               </div>
               <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
               <TeamPanel team={teamTexts(scene, st)} />
@@ -222,7 +223,7 @@ function MissionIntro({ mission }: { mission: Mission }) {
         </Link>
         <div className="flex flex-col gap-5 desk:flex-row">
           <div className="w-44 shrink-0 overflow-hidden rounded-[18px]">
-            <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${mission.patient.age} años`} />
+            <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${edad(mission.patient.age)}`} />
           </div>
           <div className="flex flex-col gap-3">
             {campaign && <Chip tone="violet">Campaña: {campaign.title}</Chip>}
@@ -345,7 +346,7 @@ function SceneBody(p: SceneProps) {
         <div className="flex flex-col gap-3">
           {scene.lines.map((l, i) => (
             <div key={i} className="rounded-xl bg-[#f3f6fc] px-3 py-2 text-[15px]">
-              <strong>{l.speaker === "paciente" ? mission.patient.name : l.speaker === "vega" ? "Dr. Vega" : l.speaker === "nico" ? "Nico" : l.speaker === "sofia" ? "Sofía" : l.speaker}:</strong>{" "}
+              <strong>{l.speaker === "paciente" ? mission.patient.name : SPEAKERS[l.speaker].name}:</strong>{" "}
               {l.text}
             </div>
           ))}

@@ -29,6 +29,17 @@ const PAGES = [
   "/casos/mision/m71-tomas",
   "/casos/mision/m81-roberto",
   "/casos/mision/m91-agustina",
+  "/casos/mision/m101-javier",
+  "/casos/mision/m111-facundo",
+  "/casos/mision/m121-ramon",
+  "/casos/mision/m131-patricia",
+  "/casos/mision/m141-gabriel",
+  "/casos/mision/m151-carmen",
+  "/casos/mision/m161-andres",
+  "/casos/mision/m171-camila",
+  "/casos/mision/m181-francesca",
+  "/casos/mision/m191-carlos",
+  "/casos/mision/m201-laura",
   "/programa",
   "/programa/materias",
   "/programa/ruta",
@@ -40,7 +51,15 @@ const PAGES = [
   "/mas",
   "/ajustes",
 ];
-const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png"];
+// Retratos de los pacientes de las misiones (public/pacientes): pesan unos 10 KB cada uno.
+const AVATARS = ["agustina-22", "andres-58", "camila-21", "carlos-74", "carmen-68", "elena-79", "facundo-28", "fernando-53", "florencia-29", "francesca-2", "gabriel-54", "ignacio-46", "javier-35", "joaquin-4", "laura-42", "marta-51", "patricia-47", "ramon-72", "roberto-63", "tomas-24"];
+const FILES = [
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-512.png",
+  ...AVATARS.map((a) => `/pacientes/${a}.webp`),
+];
 
 // Netlify mete un comentario promocional dentro del <head>; React 19 lo ve como un nodo de más
 // y descarta el HTML del servidor (error #418). Se saca antes de entregar la página.
@@ -60,6 +79,13 @@ const pageKey = (url) => {
 async function cacheAssetsFrom(cache, html) {
   const urls = new Set();
   for (const m of html.matchAll(/["'(](\/_next\/static\/[^"'()\s\\]+)/g)) urls.add(m[1]);
+  // Retratos de pacientes (next/image): se guarda el archivo original para mostrarlo sin conexión.
+  for (const m of html.matchAll(/\/_next\/image\?url=([^&"'\s\\]+)/g)) {
+    try {
+      const src = decodeURIComponent(m[1]);
+      if (src.startsWith("/")) urls.add(src);
+    } catch {}
+  }
   await Promise.all(
     [...urls].map(async (url) => {
       if (await cache.match(url)) return;
@@ -127,6 +153,24 @@ self.addEventListener("fetch", (event) => {
           return res;
         } catch {
           return (await cache.match(key)) || (await cache.match("/hoy")) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Imágenes optimizadas: internet primero; sin conexión, la copia guardada o el archivo original.
+  if (url.pathname === "/_next/image") {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const src = url.searchParams.get("url") || "";
+        try {
+          const res = await fetch(req);
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        } catch {
+          return (await cache.match(req)) || (src.startsWith("/") && (await cache.match(src))) || Response.error();
         }
       })(),
     );
