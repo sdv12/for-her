@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.51.0 — 2026-12-15
+
+- **El contenido de la campaña viene incluido en la app:** las semanas 1 a 5 se cargan solas al abrirla, en cualquier dispositivo y sin internet. Ya no hace falta pegar ni subir el JSON (sigue estando, como opción).
+- **Subir .json** ya no deja los archivos en gris en Android.
+- **Misiones en el celular:** sin scroll horizontal, encabezado más corto, el desafío primero y el resto (historia clínica, equipo, escenas, progreso y temas) en pestañas.
+- **Unir:** dos columnas lado a lado; cada pareja con su color y número.
+- **Casos:** tarjetas compactas en el celular, y los casos rápidos de a 24 con «Ver más».
+
 ## v0.50.1 — 2026-12-14
 
 - **Sin conexión:** ahora se guardan las 20 misiones de MediQuest y los retratos de los pacientes al instalar la app, aunque nunca las hayas abierto con internet.
