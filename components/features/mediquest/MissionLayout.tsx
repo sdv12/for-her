@@ -80,12 +80,12 @@ export function MissionHeader({ mission, st, xp, player, onGo, onReset }: { miss
   ].sort((a, b) => a.n - b.n);
 
   return (
-    <header className="flex flex-wrap items-center gap-x-2 gap-y-2.5 desk:gap-x-3 desk:gap-y-3 wide:flex-nowrap">
+    <header className="flex flex-wrap items-center gap-x-2 gap-y-2.5 desk:gap-x-3 desk:gap-y-3 min-[1600px]:flex-nowrap">
       <Link href="/casos" aria-label="Volver a MediQuest" className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#24407a] bg-[#12234a] text-[#ffffff] hover:bg-[#17306a]">
         <ArrowLeft aria-hidden className="size-5" />
       </Link>
       {campaign && (
-        <div title={`Campaña: ${campaign.title}`} className="flex min-w-0 flex-1 basis-0 items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-3 py-2.5 text-sm font-bold desk:flex-none desk:basis-auto desk:px-4 desk:text-base wide:flex-1">
+        <div title={`Campaña: ${campaign.title}`} className="flex min-w-0 flex-1 basis-0 items-center gap-2 rounded-[14px] border border-[#3b2f8f] bg-[#241d63] px-3 py-2.5 text-sm font-bold desk:max-w-full desk:flex-none desk:basis-auto desk:px-4 desk:text-base min-[1600px]:flex-1 min-[1600px]:basis-0">
           <Target aria-hidden className="size-5 shrink-0 text-[#b9a8ff]" />
           <span className="truncate">Campaña: {campaign.title}</span>
         </div>

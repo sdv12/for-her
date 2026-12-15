@@ -221,28 +221,32 @@ export function MissionPlayer({ id }: { id: string }) {
       <MissionHeader mission={mission} st={st} xp={progressData.xp} player={db.profile.display_name?.trim() || "Vos"} onGo={go} onReset={() => confirmReset(id)} />
 
       <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start wide:grid-cols-[minmax(0,1fr)_360px] wide:gap-5">
-        <div className="flex min-w-0 flex-col gap-4">
-          {/* El caso en un solo bloque claro (en la compu): franja, paciente, historia clínica y equipo.
-              En celular el bloque se disuelve y la historia y el equipo van después del desafío. */}
-          <div className="contents desk:flex desk:flex-col desk:gap-3 desk:rounded-[22px] desk:bg-[#e3ebfb] desk:p-3 desk:shadow-[0_10px_30px_rgba(5,12,30,0.35)]">
+        {/* El reparto se decide por el ancho real de esta columna (container queries), no por el de la pantalla:
+            con la barra lateral y la columna derecha, una pantalla de 1280 px deja poco lugar. */}
+        <div className="@container flex min-w-0 flex-col gap-4">
+          {/* El caso en un solo bloque claro: franja, paciente, historia clínica y equipo. */}
+          <div className="flex flex-col gap-3 rounded-[22px] bg-[#e3ebfb] p-3 shadow-[0_10px_30px_rgba(5,12,30,0.35)]">
             <CaseBanner mission={mission} st={st} />
 
-            <div className="order-2 grid gap-4 desk:order-none desk:grid-cols-[170px_minmax(0,1.2fr)_minmax(0,1fr)] desk:gap-3 wide:grid-cols-[240px_minmax(0,1.3fr)_minmax(0,1fr)]">
-              <div className="hidden overflow-hidden rounded-[18px] bg-[#cfe0f5] desk:flex desk:flex-col desk:justify-end">
+            <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 @min-[56rem]:grid-cols-[240px_minmax(0,1.3fr)_minmax(0,1fr)]">
+              <div className="flex flex-col justify-end overflow-hidden rounded-[18px] bg-[#cfe0f5]">
                 <PatientIllustration look={mission.patient.look} avatar={mission.patient.avatar} label={`${mission.patient.name}, ${edad(mission.patient.age)}`} />
               </div>
               <ClinicalHistory mission={mission} st={st} onWhy={onWhy} />
-              <TeamPanel team={teamTexts(scene, st)} />
+              {/* Angosto: el equipo va abajo, los tres en fila. Ancho: columna propia. */}
+              <div className="col-span-2 @min-[56rem]:col-span-1 [&>section]:grid [&>section]:grid-cols-1 @min-[40rem]:[&>section]:grid-cols-3 @min-[56rem]:[&>section]:grid-cols-1">
+                <TeamPanel team={teamTexts(scene, st)} />
+              </div>
             </div>
           </div>
 
-          {/* Desafío y concepto clave, lado a lado en la compu. */}
-          <div className="order-1 grid gap-4 desk:order-none desk:grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] wide:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] wide:gap-5 desk:items-start">
+          {/* Desafío y concepto clave: lado a lado solo si la columna es ancha; si no, el concepto va abajo. */}
+          <div className="grid items-start gap-4 @min-[56rem]:grid-cols-[minmax(0,1.7fr)_minmax(300px,1fr)] @min-[56rem]:gap-5">
             {scenePanel}
             <ConceptCard conceptId={key.id} resolved={key.resolved} scene={scene} patient={mission.patient.name} />
           </div>
 
-          <div className="order-3 desk:order-none">
+          <div>
             <SceneTiles mission={mission} st={st} onGo={go} />
           </div>
         </div>
