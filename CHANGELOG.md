@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.53.0 — 2026-12-17
+
+- **Nueve campañas nuevas de MediQuest, completas en ocho actos** (29 en total): 21.1 Estados hipertensivos del embarazo (Carolina), 22.1 Fracturas (Beatriz), 23.1 VIH (Diego), 24.1 Trombosis y TEP (Isabella), 25.1 Tiroides (Valeria), 26.1 Dengue y otras arbovirosis (Santiago), 27.1 Chagas (Luciana), 28.1 Meningitis y encefalitis (Gonzalo) y 29.1 Hemorragias obstétricas (Micaela). Todas disponibles sin conexión.
+- **Opciones mezcladas:** en todas las misiones, las respuestas correctas ya no aparecen primero, y en «unir» la columna derecha ya no coincide con la izquierda.
+
 ## v0.52.0 — 2026-12-15
 
 - **Celular sin scroll horizontal** en ninguna pantalla: los filtros y las pestañas bajan de línea en vez de correrse al costado.

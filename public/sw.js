@@ -45,6 +45,10 @@ const PAGES = [
   "/casos/mision/m231-diego",
   "/casos/mision/m241-isabella",
   "/casos/mision/m251-valeria",
+  "/casos/mision/m261-santiago",
+  "/casos/mision/m271-luciana",
+  "/casos/mision/m281-gonzalo",
+  "/casos/mision/m291-micaela",
   "/programa",
   "/programa/materias",
   "/programa/ruta",
@@ -57,7 +61,7 @@ const PAGES = [
   "/ajustes",
 ];
 // Retratos de los pacientes de las misiones (public/pacientes): pesan unos 10 KB cada uno.
-const AVATARS = ["agustina-22", "andres-58", "camila-21", "carlos-74", "carmen-68", "elena-79", "facundo-28", "fernando-53", "florencia-29", "francesca-2", "gabriel-54", "ignacio-46", "javier-35", "joaquin-4", "laura-42", "marta-51", "patricia-47", "ramon-72", "roberto-63", "tomas-24", "carolina-38", "beatriz-70", "diego-33", "isabella-27", "valeria-43"];
+const AVATARS = ["agustina-22", "andres-58", "camila-21", "carlos-74", "carmen-68", "elena-79", "facundo-28", "fernando-53", "florencia-29", "francesca-2", "gabriel-54", "ignacio-46", "javier-35", "joaquin-4", "laura-42", "marta-51", "patricia-47", "ramon-72", "roberto-63", "tomas-24", "carolina-38", "beatriz-70", "diego-33", "isabella-27", "valeria-43", "santiago-36", "luciana-55", "gonzalo-19", "sofia-32"];
 const FILES = [
   "/manifest.webmanifest",
   "/icons/icon-192.png",
