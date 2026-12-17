@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.54.0 — 2026-12-17
+
+- **Cuatro campañas nuevas de MediQuest, completas en ocho actos** (33 en total): 30.1 Epilepsia y crisis convulsivas (Bruno), 31.1 Infección urinaria (Julieta), 32.1 Úlcera péptica y Helicobacter pylori (Josefina) y 33.1 Hepatitis virales y tóxicas (Hernán). Disponibles sin conexión.
+
 ## v0.53.0 — 2026-12-17
 
 - **Nueve campañas nuevas de MediQuest, completas en ocho actos** (29 en total): 21.1 Estados hipertensivos del embarazo (Carolina), 22.1 Fracturas (Beatriz), 23.1 VIH (Diego), 24.1 Trombosis y TEP (Isabella), 25.1 Tiroides (Valeria), 26.1 Dengue y otras arbovirosis (Santiago), 27.1 Chagas (Luciana), 28.1 Meningitis y encefalitis (Gonzalo) y 29.1 Hemorragias obstétricas (Micaela). Todas disponibles sin conexión.

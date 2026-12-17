@@ -17,7 +17,7 @@ import { confirmReset } from "./MissionPlayer";
 import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, Portrait } from "./ui";
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
-const NEXT_CAMPAIGNS = ["Epilepsia y crisis convulsivas", "Infección urinaria", "Úlcera péptica y Helicobacter pylori", "Hepatitis virales"];
+const NEXT_CAMPAIGNS = ["Patología biliar y pancreatitis", "Lesión renal aguda", "Delirium y síndrome confusional", "Anticoncepción"];
 
 export function MediquestHome() {
   const db = useDB();
