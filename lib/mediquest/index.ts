@@ -20,9 +20,14 @@ import { ASMA } from "./content/asma";
 import { IRA } from "./content/ira";
 import { ONCO } from "./content/onco";
 import { MUJER } from "./content/mujer";
+import { PREECLAMPSIA } from "./content/preeclampsia";
+import { FRACTURAS } from "./content/fracturas";
+import { VIH } from "./content/vih";
+import { TEV } from "./content/tev";
+import { TIROIDES } from "./content/tiroides";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER, PREECLAMPSIA, FRACTURAS, VIH, TEV, TIROIDES];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 

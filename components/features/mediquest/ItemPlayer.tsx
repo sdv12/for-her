@@ -312,7 +312,7 @@ function AnswerArea({ item, state, set }: { item: Item; state: AreaState; set: A
         );
       return (
         <div role="group" aria-label="Opciones" className="flex flex-col gap-2">
-          {item.options.map((o) => {
+          {seededShuffle(item.options, item.id).map((o) => {
             const on = state.selected.includes(o.id);
             return (
               <button key={o.id} type="button" aria-pressed={on} className={choice(on)} onClick={() => set.setSelected(item.multiple ? (on ? state.selected.filter((x) => x !== o.id) : [...state.selected, o.id]) : [o.id])}>
@@ -424,7 +424,7 @@ function AnswerArea({ item, state, set }: { item: Item; state: AreaState; set: A
               })}
             </div>
             <div role="group" aria-label="Columna derecha" className="flex min-w-0 flex-col gap-1.5">
-              {item.right.map((r) => {
+              {seededShuffle(item.right, item.id).map((r) => {
                 const i = pairOfRight.get(r.id);
                 return (
                   <button
@@ -494,7 +494,7 @@ function AnswerArea({ item, state, set }: { item: Item; state: AreaState; set: A
       return (
         <>
           <div role="group" aria-label="Opciones" className="flex flex-col gap-1.5">
-            {item.options.map((o) => {
+            {seededShuffle(item.options, item.id).map((o) => {
               const on = state.selected.includes(o.id);
               return (
                 <button key={o.id} type="button" aria-pressed={on} className={choice(on)} onClick={() => set.setSelected(on ? state.selected.filter((x) => x !== o.id) : [...state.selected, o.id])}>
