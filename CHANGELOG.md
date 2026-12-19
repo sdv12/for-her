@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.55.0 — 2026-12-19
+
+- **Cinco campañas nuevas de MediQuest, completas en ocho actos** (38 en total): 34.1 Patología biliar y pancreatitis (Mónica), 35.1 Lesión renal aguda (Rodolfo), 36.1 Delirium, demencias y abstinencia (Nélida), 37.1 Anticoncepción (Abril) y 38.1 Exantemas e inmunoprevenibles (Clara). Disponibles sin conexión.
+
 ## v0.54.0 — 2026-12-17
 
 - **Cuatro campañas nuevas de MediQuest, completas en ocho actos** (33 en total): 30.1 Epilepsia y crisis convulsivas (Bruno), 31.1 Infección urinaria (Julieta), 32.1 Úlcera péptica y Helicobacter pylori (Josefina) y 33.1 Hepatitis virales y tóxicas (Hernán). Disponibles sin conexión.

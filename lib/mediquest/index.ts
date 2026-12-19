@@ -33,9 +33,14 @@ import { EPILEPSIA } from "./content/epilepsia";
 import { URINARIA } from "./content/urinaria";
 import { ULCERA } from "./content/ulcera";
 import { HEPATITIS } from "./content/hepatitis";
+import { BILIAR } from "./content/biliar";
+import { LRA } from "./content/lra";
+import { DELIRIUM } from "./content/delirium";
+import { ANTICONCEPCION } from "./content/anticoncepcion";
+import { EXANTEMAS } from "./content/exantemas";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER, PREECLAMPSIA, FRACTURAS, VIH, TEV, TIROIDES, DENGUE, CHAGAS, MENINGITIS, HEMORRAGIAS, EPILEPSIA, URINARIA, ULCERA, HEPATITIS];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER, PREECLAMPSIA, FRACTURAS, VIH, TEV, TIROIDES, DENGUE, CHAGAS, MENINGITIS, HEMORRAGIAS, EPILEPSIA, URINARIA, ULCERA, HEPATITIS, BILIAR, LRA, DELIRIUM, ANTICONCEPCION, EXANTEMAS];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 
