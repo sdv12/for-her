@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.56.0 — 2026-12-22
+
+- **Cinco campañas nuevas de MediQuest, completas en ocho actos** (43 en total): 39.1 Artritis y dolor articular (Silvia), 40.1 Ojo rojo y glaucoma (Héctor), 41.1 Traumatismo de cráneo (Valentín), 42.1 Depresión (Ricardo) y 43.1 Anafilaxia (Lautaro). Disponibles sin conexión.
+
 ## v0.55.0 — 2026-12-19
 
 - **Cinco campañas nuevas de MediQuest, completas en ocho actos** (38 en total): 34.1 Patología biliar y pancreatitis (Mónica), 35.1 Lesión renal aguda (Rodolfo), 36.1 Delirium, demencias y abstinencia (Nélida), 37.1 Anticoncepción (Abril) y 38.1 Exantemas e inmunoprevenibles (Clara). Disponibles sin conexión.
