@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Check, ChevronDown, Stethoscope } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronDown, Gavel, Stethoscope } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -44,6 +44,11 @@ export function ExpedienteView({ id }: { id: string }) {
             </p>
             <h1 className="mt-1 font-display text-[2rem] leading-tight font-semibold desk:text-[2.75rem]">{e.titulo}</h1>
             {e.resumen && <p className="mt-3 leading-relaxed text-muted">{e.resumen}</p>}
+            {e.oral.length > 0 && (
+              <Link href={`/rpg/tribunal/${id}`} className="mt-4 inline-flex items-center gap-2 rounded-btn bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">
+                <Gavel aria-hidden className="size-4" /> Rendir ante el tribunal
+              </Link>
+            )}
             <div className="mt-4 flex max-w-sm flex-col gap-1.5">
               <ProgressBar value={leidas} max={SECCIONES.length} label="Secciones estudiadas" />
               <p className="text-sm text-muted">

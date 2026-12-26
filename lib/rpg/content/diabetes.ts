@@ -1,5 +1,6 @@
 import type { ExpedienteManual } from "../types";
 import { DIABETES_2 } from "./diabetes-2";
+import { DIABETES_ORAL } from "./diabetes-oral";
 import { cad, corr, perla, q, s, t, tab, trib } from "./kit";
 
 /*
@@ -13,6 +14,7 @@ export const DIABETES_EXPEDIENTE: ExpedienteManual = {
   resumen:
     "Hiperglucemia crónica por falta de insulina, por resistencia a su acción o por ambas. Es el modelo para entender metabolismo, daño vascular y tratamiento crónico: casi todas las materias pasan por acá.",
   relacionados: ["hta", "erc", "coronaria", "acv", "embarazo"],
+  oral: DIABETES_ORAL,
   secciones: {
     definicion: s("ada rpg-oms-dm robbins", [
       t("A", "La diabetes mellitus es un grupo de enfermedades metabólicas que tienen en común la hiperglucemia crónica. La hiperglucemia aparece porque el páncreas no secreta suficiente insulina, porque los tejidos no responden bien a ella, o por las dos cosas a la vez. Con los años, esa glucosa alta daña los vasos chicos (retina, riñón, nervios) y los grandes (corazón, cerebro, piernas)."),

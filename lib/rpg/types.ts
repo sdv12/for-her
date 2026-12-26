@@ -85,6 +85,20 @@ export type Seccion = {
   verificar?: string[];
 };
 
+/** Un punto que el tribunal espera escuchar. Si falta, repregunta; si sigue faltando, explica el mecanismo. */
+export type PuntoOral = { id: string; texto: string; claves: string[]; repregunta: string; explica: string };
+
+/** Pregunta del tribunal oral (defensa oral). `profundiza` es la que sigue si la respuesta fue completa. */
+export type PreguntaOral = {
+  id: string;
+  dificultad: 1 | 2 | 3;
+  tema: SeccionId;
+  pregunta: string;
+  puntos: PuntoOral[];
+  modelo: string;
+  profundiza?: string;
+};
+
 /** Expediente escrito a mano. Las secciones que falten se completan con los conceptos de la campaña. */
 export type ExpedienteManual = {
   id: string;
@@ -94,6 +108,8 @@ export type ExpedienteManual = {
   secciones: Partial<Record<SeccionId, Seccion>>;
   /** Otros expedientes con los que se integra. */
   relacionados?: string[];
+  /** Preguntas del tribunal: son las que evalúan la defensa oral. */
+  oral?: PreguntaOral[];
 };
 
 export type Farmaco = {

@@ -1,0 +1,118 @@
+import type { PreguntaOral } from "../types";
+import { oral } from "./kit";
+
+/*
+ * Tribunal oral de diabetes. Cada punto: "texto|claves|repregunta|explicación". Las claves van sin tildes y en
+ * minúsculas; la respuesta modelo tiene que cubrir las claves de todos sus puntos (lo controla el test).
+ */
+export const DIABETES_ORAL: PreguntaOral[] = [
+  oral("dm-or-def", 1, "definicion", "Defina diabetes mellitus y explique de qué depende el punto de corte diagnóstico.",
+    "Es un grupo de enfermedades metabólicas caracterizadas por hiperglucemia crónica, por defecto en la secreción de insulina, en su acción o en ambas. Con el tiempo produce daño microvascular y macrovascular. El punto de corte se eligió donde aumenta la retinopatía: es una definición por riesgo de complicación.",
+    "dm-or-sis",
+    "Hiperglucemia crónica como denominador común|hiperglucemia cronica;glucemia alta cronica|¿Qué tienen en común todos los tipos de diabetes?|Lo que define al grupo es la hiperglucemia crónica, sea cual sea el mecanismo.",
+    "Por defecto de secreción, de acción de la insulina o ambos|secrecion;accion;resistencia|¿Por qué mecanismos puede aparecer esa hiperglucemia?|Puede faltar la hormona (secreción), puede fallar su acción (resistencia) o pueden coexistir ambos defectos.",
+    "El corte se fija por el riesgo de retinopatía|retinopatia|¿Por qué el valor de corte es ese y no otro?|Los valores diagnósticos se eligieron donde aumenta de forma marcada la prevalencia de retinopatía: no es un corte estadístico."),
+
+  oral("dm-or-sis", 2, "fp-sistemica", "Explique la historia natural de la diabetes tipo 2 desde la resistencia a la insulina hasta la diabetes establecida.",
+    "Primero hay resistencia a la insulina en músculo, hígado y tejido adiposo. La célula beta compensa con hiperinsulinemia y la glucemia se mantiene normal. Con el tiempo, la glucotoxicidad, la lipotoxicidad y el amiloide producen falla de la célula beta: aparece primero la hiperglucemia posprandial y después la de ayunas, por producción hepática de glucosa aumentada.",
+    "dm-or-cad-dm2",
+    "Resistencia a la insulina en los tejidos periféricos|resistencia;sensibilidad|¿Cuál es el defecto inicial?|El defecto inicial es la resistencia a la insulina en músculo, hígado y tejido adiposo, favorecida por la obesidad visceral.",
+    "Hiperinsulinemia compensadora con glucemia normal|hiperinsulinemia;compens|¿Qué hace el páncreas mientras puede?|La célula beta secreta más insulina y mantiene la glucemia normal durante años.",
+    "Falla progresiva de la célula beta|falla;agot;celula beta|¿Por qué termina apareciendo la hiperglucemia?|La glucotoxicidad, la lipotoxicidad, el amiloide y la predisposición genética desgastan a la célula beta y la compensación deja de alcanzar.",
+    "Primero hiperglucemia posprandial, luego en ayunas|posprandial;despues de comer;ayunas|¿Qué glucemia se altera primero y cuál después?|Primero se pierde la fase rápida de secreción y sube la glucemia después de comer; más tarde, el hígado produce glucosa de más de noche y sube la de ayunas."),
+
+  oral("dm-or-cad-dm2", 3, "fp-sistemica", "¿Por qué la diabetes tipo 2 casi nunca se descompensa con cetoacidosis?",
+    "Porque conserva insulina residual. Frenar la lipólisis y la cetogénesis requiere menos insulina que hacer entrar glucosa al músculo, así que esa insulina alcanza para frenar los cuerpos cetónicos aunque no controle la glucemia. Por eso la descompensación típica es el estado hiperosmolar.",
+    null,
+    "Hay insulina residual|insulina residual;algo de insulina;conserva insulina|¿Qué conserva el paciente con DM2 que no tiene el de DM1?|En la DM2 queda secreción de insulina, aunque sea insuficiente.",
+    "Frenar la lipólisis requiere menos insulina que la captación de glucosa|lipolisis;cetogenesis;menos insulina|¿Por qué esa insulina alcanza para una cosa y no para la otra?|El efecto antilipolítico de la insulina se logra con concentraciones mucho más bajas que las necesarias para la captación muscular de glucosa.",
+    "La descompensación típica es el estado hiperosmolar|hiperosmolar|Entonces, ¿cómo se descompensa típicamente?|Sin cetosis importante, la hiperglucemia y la deshidratación progresan durante días: es el estado hiperglucémico hiperosmolar."),
+
+  oral("dm-or-sintomas", 1, "manifestaciones", "Explique por qué el paciente con hiperglucemia marcada tiene poliuria, polidipsia y pérdida de peso.",
+    "Cuando la glucosa filtrada supera la capacidad de reabsorción del túbulo, aparece glucosuria. La glucosa en el túbulo arrastra agua por diuresis osmótica y hay poliuria. La pérdida de agua sube la osmolalidad y da sed. Se pierde peso porque se eliminan calorías por la orina y, sin insulina, se degradan grasa y músculo.",
+    null,
+    "Se supera el umbral renal y hay glucosuria|umbral;glucosuria|¿Cuándo aparece glucosa en la orina?|Cuando la glucosa filtrada supera lo que el túbulo puede reabsorber, la glucosa sobrante queda en la orina.",
+    "Diuresis osmótica|osmotica|¿Por qué la glucosa en la orina hace orinar más?|La glucosa que no se reabsorbe retiene agua en el túbulo: es una diuresis osmótica, no una falta de ADH.",
+    "La deshidratación da sed|sed;osmolalidad;deshidrat|¿Y la polidipsia?|La pérdida de agua sube la osmolalidad plasmática y activa la sed.",
+    "Pérdida de calorías y catabolismo|calorias;catabol;degrada|¿Por qué adelgaza si come?|Se pierden calorías por la orina y, sin acción de la insulina, se degradan grasa y músculo."),
+
+  oral("dm-or-criterios", 1, "criterios", "¿Cuáles son los criterios diagnósticos de diabetes y cuándo hace falta confirmar?",
+    "Glucemia en ayunas de 126 mg/dL o más, glucemia de 200 o más a las 2 horas de una carga de 75 g, HbA1c de 6,5 % o más con método certificado, o glucemia al azar de 200 o más con síntomas. Sin hiperglucemia inequívoca hay que confirmar con un segundo resultado anormal.",
+    "dm-or-hba1c",
+    "Glucemia en ayunas de 126 o más|126|¿Qué valor de glucemia en ayunas es diagnóstico?|Glucemia plasmática en ayunas de 126 mg/dL o más, con ayuno de al menos 8 horas.",
+    "Prueba de tolerancia oral: 200 o más a las 2 horas|75;2 horas|¿Y en la prueba de tolerancia oral?|Glucemia de 200 mg/dL o más a las 2 horas de una carga de 75 g de glucosa.",
+    "HbA1c de 6,5 % o más|6,5;6.5|¿Qué valor de HbA1c?|HbA1c de 6,5 % o más, medida con método certificado y estandarizado.",
+    "Confirmar si no hay hiperglucemia inequívoca|confirm;segundo|¿Alcanza con un solo valor alterado?|Sin síntomas ni hiperglucemia inequívoca se confirma con un segundo resultado anormal."),
+
+  oral("dm-or-hba1c", 2, "laboratorio", "¿En qué situaciones la HbA1c no refleja bien la glucemia y qué usaría en ese caso?",
+    "La HbA1c depende de la vida del glóbulo rojo. Da valores falsamente bajos en hemólisis, sangrado o transfusión reciente, y puede dar valores falsamente altos en la anemia ferropénica no tratada. También interfieren algunas hemoglobinopatías. En esos casos uso la glucemia o la fructosamina.",
+    null,
+    "Depende de la vida del glóbulo rojo|vida del globulo;eritrocit;globulo rojo|¿De qué depende el valor de la HbA1c, además de la glucemia?|La HbA1c es glucosa unida a la hemoglobina a lo largo de la vida del eritrocito: si esa vida cambia, cambia el valor.",
+    "Falsamente baja en hemólisis, sangrado o transfusión|hemolisis;sangrado;transfusion|¿Cuándo da un valor falsamente bajo?|Cuando los eritrocitos viven menos o son jóvenes: hemólisis, sangrado, transfusión reciente.",
+    "Falsamente alta en ferropenia no tratada|ferropen;hierro|¿Y falsamente alta?|En la anemia ferropénica no tratada, por eritrocitos más viejos.",
+    "Alternativas: glucemia o fructosamina|fructosamina;glucemia|¿Qué usaría en su lugar?|La glucemia plasmática o la fructosamina, que refleja las últimas 2 a 3 semanas."),
+
+  oral("dm-or-potasio", 2, "comp-agudas", "¿Por qué un paciente con cetoacidosis puede tener potasio normal o alto en sangre si tiene un déficit corporal total?",
+    "Porque la falta de insulina y la hiperosmolalidad sacan potasio de las células al plasma, mientras la diuresis osmótica lo pierde por la orina. El total del cuerpo está bajo aunque el plasma lo muestre normal o alto. Al dar insulina, el potasio vuelve a entrar a las células y aparece la hipopotasemia, con riesgo de arritmias: por eso se mide antes de la insulina y se repone.",
+    "dm-or-cad-tto",
+    "Sale de las células por falta de insulina y por la hiperosmolalidad|sale de las celulas;salida;fuera de la celula;redistribu;celulas al plasma;sacan potasio|¿Dónde está el potasio que se ve en el plasma?|Sin insulina y con hiperosmolalidad, el potasio intracelular sale al plasma: por eso el valor puede estar normal o alto.",
+    "Se pierde por la orina|orina;renal;diuresis|¿Entonces por qué falta potasio en el cuerpo?|La diuresis osmótica y el hiperaldosteronismo secundario eliminan potasio por la orina.",
+    "La insulina lo hace entrar y aparece hipopotasemia|hipopotasemia;vuelve a entrar;entra a las celulas|¿Qué pasa con el potasio cuando empieza la insulina?|La insulina estimula la Na+/K+-ATPasa: el potasio entra a las células y cae en el plasma, con riesgo de arritmias.",
+    "Se mide antes de la insulina y se repone|antes de la insulina;repon|¿Qué conducta se desprende de esto?|Se mide el potasio antes de iniciar la insulina; si está bajo, se repone primero, y se agrega a los sueros durante el tratamiento."),
+
+  oral("dm-or-cad-tto", 3, "comp-agudas", "Describa el tratamiento de la cetoacidosis diabética en orden y justifique cada paso.",
+    "Primero líquidos con solución fisiológica para reponer el volumen y la perfusión renal. Antes de la insulina se mide el potasio y se repone si está bajo. Después insulina regular intravenosa en infusión, cuyo objetivo es frenar la cetogénesis y cerrar el anión restante. Cuando la glucemia baja se agrega glucosa a los sueros sin suspender la insulina. Se busca y trata el desencadenante, y antes de cortar la infusión se superpone la insulina subcutánea.",
+    null,
+    "Primero líquidos|liquidos;solucion fisiologica;hidrat|¿Qué es lo primero?|La reposición de volumen con solución fisiológica: mejora la perfusión y ya baja la glucemia.",
+    "Potasio antes de la insulina|potasio|¿Qué tiene que saber antes de empezar la insulina?|El potasio: si está bajo, la insulina lo bajaría más y podría producir arritmias.",
+    "Insulina intravenosa para frenar la cetogénesis|insulina;cetogenesis;anion|¿Cuál es el objetivo real de la insulina?|Frenar la cetogénesis y cerrar el anión restante, no solo bajar la glucemia.",
+    "Glucosa en los sueros sin suspender la insulina|glucosa a los sueros;dextrosa;agrega glucosa|¿Qué hace cuando la glucemia ya bajó pero sigue la acidosis?|Agrega glucosa a los sueros y mantiene la insulina hasta que se resuelva la cetosis.",
+    "Superponer la subcutánea antes de cortar la infusión|subcutanea;superpon|¿Cómo pasa a la insulina habitual?|Se superpone la insulina subcutánea antes de cortar la infusión, porque la intravenosa dura minutos."),
+
+  oral("dm-or-segundo", 2, "tto-farmacologico", "Paciente con DM2 en tratamiento con metformina y enfermedad renal crónica con albuminuria. ¿Qué fármaco agrega y por qué?",
+    "Agrego un inhibidor de SGLT2, porque reduce la progresión de la enfermedad renal y los eventos cardiovasculares con un beneficio que no depende de cuánto baje la glucemia. Además indico un IECA o ARA II por la albuminuria, y ajusto la metformina según el filtrado.",
+    "dm-or-sglt2",
+    "Inhibidor de SGLT2|sglt2;gliflozina;dapagliflozina;empagliflozina|¿Qué grupo de fármacos elige?|Un inhibidor de SGLT2, que tiene beneficio renal demostrado.",
+    "El beneficio no depende de la glucemia|independiente;no depende;mas alla|¿Lo elige por cuánto baja la HbA1c?|No: se indica por la protección renal y cardiovascular, aunque la HbA1c esté en meta.",
+    "IECA o ARA II por la albuminuria|ieca;ara ii;ara 2|¿Qué más indica por la albuminuria?|Un IECA o un ARA II, que bajan la presión intraglomerular y la albuminuria.",
+    "Ajustar la metformina según el filtrado|ajust;filtrado|¿Y qué hace con la metformina?|Se ajusta o se suspende según el filtrado glomerular, porque se acumula."),
+
+  oral("dm-or-sglt2", 3, "mecanismos", "¿Por qué los inhibidores de SGLT2 protegen al riñón si su efecto sobre la glucemia es modesto?",
+    "Porque al bloquear la reabsorción de sodio y glucosa en el túbulo proximal llega más sodio a la mácula densa. Eso restablece la retroalimentación tubuloglomerular: se contrae la arteriola aferente y baja la presión intraglomerular. Es un efecto hemodinámico, independiente de la glucemia, y por eso el filtrado cae un poco al inicio.",
+    null,
+    "Llega más sodio a la mácula densa|macula densa;sodio|¿Qué cambia en el líquido que llega al final del túbulo?|Al bloquear la reabsorción de sodio en el proximal, llega más sodio a la mácula densa.",
+    "Retroalimentación tubuloglomerular y vasoconstricción aferente|tubuloglomerular;aferente|¿Qué hace la mácula densa con esa señal?|Activa la retroalimentación tubuloglomerular y contrae la arteriola aferente.",
+    "Baja la presión intraglomerular|presion intraglomerular;hiperfiltracion|¿Qué consecuencia tiene sobre el glomérulo?|Baja la presión dentro del glomérulo y se corrige la hiperfiltración que lo daña.",
+    "El filtrado cae un poco al inicio y es esperable|cae un poco;baja al inicio;al inicio|¿Qué espera ver en la creatinina al empezar?|Un descenso leve y hemodinámico del filtrado al inicio, que no indica daño."),
+
+  oral("dm-or-nefro", 2, "comp-cronicas", "¿Cómo detecta tempranamente la nefropatía diabética y cómo la frena?",
+    "La detecto con el cociente albúmina/creatinina en orina y el filtrado glomerular estimado, una vez por año. La albuminuria aparece antes de que caiga el filtrado. La freno con control de la glucemia y de la presión, IECA o ARA II, que dilatan la arteriola eferente y bajan la presión intraglomerular, e inhibidores de SGLT2.",
+    null,
+    "Cociente albúmina/creatinina en orina|albumina;albuminuria|¿Qué estudio pide para detectarla temprano?|El cociente albúmina/creatinina en orina, porque la albuminuria aparece antes de que caiga el filtrado.",
+    "Filtrado glomerular estimado|filtrado|¿Qué otro dato necesita?|El filtrado glomerular estimado, para estadificar y ajustar fármacos.",
+    "IECA o ARA II que dilatan la eferente|ieca;ara ii;eferente|¿Por qué esos antihipertensivos y no otros?|Dilatan la arteriola eferente, bajan la presión intraglomerular y la albuminuria.",
+    "Inhibidores de SGLT2|sglt2;gliflozina|¿Qué antidiabético suma para el riñón?|Un inhibidor de SGLT2, por su efecto nefroprotector."),
+
+  oral("dm-or-hipo", 2, "comp-agudas", "Paciente con glibenclamida y enfermedad renal que llega con hipoglucemia. ¿Cómo la trata y por qué no le da el alta apenas se recupera?",
+    "Si puede tragar, 15 gramos de hidratos de absorción rápida y control a los 15 minutos; si no, dextrosa intravenosa o glucagón. No le doy el alta porque la glibenclamida tiene efecto prolongado y se acumula en la insuficiencia renal: la hipoglucemia puede repetirse durante horas, así que queda en observación con controles y después cambio el tratamiento.",
+    null,
+    "Hidratos rápidos por boca o dextrosa intravenosa|hidratos;15 gramos;dextrosa;glucagon|¿Qué le da?|Si está consciente y puede tragar, 15 gramos de hidratos rápidos; si no, dextrosa intravenosa o glucagón.",
+    "Efecto prolongado y acumulación renal|prolongad;acumul;vida media|¿Qué tiene de particular la glibenclamida en este paciente?|Tiene efecto prolongado y se acumula cuando el riñón falla.",
+    "La hipoglucemia puede repetirse: observación|repetir;recurr;observacion|¿Qué riesgo tiene si se va?|La hipoglucemia puede reaparecer durante horas: necesita observación con controles frecuentes.",
+    "Cambiar el tratamiento|cambi;suspend|¿Qué hace con el tratamiento después?|Cambiar a fármacos sin riesgo de hipoglucemia y revisar la meta de HbA1c."),
+
+  oral("dm-or-embarazo", 2, "integracion", "¿Por qué el hijo de una madre con hiperglucemia puede ser macrosómico y tener hipoglucemia al nacer?",
+    "La glucosa materna atraviesa la placenta y la insulina materna no. El feto tiene hiperglucemia y su páncreas responde con hiperinsulinemia, que actúa como hormona de crecimiento y produce macrosomía. Al cortar el cordón se corta el aporte de glucosa pero la insulina fetal sigue alta, y aparece la hipoglucemia neonatal.",
+    null,
+    "La glucosa atraviesa la placenta y la insulina no|placenta;atraviesa|¿Qué pasa de la madre al feto?|La glucosa atraviesa la placenta; la insulina materna no.",
+    "Hiperinsulinemia fetal|hiperinsulinemia;insulina fetal|¿Cómo responde el feto?|Su páncreas secreta más insulina frente a la hiperglucemia.",
+    "La insulina actúa como hormona de crecimiento|crecimiento;macrosomia|¿Por qué eso lo hace crecer?|La insulina es anabólica y actúa como hormona de crecimiento fetal: más grasa y órganos más grandes.",
+    "Al cortar el cordón, hipoglucemia|cordon;hipoglucemia|¿Y la hipoglucemia al nacer?|Se corta el aporte de glucosa materna pero la insulina fetal sigue alta."),
+
+  oral("dm-or-peptido", 2, "laboratorio", "¿Qué es el péptido C y para qué lo usa en un paciente con diabetes?",
+    "Es el fragmento que se separa de la proinsulina al formarse la insulina, y se secreta en cantidades iguales. No está en las insulinas inyectadas, así que mide la secreción propia. Un péptido C bajo indica poca reserva beta, como en la DM1; uno normal o alto indica insulina propia, como en la DM2.",
+    null,
+    "Se separa de la proinsulina en cantidad igual a la insulina|proinsulina;igual;equimolar|¿De dónde sale el péptido C?|Al cortarse la proinsulina se forman insulina y péptido C en cantidades iguales.",
+    "No está en la insulina inyectada|inyect;exogena;comercial|¿Por qué sirve en alguien que se inyecta insulina?|Porque las insulinas comerciales no contienen péptido C: lo que se mide es propio.",
+    "Bajo en DM1, normal o alto en DM2|dm1;tipo 1;reserva|¿Cómo interpreta un valor bajo y uno alto?|Bajo indica poca reserva beta (DM1, LADA avanzada); normal o alto, insulina propia (DM2, MODY)."),
+];

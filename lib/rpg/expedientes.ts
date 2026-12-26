@@ -11,7 +11,7 @@ import type { Concept, Mission, Misconception, Source } from "@/lib/mediquest/ty
 import { MANUALES } from "./content";
 import { FUENTES_RPG } from "./fuentes";
 import { COMPETENCIAS, SECCION_DE_CATEGORIA, SECCIONES } from "./secciones";
-import type { Chequeo, Competencia, Seccion, SeccionId } from "./types";
+import type { Chequeo, Competencia, PreguntaOral, Seccion, SeccionId } from "./types";
 
 export type Enlace = { expediente: string; titulo: string; concepto: string };
 
@@ -38,6 +38,8 @@ export type Expediente = {
   secciones: SeccionResuelta[];
   /** Secciones con algo para estudiar. */
   conContenido: number;
+  /** Preguntas del tribunal (defensa oral). */
+  oral: PreguntaOral[];
   chequeos: Record<Competencia, string[]>;
 };
 
@@ -50,6 +52,7 @@ const CONCEPTO: Record<string, Concept> = Object.fromEntries(PACKS.flatMap((p) =
 
 export type ChequeoUbicado = Chequeo & { expediente: string; seccion: SeccionId };
 export const CHEQUEOS: Record<string, ChequeoUbicado> = {};
+export const ORALES: Record<string, PreguntaOral & { expediente: string }> = {};
 
 function construir(pack: (typeof PACKS)[number]): Expediente {
   const { campaign } = pack;
@@ -94,6 +97,11 @@ function construir(pack: (typeof PACKS)[number]): Expediente {
     };
   });
 
+  for (const o of manual?.oral ?? []) {
+    chequeos.defensa.push(o.id);
+    ORALES[o.id] = { ...o, expediente: campaign.id };
+  }
+
   const materias = [...new Set(pack.concepts.flatMap((c) => c.materias))].map((id) => ({ id, nombre: getMateria(id)?.name ?? id }));
   const eje = getEje(campaign.eje);
   const conManual = secciones.filter((s) => s.manual).length;
@@ -108,6 +116,7 @@ function construir(pack: (typeof PACKS)[number]): Expediente {
     secciones,
     conContenido: secciones.filter((s) => s.manual || s.conceptos.length || s.misiones.length || s.enlaces.length || s.errores.length || s.fuentes.length).length,
     chequeos,
+    oral: manual?.oral ?? [],
   };
 }
 

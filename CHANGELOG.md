@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.60.0 — 2026-12-26
+
+- Medical RPG: **Tribunal oral** (/rpg/tribunal). Es la defensa oral, la octava competencia.
+  - Cada sesión tiene 5 preguntas abiertas, primero las que fallaste o te toca repasar.
+  - Respondés por escrito. La corrección propone qué puntos esperados cubriste y vos la confirmás.
+  - Si la respuesta está completa, el tribunal profundiza con una pregunta más difícil. Si falta algo, repregunta por cada punto que faltó y, si seguís sin llegar, explica el mecanismo. Si no llegás a nada, la vuelve a hacer al final de la sesión.
+  - Al terminar hay un acta con lo que faltó y un enlace a la sección del expediente para repasarlo.
+  - Las preguntas aprobadas vuelven con repetición espaciada.
+- El tribunal de diabetes tiene 14 preguntas. Su expediente ya se puede dominar: hacen falta las 8 competencias, incluida la defensa oral.
+- Se puede rendir desde el panel ("Tribunal oral") y desde el expediente ("Rendir ante el tribunal"). Funciona sin conexión.
+
 ## v0.59.0 — 2026-12-26
 
 - Medical RPG: el **expediente de diabetes queda completo**, con las 34 secciones escritas a mano y 63 comprobaciones.

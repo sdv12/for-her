@@ -1,4 +1,4 @@
-import type { Bloque, Competencia, Nivel, Seccion } from "../types";
+import type { Bloque, Competencia, Nivel, PreguntaOral, Seccion, SeccionId } from "../types";
 
 /* Atajos para escribir expedientes de forma compacta. Los separadores son "|". */
 
@@ -48,3 +48,20 @@ export const q = (nivel: Nivel, id: string, competencia: Competencia, dificultad
 });
 
 export const s = (fuentes: string, bloques: Bloque[], verificar?: string[]): Seccion => ({ fuentes: fuentes.split(" "), bloques, ...(verificar ? { verificar } : {}) });
+
+/**
+ * Pregunta del tribunal. Cada punto: "texto|clave1;clave2|repregunta|explicación". Las claves son expresiones
+ * (sin tildes, en minúsculas) que premarcan el punto; el jugador confirma la corrección.
+ */
+export const oral = (id: string, dificultad: 1 | 2 | 3, tema: SeccionId, pregunta: string, modelo: string, profundiza: string | null, ...puntos: string[]): PreguntaOral => ({
+  id,
+  dificultad,
+  tema,
+  pregunta,
+  modelo,
+  ...(profundiza ? { profundiza } : {}),
+  puntos: puntos.map((p, i) => {
+    const [texto, claves, repregunta, explica] = p.split("|");
+    return { id: `${id}-p${i + 1}`, texto, claves: claves.split(";"), repregunta, explica };
+  }),
+});

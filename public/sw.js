@@ -70,6 +70,8 @@ const PAGES = [
   "/casos/mision/m481-ian",
   "/rpg",
   "/rpg/biblioteca",
+  "/rpg/tribunal",
+  "/rpg/tribunal/diabetes",
   "/rpg/expediente/abdomen",
   "/rpg/expediente/acv",
   "/rpg/expediente/consumo-alcohol",
