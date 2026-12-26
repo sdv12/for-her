@@ -1,5 +1,6 @@
 import {
   CalendarCheck,
+  ShieldPlus,
   CalendarRange,
   Layers,
   ListChecks,
@@ -45,6 +46,7 @@ export const NAV: NavGroup[] = [
       { href: "/tarjetas", label: "Tarjetas", icon: Layers, badge: (b) => count(b.tarjetasHoy) },
       { href: "/casos", label: "MediQuest", icon: Stethoscope },
       { href: "/campaign", label: "MediCampaign", icon: Swords },
+      { href: "/rpg", label: "Medical RPG", icon: ShieldPlus },
       { href: "/simulacro", label: "Simulacro y tribunal", icon: Mic },
       { href: "/foco", label: "Foco", icon: Timer },
     ],
@@ -61,7 +63,7 @@ export const NAV: NavGroup[] = [
 
 /** Pantallas que en el celular se abren desde "Más" (tienen botón ← para volver). */
 export const MORE_ITEMS: NavItem[] = [
-  ...["/programa", "/casos", "/campaign", "/preguntas", "/registros", "/simulacro", "/errores", "/foco", "/temario"].map(
+  ...["/programa", "/rpg", "/casos", "/campaign", "/preguntas", "/registros", "/simulacro", "/errores", "/foco", "/temario"].map(
     (href) => NAV.flatMap((g) => g.items).find((i) => i.href === href)!,
   ),
   { href: "/ajustes", label: "Ajustes", icon: Settings },

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.58.0 — 2026-12-26
+
+- Modo nuevo **Medical RPG** (/rpg, en el menú Estudiar). Es un "Hospital Escuela": tenés un rango que va de Interno a Jefe de residentes, 8 atributos (las competencias) y un sello de dominio de 8 lados por patología. MediQuest y MediCampaign quedan como estaban.
+- **Biblioteca médica:** 48 expedientes, uno por campaña, con 34 secciones agrupadas en 8 capítulos y tres profundidades (A comprensión, B profundización, C tribunal). Tiene cadenas causales desplegables, tablas, correlaciones anatomoclínicas, fichas de fármacos y preguntas de tribunal. Los expedientes sin contenido escrito a mano se arman con los conceptos, misiones, errores típicos y fuentes de su campaña; las secciones vacías dicen "pendiente".
+- **Expediente de diabetes, entrega 1:** metabolismo normal, páncreas endocrino, DM1, DM2 y diagnóstico, con 36 comprobaciones y las fichas de metformina e insulina.
+- Las comprobaciones piden marcar qué tan seguro estás y explican cada opción. La experiencia sale solo de aprobarlas (acertar marcando "adivino" no cuenta) y vuelven con repetición espaciada. El dominio exige las 8 competencias, defensa oral incluida. El progreso se guarda aparte (forher:rpg:v1).
+- Las páginas nuevas funcionan sin conexión.
+
 ## v0.57.0 — 2026-12-26
 
 - **Cinco campañas nuevas de MediQuest, completas en ocho actos** (48 en total): 44.1 EPOC (Alberto), 45.1 Cáncer colorrectal (Jorge), 46.1 Ictericia neonatal (Rocío y Emma), 47.1 Consumo de alcohol (Marcelo) y 48.1 Quemaduras (Ian). Disponibles sin conexión.
