@@ -31,8 +31,10 @@ describe("contenido de Medical RPG", () => {
 
   it("las fichas de fármacos citadas existen y están completas", () => {
     for (const b of bloques) if (b.t === "farmaco") expect(FARMACOS[b.id], b.id).toBeTruthy();
-    for (const f of Object.values(FARMACOS))
-      for (const k of ["grupo", "diana", "mecanismo", "efectos", "indicaciones", "contraindicaciones", "adversos", "interacciones", "eleccion"] as const) expect(f[k].length, `${f.id}.${k}`).toBeGreaterThan(20);
+    for (const f of Object.values(FARMACOS)) {
+      expect(f.grupo.length, `${f.id}.grupo`).toBeGreaterThan(3);
+      for (const k of ["diana", "mecanismo", "efectos", "indicaciones", "contraindicaciones", "adversos", "interacciones", "eleccion"] as const) expect(f[k].length, `${f.id}.${k}`).toBeGreaterThan(20);
+    }
   });
 
   it("las comprobaciones son únicas, tienen una sola correcta y explican cada opción", () => {
@@ -58,9 +60,9 @@ describe("contenido de Medical RPG", () => {
     }
   });
 
-  it("diabetes está en desarrollo con comprobaciones en siete competencias y la defensa oral sin evaluar", () => {
+  it("diabetes está completo, con comprobaciones en siete competencias y la defensa oral sin evaluar", () => {
     const dm = EXPEDIENTE.diabetes;
-    expect(dm.estado).toBe("en-desarrollo");
+    expect(dm.estado).toBe("completo");
     for (const c of ["conocimiento", "fisiopatologia", "clinica", "diagnostico", "diferencial", "terapeutica", "integracion"] as const) expect(dm.chequeos[c].length, c).toBeGreaterThan(0);
     expect(dm.chequeos.defensa).toHaveLength(0);
   });

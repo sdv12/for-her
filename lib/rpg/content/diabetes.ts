@@ -1,10 +1,10 @@
 import type { ExpedienteManual } from "../types";
-import { cad, corr, far, perla, q, s, t, tab, trib } from "./kit";
+import { DIABETES_2 } from "./diabetes-2";
+import { cad, corr, perla, q, s, t, tab, trib } from "./kit";
 
 /*
- * Expediente de diabetes mellitus. Entrega 1: bloques A a E del plan (metabolismo normal, páncreas endocrino,
- * DM1, DM2 y diagnóstico) más las fichas de metformina e insulina. Complicaciones, tratamiento completo e
- * integración llegan en la entrega 2; mientras tanto esas secciones muestran los conceptos de la campaña.
+ * Expediente de diabetes mellitus. Acá están los bloques A a E (metabolismo normal, páncreas endocrino, DM1, DM2 y
+ * diagnóstico); tratamiento, complicaciones, evolución e integración están en diabetes-2.ts.
  * Contenido de estudio escrito para la app: lo marcado en "verificar" se coteja con la guía vigente.
  */
 export const DIABETES_EXPEDIENTE: ExpedienteManual = {
@@ -413,28 +413,6 @@ export const DIABETES_EXPEDIENTE: ExpedienteManual = {
         "-Diabetes tipo 1 de inicio|No hay datos que la sugieran.",
         "-Un error de laboratorio seguro|La hiperglucemia de estrés es esperable en una infección."),
     ]),
-
-    "tto-farmacologico": s("goodman ada msal-dm2", [
-      t("A", "Esta sección se completa en la próxima entrega con el algoritmo según el perfil del paciente. Ya están las fichas de los dos fármacos que más se preguntan: metformina, primera línea en la DM2, e insulina, imprescindible en la DM1."),
-      far("A", "metformina"),
-      far("A", "insulina"),
-      q("A", "dm-far-1", "terapeutica", 1, "¿Por qué la metformina sola no produce hipoglucemia?", "Porque no estimula la secreción de insulina: reduce la producción hepática de glucosa, y cuando la glucemia baja, la insulina propia también baja.",
-        "+Porque no estimula la secreción de insulina|Actúa sobre la producción hepática de glucosa.",
-        "-Porque se elimina muy rápido|No es la razón.",
-        "-Porque aumenta el glucagón|No es su mecanismo.",
-        "-Sí produce hipoglucemias frecuentes en monoterapia|No: en monoterapia el riesgo es mínimo."),
-      q("B", "dm-far-2", "terapeutica", 2, "¿Por qué la insulina puede causar hipopotasemia?", "La insulina estimula la bomba Na+/K+-ATPasa y hace entrar potasio a las células: baja el potasio en sangre. Es crítico en la cetoacidosis, donde el potasio corporal total ya está bajo.",
-        "+Porque estimula la Na+/K+-ATPasa y mete potasio en las células|Por eso se controla y se repone el potasio antes y durante la insulina en la cetoacidosis.",
-        "-Porque aumenta la pérdida renal de potasio|El mecanismo principal es el ingreso a la célula.",
-        "-Porque la insulina contiene potasio|No contiene.",
-        "-No modifica el potasio|Lo baja de forma significativa."),
-    ]),
-
-    preguntas: s("ada guyton robbins", [
-      trib("B", "¿Por qué un paciente con cetoacidosis puede tener potasio alto en sangre si en realidad le falta potasio?", "La falta de insulina y la acidosis sacan potasio de las células hacia el plasma, y la diuresis osmótica lo pierde por la orina. El potasio en sangre puede estar normal o alto, pero el total del cuerpo está bajo. Cuando se da insulina y se corrige la acidosis, el potasio vuelve a entrar a las células y aparece la hipopotasemia: por eso se mide antes de la insulina y se repone."),
-      trib("B", "¿Por qué el péptido C ayuda a clasificar una diabetes?", "Porque se secreta en partes iguales con la insulina propia y no está en la insulina inyectada. Un péptido C bajo indica poca reserva beta (DM1, LADA avanzada); uno normal o alto, insulina propia presente (DM2, MODY)."),
-      trib("C", "¿Por qué el paciente con DM2 tiene glucemia alta en ayunas si no comió?", "Porque el hígado, resistente a la insulina, con poca insulina portal y con glucagón relativamente alto, produce glucosa de más durante la noche por gluconeogénesis y glucogenólisis. La glucemia en ayunas mide sobre todo la producción hepática de glucosa, y por eso la metformina, que la reduce, la baja."),
-      trib("C", "¿Qué le contestás al tribunal si te pregunta por qué no usás la tira capilar para diagnosticar?", "Que los glucómetros portátiles tienen un margen de error aceptable para el control diario, no para cruzar un umbral diagnóstico. El diagnóstico exige glucemia plasmática venosa en laboratorio, o HbA1c con método certificado."),
-    ]),
+    ...DIABETES_2,
   },
 };

@@ -115,7 +115,7 @@ function Cadena({ titulo, pasos }: { titulo: string; pasos: Paso[] }) {
             {i > 0 && <ArrowDown aria-hidden className="mx-auto my-1 size-4 text-muted" />}
             <div className="rounded-card-sm border border-line bg-surface">
               <button type="button" aria-expanded={open.has(i)} onClick={() => toggle(i)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left">
-                <span className="w-24 shrink-0 text-xs font-semibold tracking-wide text-accent-text uppercase">{p.etapa}</span>
+                <span className="w-28 shrink-0 text-xs font-semibold text-accent-text uppercase">{p.etapa}</span>
                 <span className="flex-1 font-medium">{p.titulo}</span>
                 <ChevronDown aria-hidden className={cn("size-4 shrink-0 transition", open.has(i) && "rotate-180")} />
               </button>

@@ -9,4 +9,6 @@ export const FUENTES_RPG: Record<string, Source> = {
   "rpg-farreras": { id: "rpg-farreras", title: "Medicina interna", author: "Farreras y Rozman", kind: "libro", scope: "Diabetes mellitus: clínica, diagnóstico y tratamiento" },
   "rpg-oms-dm": { id: "rpg-oms-dm", title: "Definición, diagnóstico y clasificación de la diabetes mellitus", author: "Organización Mundial de la Salud", kind: "oficial", scope: "Criterios diagnósticos y categorías de glucemia intermedia" },
   "rpg-idf": { id: "rpg-idf", title: "Atlas de la diabetes (edición vigente)", author: "Federación Internacional de Diabetes", kind: "consenso", scope: "Prevalencia mundial y proporción sin diagnóstico" },
+  "rpg-ley-23753": { id: "rpg-ley-23753", title: "Ley nacional de diabetes y sus modificatorias", author: "Congreso de la Nación Argentina", kind: "oficial", scope: "Cobertura de medicamentos e insumos para personas con diabetes" },
+  "rpg-ley-27642": { id: "rpg-ley-27642", title: "Ley de promoción de la alimentación saludable", author: "Congreso de la Nación Argentina", kind: "oficial", scope: "Etiquetado frontal de advertencias y restricciones de publicidad" },
 };

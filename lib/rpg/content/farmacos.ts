@@ -1,7 +1,9 @@
 import type { Farmaco } from "../types";
+import { FARMACOS_DM } from "./farmacos-dm";
 
 /* Fichas de fármacos. Cada una se puede abrir desde cualquier expediente que la nombre. */
 export const FARMACOS: Record<string, Farmaco> = {
+  ...FARMACOS_DM,
   metformina: {
     id: "metformina",
     nombre: "Metformina",

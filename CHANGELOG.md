@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.59.0 — 2026-12-26
+
+- Medical RPG: el **expediente de diabetes queda completo**, con las 34 secciones escritas a mano y 63 comprobaciones.
+  - Secciones nuevas: tratamiento no farmacológico y metas, algoritmo farmacológico según el perfil del paciente, tipos de insulina, mecanismos de cada grupo, contraindicaciones, efectos adversos explicados por su mecanismo, complicaciones agudas y crónicas, pronóstico, prevención, seguimiento, salud comunitaria, integración con otras materias, tres casos ficticios integradores, más preguntas de tribunal y una guía de bibliografía.
+  - Complicaciones agudas: cetoacidosis paso a paso, con la cadena del potasio y el orden del tratamiento; estado hiperosmolar; hipoglucemia e hipoglucemia inadvertida.
+  - Fichas nuevas: sulfonilureas, inhibidores de SGLT2, agonistas de GLP-1, inhibidores de DPP-4 y pioglitazona.
+- Las cadenas causales ya no parten el nombre de la etapa en dos renglones.
+
 ## v0.58.0 — 2026-12-26
 
 - Modo nuevo **Medical RPG** (/rpg, en el menú Estudiar). Es un "Hospital Escuela": tenés un rango que va de Interno a Jefe de residentes, 8 atributos (las competencias) y un sello de dominio de 8 lados por patología. MediQuest y MediCampaign quedan como estaban.
