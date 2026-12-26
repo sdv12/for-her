@@ -43,9 +43,14 @@ import { OJO } from "./content/ojo";
 import { TEC } from "./content/tec";
 import { DEPRESION } from "./content/depresion";
 import { ANAFILAXIA } from "./content/anafilaxia";
+import { EPOC } from "./content/epoc";
+import { COLORRECTAL } from "./content/colorrectal";
+import { ICTERICIA } from "./content/ictericia";
+import { ALCOHOL } from "./content/alcohol";
+import { QUEMADURAS } from "./content/quemaduras";
 import type { Campaign, Concept, ContentPack, DebateNode, Item, Mission, Source, WhyLadder } from "./types";
 
-export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER, PREECLAMPSIA, FRACTURAS, VIH, TEV, TIROIDES, DENGUE, CHAGAS, MENINGITIS, HEMORRAGIAS, EPILEPSIA, URINARIA, ULCERA, HEPATITIS, BILIAR, LRA, DELIRIUM, ANTICONCEPCION, EXANTEMAS, ARTRITIS, OJO, TEC, DEPRESION, ANAFILAXIA];
+export const PACKS: ContentPack[] = [DIABETES, HTA, SEPSIS, EMBARAZO, NAC, DIARREA, ABDOMEN, CORONARIA, ITS, TBC, TRAUMA, IC, ANEMIA, CIRROSIS, ACV, ERC, ASMA, IRA, ONCO, MUJER, PREECLAMPSIA, FRACTURAS, VIH, TEV, TIROIDES, DENGUE, CHAGAS, MENINGITIS, HEMORRAGIAS, EPILEPSIA, URINARIA, ULCERA, HEPATITIS, BILIAR, LRA, DELIRIUM, ANTICONCEPCION, EXANTEMAS, ARTRITIS, OJO, TEC, DEPRESION, ANAFILAXIA, EPOC, COLORRECTAL, ICTERICIA, ALCOHOL, QUEMADURAS];
 
 const index = <T extends { id: string }>(xs: T[]): Record<string, T> => Object.fromEntries(xs.map((x) => [x.id, x]));
 

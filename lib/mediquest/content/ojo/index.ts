@@ -134,7 +134,7 @@ const acts = [
         ["Día 10, secreción leve, después tos", "Clamidia"],
         ["Lagrimeo crónico sin ojo rojo", "Obstrucción del conducto lagrimal"],
         ["Ojo que sobresale y no se mueve, fiebre, sinusitis", "Celulitis orbitaria"],
-      ], { h: ["¿Cuál puede dar neumonía?", "La clamidia.", "¿Cuál no es infección?", "La obstrucción del lagrimal."], e: "Lo mismo que con Julieta: una infección del bebé es también de los padres.", c: "sap-ojo", d: 3 }),
+      ], { h: ["¿Cuál puede dar neumonía?", "La clamidia.", "¿Cuál no es infección?", "La obstrucción del lagrimal."], e: "Lo mismo que con Agustina: una infección de transmisión sexual es también de la pareja.", c: "sap-ojo", d: 3 }),
       k.elegir("r5-celulitis", "nico", "Un nene de 5 tiene el párpado hinchado y fiebre. ¿Qué te indica que es orbitaria y no preseptal? Marcá todo.", ["ojo-celulitis", 3], [
         "+Dolor al mover el ojo|Está comprometida la órbita.",
         "+Movimientos limitados o visión doble|Los músculos están afectados.",

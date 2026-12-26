@@ -17,7 +17,7 @@ import { confirmReset } from "./MissionPlayer";
 import { Bar, btn, Chip, DarkPanel, GameShell, LightPanel, PatientIllustration, Portrait } from "./ui";
 
 /** Próximas campañas, en el orden del ranking de la matriz maestra (docs/mediquest/04-matriz-maestra.md). */
-const NEXT_CAMPAIGNS = ["EPOC", "Cáncer colorrectal", "Ictericia neonatal", "Consumo de alcohol"];
+const NEXT_CAMPAIGNS = ["Paro cardiorrespiratorio y reanimación", "Cáncer de próstata", "Climaterio y menopausia", "Diabetes tipo 1 en la infancia"];
 
 export function MediquestHome() {
   const db = useDB();

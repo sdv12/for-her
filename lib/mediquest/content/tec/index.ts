@@ -187,7 +187,7 @@ const acts = [
     k.cierre("a7-cierre", "Cierre del acto VII")),
 
   k.acto(8, "La mesa",
-    k.relato("e18-relato", "La mesa", "vega: Valentín ya anda en bici, con casco. Te toca. Sin pistas.", "sofia: La última cruza con Nélida, Gonzalo y Bruno."),
+    k.relato("e18-relato", "La mesa", "vega: Valentín ya anda en bici, con casco. Te toca. Sin pistas.", "sofia: La última cruza con Nélida, Facundo y Bruno."),
     k.oral("e18-oral", "Seis temas. Te escucho.",
       k.mesa("o-clasif", "Clasificación y evaluación inicial del traumatismo de cráneo.", "tec-clasificacion",
         "Evalúo con ABCDE y protejo la columna cervical. Clasifico por Glasgow: leve de 13 a 15, moderado de 9 a 12 y grave de 8 o menos. Registro pupilas y fuerza y repito el examen, porque importa la tendencia. Evito la hipoxia y la hipotensión, que producen lesión secundaria.",
@@ -204,8 +204,8 @@ const acts = [
       k.mesa("o-hernia", "Hipertensión intracraneal y herniación.", "tec-herniacion",
         "La perfusión cerebral es la presión arterial media menos la presión intracraneal. La herniación del uncus da pupila dilatada del lado de la lesión y caída del Glasgow; la tríada de Cushing avisa. Elevo la cabecera a 30 grados, oxigeno, mantengo presión normal, uso solución salina hipertónica o manitol, hiperventilo solo como puente y llamo al neurocirujano.",
         ["Perfusión.|perfusion", "Pupila.|pupila", "Cushing.|cushing", "Hipertónica o manitol.|manitol"], "atls-tec guyton-tec"),
-      k.mesa("o-integracion", "Integrá: ¿qué une a Valentín con Nélida, Gonzalo y Bruno?", "tec-alta",
-        "El cerebro golpeado se parece a otros cerebros. Nélida mostró que una confusión nueva en un mayor es delirium o lesión, como el subdural de Elvira. Gonzalo, en el politrauma, enseñó el ABCDE y que la hipotensión daña. Bruno convulsionó: un traumatismo puede dar convulsiones, y en ese caso se pide imagen. Y en los tres, la familia necesita pautas claras.",
+      k.mesa("o-integracion", "Integrá: ¿qué une a Valentín con Nélida, Facundo y Bruno?", "tec-alta",
+        "El cerebro golpeado se parece a otros cerebros. Nélida mostró que una confusión nueva en un mayor es delirium o lesión, como el subdural de Elvira. Facundo, en el politrauma, enseñó el ABCDE y que la hipotensión daña. Bruno convulsionó: un traumatismo puede dar convulsiones, y en ese caso se pide imagen. Y en los tres, la familia necesita pautas claras.",
         ["Delirium.|delirium", "ABCDE.|abcde", "Convulsiones.|convulsion"], "atls-tec nice-tec")),
     k.cierre("e19-cierre", "Cierre de la misión")),
 ];

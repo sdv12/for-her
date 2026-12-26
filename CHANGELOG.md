@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.57.0 — 2026-12-26
+
+- **Cinco campañas nuevas de MediQuest, completas en ocho actos** (48 en total): 44.1 EPOC (Alberto), 45.1 Cáncer colorrectal (Jorge), 46.1 Ictericia neonatal (Rocío y Emma), 47.1 Consumo de alcohol (Marcelo) y 48.1 Quemaduras (Ian). Disponibles sin conexión.
+- Corregidas referencias a pacientes de otras campañas en 40.1 y 41.1.
+
 ## v0.56.0 — 2026-12-22
 
 - **Cinco campañas nuevas de MediQuest, completas en ocho actos** (43 en total): 39.1 Artritis y dolor articular (Silvia), 40.1 Ojo rojo y glaucoma (Héctor), 41.1 Traumatismo de cráneo (Valentín), 42.1 Depresión (Ricardo) y 43.1 Anafilaxia (Lautaro). Disponibles sin conexión.

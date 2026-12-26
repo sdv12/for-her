@@ -1,0 +1,55 @@
+import { conceptos, fuente } from "../../kit";
+
+/* Campaña de ictericia neonatal (misión 46.1, Rocío y Emma). Umbrales con `verify`: se usan las curvas vigentes. */
+const c = conceptos("NN-06");
+
+export const ICTERICIA_CONCEPTS = [
+  c("icn-metabolismo", "Por qué se ponen amarillos", "fisiologia", "fisiologia bioquimica pediatria",
+    "El recién nacido tiene más glóbulos rojos y viven menos: produce el doble de bilirrubina que un adulto. El hígado todavía conjuga poco, por baja actividad de la glucuroniltransferasa. Y el intestino, sin flora y con poca evacuación, desconjuga y reabsorbe bilirrubina: circulación enterohepática. La bilirrubina no conjugada viaja unida a la albúmina; la libre puede atravesar la barrera hematoencefálica.",
+    "guyton-icn lehninger-icn", { related: [{ id: "hep-bilirrubina", kind: "parte-de" }] }),
+  c("icn-fisiologica", "La ictericia esperable", "semiologia", "pediatria",
+    "Aparece después de las 24 horas, aumenta despacio, tiene un pico entre el tercer y el quinto día en el bebé de término y desaparece antes de las dos semanas. Bebé que come bien, activo, con deposiciones amarillas y orina clara. Aun así, se mide: el nivel decide, no el nombre.",
+    "aap-icn nelson-icn"),
+  c("icn-alarma", "Cuándo no es fisiológica", "diagnostico", "pediatria semiologia",
+    "Ictericia en las primeras 24 horas, aumento rápido, valores por encima de la curva para las horas de vida, bilirrubina directa elevada, ictericia más allá de las dos semanas, un bebé que come mal, está decaído o tiene fiebre, signos de hemólisis o heces pálidas. Cualquiera de estos obliga a estudiar.",
+    "aap-icn sap-icn", { mis: ["icn-24h", "La ictericia del primer día es fisiológica: se espera y se mira.", "Antes de las 24 horas es patológica: casi siempre hemólisis. Se mide la bilirrubina ya."] }),
+  c("icn-medicion", "Medir, no mirar", "diagnostico", "pediatria semiologia",
+    "La ictericia avanza de la cabeza a los pies, pero estimar el nivel por la zona de la piel no es confiable, menos en pieles oscuras o bajo luz artificial. Se mide con bilirrubinómetro transcutáneo como tamizaje y con bilirrubina sérica para decidir el tratamiento. El valor se interpreta según las horas de vida, la edad gestacional y los factores de riesgo de neurotoxicidad, en las curvas vigentes.",
+    "aap-icn sap-icn", { mis: ["icn-color", "Por el color de la piel ya sé cuánto tiene.", "La estimación visual falla. Se mide con bilirrubinómetro o en sangre y se ubica en la curva por horas de vida."], verify: ["Curvas y umbrales según la guía vigente."] }),
+  c("icn-hemolisis", "La hemólisis", "fisiopatologia", "pediatria patologia",
+    "Incompatibilidad de grupo: madre 0 y bebé A o B, la más frecuente y en general leve; madre Rh negativo con bebé Rh positivo, más grave, prevenible con gammaglobulina anti D. Otras: déficit de glucosa 6 fosfato deshidrogenasa, esferocitosis hereditaria. Se estudia con grupo y factor de la madre y del bebé, prueba de Coombs directa, hemograma con reticulocitos y frotis.",
+    "nelson-icn robbins-icn", { related: [{ id: "emb-isoinmunizacion-rh", kind: "causa" }, { id: "anemia-hemolitica", kind: "parte-de" }], mis: ["icn-coombs", "Si el Coombs es negativo, no hay hemólisis.", "Puede ser negativo o débil en la incompatibilidad ABO y es negativo en el déficit de G6PD o la esferocitosis."] }),
+  c("icn-lactancia", "Teta y bilirrubina", "fisiopatologia", "pediatria",
+    "Ictericia por lactancia insuficiente, la primera semana: el bebé toma poco, pierde mucho peso, evacúa poco y reabsorbe más bilirrubina. Se corrige ayudando con la lactancia: 8 a 12 tomas por día, prendida, a veces suplemento. Ictericia por leche materna: aparece tarde, dura semanas, en un bebé que crece bien; es benigna. En ninguna de las dos se suspende la lactancia.",
+    "aap-icn sap-icn", { mis: ["icn-suspender-teta", "Hay que suspender la teta para que baje la ictericia.", "Casi nunca hace falta. Lo que ayuda es más lactancia efectiva, con tomas frecuentes."] }),
+  c("icn-fototerapia", "La luz azul", "tratamiento", "pediatria fisiologia",
+    "Luz azul verdosa de 460 a 490 nm sobre la mayor superficie de piel posible: transforma la bilirrubina en isómeros que se eliminan por orina y bilis sin conjugar. Ojos protegidos, pañal mínimo, control de temperatura e hidratación, lactancia en pausas cortas. Se indica según la curva, no según el color. Se controla la bilirrubina y se suspende cuando baja lo suficiente.",
+    "aap-icn", { mis: ["icn-sol", "Que lo ponga al sol en la ventana.", "El sol no es una fototerapia controlada: quema, deshidrata y enfría o calienta. Si necesita tratamiento, va fototerapia."], verify: ["Umbrales de inicio y suspensión según la curva vigente."] }),
+  c("icn-exanguino", "Cambiar la sangre", "tratamiento", "pediatria",
+    "Exanguinotransfusión: se recambia dos veces el volumen sanguíneo del bebé. Indicada con bilirrubina en el umbral de recambio o con signos de encefalopatía aguda, mientras se hace fototerapia intensiva. Saca bilirrubina y anticuerpos y corrige la anemia. En la hemólisis inmune puede usarse inmunoglobulina endovenosa para reducir la necesidad.",
+    "aap-icn nelson-icn", { verify: ["Indicaciones según la guía vigente."] }),
+  c("icn-kernicterus", "Cuando llega al cerebro", "complicaciones", "pediatria anatomia",
+    "La bilirrubina libre se deposita en los ganglios basales, el hipocampo y los núcleos del tronco. Encefalopatía aguda: primero somnolencia, hipotonía y succión débil; después llanto agudo, hipertonía, arqueo de la espalda, fiebre. Secuelas, kernicterus: parálisis cerebral con movimientos involuntarios, sordera, alteración de la mirada hacia arriba, problemas dentales. Es prevenible.",
+    "nelson-icn aap-icn"),
+  c("icn-riesgo", "Más riesgo de neurotoxicidad", "clasificacion", "pediatria",
+    "Bajan el umbral de tratamiento: menos de 38 semanas, hemólisis, sepsis, acidosis, albúmina baja, inestabilidad clínica. Aumentan el riesgo de hiperbilirrubinemia grave: 35 a 37 semanas, hermano con fototerapia, cefalohematoma o moretones, lactancia exclusiva que no anda bien, ascendencia de Asia oriental, ictericia antes del alta.",
+    "aap-icn", { verify: ["Factores según la guía vigente."] }),
+  c("icn-colestasis", "Heces pálidas", "complicaciones", "pediatria cirugia",
+    "Bilirrubina directa elevada: nunca es fisiológica. Heces blancas o color masilla, orina oscura que mancha el pañal, ictericia que sigue después de las dos semanas. Atresia biliar: urgencia, porque la cirugía de Kasai funciona mejor antes de los 60 días. Tarjeta colorimétrica de heces para que la familia compare. Otras causas: infecciones, hipotiroidismo, galactosemia.",
+    "nelson-icn sap-icn", { related: [{ id: "tir-congenito", kind: "parte-de" }], mis: ["icn-prolongada", "Ictericia a las tres semanas en un bebé que toma teta: es la leche, no se estudia.", "Más allá de las dos semanas se mide la bilirrubina directa y se miran las heces: puede ser una atresia biliar."] }),
+  c("icn-alta", "El alta y el control", "salud-publica", "pediatria salud-comunitaria-2",
+    "Antes del alta se evalúa el riesgo con una medición de bilirrubina y los factores. Con alta antes de las 72 horas, control en 24 a 48 horas, porque el pico aparece en casa. Se enseña a la familia a mirar el color, cuántos pañales moja y ensucia, las heces, y a volver si está somnoliento o come mal. No se da agua ni té.",
+    "aap-icn sap-icn", { mis: ["icn-agua", "Darle agua o té de manzanilla ayuda a eliminar la bilirrubina.", "No ayuda: llena al bebé, reduce la lactancia y puede bajar el sodio. Se elimina por las heces."] }),
+  c("icn-rh", "Prevenir la Rh", "salud-publica", "ginecologia pediatria",
+    "Madre Rh negativa no sensibilizada: Coombs indirecto en el embarazo, gammaglobulina anti D a las 28 semanas y dentro de las 72 horas del parto si el bebé es Rh positivo, y después de abortos, sangrados o procedimientos. Una madre sensibilizada se controla en un centro especializado por la anemia fetal.",
+    "sap-icn nelson-icn", { related: [{ id: "hem-rh", kind: "aplica-en" }], verify: ["Esquema según la guía obstétrica vigente."] }),
+];
+
+export const ICTERICIA_SOURCES = [
+  fuente("aap-icn", "Guía de manejo de la hiperbilirrubinemia en el recién nacido de 35 semanas o más", "Academia Americana de Pediatría", "guia", "Prevención, curvas y tratamiento"),
+  fuente("sap-icn", "Recomendaciones sobre ictericia del recién nacido", "Sociedad Argentina de Pediatría", "guia", "Recién nacido con ictericia"),
+  fuente("nelson-icn", "Tratado de pediatría", "Nelson", "libro", "Ictericia e hiperbilirrubinemia del recién nacido"),
+  fuente("guyton-icn", "Tratado de fisiología médica", "Guyton y Hall", "libro", "Metabolismo de la bilirrubina"),
+  fuente("lehninger-icn", "Principios de bioquímica", "Lehninger", "libro", "Degradación del hemo"),
+  fuente("robbins-icn", "Patología estructural y funcional", "Robbins y Cotran", "libro", "Enfermedad hemolítica del recién nacido"),
+];

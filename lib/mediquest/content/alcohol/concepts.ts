@@ -1,0 +1,57 @@
+import { conceptos, fuente } from "../../kit";
+
+/* Campaña de consumo de alcohol (misión 47.1, Marcelo). Umbrales y leyes con `verify`. */
+const c = conceptos("SM-05");
+
+export const ALCOHOL_CONCEPTS = [
+  c("alc-patrones", "Cuánto es mucho", "clasificacion", "salud-comunitaria-2 clinica-medica",
+    "Se cuenta en tragos estándar, unos 10 a 14 g de alcohol según el país: una lata de cerveza, una copa de vino o una medida de destilado. Consumo de riesgo: por encima de los límites semanales. Consumo episódico excesivo: muchos tragos en una ocasión, como la previa del fin de semana. Trastorno por consumo: pérdida de control, deseo intenso, abandonar actividades, seguir pese al daño, tolerancia y abstinencia. No hay un nivel sin riesgo.",
+    "oms-alc dsm-alc", { mis: ["alc-finde", "Si solo toma los fines de semana, no tiene problema.", "Tomar mucho en una ocasión es un consumo episódico excesivo: aumenta lesiones, violencia, choques y daño de órganos."], verify: ["Gramos por trago y límites según la guía local vigente."] }),
+  c("alc-tamizaje", "Preguntar a todos", "diagnostico", "salud-comunitaria-2 semiologia",
+    "AUDIT: diez preguntas de la OMS sobre frecuencia, cantidad, episodios de mucho consumo, dependencia y daño. AUDIT-C: las tres primeras, rápido para la consulta. Se pregunta a todos los adultos, sin juicio, como se pregunta por el tabaco. El puntaje orienta: consejo, intervención breve o derivación.",
+    "oms-alc mhgap-alc", { verify: ["Puntos de corte según la validación local."] }),
+  c("alc-intervencion", "Cinco minutos que cambian", "tratamiento", "salud-comunitaria-2 clinica-medica",
+    "Intervención breve: devolver el resultado, relacionarlo con lo que le pasa a la persona, dar información clara, preguntar qué piensa, acordar una meta y ofrecer seguimiento. Reduce el consumo en personas con consumo de riesgo. Entrevista motivacional: escuchar, reflejar, explorar la ambivalencia y que la persona diga sus propias razones para cambiar.",
+    "mhgap-alc nice-alc", { mis: ["alc-confrontar", "Hay que confrontarlo hasta que admita que es alcohólico.", "Confrontar genera resistencia. Funciona más escuchar, explorar sus razones y acordar metas sin etiquetas."] }),
+  c("alc-laboratorio", "Lo que muestra la sangre", "diagnostico", "bioquimica clinica-medica",
+    "GGT elevada, volumen corpuscular medio alto, AST mayor que ALT, a menudo el doble, triglicéridos y ácido úrico altos, plaquetas bajas. Ninguno confirma solo: el diagnóstico es clínico. Sirven para mostrar daño, motivar y seguir la evolución.",
+    "harrison-alc"),
+  c("alc-organos", "El alcohol en todo el cuerpo", "complicaciones", "clinica-medica patologia",
+    "Hígado: esteatosis, hepatitis alcohólica, cirrosis. Páncreas: pancreatitis aguda y crónica. Corazón: hipertensión, fibrilación auricular, miocardiopatía. Cerebro: Wernicke, deterioro cognitivo, neuropatía. Cánceres de boca, esófago, hígado, colon y mama. Lesiones, violencia y suicidio. Interacciona con muchos fármacos.",
+    "harrison-alc oms-alc", { related: [{ id: "pan-causas", kind: "causa" }, { id: "cirrosis-causas", kind: "causa" }], mis: ["alc-vino", "Una copa de vino por día es saludable y conviene recomendarla.", "El beneficio cardiovascular no está demostrado y el riesgo de cáncer aumenta desde dosis bajas. No se recomienda empezar a tomar."] }),
+  c("alc-intoxicacion", "La intoxicación aguda", "tratamiento", "clinica-medica pediatria",
+    "Desinhibición, torpeza, habla arrastrada, vómitos, somnolencia; en dosis altas, coma, depresión respiratoria, hipotermia e hipoglucemia, sobre todo en adolescentes y niños. Riesgo de broncoaspiración. Manejo: vía aérea, posición lateral de seguridad, glucemia, temperatura, buscar traumatismo de cráneo u otras sustancias. No se lo deja solo durmiendo.",
+    "harrison-alc mhgap-alc", { matriz: "UR-04", mis: ["alc-cafe", "Con café y una ducha fría se despeja.", "No baja el alcohol en sangre: puede enfriarlo, hacerlo vomitar o caer. Se lo pone de costado, se lo vigila y se busca hipoglucemia."] }),
+  c("alc-abstinencia", "Cuando deja de tomar", "complicaciones", "clinica-medica",
+    "En la dependencia, de 6 a 24 horas después de la última copa: temblor, sudor, ansiedad, taquicardia, insomnio. De 12 a 48 horas: convulsiones. De 48 a 96 horas: delirium tremens, con confusión, alucinaciones, fiebre e inestabilidad; puede matar. Escala CIWA para medir. Tratamiento con benzodiacepinas, tiamina, líquidos y corrección de electrolitos.",
+    "nice-alc harrison-alc", { matriz: "UR-04", related: [{ id: "del-abstinencia", kind: "parte-de" }], mis: ["alc-cortar-solo", "Si toma mucho todos los días, que lo deje de golpe por su cuenta.", "En la dependencia, cortar de golpe sin ayuda puede dar convulsiones y delirium tremens. Se planifica con el equipo."], verify: ["Esquema de benzodiacepinas según el protocolo del servicio."] }),
+  c("alc-tiamina", "Tiamina primero", "tratamiento", "clinica-medica farmacologia-2",
+    "En quien toma mucho o está desnutrido, la falta de tiamina puede dar encefalopatía de Wernicke: confusión, alteración de los movimientos oculares y marcha inestable. Dar glucosa sin tiamina puede precipitarla. Se da tiamina por vía parenteral antes o junto con la glucosa. Si no se trata, puede quedar el síndrome de Korsakoff, con pérdida de memoria.",
+    "nice-alc harrison-alc", { related: [{ id: "del-wernicke", kind: "parte-de" }], verify: ["Dosis según el protocolo del servicio."] }),
+  c("alc-farmacos", "Fármacos para no recaer", "farmacologia", "farmacologia-2",
+    "Naltrexona: bloquea opioides y reduce el placer y el deseo; no en quien usa opioides ni con hepatitis aguda. Acamprosato: reduce el malestar de la abstinencia prolongada; se ajusta en la insuficiencia renal. Disulfiram: reacción desagradable al tomar alcohol; solo con consentimiento, supervisión y sin cardiopatía. Siempre con apoyo psicosocial.",
+    "goodman-alc nice-alc", { verify: ["Indicaciones y dosis según el prospecto vigente."] }),
+  c("alc-embarazo", "Embarazo: cero", "salud-publica", "ginecologia pediatria",
+    "No hay una cantidad segura en el embarazo. El alcohol atraviesa la placenta y puede producir el espectro de trastornos fetales por alcohol: bajo peso, rasgos faciales, microcefalia, problemas de aprendizaje y conducta para toda la vida. Se pregunta en el control prenatal y se acompaña sin juzgar.",
+    "oms-alc", { related: [{ id: "emb-control-prenatal", kind: "aplica-en" }], mis: ["alc-copa-embarazo", "Una copa de vino de vez en cuando en el embarazo no hace nada.", "No hay una cantidad segura conocida: se recomienda no tomar durante todo el embarazo."] }),
+  c("alc-adolescentes", "La previa", "salud-publica", "pediatria salud-comunitaria-2",
+    "El cerebro madura hasta los 25 años: el alcohol temprano aumenta el riesgo de dependencia y de daño en la memoria y el juicio. En adolescentes predomina el consumo episódico excesivo: intoxicaciones, choques, relaciones sexuales sin cuidado, violencia. Se pregunta en privado, con confidencialidad y sus límites, y se trabaja con la familia y la escuela.",
+    "oms-alc mhgap-alc"),
+  c("alc-transito", "Alcohol y volante", "salud-publica", "salud-comunitaria-2",
+    "El alcohol alarga el tiempo de reacción y reduce la visión y el juicio desde dosis bajas. En Argentina rige la tolerancia cero de alcohol al conducir. Quien bebió no maneja: se planifica antes de salir.",
+    "ley-alc oms-alc", { related: [{ id: "trauma-prevencion", kind: "aplica-en" }], verify: ["Texto y alcance de la Ley 27.714 vigente."] }),
+  c("alc-familia", "Lo que pasa en la casa", "salud-publica", "salud-comunitaria-3",
+    "El consumo problemático afecta a la familia: violencia, problemas económicos, hijos con más ansiedad y riesgo de consumo. Se pregunta por violencia y seguridad, se ofrece apoyo a la familia y grupos como los de familiares. La Ley de Salud Mental incluye las adicciones: atención en hospitales generales, con derechos.",
+    "ley-sm-alc mhgap-alc", { verify: ["Texto de la Ley 26.657 vigente."] }),
+];
+
+export const ALCOHOL_SOURCES = [
+  fuente("oms-alc", "AUDIT: cuestionario de identificación de los trastornos debidos al consumo de alcohol", "Organización Mundial de la Salud", "guia", "Tamizaje y consumo de riesgo"),
+  fuente("mhgap-alc", "Guía de intervención mhGAP", "Organización Mundial de la Salud", "guia", "Trastornos por consumo de sustancias"),
+  fuente("nice-alc", "Guía de trastornos por consumo de alcohol", "NICE", "guia", "Diagnóstico, abstinencia y tratamiento"),
+  fuente("dsm-alc", "Manual diagnóstico y estadístico de los trastornos mentales (DSM-5-TR)", "Asociación Americana de Psiquiatría", "libro", "Trastorno por consumo de alcohol"),
+  fuente("harrison-alc", "Principios de medicina interna", "Harrison", "libro", "Alcohol y trastornos por consumo"),
+  fuente("goodman-alc", "Las bases farmacológicas de la terapéutica", "Goodman y Gilman", "libro", "Etanol y fármacos para la dependencia"),
+  fuente("ley-alc", "Ley de Tránsito y Seguridad Vial: alcohol cero al volante (Ley 27.714)", "Congreso de la Nación Argentina", "oficial", "Tolerancia cero de alcohol al conducir"),
+  fuente("ley-sm-alc", "Ley Nacional de Salud Mental 26.657", "Congreso de la Nación Argentina", "oficial", "Adicciones como parte de la salud mental"),
+];

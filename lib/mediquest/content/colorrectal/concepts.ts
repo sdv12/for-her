@@ -1,0 +1,55 @@
+import { conceptos, fuente } from "../../kit";
+
+/* Campaña de cáncer colorrectal (misión 45.1, Jorge). Lo que cambia entre guías va en `verify`. */
+const c = conceptos("ON-03");
+
+export const COLORRECTAL_CONCEPTS = [
+  c("ccr-factores", "Quién tiene más riesgo", "salud-publica", "salud-comunitaria-2 patologia",
+    "Uno de los cánceres más frecuentes y una de las primeras causas de muerte por cáncer en Argentina. Más riesgo: edad mayor de 50, familiares con cáncer colorrectal o adenomas, enfermedad inflamatoria intestinal de larga evolución, síndromes hereditarios, obesidad, sedentarismo, carnes procesadas y rojas en exceso, tabaco y alcohol. Protegen la actividad física y la fibra.",
+    "inc-ccr harrison-ccr", { related: [{ id: "onco-tamizaje", kind: "parte-de" }] }),
+  c("ccr-adenoma", "Del pólipo al cáncer", "fisiopatologia", "patologia histologia bioquimica",
+    "La mayoría nace de un adenoma que tarda unos 10 años en volverse cáncer: secuencia adenoma carcinoma, con mutaciones sucesivas en APC, KRAS y p53. Otra vía, la de inestabilidad de microsatélites, por fallas en la reparación del ADN, como en el síndrome de Lynch. Más riesgo de malignidad: pólipo mayor de 1 cm, velloso o con displasia de alto grado. Por eso sacar pólipos previene el cáncer.",
+    "robbins-ccr", { related: [{ id: "onco-carcinogenesis", kind: "parte-de" }] }),
+  c("ccr-clinica", "Derecho, izquierdo y recto", "semiologia", "semiologia cirugia",
+    "Colon derecho, de luz ancha y contenido líquido: anemia ferropénica, cansancio, masa; sangrado oculto. Colon izquierdo, más estrecho: cambio del ritmo evacuatorio, heces finas, sangre mezclada, dolor tipo cólico, oclusión. Recto: sangre roja, pujo, tenesmo, sensación de evacuación incompleta. Pérdida de peso en la enfermedad avanzada. Tacto rectal siempre.",
+    "harrison-ccr argente-ccr", { mis: ["ccr-hemorroides", "Si sangra y tiene hemorroides, el sangrado es de las hemorroides.", "Las hemorroides son frecuentes y pueden coexistir con un cáncer. Desde los 45 a 50, o con alarmas, se estudia el colon."] }),
+  c("ccr-anemia", "Anemia que no se explica", "diagnostico", "clinica-medica",
+    "Anemia ferropénica en un hombre o en una mujer después de la menopausia es una pérdida digestiva hasta demostrar lo contrario: colonoscopía y endoscopía alta. Dar hierro sin buscar la causa puede ocultar un cáncer durante meses.",
+    "harrison-ccr", { related: [{ id: "anemia-ferropenica", kind: "parte-de" }], mis: ["ccr-hierro-solo", "Anemia ferropénica en un hombre de 60: hierro y control en tres meses.", "Es una pérdida digestiva hasta demostrar lo contrario: hay que hacer colonoscopía y endoscopía alta."] }),
+  c("ccr-tamizaje", "Buscar antes de los síntomas", "salud-publica", "salud-comunitaria-2 salud-comunitaria-3",
+    "En personas de riesgo promedio de 50 a 75 años: test de sangre oculta en materia fecal inmunológico cada uno o dos años, y si es positivo, colonoscopía. O colonoscopía cada 10 años. Algunas guías empiezan a los 45. El tamizaje detecta el cáncer temprano y saca pólipos antes de que se vuelvan cáncer: baja la mortalidad.",
+    "inc-ccr uspstf-ccr", { mis: ["ccr-sin-sintomas", "Si no tiene síntomas, no hace falta estudiarse.", "El tamizaje es justamente para quienes no tienen síntomas: encuentra pólipos y cánceres tempranos."], verify: ["Edades e intervalos según el programa nacional vigente."] }),
+  c("ccr-hereditario", "Cuando la familia cuenta", "diagnostico", "clinica-medica bioquimica",
+    "Familiar de primer grado con cáncer colorrectal antes de los 60: colonoscopía desde los 40 o 10 años antes del caso más joven. Síndrome de Lynch: varios familiares, cáncer joven, también endometrio, ovario, estómago y vías urinarias; criterios de Ámsterdam y Bethesda; estudio de inestabilidad o de proteínas de reparación en el tumor. Poliposis adenomatosa familiar: cientos de pólipos desde la adolescencia, gen APC.",
+    "nccn-ccr inc-ccr", { mis: ["ccr-familia-50", "Con un padre que tuvo cáncer de colon a los 48, se empieza a los 50 como todos.", "Con un familiar de primer grado joven, se empieza a los 40 o 10 años antes de la edad del caso, con colonoscopía."], verify: ["Edades de inicio según la guía vigente."] }),
+  c("ccr-diagnostico", "Colonoscopía y estadificación", "diagnostico", "cirugia patologia",
+    "Colonoscopía completa con biopsia, que además busca otras lesiones. Estadificación con tomografía de tórax, abdomen y pelvis; en el recto, resonancia de pelvis. CEA basal para el seguimiento: no sirve para tamizar. Si la colonoscopía no llega al ciego por la obstrucción, se completa después.",
+    "nccn-ccr", { mis: ["ccr-cea", "El CEA sirve para saber si alguien tiene cáncer de colon.", "Es poco sensible y poco específico: puede estar alto en fumadores y otras enfermedades. Sirve para el seguimiento."] }),
+  c("ccr-estadificacion", "TNM", "clasificacion", "cirugia patologia",
+    "T: profundidad en la pared. N: ganglios. M: metástasis, sobre todo hígado y pulmón, por la vena porta. Estadio I y II sin ganglios; III con ganglios; IV con metástasis. Se necesitan al menos 12 ganglios en la pieza para estadificar bien. El estadio decide el tratamiento y el pronóstico.",
+    "nccn-ccr robbins-ccr", { related: [{ id: "onco-tnm", kind: "parte-de" }] }),
+  c("ccr-tratamiento", "Cirugía, quimio y radioterapia", "tratamiento", "cirugia farmacologia-2",
+    "Colon: cirugía con márgenes y ganglios. Quimioterapia adyuvante en el estadio III, y en algunos II de alto riesgo. Recto medio y bajo: muchas veces radioterapia y quimioterapia antes de operar. Metástasis hepáticas pocas: pueden operarse con intención curativa. Se decide en un comité con cirujano, oncólogo, radioterapeuta y patólogo.",
+    "nccn-ccr", { verify: ["Esquemas según la guía oncológica vigente."] }),
+  c("ccr-oclusion", "Cuando se tapa", "complicaciones", "cirugia",
+    "Debut frecuente del cáncer de colon izquierdo en mayores: distensión, dolor cólico, vómitos, falta de gases y heces. Con válvula ileocecal competente, el ciego se dilata como un globo cerrado y puede perforarse: ciego mayor de 10 a 12 cm es alarma. Sonda nasogástrica, líquidos, corrección de electrolitos y cirugía o prótesis endoscópica.",
+    "harrison-ccr", { related: [{ id: "abd-diferenciales", kind: "parte-de" }] }),
+  c("ccr-polipos", "Después de sacar un pólipo", "tratamiento", "cirugia patologia",
+    "El intervalo de la próxima colonoscopía depende del número, el tamaño y la histología: uno o dos adenomas pequeños, varios años; adenomas grandes, vellosos, con displasia alta o muchos, en menos tiempo. Los pólipos serrados también pueden volverse cáncer. Un pólipo hiperplásico chico en el recto, en general, no.",
+    "uspstf-ccr nccn-ccr", { verify: ["Intervalos según la guía vigente."] }),
+  c("ccr-seguimiento", "Después de la cirugía", "tratamiento", "cirugia salud-comunitaria-2",
+    "Consultas, CEA y tomografías periódicas los primeros años; colonoscopía al año. Ostomía: cuidado de la piel, bolsas, alimentación, apoyo emocional; muchas son transitorias. Actividad física y dejar de fumar mejoran la evolución.",
+    "nccn-ccr", { verify: ["Calendario de seguimiento según la guía vigente."] }),
+  c("ccr-somf", "La sangre oculta", "diagnostico", "salud-comunitaria-2 bioquimica",
+    "El test inmunológico detecta hemoglobina humana: no necesita dieta. Positivo: colonoscopía, no repetir el test. Negativo: se repite según el programa, porque los tumores sangran de forma intermitente. No se usa en quien ya tiene síntomas o sangrado visible: a esos se les hace colonoscopía.",
+    "inc-ccr", { mis: ["ccr-somf-repetir", "Si la sangre oculta da positiva, la repito para confirmar.", "Un positivo lleva a colonoscopía. Repetirlo y que salga negativo no descarta nada."] }),
+];
+
+export const COLORRECTAL_SOURCES = [
+  fuente("inc-ccr", "Programa Nacional de Prevención y Detección Temprana del Cáncer Colorrectal", "Instituto Nacional del Cáncer", "oficial", "Tamizaje y diagnóstico"),
+  fuente("uspstf-ccr", "Recomendación de tamizaje de cáncer colorrectal", "Grupo de Trabajo de Servicios Preventivos de los Estados Unidos (USPSTF)", "guia", "Tamizaje en riesgo promedio"),
+  fuente("nccn-ccr", "Guías de cáncer de colon y de recto", "Red Nacional Integral del Cáncer (NCCN)", "guia", "Diagnóstico, estadificación y tratamiento"),
+  fuente("harrison-ccr", "Principios de medicina interna", "Harrison", "libro", "Cánceres del tubo digestivo bajo"),
+  fuente("robbins-ccr", "Patología estructural y funcional", "Robbins y Cotran", "libro", "Pólipos y neoplasias del colon"),
+  fuente("argente-ccr", "Semiología médica", "Argente y Álvarez", "libro", "Semiología del abdomen y tacto rectal"),
+];
