@@ -72,6 +72,8 @@ const PAGES = [
   "/rpg/biblioteca",
   "/rpg/tribunal",
   "/rpg/tribunal/diabetes",
+  "/rpg/hospital",
+  "/rpg/hospital/cad-lucia",
   "/rpg/expediente/abdomen",
   "/rpg/expediente/acv",
   "/rpg/expediente/consumo-alcohol",

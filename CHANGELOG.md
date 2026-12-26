@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.61.0 — 2026-12-26
+
+- Medical RPG: **Hospital** (/rpg/hospital). Son pacientes simulados que evolucionan según tus órdenes.
+  - En cada momento del caso elegís estudios, tratamiento, monitoreo y conductas.
+  - Los estudios muestran resultados solo si los pedís. El monitor muestra los signos vitales y el laboratorio con valores altos o bajos y con su tendencia.
+  - Cada orden se califica como clave, útil, neutra, innecesaria o riesgosa, con su porqué, y también se muestran las claves que faltaron.
+  - Las decisiones cambian la evolución y pueden disparar eventos con su mecanismo, por ejemplo una arritmia por hipopotasemia.
+  - El informe final incluye diagnóstico, diferenciales, fisiopatología, conducta correcta, errores cometidos y enlaces al expediente.
+- Primer caso, "Cetoacidosis en la guardia" (Lucía, 19 años, ficticio): 5 momentos con potasio bajo al ingreso. Si das insulina sin conocer o sin corregir el potasio, se produce una arritmia. Si cortás la infusión antes de tiempo, la cetosis vuelve. Si das potasio en bolo, también hay consecuencias.
+- Aprobar un caso (sin órdenes riesgosas y sin omitir claves) cuenta para la competencia terapéutica del expediente. Funciona sin conexión.
+
 ## v0.60.0 — 2026-12-26
 
 - Medical RPG: **Tribunal oral** (/rpg/tribunal). Es la defensa oral, la octava competencia.

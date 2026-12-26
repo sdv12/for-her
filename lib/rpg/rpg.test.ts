@@ -164,7 +164,7 @@ describe("progreso de Medical RPG", () => {
     expect(niv.conocimiento).toBe("aprobada");
     expect(niv.defensa).toBe("pendiente");
     expect(dominado(niv)).toBe(false);
-    for (const id of EXPEDIENTE.diabetes.chequeos.defensa) st = responder(st, { id, dificultad: 2 }, true, "seguro", now).state;
+    for (const id of Object.values(EXPEDIENTE.diabetes.chequeos).flat()) st = responder(st, { id, dificultad: 2 }, true, "seguro", now).state;
     expect(dominado(competencias(EXPEDIENTE.diabetes.chequeos, st))).toBe(true);
   });
 

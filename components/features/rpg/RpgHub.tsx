@@ -5,13 +5,13 @@ import { ArrowRight, BookOpen, Building2, Gavel, Lock, Repeat, Search, Stethosco
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IS_GENERAL } from "@/lib/perfil";
 import { CHEQUEOS, EXPEDIENTE, EXPEDIENTES, ORALES } from "@/lib/rpg/expedientes";
+import { CASO } from "@/lib/rpg/hospital";
 import { APROBADA, competencias, dominado, EMPTY, rango, vencidos } from "@/lib/rpg/progreso";
 import { COMPETENCIAS, SECCION_TITULO } from "@/lib/rpg/secciones";
 import { useRpg } from "@/lib/rpg/store";
 import { Sello } from "./Sello";
 
 const ALAS = [
-  { n: 4, titulo: "Hospital", sub: "Guardia, sala y terapia: decisiones con consecuencias en el paciente", icon: Building2 },
   { n: 5, titulo: "Detective diagnóstico", sub: "Casos a ciegas, probabilidad diagnóstica e informe final", icon: Search },
   { n: 5, titulo: "Duelo de patologías", sub: "Dos enfermedades que se parecen, frente a frente", icon: Swords },
   { n: 6, titulo: "Residencia", sub: "Rotaciones por servicio con pacientes internados, consultorio y guardia", icon: Stethoscope },
@@ -21,7 +21,7 @@ export function RpgHub() {
   const rpg = useRpg() ?? EMPTY;
   const r = rango(rpg.xp);
   const aprobadas = Object.values(rpg.chequeos).filter((c) => c.aprobado).length;
-  const repasos = vencidos(rpg).filter((id) => CHEQUEOS[id] || ORALES[id]);
+  const repasos = vencidos(rpg).filter((id) => CHEQUEOS[id] || ORALES[id] || CASO[id]);
   const niveles = EXPEDIENTES.map((e) => ({ e, niv: competencias(e.chequeos, rpg) }));
   const dominados = niveles.filter((x) => dominado(x.niv)).length;
   const ultimo = rpg.ultimo ? EXPEDIENTE[rpg.ultimo] : null;
@@ -98,12 +98,13 @@ export function RpgHub() {
                 {repasos.slice(0, 5).map((id) => {
                   const c = CHEQUEOS[id];
                   const o = ORALES[id];
-                  const href = c ? `/rpg/expediente/${c.expediente}#${c.seccion}` : `/rpg/tribunal/${o.expediente}`;
+                  const h = CASO[id];
+                  const href = c ? `/rpg/expediente/${c.expediente}#${c.seccion}` : o ? `/rpg/tribunal/${o.expediente}` : `/rpg/hospital/${h.id}`;
                   return (
                     <li key={id}>
                       <Link href={href} className="flex justify-between gap-3 hover:underline">
-                        <span className="truncate">{c ? c.pregunta : o.pregunta}</span>
-                        <span className="shrink-0 text-muted">{c ? SECCION_TITULO[c.seccion] : "Tribunal"}</span>
+                        <span className="truncate">{c ? c.pregunta : o ? o.pregunta : h.titulo}</span>
+                        <span className="shrink-0 text-muted">{c ? SECCION_TITULO[c.seccion] : o ? "Tribunal" : "Hospital"}</span>
                       </Link>
                     </li>
                   );
@@ -126,6 +127,16 @@ export function RpgHub() {
               <span className="text-sm text-muted">{EXPEDIENTES.length} expedientes de 34 secciones, con profundidad A, B y C, cadenas causales, fichas de fármacos y comprobaciones.</span>
               <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text">
                 Entrar <ArrowRight aria-hidden className="size-4" />
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/rpg/hospital" className="flex h-full flex-col gap-2 rounded-card border-2 border-accent bg-surface p-5 hover:bg-sunken">
+              <Building2 aria-hidden className="size-5 text-accent-text" />
+              <span className="font-display text-xl font-semibold">Hospital</span>
+              <span className="text-sm text-muted">Pacientes que evolucionan según tus órdenes: signos vitales, laboratorio y eventos con su mecanismo. Primer caso: cetoacidosis en la guardia.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text">
+                Entrar de guardia <ArrowRight aria-hidden className="size-4" />
               </span>
             </Link>
           </li>
