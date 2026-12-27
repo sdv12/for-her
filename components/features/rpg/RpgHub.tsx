@@ -5,6 +5,8 @@ import { ArrowRight, BookOpen, Building2, Gavel, Lock, Repeat, Search, Stethosco
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IS_GENERAL } from "@/lib/perfil";
 import { CHEQUEOS, EXPEDIENTE, EXPEDIENTES, ORALES } from "@/lib/rpg/expedientes";
+import { DETECTIVE } from "@/lib/rpg/detective";
+import { DUELO } from "@/lib/rpg/duelo";
 import { CASO } from "@/lib/rpg/hospital";
 import { APROBADA, competencias, dominado, EMPTY, rango, vencidos } from "@/lib/rpg/progreso";
 import { COMPETENCIAS, SECCION_TITULO } from "@/lib/rpg/secciones";
@@ -12,8 +14,6 @@ import { useRpg } from "@/lib/rpg/store";
 import { Sello } from "./Sello";
 
 const ALAS = [
-  { n: 5, titulo: "Detective diagnóstico", sub: "Casos a ciegas, probabilidad diagnóstica e informe final", icon: Search },
-  { n: 5, titulo: "Duelo de patologías", sub: "Dos enfermedades que se parecen, frente a frente", icon: Swords },
   { n: 6, titulo: "Residencia", sub: "Rotaciones por servicio con pacientes internados, consultorio y guardia", icon: Stethoscope },
 ];
 
@@ -21,7 +21,7 @@ export function RpgHub() {
   const rpg = useRpg() ?? EMPTY;
   const r = rango(rpg.xp);
   const aprobadas = Object.values(rpg.chequeos).filter((c) => c.aprobado).length;
-  const repasos = vencidos(rpg).filter((id) => CHEQUEOS[id] || ORALES[id] || CASO[id]);
+  const repasos = vencidos(rpg).filter((id) => CHEQUEOS[id] || ORALES[id] || CASO[id] || DETECTIVE[id] || DUELO[id]);
   const niveles = EXPEDIENTES.map((e) => ({ e, niv: competencias(e.chequeos, rpg) }));
   const dominados = niveles.filter((x) => dominado(x.niv)).length;
   const ultimo = rpg.ultimo ? EXPEDIENTE[rpg.ultimo] : null;
@@ -99,12 +99,14 @@ export function RpgHub() {
                   const c = CHEQUEOS[id];
                   const o = ORALES[id];
                   const h = CASO[id];
-                  const href = c ? `/rpg/expediente/${c.expediente}#${c.seccion}` : o ? `/rpg/tribunal/${o.expediente}` : `/rpg/hospital/${h.id}`;
+                  const dt = DETECTIVE[id];
+                  const du = DUELO[id];
+                  const href = c ? `/rpg/expediente/${c.expediente}#${c.seccion}` : o ? `/rpg/tribunal/${o.expediente}` : h ? `/rpg/hospital/${id}` : dt ? `/rpg/detective/${id}` : `/rpg/duelo/${id}`;
                   return (
                     <li key={id}>
                       <Link href={href} className="flex justify-between gap-3 hover:underline">
-                        <span className="truncate">{c ? c.pregunta : o ? o.pregunta : h.titulo}</span>
-                        <span className="shrink-0 text-muted">{c ? SECCION_TITULO[c.seccion] : o ? "Tribunal" : "Hospital"}</span>
+                        <span className="truncate">{c ? c.pregunta : o ? o.pregunta : (h ?? dt ?? du).titulo}</span>
+                        <span className="shrink-0 text-muted">{c ? SECCION_TITULO[c.seccion] : o ? "Tribunal" : h ? "Hospital" : dt ? "Detective" : "Duelo"}</span>
                       </Link>
                     </li>
                   );
@@ -150,6 +152,26 @@ export function RpgHub() {
               </span>
             </Link>
           </li>
+          <li>
+            <Link href="/rpg/detective" className="flex h-full flex-col gap-2 rounded-card border-2 border-accent bg-surface p-5 hover:bg-sunken">
+              <Search aria-hidden className="size-5 text-accent-text" />
+              <span className="font-display text-xl font-semibold">Detective diagnóstico</span>
+              <span className="text-sm text-muted">Casos a ciegas: pedís datos con un límite, armás la pizarra de diferenciales y firmás el informe. Ves cómo cambió la probabilidad con cada dato.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text">
+                Investigar <ArrowRight aria-hidden className="size-4" />
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/rpg/duelo" className="flex h-full flex-col gap-2 rounded-card border-2 border-accent bg-surface p-5 hover:bg-sunken">
+              <Swords aria-hidden className="size-5 text-accent-text" />
+              <span className="font-display text-xl font-semibold">Duelo de patologías</span>
+              <span className="text-sm text-muted">Dos enfermedades que se parecen, frente a frente, por rondas. Ubicás rasgos y explicás la diferencia: la explicación vale el triple.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text">
+                Batirse <ArrowRight aria-hidden className="size-4" />
+              </span>
+            </Link>
+          </li>
           {ALAS.map((a) => (
             <li key={a.titulo} className="flex flex-col gap-2 rounded-card border border-dashed border-line p-5 text-muted" aria-label={`${a.titulo}: se abre en la etapa ${a.n}`}>
               <a.icon aria-hidden className="size-5" />
@@ -171,7 +193,7 @@ export function RpgHub() {
           <li>La experiencia sale solo de las comprobaciones: la primera vez que aprobás una y cada repaso aprobado a tiempo. Leer no suma XP, pero podés marcar las secciones que estudiaste.</li>
           <li>Antes de responder marcás qué tan seguro estás. Acertar marcando «adivino» no aprueba.</li>
           <li>Lo que fallás vuelve a los 10 minutos; lo que aprobás vuelve en días, cada vez más espaciado.</li>
-          <li>Un expediente se domina con las ocho competencias aprobadas. La defensa oral se aprueba en el tribunal, con todas sus preguntas.</li>
+          <li>Un expediente se domina con las ocho competencias aprobadas. La defensa oral se aprueba en el tribunal; la terapéutica incluye el Hospital, la diagnóstica el Detective y la diferencial los Duelos.</li>
           <li>Los casos clínicos son simulados. Lo marcado «para verificar» se coteja con la guía vigente.</li>
         </ul>
       </section>

@@ -11,7 +11,7 @@ import { normalize } from "@/lib/mediquest/grade";
 import type { RpgState } from "./progreso";
 import type { PreguntaOral, PuntoOral } from "./types";
 
-export function premarcar(texto: string, puntos: PuntoOral[]): Record<string, boolean> {
+export function premarcar(texto: string, puntos: Pick<PuntoOral, "id" | "claves">[]): Record<string, boolean> {
   const t = normalize(texto);
   return Object.fromEntries(puntos.map((p) => [p.id, p.claves.some((k) => new RegExp(normalize(k)).test(t))]));
 }

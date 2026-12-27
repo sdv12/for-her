@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.62.0 — 2026-12-26
+
+- Medical RPG: **Detective diagnóstico** (/rpg/detective). Casos a ciegas: pedís datos de anamnesis, examen, laboratorio, imágenes y estudios específicos, con un límite de pedidos.
+  - Pizarra para marcar sospechas y descartes mientras llegan los datos.
+  - Declaración del diagnóstico principal y de los desencadenantes, con nivel de confianza.
+  - Informe final: diagnóstico, estudios que lo confirman, desencadenantes, cómo cambió la probabilidad con cada dato, diferenciales con datos a favor y en contra, errores, explicación de cada dato, fisiopatología, conducta y bibliografía.
+  - Primer caso: "La abuela que no se despierta" (estado hiperglucémico hiperosmolar por infección urinaria y tiazida, ficticio). Cuenta para la competencia diagnóstica.
+- Medical RPG: **Duelo de patologías** (/rpg/duelo). Dos enfermedades frente a frente por rondas (fisiopatología, clínica, laboratorio, tratamiento): ubicás rasgos en una, otra, ambas o ninguna, y explicás la diferencia por escrito. La explicación vale el triple.
+  - Duelos: tipo 1 contra tipo 2, y cetoacidosis contra estado hiperosmolar. Ganar cuenta para la competencia diferencial.
+- El hub abre las dos alas nuevas y suma sus repasos. Funciona sin conexión.
+
 ## v0.61.0 — 2026-12-26
 
 - Medical RPG: **Hospital** (/rpg/hospital). Son pacientes simulados que evolucionan según tus órdenes.

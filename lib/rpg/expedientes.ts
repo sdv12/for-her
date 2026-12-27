@@ -9,6 +9,8 @@ import { getMateria } from "@/lib/programa/materias";
 import { PACKS, SOURCES } from "@/lib/mediquest/index";
 import type { Concept, Mission, Misconception, Source } from "@/lib/mediquest/types";
 import { MANUALES } from "./content";
+import { DETECTIVES } from "./detective";
+import { DUELOS } from "./duelo";
 import { CASOS } from "./hospital";
 import { FUENTES_RPG } from "./fuentes";
 import { COMPETENCIAS, SECCION_DE_CATEGORIA, SECCIONES } from "./secciones";
@@ -99,6 +101,8 @@ function construir(pack: (typeof PACKS)[number]): Expediente {
   });
 
   for (const caso of CASOS.filter((x) => x.expediente === campaign.id)) chequeos.terapeutica.push(caso.id);
+  for (const caso of DETECTIVES.filter((x) => x.expediente === campaign.id)) chequeos.diagnostico.push(caso.id);
+  for (const d of DUELOS.filter((x) => x.expediente === campaign.id)) chequeos.diferencial.push(d.id);
   for (const o of manual?.oral ?? []) {
     chequeos.defensa.push(o.id);
     ORALES[o.id] = { ...o, expediente: campaign.id };
