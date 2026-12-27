@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.65.0 — 2026-12-27
+
+- Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C y comprobaciones en las ocho competencias.
+  - **Neumonía de la comunidad**: definición e imagen, gérmenes y pistas que los orientan, cortocircuito e hipoxemia, fases de la neumonía lobar, condensación frente a derrame, CURB-65 y juicio clínico, esquema empírico por gravedad, cobertura de atípicos, falta de respuesta a las 72 horas, vacunas. Fichas de amoxicilina, ceftriaxona y macrólidos. Tribunal con 8 preguntas.
+  - **Preeclampsia y trastornos hipertensivos del embarazo**: clasificación, placentación anormal y factores antiangiogénicos, disfunción endotelial, criterios de gravedad y HELLP, eclampsia, sulfato de magnesio y su toxicidad, antihipertensivos seguros, aspirina preventiva, riesgo cardiovascular futuro. Fichas de sulfato de magnesio, labetalol y alfametildopa. Tribunal con 8 preguntas.
+- Se abren las rotaciones de Infectología (con neumonía) y Tocoginecología (con preeclampsia) en la Residencia.
+- Fuentes nuevas: recomendaciones de la OMS sobre preeclampsia y guía de hipertensión en el embarazo del Ministerio de Salud de la Nación.
+
 ## v0.64.0 — 2026-12-26
 
 - Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, cadenas causales, tablas y comprobaciones en las ocho competencias.
