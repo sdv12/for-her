@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.67.0 — 2026-12-27
+
+- Medical RPG: cinco expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 8 preguntas cada uno.
+  - **Insuficiencia cardíaca**: activación neurohormonal y remodelado, Frank-Starling, falla izquierda y derecha, perfiles caliente/frío y seco/húmedo, péptidos natriuréticos para descartar, los cuatro pilares de la fracción reducida, descompensación y sus desencadenantes, Chagas. Fichas de furosemida, espironolactona, betabloqueantes y sacubitrilo-valsartán (reutiliza IECA e iSGLT2).
+  - **Infección urinaria**: cistitis, pielonefritis y bacteriuria asintomática, ascenso de Escherichia coli, tira reactiva y urocultivo, cuándo no tratar, embarazo, obstrucción y urosepsis. Ficha de nitrofurantoína (reutiliza ceftriaxona).
+  - **ACV**: isquémico y hemorrágico, AIT, núcleo y penumbra, territorios arteriales, código ACV, trombólisis y trombectomía, presión arterial en el agudo, simuladores, prevención secundaria según la causa. Fichas de alteplasa y aspirina.
+  - **Diarrea aguda y síndrome urémico hemolítico**: evaluación de la deshidratación y planes A, B y C, por qué funcionan las sales, no antidiarreicos, cuándo antibióticos, síndrome urémico hemolítico y su prevención. Fichas de sales de rehidratación oral y zinc.
+  - **Depresión**: criterios del episodio depresivo mayor, evaluación del riesgo suicida (sin números de líneas de ayuda: se consultan los vigentes), neurobiología, antidepresivos y por qué tardan, bipolaridad, síndrome serotoninérgico, Ley Nacional de Salud Mental. Ficha de ISRS.
+- Se abre la rotación de Salud mental: las siete rotaciones de la Residencia tienen ya expedientes completos.
+- Fuentes nuevas: DSM, Kaplan y Sadock, guía mhGAP de la OMS, Ley Nacional de Salud Mental y guía internacional de cistitis y pielonefritis.
+
 ## v0.66.0 — 2026-12-27
 
 - Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C y comprobaciones en las ocho competencias.

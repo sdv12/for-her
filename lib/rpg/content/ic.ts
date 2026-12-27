@@ -1,0 +1,471 @@
+import type { ExpedienteManual, Farmaco, PreguntaOral } from "../types";
+import { cad, corr, far, oral, perla, q, s, t, tab, trib } from "./kit";
+
+/*
+ * Expediente de insuficiencia cardíaca. Cortes de fracción de eyección, péptidos natriuréticos, dosis y
+ * secuencias de inicio en "verificar" (dependen del consenso vigente).
+ */
+
+export const FARMACOS_IC: Record<string, Farmaco> = {
+  furosemida: {
+    id: "furosemida",
+    nombre: "Furosemida",
+    grupo: "Diuréticos de asa",
+    diana: "Cotransportador sodio-potasio-2 cloruros de la rama ascendente gruesa del asa de Henle.",
+    mecanismo: "Bloquea la reabsorción de sodio y cloro en el asa, donde se reabsorbe una gran parte del sodio filtrado: produce natriuresis intensa. Por vía endovenosa además dilata las venas y baja la precarga en minutos.",
+    efectos: "Reduce la congestión pulmonar y sistémica y alivia la disnea y los edemas. No mejora la supervivencia: es un tratamiento sintomático.",
+    indicaciones: "Congestión en la insuficiencia cardíaca aguda y crónica, edema de pulmón, síndrome nefrótico y cirrosis con edemas. Se usa la dosis mínima que mantenga al paciente sin congestión.",
+    contraindicaciones: "Hipovolemia, anuria, hipopotasemia grave no corregida, encefalopatía hepática con desequilibrio electrolítico.",
+    adversos: "Hipopotasemia, hipomagnesemia, hiponatremia, alcalosis metabólica, hipovolemia con lesión renal prerrenal, ototoxicidad con dosis altas endovenosas, hiperuricemia.",
+    interacciones: "Los antiinflamatorios reducen su efecto. Con aminoglucósidos aumenta la ototoxicidad. La hipopotasemia aumenta la toxicidad de la digoxina. Con litio aumenta sus niveles.",
+    eleccion: "Se elige para descongestionar por su potencia y rapidez; se ajusta según el peso, la diuresis y los síntomas.",
+    fuentes: ["goodman-ic", "sac-ic"],
+    verificar: ["Dosis en la insuficiencia cardíaca aguda y crónica según el consenso vigente."],
+  },
+  espironolactona: {
+    id: "espironolactona",
+    nombre: "Espironolactona (antagonistas del receptor mineralocorticoide)",
+    grupo: "Antagonistas del receptor mineralocorticoide",
+    diana: "Receptor de aldosterona en el túbulo colector, el corazón y los vasos.",
+    mecanismo: "Bloquea la aldosterona: reduce la reabsorción de sodio y la pérdida de potasio en el túbulo colector, y frena la fibrosis miocárdica y vascular que la aldosterona promueve.",
+    efectos: "En la insuficiencia cardíaca con fracción de eyección reducida reduce la mortalidad y las internaciones, sobre todo por su efecto antifibrótico y neurohormonal más que por la diuresis.",
+    indicaciones: "Insuficiencia cardíaca con fracción de eyección reducida sintomática, junto con los otros pilares. También hiperaldosteronismo, hipertensión resistente y ascitis de la cirrosis.",
+    contraindicaciones: "Hiperpotasemia, filtrado glomerular muy bajo, uso conjunto con suplementos de potasio sin control.",
+    adversos: "Hiperpotasemia (la más importante), empeoramiento de la función renal, ginecomastia y trastornos menstruales por efecto antiandrogénico (menos con eplerenona).",
+    interacciones: "Con IECA, ARA II, sacubitrilo-valsartán, suplementos de potasio y trimetoprima aumenta el riesgo de hiperpotasemia. Los antiinflamatorios aumentan el riesgo renal.",
+    eleccion: "Se elige porque reduce la mortalidad en la fracción reducida; se controlan potasio y creatinina al iniciar y al ajustar.",
+    fuentes: ["goodman-ic", "sac-ic", "esc-ic"],
+    verificar: ["Dosis y umbrales de potasio y filtrado para iniciar según el consenso vigente."],
+  },
+  "betabloqueantes-ic": {
+    id: "betabloqueantes-ic",
+    nombre: "Betabloqueantes en insuficiencia cardíaca (carvedilol, bisoprolol, metoprolol de liberación prolongada)",
+    grupo: "Bloqueantes beta adrenérgicos",
+    diana: "Receptores beta-1 cardíacos (carvedilol también beta-2 y alfa-1).",
+    mecanismo: "Bloquean la estimulación simpática crónica que es tóxica para el miocardio: bajan la frecuencia, reducen el consumo de oxígeno y las arritmias, y con el tiempo revierten parte del remodelado ventricular.",
+    efectos: "Reducen la mortalidad y la muerte súbita en la fracción de eyección reducida; mejoran la fracción de eyección a mediano plazo aunque al inicio pueden empeorar los síntomas.",
+    indicaciones: "Insuficiencia cardíaca con fracción de eyección reducida estable, empezando con dosis bajas y subiendo lentamente. Solo los que demostraron beneficio.",
+    contraindicaciones: "Insuficiencia cardíaca descompensada con congestión grave o shock, bradicardia sintomática, bloqueo auriculoventricular avanzado sin marcapasos, asma grave.",
+    adversos: "Bradicardia, hipotensión, fatiga y empeoramiento transitorio de la congestión al iniciar o al subir la dosis, broncoespasmo.",
+    interacciones: "Con verapamilo o diltiazem, riesgo de bradicardia y bloqueo. Con amiodarona y digoxina suman bradicardia.",
+    eleccion: "Se elige por su beneficio en mortalidad: se inicia en el paciente estable, «empezar bajo e ir despacio», y se intenta llegar a la dosis objetivo.",
+    fuentes: ["goodman-ic", "sac-ic", "esc-ic"],
+    verificar: ["Dosis de inicio y objetivo según el consenso vigente."],
+  },
+  "sacubitrilo-valsartan": {
+    id: "sacubitrilo-valsartan",
+    nombre: "Sacubitrilo-valsartán",
+    grupo: "Inhibidores de neprilisina y del receptor de angiotensina (INRA)",
+    diana: "Neprilisina (sacubitrilo) y receptor AT1 de angiotensina II (valsartán).",
+    mecanismo: "La neprilisina degrada los péptidos natriuréticos; inhibirla los aumenta, con natriuresis, vasodilatación y efecto antifibrótico. El valsartán bloquea el sistema renina-angiotensina, que hay que bloquear porque la neprilisina también degrada angiotensina II.",
+    efectos: "En la fracción de eyección reducida reduce la mortalidad y las internaciones más que un IECA.",
+    indicaciones: "Insuficiencia cardíaca con fracción de eyección reducida sintomática, en reemplazo del IECA o del ARA II, según el consenso.",
+    contraindicaciones: "Antecedente de angioedema, embarazo, uso conjunto con IECA (se suspende el IECA al menos 36 horas antes), hiperpotasemia, insuficiencia hepática grave.",
+    adversos: "Hipotensión, hiperpotasemia, empeoramiento de la función renal, angioedema (más con IECA asociado).",
+    interacciones: "Nunca junto con IECA por riesgo de angioedema. Con antagonistas mineralocorticoides y suplementos de potasio aumenta la hiperpotasemia.",
+    eleccion: "Se elige en lugar del IECA cuando está disponible y se tolera, por su mayor beneficio; el BNP sube con el fármaco y deja de servir para el seguimiento, el NT-proBNP no.",
+    fuentes: ["goodman-ic", "esc-ic", "sac-ic"],
+    verificar: ["Dosis, período de lavado del IECA y lugar en la secuencia de inicio según el consenso vigente."],
+  },
+};
+
+export const IC_ORAL: PreguntaOral[] = [
+  oral("ic-or-def", 1, "definicion", "Defina insuficiencia cardíaca y su clasificación por fracción de eyección.",
+    "Es un síndrome clínico con síntomas como disnea y fatiga y signos como edemas o crepitantes, causado por una alteración estructural o funcional del corazón que eleva las presiones de llenado o reduce el gasto cardíaco. Por la fracción de eyección se clasifica en reducida, levemente reducida y preservada, y la clasificación cambia el tratamiento.",
+    "ic-or-fp",
+    "Síndrome clínico por alteración cardíaca|sindrome;estructural;funcional|¿Qué es la insuficiencia cardíaca?|Un síndrome clínico causado por una alteración estructural o funcional del corazón.",
+    "Presiones de llenado altas o gasto bajo|presiones de llenado;gasto cardiaco|¿Qué consecuencia hemodinámica tiene?|Eleva las presiones de llenado o reduce el gasto cardíaco.",
+    "Reducida, levemente reducida y preservada|reducida;preservada|¿Cómo se clasifica por fracción de eyección?|En reducida, levemente reducida y preservada."),
+  oral("ic-or-fp", 3, "fp-sistemica", "Explique por qué la activación neurohormonal empeora la insuficiencia cardíaca.",
+    "Cuando cae el gasto, se activan el sistema simpático y el sistema renina-angiotensina-aldosterona. Al principio compensan con taquicardia, vasoconstricción y retención de sodio y agua, pero sostenidos aumentan la poscarga y la precarga, producen congestión y son tóxicos para el miocardio: inducen fibrosis, hipertrofia y apoptosis, es decir remodelado ventricular. Por eso los fármacos que mejoran la supervivencia bloquean esos sistemas.",
+    "ic-or-tto",
+    "Activación simpática y del sistema renina-angiotensina-aldosterona|simpatic;renina;aldosterona|¿Qué sistemas se activan?|El simpático y el renina-angiotensina-aldosterona.",
+    "Compensan al principio pero sobrecargan|retencion de sodio;vasoconstriccion;poscarga|¿Qué hacen al principio y después?|Compensan con vasoconstricción y retención, pero aumentan la carga y congestionan.",
+    "Remodelado ventricular y toxicidad miocárdica|remodelado;fibrosis|¿Qué le hacen al miocardio?|Fibrosis, hipertrofia y apoptosis: remodelado ventricular."),
+  oral("ic-or-tto", 2, "tto-farmacologico", "¿Qué fármacos reducen la mortalidad en la insuficiencia cardíaca con fracción de eyección reducida?",
+    "Los cuatro pilares: un bloqueante del sistema renina-angiotensina, preferentemente sacubitrilo-valsartán o en su defecto un IECA o ARA II; un betabloqueante con beneficio demostrado como carvedilol o bisoprolol; un antagonista mineralocorticoide como espironolactona; y un inhibidor de SGLT2 como dapagliflozina o empagliflozina. Los diuréticos de asa alivian la congestión pero no reducen la mortalidad.",
+    "ic-or-diur",
+    "Sacubitrilo-valsartán, IECA o ARA II|sacubitril;ieca;ara;valsartan|¿Qué bloqueante del sistema renina-angiotensina?|Sacubitrilo-valsartán o, en su defecto, IECA o ARA II.",
+    "Betabloqueante|betabloqueante;carvedilol;bisoprolol|¿Qué más agregás?|Un betabloqueante con beneficio demostrado, como carvedilol o bisoprolol.",
+    "Antagonista mineralocorticoide|espironolactona;mineralocorticoide|¿Y para la aldosterona?|Un antagonista mineralocorticoide como espironolactona.",
+    "Inhibidor de SGLT2|sglt2;dapagliflozina;empagliflozina|¿Cuál es el cuarto pilar?|Un inhibidor de SGLT2, como dapagliflozina o empagliflozina."),
+  oral("ic-or-diur", 2, "tto-farmacologico", "¿Para qué sirve la furosemida en la insuficiencia cardíaca y qué controla?",
+    "Sirve para descongestionar: bloquea el cotransportador del asa de Henle y produce natriuresis, aliviando la disnea y los edemas, pero no mejora la supervivencia. Uso la dosis mínima que mantenga al paciente sin congestión, y controlo el peso, la diuresis, el potasio, el magnesio, el sodio y la función renal.",
+    null,
+    "Descongestiona por natriuresis en el asa|congestion;asa de henle;natriuresis|¿Para qué la usás?|Para descongestionar: produce natriuresis bloqueando el asa de Henle.",
+    "No mejora la supervivencia|no mejora la supervivencia;sintomatic|¿Mejora la mortalidad?|No: es un tratamiento sintomático.",
+    "Control de peso, electrolitos y función renal|potasio;peso;funcion renal|¿Qué controlás?|Peso, diuresis, potasio, magnesio, sodio y función renal."),
+  oral("ic-or-desc", 2, "comp-agudas", "¿Qué causas busca en una insuficiencia cardíaca descompensada?",
+    "Busco los desencadenantes: mala adherencia a la medicación o a la restricción de sal y líquidos; isquemia o infarto; arritmias, sobre todo fibrilación auricular rápida; infecciones; hipertensión no controlada; fármacos como los antiinflamatorios; anemia, enfermedad tiroidea o embolia pulmonar. Corregir el desencadenante es parte del tratamiento.",
+    null,
+    "Mala adherencia o exceso de sal|adherencia;sal|¿Cuál es el más frecuente?|La mala adherencia al tratamiento o a la dieta.",
+    "Isquemia o arritmias|isquemia;arritmia;fibrilacion|¿Qué causa cardíaca buscás?|Isquemia y arritmias, sobre todo fibrilación auricular.",
+    "Infecciones, fármacos e hipertensión|infeccion;antiinflamatorio;hipertension|¿Qué otras causas?|Infecciones, antiinflamatorios e hipertensión no controlada."),
+  oral("ic-or-sem", 1, "semiologia", "¿Qué signos de congestión busca en el examen físico?",
+    "Busco ingurgitación yugular y reflujo hepatoyugular, crepitantes pulmonares, tercer ruido, edemas en miembros inferiores, hepatomegalia y ascitis, y derrame pleural. También evalúo la perfusión: extremidades frías, hipotensión y oliguria indican bajo gasto.",
+    null,
+    "Ingurgitación yugular y reflujo hepatoyugular|yugular|¿Qué ves en el cuello?|Ingurgitación yugular y reflujo hepatoyugular.",
+    "Crepitantes y tercer ruido|crepitantes;tercer ruido|¿Qué auscultás?|Crepitantes pulmonares y tercer ruido.",
+    "Edemas, hepatomegalia y ascitis|edema;hepatomegalia|¿Qué ves en la periferia?|Edemas, hepatomegalia y ascitis."),
+  oral("ic-or-bnp", 2, "laboratorio", "¿Para qué sirven los péptidos natriuréticos en la insuficiencia cardíaca?",
+    "El BNP y el NT-proBNP se liberan por el estiramiento de las paredes ventriculares. Su mayor utilidad es descartar insuficiencia cardíaca en un paciente con disnea, porque un valor normal la hace muy improbable. Valores altos la apoyan y tienen valor pronóstico, pero también suben con la edad, la insuficiencia renal y la fibrilación auricular, y bajan en la obesidad.",
+    null,
+    "Se liberan por estiramiento ventricular|estiramiento|¿Por qué se liberan?|Por el estiramiento de las paredes ventriculares.",
+    "Un valor normal descarta|descartar;normal|¿Cuál es su mayor utilidad?|Descartar: un valor normal hace muy improbable la insuficiencia cardíaca.",
+    "Factores que lo alteran|renal;edad;obesidad|¿Qué lo modifica?|Sube con la edad, la insuficiencia renal y la fibrilación auricular; baja en la obesidad."),
+  oral("ic-or-pres", 3, "tto-farmacologico", "¿Cómo trata la insuficiencia cardíaca con fracción de eyección preservada?",
+    "Con diuréticos para la congestión y con un inhibidor de SGLT2, que reduce las internaciones. Lo central es tratar las causas y comorbilidades: controlar la hipertensión, la fibrilación auricular, la obesidad, la diabetes y la isquemia, y promover la actividad física.",
+    null,
+    "Diuréticos para la congestión|diuretico;congestion|¿Cómo tratás los síntomas?|Con diuréticos para la congestión.",
+    "Inhibidor de SGLT2|sglt2|¿Qué fármaco reduce internaciones?|Un inhibidor de SGLT2, que reduce las internaciones.",
+    "Tratar comorbilidades|hipertension;fibrilacion;obesidad;comorbilidad|¿Qué más es central?|Tratar hipertensión, fibrilación auricular, obesidad, diabetes e isquemia."),
+];
+
+export const IC_EXPEDIENTE: ExpedienteManual = {
+  id: "ic",
+  campaign: "ic",
+  resumen:
+    "Síndrome en el que el corazón no logra mantener el gasto sin elevar las presiones de llenado. La activación neurohormonal que intenta compensarlo termina dañando el miocardio: por eso los fármacos que salvan vidas la bloquean, y los diuréticos alivian la congestión.",
+  relacionados: ["hta", "coronaria", "erc", "diabetes", "epoc"],
+  oral: IC_ORAL,
+  secciones: {
+    definicion: s("sac-ic esc-ic", [
+      t("A", "La insuficiencia cardíaca es un síndrome clínico con síntomas (disnea, ortopnea, fatiga) y signos (ingurgitación yugular, crepitantes, edemas) causado por una alteración estructural o funcional del corazón que eleva las presiones de llenado o reduce el gasto cardíaco, en reposo o en esfuerzo."),
+      q("A", "ic-def-1", "conocimiento", 1, "¿Qué es la insuficiencia cardíaca?", "Un síndrome clínico causado por una alteración cardíaca que eleva las presiones de llenado o reduce el gasto.",
+        "+Un síndrome clínico por alteración cardíaca con presiones de llenado altas o gasto bajo|Es un síndrome, no una enfermedad única.",
+        "-Una enfermedad que siempre produce edemas|Puede no haber edemas.",
+        "-Un infarto de miocardio|El infarto es una de sus causas.",
+        "-Una arritmia|Las arritmias pueden causarla o descompensarla."),
+    ]),
+
+    clasificacion: s("sac-ic esc-ic", [
+      tab("A", "Clasificaciones", "Criterio|Categorías", [
+        "Fracción de eyección|Reducida, levemente reducida, preservada",
+        "Clase funcional (NYHA)|I sin limitación, II con esfuerzos habituales, III con esfuerzos menores, IV en reposo",
+        "Estadios (ACC/AHA)|A en riesgo, B cardiopatía sin síntomas, C sintomática, D avanzada",
+        "Evolución|Crónica, aguda de novo, crónica descompensada",
+      ]),
+      q("B", "ic-cla-1", "conocimiento", 2, "¿Por qué importa clasificar por fracción de eyección?", "Porque los fármacos que reducen la mortalidad demostraron beneficio sobre todo en la fracción reducida; en la preservada el tratamiento es distinto.",
+        "+Porque cambia el tratamiento: los pilares que salvan vidas se probaron en la reducida|La preservada se trata distinto.",
+        "-Porque define la edad del paciente|No tiene relación.",
+        "-Solo por razones estadísticas|Cambia la conducta.",
+        "-Porque decide si hay edemas|No lo decide."),
+    ], ["Cortes de fracción de eyección de cada categoría según el consenso vigente."]),
+
+    epidemiologia: s("sac-ic harrison", [
+      t("A", "Es frecuente, aumenta con la edad y es una de las principales causas de internación en mayores de 65 años. Tiene alta mortalidad y muchas reinternaciones, sobre todo en los meses siguientes a una descompensación."),
+      q("A", "ic-epi-1", "conocimiento", 1, "¿Cuándo es mayor el riesgo de reinternación?", "En los meses siguientes a una internación por descompensación: es el período vulnerable.",
+        "+En los meses siguientes al alta por descompensación|Por eso se controla temprano.",
+        "-Diez años después|El riesgo más alto es temprano.",
+        "-Nunca se reinterna|Las reinternaciones son frecuentes.",
+        "-Solo en verano|No es estacional de ese modo."),
+    ]),
+
+    etiologia: s("sac-ic harrison", [
+      t("A", "Las causas principales son la cardiopatía isquémica y la hipertensión. Otras: miocardiopatías (dilatada, hipertrófica, alcohólica, por quimioterapia), valvulopatías, miocarditis, enfermedad de Chagas (importante en la Argentina), arritmias persistentes, enfermedades infiltrativas como la amiloidosis, y causas de alto gasto (anemia grave, hipertiroidismo)."),
+      q("B", "ic-eti-1", "integracion", 2, "Un hombre de 50 años del norte argentino con insuficiencia cardíaca, bloqueo de rama derecha y hemibloqueo anterior. ¿Qué causa buscás?", "Miocardiopatía chagásica: es una causa frecuente en zonas endémicas y da trastornos de conducción típicos.",
+        "+Miocardiopatía chagásica, con serología para Trypanosoma cruzi|Los trastornos de conducción son característicos.",
+        "-Solo hipertensión|No explica el patrón de conducción ni el contexto.",
+        "-Hipertiroidismo|No es lo que sugiere.",
+        "-Miocardiopatía hipertrófica familiar|No es lo que sugiere el contexto."),
+    ]),
+
+    factores: s("sac-ic", [
+      t("A", "Hipertensión, enfermedad coronaria, diabetes, obesidad, tabaquismo, alcohol, enfermedad renal crónica, valvulopatías, quimioterapia cardiotóxica, enfermedad de Chagas, antecedentes familiares de miocardiopatía. La prevención empieza en el estadio A: controlar estos factores."),
+      q("A", "ic-fac-1", "integracion", 1, "¿Qué factor de riesgo modificable es una causa principal de insuficiencia cardíaca?", "La hipertensión arterial, junto con la enfermedad coronaria.",
+        "+La hipertensión arterial|Su control previene la insuficiencia cardíaca.",
+        "-La talla baja|No es un factor.",
+        "-El grupo sanguíneo|No es un factor.",
+        "-El sexo femenino|No es un factor modificable."),
+    ]),
+
+    anatomia: s("latarjet-ci argente-ic", [
+      t("A", "El ventrículo izquierdo recibe sangre de las venas pulmonares a través de la aurícula izquierda y la eyecta a la aorta; el derecho recibe de las cavas y eyecta a la pulmonar. Por eso la falla izquierda congestiona el pulmón y la derecha congestiona el sistema venoso sistémico (yugulares, hígado, piernas)."),
+      corr("B", "Ventrículo izquierdo", "Vacía la sangre que llega del pulmón", "Falla con presiones de llenado altas", "Congestión pulmonar: disnea, ortopnea, crepitantes, edema de pulmón"),
+      corr("B", "Ventrículo derecho", "Vacía la sangre que llega de las cavas", "Falla con presión venosa alta", "Ingurgitación yugular, hepatomegalia, ascitis, edemas"),
+      q("A", "ic-ana-1", "clinica", 1, "¿Qué manifestación es propia de la falla derecha?", "La ingurgitación yugular con hepatomegalia y edemas: la sangre se acumula en el sistema venoso sistémico.",
+        "+Ingurgitación yugular, hepatomegalia y edemas|La congestión es sistémica.",
+        "-Ortopnea|Es de la congestión pulmonar (izquierda).",
+        "-Crepitantes pulmonares|Son de la falla izquierda.",
+        "-Edema agudo de pulmón|Es de la falla izquierda."),
+    ]),
+
+    histologia: s("robbins-ic", [
+      t("A", "El miocardio está formado por cardiomiocitos unidos por discos intercalares, con fibroblastos y una matriz de colágeno. En la insuficiencia cardíaca hay hipertrofia de cardiomiocitos, muerte celular y fibrosis intersticial, que vuelve al ventrículo rígido y arritmogénico."),
+      q("B", "ic-his-1", "fisiopatologia", 2, "¿Por qué la fibrosis miocárdica favorece las arritmias?", "Porque interrumpe la conducción entre cardiomiocitos y crea circuitos de reentrada.",
+        "+Porque crea zonas de conducción lenta y reentrada|Es un sustrato de arritmias ventriculares.",
+        "-Porque acelera todos los impulsos por igual|No es el mecanismo.",
+        "-No las favorece|Es un sustrato arritmogénico.",
+        "-Porque produce hipopotasemia|No es el mecanismo."),
+    ]),
+
+    fisiologia: s("guyton-ic", [
+      t("A", "El gasto cardíaco es la frecuencia por el volumen sistólico, que depende de la precarga (ley de Frank-Starling: más llenado, más fuerza, hasta un límite), la contractilidad y la poscarga. En el corazón insuficiente la curva de Frank-Starling se aplana: aumentar el llenado ya no sube el gasto y solo congestiona."),
+      q("B", "ic-fis-1", "fisiopatologia", 2, "¿Por qué en el corazón insuficiente dar más volumen congestiona sin mejorar el gasto?", "Porque la curva de Frank-Starling está aplanada: el ventrículo no aumenta su fuerza al llenarse más, y sube la presión de llenado.",
+        "+Porque la curva de Frank-Starling está aplanada|Más llenado solo eleva la presión.",
+        "-Porque el corazón insuficiente no recibe sangre|Recibe, pero no la eyecta bien.",
+        "-Porque el volumen baja la contractilidad siempre|No es el mecanismo.",
+        "-Sí mejora siempre el gasto|No en el corazón insuficiente."),
+    ]),
+
+    bioquimica: s("guyton-ic robbins-ic", [
+      t("A", "El estiramiento de las paredes ventriculares libera péptidos natriuréticos (BNP y su fragmento NT-proBNP), que producen natriuresis y vasodilatación: son un intento de compensar. La angiotensina II y la aldosterona promueven retención de sodio, vasoconstricción y fibrosis. El miocardio insuficiente tiene alterado el manejo del calcio y el metabolismo energético."),
+      q("A", "ic-bio-1", "diagnostico", 1, "¿Qué estímulo libera el BNP?", "El estiramiento de las paredes ventriculares por aumento de volumen o presión.",
+        "+El estiramiento de las paredes ventriculares|Refleja la sobrecarga.",
+        "-La hipoglucemia|No es el estímulo.",
+        "-La fiebre|No es el estímulo.",
+        "-El ejercicio en personas sanas exclusivamente|No es el estímulo principal."),
+    ]),
+
+    "fp-molecular": s("robbins-ic", [
+      cad("A", "Del daño al remodelado", "Daño|Infarto, sobrecarga de presión o volumen, miocardiopatía|Cae la función ventricular.", "Señal|Angiotensina II, aldosterona y noradrenalina|Activación neurohormonal sostenida.", "Respuesta celular|Hipertrofia, apoptosis, fibrosis|Los cardiomiocitos cambian su expresión génica.", "Remodelado|El ventrículo cambia de forma y tamaño|Se dilata o se engrosa y pierde eficiencia."),
+    ]),
+
+    "fp-sistemica": s("guyton-ic sac-ic", [
+      cad("A", "El círculo vicioso de la insuficiencia cardíaca", "Causa|Cae el gasto cardíaco|Por daño miocárdico o sobrecarga.", "Compensación|Se activan el simpático y el sistema renina-angiotensina-aldosterona|Taquicardia, vasoconstricción, retención de sodio y agua.", "Costo|Aumentan la precarga y la poscarga|El corazón trabaja más con menos reserva.", "Manifestación|Congestión y bajo gasto|Disnea, edemas, fatiga.", "Progresión|Remodelado y más daño|Por eso los fármacos que bloquean esos sistemas prolongan la vida."),
+      q("B", "ic-fps-1", "terapeutica", 2, "¿Por qué los fármacos que prolongan la vida en la insuficiencia cardíaca bloquean sistemas neurohormonales?", "Porque la activación simpática y del sistema renina-angiotensina-aldosterona sostenida daña el miocardio y causa remodelado; bloquearla frena la progresión.",
+        "+Porque la activación neurohormonal sostenida remodela y daña el corazón|Bloquearla frena la progresión.",
+        "-Porque aumentan la fuerza del corazón|No es su mecanismo principal.",
+        "-Porque son diuréticos potentes|La mayoría no lo son.",
+        "-Por coincidencia|Hay un fundamento fisiopatológico."),
+    ]),
+
+    "anatomia-patologica": s("robbins-ic", [
+      t("A", "Corazón dilatado o hipertrófico, con fibrosis. En el pulmón con congestión crónica, macrófagos cargados de hemosiderina («células de la insuficiencia cardíaca»). En el hígado, congestión centrolobulillar («hígado en nuez moscada»), que puede llegar a fibrosis (cirrosis cardíaca)."),
+      q("C", "ic-ap-1", "integracion", 3, "¿Qué es el «hígado en nuez moscada»?", "La congestión centrolobulillar del hígado por falla derecha: las zonas centrales congestivas alternan con zonas periféricas más claras.",
+        "+Congestión hepática centrolobulillar por falla derecha|Puede progresar a fibrosis.",
+        "-Una hepatitis viral|No es su causa.",
+        "-Un tumor hepático|Es un patrón de congestión, no un tumor.",
+        "-Esteatosis por alcohol exclusivamente|No es la causa de ese patrón."),
+    ]),
+
+    manifestaciones: s("argente-ic sac-ic", [
+      t("A", "Disnea de esfuerzo progresiva, ortopnea (disnea al acostarse, que mejora al sentarse), disnea paroxística nocturna, tos nocturna, fatiga, edemas que aumentan por la tarde, aumento de peso, nicturia, saciedad temprana y dolor en el hipocondrio derecho por congestión hepática. En mayores, confusión."),
+      q("A", "ic-man-1", "clinica", 1, "¿Qué es la ortopnea y por qué ocurre?", "La disnea al acostarse: al estar acostado vuelve más sangre al tórax y aumenta la congestión pulmonar.",
+        "+Disnea al acostarse por más retorno venoso al tórax|Mejora al sentarse.",
+        "-Disnea solo al correr|Es disnea de esfuerzo.",
+        "-Dolor de pecho al respirar|Es dolor pleurítico.",
+        "-Tos con fiebre|Sugiere infección."),
+    ]),
+
+    semiologia: s("argente-ic", [
+      t("A", "Ingurgitación yugular y reflujo hepatoyugular, crepitantes bibasales, tercer ruido (galope), soplos de valvulopatías, choque de punta desplazado (cardiomegalia), hepatomegalia dolorosa, ascitis, edemas con fóvea. La perfusión se evalúa con la temperatura de las extremidades, la presión, el estado mental y la diuresis."),
+      tab("B", "Perfiles clínicos en la descompensación", "Perfil|Congestión|Perfusión|Conducta orientativa", [
+        "Caliente y seco|No|Buena|Ajustar tratamiento crónico",
+        "Caliente y húmedo|Sí|Buena|Diuréticos y vasodilatadores",
+        "Frío y húmedo|Sí|Mala|Inotrópicos o soporte, con diuréticos según la presión",
+        "Frío y seco|No|Mala|Evaluar volumen y soporte",
+      ]),
+      q("B", "ic-sem-1", "clinica", 2, "Paciente con crepitantes, edemas, extremidades tibias y presión normal. ¿Qué perfil es?", "Caliente y húmedo: congestión con buena perfusión. Es el perfil más frecuente y se trata con diuréticos.",
+        "+Caliente y húmedo|Congestionado con buena perfusión.",
+        "-Frío y seco|Tiene congestión y buena perfusión.",
+        "-Frío y húmedo|La perfusión es buena.",
+        "-Caliente y seco|Tiene congestión."),
+    ]),
+
+    diagnostico: s("sac-ic esc-ic", [
+      cad("A", "Diagnóstico de insuficiencia cardíaca", "Sospecha|Síntomas y signos, antecedentes|Hipertensión, infarto, diabetes.", "Pruebas iniciales|Electrocardiograma y péptidos natriuréticos|Un ECG y un BNP normales la hacen improbable.", "Confirmación|Ecocardiograma|Fracción de eyección, válvulas, presiones, estructura.", "Causa|Buscar la etiología|Isquemia, Chagas, valvulopatía, infiltrativas.", "Clasificar|Fracción de eyección y clase funcional|Define el tratamiento."),
+      q("A", "ic-dx-1", "diagnostico", 1, "¿Qué estudio confirma la insuficiencia cardíaca y la clasifica?", "El ecocardiograma: mide la fracción de eyección, evalúa válvulas, estructura y presiones.",
+        "+El ecocardiograma|Confirma y clasifica por fracción de eyección.",
+        "-La radiografía de tórax sola|Orienta pero no clasifica.",
+        "-El hemograma|No diagnostica insuficiencia cardíaca.",
+        "-La espirometría|Evalúa el pulmón."),
+    ]),
+
+    criterios: s("sac-ic esc-ic", [
+      t("A", "El diagnóstico combina síntomas o signos típicos con evidencia objetiva de disfunción cardíaca (ecocardiograma) y, como apoyo, péptidos natriuréticos elevados. Los criterios de Framingham son una herramienta clínica clásica: mayores (disnea paroxística nocturna, ingurgitación yugular, crepitantes, cardiomegalia, edema agudo de pulmón, tercer ruido, reflujo hepatoyugular) y menores (edemas, tos nocturna, disnea de esfuerzo, hepatomegalia, derrame pleural, taquicardia)."),
+      q("B", "ic-cri-1", "diagnostico", 2, "¿Cuál de estos es un criterio mayor de Framingham?", "La disnea paroxística nocturna; los edemas y la tos nocturna son criterios menores.",
+        "+Disnea paroxística nocturna|Es un criterio mayor.",
+        "-Edemas de miembros inferiores|Es un criterio menor.",
+        "-Tos nocturna|Es un criterio menor.",
+        "-Taquicardia|Es un criterio menor."),
+    ], ["Criterios diagnósticos y cortes de péptidos natriuréticos según el consenso vigente."]),
+
+    laboratorio: s("sac-ic", [
+      t("A", "Péptidos natriuréticos (su mayor valor es descartar: uno normal hace improbable la insuficiencia cardíaca), hemograma (anemia), función renal e ionograma (antes y durante el tratamiento), glucemia, función tiroidea, hepatograma, ferritina y saturación de transferrina (la ferropenia se trata), troponina en la descompensación, serología para Chagas en zonas endémicas o con antecedentes."),
+      q("B", "ic-lab-1", "diagnostico", 2, "Un paciente con disnea tiene NT-proBNP normal. ¿Qué concluís?", "Que la insuficiencia cardíaca es improbable: el péptido normal tiene alto valor predictivo negativo.",
+        "+Que la insuficiencia cardíaca es improbable|Su fuerza es descartar.",
+        "-Que tiene insuficiencia cardíaca grave|Es lo contrario.",
+        "-Que hay que darle furosemida igual|Hay que buscar otra causa de disnea.",
+        "-Nada: el péptido no sirve|Tiene alto valor para descartar."),
+    ]),
+
+    imagenes: s("sac-ic argente-ic", [
+      t("A", "El ecocardiograma es el estudio clave. La radiografía de tórax muestra cardiomegalia, redistribución de flujo hacia los vértices, líneas B de Kerley, edema intersticial y alveolar en alas de mariposa y derrame pleural. La ecografía pulmonar detecta líneas B. La resonancia cardíaca caracteriza miocardiopatías, y la cinecoronariografía o pruebas funcionales buscan isquemia."),
+      q("B", "ic-img-1", "diagnostico", 2, "¿Qué hallazgo radiológico sugiere congestión pulmonar?", "Redistribución del flujo a los vértices, líneas B de Kerley, edema en alas de mariposa y derrame pleural.",
+        "+Redistribución de flujo, líneas B de Kerley y edema perihiliar|Son signos de congestión.",
+        "-Hiperinsuflación con diafragmas aplanados|Sugiere EPOC.",
+        "-Neumotórax|No es congestión.",
+        "-Consolidación lobar con broncograma única|Sugiere neumonía."),
+    ]),
+
+    diferenciales: s("harrison argente-ic", [
+      t("A", "Otras causas de disnea y edemas: EPOC y asma, neumonía, tromboembolismo pulmonar, anemia, obesidad y desacondicionamiento; edemas por síndrome nefrótico, cirrosis, insuficiencia venosa, hipotiroidismo o fármacos (bloqueantes cálcicos dihidropiridínicos)."),
+      q("B", "ic-dif-1", "diferencial", 2, "Una mujer que empezó amlodipina tiene edemas maleolares, sin disnea, con yugulares normales. ¿Qué pensás?", "Edema por el bloqueante cálcico (vasodilatación arteriolar precapilar), no insuficiencia cardíaca.",
+        "+Edema por amlodipina, no insuficiencia cardíaca|No hay congestión central.",
+        "-Insuficiencia cardíaca derecha grave|Las yugulares normales no lo apoyan.",
+        "-Trombosis venosa bilateral siempre|No es lo más probable.",
+        "-Síndrome nefrótico sin estudiar|Primero se piensa en el fármaco."),
+      q("C", "ic-dif-2", "diferencial", 3, "Paciente con edemas, ascitis y yugulares normales, sin disnea, con albúmina de 1,8 g/dL y proteinuria masiva. ¿Qué es?", "Síndrome nefrótico: la hipoalbuminemia por proteinuria produce edemas sin congestión venosa central.",
+        "+Síndrome nefrótico|Edemas por hipoalbuminemia, con yugulares normales.",
+        "-Insuficiencia cardíaca|Tendría yugulares ingurgitadas.",
+        "-EPOC|No explica los edemas ni la proteinuria.",
+        "-Asma|No explica el cuadro."),
+    ]),
+
+    "tto-no-farmacologico": s("sac-ic", [
+      t("A", "Educación sobre la enfermedad y los signos de alarma, pesarse a diario (un aumento rápido de peso anuncia congestión), restricción moderada de sal, ajuste de líquidos en los casos avanzados, actividad física regular y rehabilitación cardíaca, dejar de fumar y el alcohol, vacunación antigripal y antineumocócica, programas multidisciplinarios. Dispositivos en casos seleccionados: desfibrilador implantable y resincronización."),
+      q("A", "ic-tnf-1", "terapeutica", 1, "¿Por qué se le pide al paciente con insuficiencia cardíaca que se pese todos los días?", "Porque un aumento rápido de peso indica retención de líquido y anuncia una descompensación antes que los síntomas.",
+        "+Porque el aumento rápido de peso anuncia congestión|Permite ajustar el diurético a tiempo.",
+        "-Para controlar la obesidad solamente|El objetivo es detectar retención.",
+        "-No sirve para nada|Es una herramienta clave de autocuidado.",
+        "-Para calcular la dosis de antibiótico|No tiene relación."),
+    ], ["Metas de restricción de sodio y líquidos y criterios de dispositivos según el consenso vigente."]),
+
+    "tto-farmacologico": s("sac-ic esc-ic goodman-ic", [
+      tab("A", "Fracción de eyección reducida: los cuatro pilares", "Grupo|Ejemplo|Qué aporta", [
+        "Bloqueo del sistema renina-angiotensina|Sacubitrilo-valsartán, o IECA o ARA II|Menos mortalidad e internaciones",
+        "Betabloqueante|Carvedilol, bisoprolol|Menos mortalidad y muerte súbita",
+        "Antagonista mineralocorticoide|Espironolactona|Menos mortalidad",
+        "Inhibidor de SGLT2|Dapagliflozina, empagliflozina|Menos mortalidad e internaciones",
+      ], "Los diuréticos de asa alivian la congestión pero no mejoran la supervivencia."),
+      t("B", "Se inician lo antes posible, en dosis bajas, y se suben hacia las dosis objetivo vigilando la presión, la frecuencia, el potasio y la función renal. En la fracción preservada, diuréticos para la congestión, un inhibidor de SGLT2 y el tratamiento de las comorbilidades. En la descompensación aguda: oxígeno si hace falta, diurético endovenoso, vasodilatadores si la presión lo permite y corrección del desencadenante.", "Cómo se usan"),
+      far("A", "sacubitrilo-valsartan"),
+      far("A", "betabloqueantes-ic"),
+      far("A", "espironolactona"),
+      far("A", "isglt2"),
+      far("A", "furosemida"),
+      far("B", "ieca"),
+      q("A", "ic-tf-1", "terapeutica", 1, "¿Cuál de estos fármacos no reduce la mortalidad en la insuficiencia cardíaca con fracción reducida?", "La furosemida: alivia la congestión pero no mejora la supervivencia.",
+        "+Furosemida|Es sintomática.",
+        "-Carvedilol|Reduce la mortalidad.",
+        "-Espironolactona|Reduce la mortalidad.",
+        "-Dapagliflozina|Reduce la mortalidad."),
+      q("B", "ic-tf-2", "terapeutica", 2, "Un paciente internado con edema de pulmón por insuficiencia cardíaca descompensada, presión 170/100. ¿Qué indicás?", "Oxígeno si hay hipoxemia, posición sentada, diurético de asa endovenoso y vasodilatadores (nitratos) por la hipertensión, y buscar el desencadenante.",
+        "+Oxígeno, diurético endovenoso y nitratos, buscando el desencadenante|Perfil caliente y húmedo con hipertensión.",
+        "-Iniciar betabloqueante en dosis alta|No se inicia en la descompensación aguda.",
+        "-Hidratación endovenosa abundante|Empeora la congestión.",
+        "-Solo reposo|Necesita tratamiento activo."),
+      q("B", "ic-tf-3", "terapeutica", 2, "¿Por qué se inicia el betabloqueante en dosis bajas y se sube despacio?", "Porque al principio reduce la contractilidad y puede empeorar la congestión; el beneficio sobre el remodelado llega con el tiempo.",
+        "+Porque al inicio puede empeorar la congestión y el beneficio es a largo plazo|«Empezar bajo e ir despacio».",
+        "-Porque es muy caro|No es el motivo.",
+        "-Porque produce hiperpotasemia grave|No es su efecto principal.",
+        "-No hace falta: se da la dosis máxima de entrada|Puede descompensar al paciente."),
+    ], ["Secuencia de inicio, dosis objetivo y tratamiento de la fracción levemente reducida según el consenso vigente."]),
+
+    mecanismos: s("goodman-ic", [
+      t("A", "IECA y ARA II bloquean la angiotensina II; el sacubitrilo además aumenta los péptidos natriuréticos al inhibir la neprilisina. Los betabloqueantes frenan la toxicidad simpática. Los antagonistas mineralocorticoides bloquean la fibrosis por aldosterona. Los inhibidores de SGLT2 producen natriuresis y glucosuria y tienen efectos metabólicos y renales favorables. La furosemida bloquea la reabsorción de sodio en el asa de Henle."),
+      q("C", "ic-mec-1", "terapeutica", 3, "¿Por qué el sacubitrilo se combina con un ARA II y no se da solo?", "Porque la neprilisina también degrada angiotensina II: inhibirla sola aumentaría la angiotensina II; el valsartán bloquea ese efecto.",
+        "+Porque inhibir la neprilisina aumenta la angiotensina II, que hay que bloquear|Por eso va con valsartán.",
+        "-Porque el sacubitrilo solo es un diurético|Es un inhibidor de la neprilisina.",
+        "-Por razones comerciales|Hay una razón farmacológica.",
+        "-Porque el valsartán lo hace absorberse|No es el motivo."),
+    ]),
+
+    indicaciones: s("sac-ic goodman-ic", [
+      t("A", "Los cuatro pilares se indican en la fracción reducida sintomática salvo contraindicación. Los IECA, ARA II, INRA y antagonistas mineralocorticoides se evitan en el embarazo, la hiperpotasemia y el filtrado muy bajo; los betabloqueantes, en la descompensación grave, la bradicardia y el bloqueo avanzado. Se evitan en la insuficiencia cardíaca los antiinflamatorios, las glitazonas y los bloqueantes cálcicos no dihidropiridínicos en la fracción reducida."),
+      q("B", "ic-ind-1", "terapeutica", 2, "¿Qué fármaco de uso común evitás en un paciente con insuficiencia cardíaca?", "Los antiinflamatorios no esteroideos: retienen sodio, empeoran la función renal y descompensan.",
+        "+Antiinflamatorios no esteroideos|Retienen sodio y descompensan.",
+        "-Paracetamol en dosis habituales|Es una alternativa analgésica más segura.",
+        "-Vacuna antigripal|Está indicada.",
+        "-Estatinas cuando hay indicación|No están contraindicadas."),
+    ]),
+
+    adversos: s("goodman-ic", [
+      t("A", "IECA, ARA II, INRA y antagonistas mineralocorticoides: hiperpotasemia y empeoramiento de la función renal, hipotensión; los IECA, tos y angioedema. Betabloqueantes: bradicardia, hipotensión, fatiga. Inhibidores de SGLT2: infecciones genitales, depleción de volumen, cetoacidosis euglucémica rara. Diuréticos de asa: hipopotasemia, hiponatremia, hipovolemia."),
+      q("B", "ic-adv-1", "terapeutica", 2, "Un paciente con IECA y espironolactona tiene potasio de 6,2. ¿Qué pensás?", "Hiperpotasemia por la suma de fármacos que retienen potasio: se suspenden o ajustan y se trata según la gravedad.",
+        "+Hiperpotasemia por IECA más espironolactona|Se suspenden o ajustan.",
+        "-Es por la furosemida|La furosemida baja el potasio.",
+        "-Es normal|Es una hiperpotasemia peligrosa.",
+        "-Hay que agregar suplementos de potasio|Empeoraría."),
+    ]),
+
+    "comp-agudas": s("sac-ic", [
+      t("A", "Edema agudo de pulmón, shock cardiogénico, arritmias ventriculares y muerte súbita, fibrilación auricular rápida, tromboembolismo, lesión renal (síndrome cardiorrenal), hiponatremia. La descompensación tiene desencadenantes: mala adherencia, exceso de sal, isquemia, arritmias, infecciones, hipertensión, antiinflamatorios."),
+      q("A", "ic-ca-1", "integracion", 1, "¿Cuál es un desencadenante frecuente de descompensación?", "La mala adherencia al tratamiento o a la restricción de sal, además de las infecciones y las arritmias.",
+        "+Mala adherencia al tratamiento o a la dieta|Es de los más frecuentes.",
+        "-Tomar los fármacos como se indicó|No descompensa.",
+        "-La vacunación antigripal|Previene descompensaciones.",
+        "-La actividad física regulada|Es beneficiosa."),
+    ]),
+
+    "comp-cronicas": s("sac-ic harrison", [
+      t("A", "Progresión a insuficiencia cardíaca avanzada, caquexia cardíaca, enfermedad renal crónica, cirrosis cardíaca, depresión y deterioro cognitivo, fragilidad. En la avanzada se evalúan trasplante, asistencia ventricular o cuidados paliativos."),
+      q("B", "ic-cc-1", "integracion", 2, "¿Qué es el síndrome cardiorrenal?", "La interacción en la que la falla de un órgano empeora la del otro: el bajo gasto y la congestión venosa reducen el filtrado, y la falla renal retiene volumen.",
+        "+La interacción en la que la falla cardíaca y la renal se empeoran mutuamente|La congestión venosa también daña el riñón.",
+        "-Un infarto renal|No es su definición.",
+        "-Una enfermedad genética|Es una interacción entre órganos.",
+        "-Una reacción a la furosemida exclusivamente|No es su definición."),
+    ]),
+
+    pronostico: s("sac-ic", [
+      t("A", "Depende de la clase funcional, la fracción de eyección, la edad, la función renal, las internaciones previas, los péptidos natriuréticos y la adherencia. El tratamiento con los cuatro pilares cambió el pronóstico de la fracción reducida."),
+      q("A", "ic-pro-1", "conocimiento", 1, "¿Qué empeora el pronóstico de la insuficiencia cardíaca?", "Peor clase funcional, internaciones repetidas, insuficiencia renal y péptidos natriuréticos elevados.",
+        "+Clase funcional avanzada, internaciones previas e insuficiencia renal|Son marcadores de mal pronóstico.",
+        "-La vacunación completa|Mejora la evolución.",
+        "-La adherencia al tratamiento|Mejora la evolución.",
+        "-La rehabilitación cardíaca|Mejora la evolución."),
+    ]),
+
+    prevencion: s("sac-ic", [
+      t("A", "Prevención primaria: controlar la hipertensión, la diabetes (los inhibidores de SGLT2 también previenen internaciones), los lípidos y el tabaco; tratar temprano el infarto. Prevención de descompensaciones: adherencia, educación, vacunas y control temprano tras el alta."),
+      q("B", "ic-pre-1", "integracion", 2, "¿Qué intervención en un paciente con diabetes reduce el riesgo de internación por insuficiencia cardíaca?", "Los inhibidores de SGLT2, además del control de la presión y de los otros factores de riesgo.",
+        "+Inhibidores de SGLT2|Reducen las internaciones por insuficiencia cardíaca.",
+        "-Glitazonas|Pueden empeorar la insuficiencia cardíaca.",
+        "-Antiinflamatorios diarios|Retienen sodio.",
+        "-Más sal en la dieta|Empeora la congestión."),
+    ]),
+
+    seguimiento: s("sac-ic", [
+      t("A", "Control temprano después del alta (en la primera o segunda semana), titulación de los pilares hasta la dosis objetivo, control de potasio y función renal tras cada cambio, peso diario y plan para ajustar el diurético, ecocardiograma de control para decidir dispositivos, revisión de vacunas."),
+      q("A", "ic-seg-1", "terapeutica", 1, "¿Qué controlás después de iniciar o subir un IECA o espironolactona?", "El potasio y la creatinina, por el riesgo de hiperpotasemia y de deterioro renal.",
+        "+Potasio y creatinina|Por el riesgo de hiperpotasemia y deterioro renal.",
+        "-Solo la glucemia|No es lo principal.",
+        "-La hemoglobina glicosilada|No es lo prioritario.",
+        "-Nada|Requiere control."),
+    ]),
+
+    comunitaria: s("sac-ic", [
+      t("A", "La insuficiencia cardíaca concentra internaciones y gasto. Las unidades y programas de insuficiencia cardíaca con enfermería, educación y seguimiento reducen reinternaciones. En la Argentina, la enfermedad de Chagas sigue siendo una causa importante en zonas endémicas y en migrantes de esas zonas."),
+      q("A", "ic-com-1", "integracion", 1, "¿Qué reduce las reinternaciones por insuficiencia cardíaca?", "Los programas multidisciplinarios con educación, seguimiento cercano y titulación del tratamiento.",
+        "+Programas multidisciplinarios de seguimiento y educación|Reducen reinternaciones.",
+        "-Dar el alta sin control|Aumenta las reinternaciones.",
+        "-Suspender los fármacos al alta|Empeora la evolución.",
+        "-Prohibir toda actividad física|La actividad regulada es beneficiosa."),
+    ]),
+
+    integracion: s("sac-ic harrison", [
+      tab("A", "Insuficiencia cardíaca en otras áreas", "Área|Qué hay que saber", [
+        "Nefrología|Síndrome cardiorrenal; los fármacos del sistema renina-angiotensina se ajustan al filtrado",
+        "Endocrinología|Inhibidores de SGLT2 en diabetes protegen el corazón; el hipertiroidismo y el hipotiroidismo la causan o descompensan",
+        "Infectología|Enfermedad de Chagas; las infecciones descompensan",
+        "Oncología|Quimioterapia cardiotóxica (antraciclinas, trastuzumab)",
+        "Obstetricia|Miocardiopatía periparto",
+        "Neumonología|Diferencial con EPOC; coexisten con frecuencia",
+      ]),
+      q("C", "ic-int-1", "integracion", 3, "Una mujer en el primer mes posparto tiene disnea, edemas y fracción de eyección del 30 %. ¿Qué sospechás?", "Miocardiopatía periparto: insuficiencia cardíaca con fracción reducida al final del embarazo o los meses siguientes, sin otra causa.",
+        "+Miocardiopatía periparto|Aparece al final del embarazo o en el puerperio.",
+        "-Preeclampsia sin afectación cardíaca|No explica la fracción reducida.",
+        "-Anemia posparto solamente|No explica la fracción reducida.",
+        "-Ansiedad posparto|No explica los hallazgos."),
+    ]),
+
+    casos: s("sac-ic", [
+      t("A", "Casos ficticios para integrar el expediente. La misión de MediQuest de esta campaña se juega completa con decisiones y tribunal."),
+      trib("A", "Caso 1 (ficticio). Jorge, 68 años, infarto previo, disnea de esfuerzo progresiva, ortopnea y edemas. Ecocardiograma con fracción de eyección del 30 %. ¿Qué tratamiento indicás?", "Insuficiencia cardíaca con fracción reducida isquémica. Los cuatro pilares (sacubitrilo-valsartán o IECA, betabloqueante, espironolactona e inhibidor de SGLT2) en dosis iniciales con titulación, furosemida para la congestión, restricción de sal, peso diario, rehabilitación y vacunas. Control de potasio y creatinina."),
+      trib("B", "Caso 2 (ficticio). Ana, 75 años, con insuficiencia cardíaca conocida, llega con disnea en reposo, crepitantes hasta campos medios, TA 180/100, extremidades tibias. Hace una semana empezó ibuprofeno por artrosis. ¿Qué hacés?", "Descompensación caliente y húmeda con hipertensión, desencadenada por el antiinflamatorio. Sentada, oxígeno si hay hipoxemia, furosemida endovenosa, nitratos y suspender el ibuprofeno."),
+      trib("C", "Caso 3 (ficticio). Raúl, 55 años, de Santiago del Estero, insuficiencia cardíaca con bloqueo de rama derecha y extrasístoles ventriculares frecuentes. ¿Qué causa buscás y qué riesgo tiene?", "Miocardiopatía chagásica: serología para Trypanosoma cruzi. Tiene riesgo de arritmias ventriculares y muerte súbita, y de tromboembolismo por aneurisma apical. Tratamiento de la insuficiencia cardíaca y evaluación de arritmias."),
+    ]),
+
+    preguntas: s("guyton-ic goodman-ic", [
+      trib("B", "¿Por qué los diuréticos no prolongan la vida en la insuficiencia cardíaca?", "Porque alivian la congestión pero no frenan el remodelado; incluso activan más el sistema renina-angiotensina. Los fármacos que prolongan la vida bloquean la activación neurohormonal."),
+      trib("B", "¿Por qué la insuficiencia cardíaca da ortopnea?", "Porque al acostarse aumenta el retorno venoso al tórax y la presión capilar pulmonar sube en un ventrículo que no puede manejar más volumen."),
+      trib("C", "¿Qué significa un BNP normal en un paciente con disnea?", "Que la insuficiencia cardíaca es muy improbable: el valor del péptido está en descartar. Hay que buscar otra causa."),
+      trib("C", "¿Por qué el inhibidor de SGLT2, un antidiabético, sirve en la insuficiencia cardíaca sin diabetes?", "Porque produce natriuresis y diuresis osmótica, reduce la precarga y la poscarga y tiene efectos metabólicos y renales favorables, independientes de la glucemia."),
+    ]),
+
+    bibliografia: s("sac-ic esc-ic guyton-ic robbins-ic argente-ic goodman-ic harrison", [
+      t("A", "El manejo sigue el consenso de la Sociedad Argentina de Cardiología y las guías europeas; las bases, los tratados de fisiología, patología y farmacología. Los cortes, dosis y secuencias se cotejan con la edición vigente."),
+    ]),
+  },
+};
