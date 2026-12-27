@@ -76,6 +76,8 @@ const PAGES = [
   "/rpg/tribunal/sepsis",
   "/rpg/tribunal/nac",
   "/rpg/tribunal/preeclampsia",
+  "/rpg/tribunal/ira",
+  "/rpg/tribunal/biliar",
   "/rpg/hospital",
   "/rpg/hospital/cad-lucia",
   "/rpg/detective",

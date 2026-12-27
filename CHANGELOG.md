@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.66.0 — 2026-12-27
+
+- Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C y comprobaciones en las ocho competencias.
+  - **Infecciones respiratorias en pediatría**: bronquiolitis (primer episodio, VSR, obstrucción en bronquiolos pequeños, sostén sin antibióticos ni corticoides, prueba con broncodilatador), neumonía infantil con amoxicilina, taquipnea por edad, puntaje de Tal, criterios de internación, diferenciales (cuerpo extraño, coqueluche, cardiopatía) y vacunas, incluida la vacunación de la embarazada. Ficha de salbutamol. Tribunal con 8 preguntas.
+  - **Patología biliar y pancreatitis**: tipos de cálculos y cómo se forman, del cólico a la colecistitis, coledocolitiasis, colangitis y pancreatitis según dónde se trabe el cálculo, Murphy y Courvoisier-Terrier, criterios de Tokio y de Atlanta, drenaje biliar urgente, colecistectomía en la misma internación, sin antibióticos profilácticos en la pancreatitis, íleo biliar. Fichas de ampicilina-sulbactam y ácido ursodesoxicólico. Tribunal con 8 preguntas.
+- Se abren las rotaciones de Pediatría y de Cirugía y oncología en la Residencia: las siete rotaciones ya tienen al menos un expediente completo, salvo Salud mental.
+- Fuentes nuevas: Guías de Tokio y clasificación de Atlanta revisada.
+
 ## v0.65.0 — 2026-12-27
 
 - Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C y comprobaciones en las ocho competencias.

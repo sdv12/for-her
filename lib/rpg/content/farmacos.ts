@@ -4,6 +4,8 @@ import { FARMACOS_HTA } from "./farmacos-hta";
 import { FARMACOS_SEPSIS } from "./farmacos-sepsis";
 import { FARMACOS_NAC } from "./farmacos-nac";
 import { FARMACOS_PREECLAMPSIA } from "./farmacos-preeclampsia";
+import { FARMACOS_IRA } from "./farmacos-ira";
+import { FARMACOS_BILIAR } from "./farmacos-biliar";
 
 /* Fichas de fármacos. Cada una se puede abrir desde cualquier expediente que la nombre. */
 export const FARMACOS: Record<string, Farmaco> = {
@@ -12,6 +14,8 @@ export const FARMACOS: Record<string, Farmaco> = {
   ...FARMACOS_SEPSIS,
   ...FARMACOS_NAC,
   ...FARMACOS_PREECLAMPSIA,
+  ...FARMACOS_IRA,
+  ...FARMACOS_BILIAR,
   metformina: {
     id: "metformina",
     nombre: "Metformina",
