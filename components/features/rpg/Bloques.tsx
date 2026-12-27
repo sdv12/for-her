@@ -183,7 +183,7 @@ const CONFIANZAS: Array<{ id: Confianza; label: string }> = [
   { id: "adivino", label: "Adivino" },
 ];
 
-function Chequeo({ c }: { c: ChequeoT }) {
+export function Chequeo({ c, onRespondido, sinReintento }: { c: ChequeoT; onRespondido?: (r: { aprobo: boolean; xp: number }) => void; sinReintento?: boolean }) {
   const rpg = useRpg();
   const [sel, setSel] = useState<number | null>(null);
   const [conf, setConf] = useState<Confianza | null>(null);
@@ -200,6 +200,7 @@ function Chequeo({ c }: { c: ChequeoT }) {
       return r.state;
     });
     setRes({ ok, ...out });
+    onRespondido?.(out);
   }
 
   const name = `q-${c.id}`;
@@ -262,9 +263,11 @@ function Chequeo({ c }: { c: ChequeoT }) {
             {res.aprobo ? `Aprobada${res.xp ? ` · +${res.xp} XP` : " · ya estaba aprobada; el próximo repaso a tiempo suma"}` : res.ok ? "Correcta, pero marcaste «adivino»: no aprueba. Vuelve en 10 minutos." : "No era esa. Vuelve en 10 minutos para que la fijes."}
           </p>
           <p className="leading-relaxed">{c.explica}</p>
-          <button type="button" onClick={() => { setRes(null); setSel(null); setConf(null); }} className="self-start text-sm font-medium text-accent-text underline-offset-2 hover:underline">
-            Responder de nuevo
-          </button>
+          {!sinReintento && (
+            <button type="button" onClick={() => { setRes(null); setSel(null); setConf(null); }} className="self-start text-sm font-medium text-accent-text underline-offset-2 hover:underline">
+              Responder de nuevo
+            </button>
+          )}
         </div>
       )}
     </fieldset>

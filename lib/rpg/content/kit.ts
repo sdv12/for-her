@@ -1,4 +1,5 @@
 import type { Bloque, Competencia, Nivel, PreguntaOral, Seccion, SeccionId } from "../types";
+import { mezclar } from "../mezclar";
 
 /* Atajos para escribir expedientes de forma compacta. Los separadores son "|". */
 
@@ -41,11 +42,15 @@ export const q = (nivel: Nivel, id: string, competencia: Competencia, dificultad
   dificultad,
   pregunta,
   explica,
-  opciones: opciones.map((o) => {
-    const [texto, por] = o.slice(1).split("|");
-    return { texto, ok: o[0] === "+", por };
-  }),
+  opciones: mezclar(
+    opciones.map((o) => {
+      const [texto, por] = o.slice(1).split("|");
+      return { texto, ok: o[0] === "+", por };
+    }),
+    id,
+  ),
 });
+
 
 export const s = (fuentes: string, bloques: Bloque[], verificar?: string[]): Seccion => ({ fuentes: fuentes.split(" "), bloques, ...(verificar ? { verificar } : {}) });
 

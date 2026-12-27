@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.63.0 — 2026-12-26
+
+- Medical RPG: **Residencia** (/rpg/residencia). Siete rotaciones por servicio: clínica médica, guardia, infectología, pediatría, tocoginecología, cirugía y oncología, y salud mental. Cada expediente pertenece a una sola.
+  - Una rotación se abre cuando uno de sus expedientes está completo y se aprueba dominando todos los completos. Hoy está abierta clínica médica, con diabetes.
+  - Pase de guardia: hasta 8 comprobaciones de toda la rotación, intercaladas por competencia, con lo vencido primero, después lo fallado y lo nuevo. Al final se ve el resumen de la guardia.
+  - Cada rotación junta sus casos del Hospital, el Detective, los Duelos y el Tribunal.
+- Corrección: en las comprobaciones de los expedientes la opción correcta estaba siempre primera, y en el Hospital las órdenes clave aparecían primero en cada grupo. Ahora se mezclan con un orden fijo por pregunta, y un test lo controla.
+
 ## v0.62.0 — 2026-12-26
 
 - Medical RPG: **Detective diagnóstico** (/rpg/detective). Casos a ciegas: pedís datos de anamnesis, examen, laboratorio, imágenes y estudios específicos, con un límite de pedidos.

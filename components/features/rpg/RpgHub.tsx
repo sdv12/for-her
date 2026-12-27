@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Building2, Gavel, Lock, Repeat, Search, Stethoscope, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, Building2, Gavel, Repeat, Search, Stethoscope, Swords } from "lucide-react";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IS_GENERAL } from "@/lib/perfil";
 import { CHEQUEOS, EXPEDIENTE, EXPEDIENTES, ORALES } from "@/lib/rpg/expedientes";
@@ -13,9 +13,6 @@ import { COMPETENCIAS, SECCION_TITULO } from "@/lib/rpg/secciones";
 import { useRpg } from "@/lib/rpg/store";
 import { Sello } from "./Sello";
 
-const ALAS = [
-  { n: 6, titulo: "Residencia", sub: "Rotaciones por servicio con pacientes internados, consultorio y guardia", icon: Stethoscope },
-];
 
 export function RpgHub() {
   const rpg = useRpg() ?? EMPTY;
@@ -172,16 +169,16 @@ export function RpgHub() {
               </span>
             </Link>
           </li>
-          {ALAS.map((a) => (
-            <li key={a.titulo} className="flex flex-col gap-2 rounded-card border border-dashed border-line p-5 text-muted" aria-label={`${a.titulo}: se abre en la etapa ${a.n}`}>
-              <a.icon aria-hidden className="size-5" />
-              <span className="font-display text-xl font-semibold">{a.titulo}</span>
-              <span className="text-sm">{a.sub}</span>
-              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm">
-                <Lock aria-hidden className="size-3.5" /> Se abre en la etapa {a.n}
+          <li>
+            <Link href="/rpg/residencia" className="flex h-full flex-col gap-2 rounded-card border-2 border-accent bg-surface p-5 hover:bg-sunken">
+              <Stethoscope aria-hidden className="size-5 text-accent-text" />
+              <span className="font-display text-xl font-semibold">Residencia</span>
+              <span className="text-sm text-muted">Rotaciones por servicio con su pase de guardia: comprobaciones intercaladas de toda la rotación, lo vencido primero. Se aprueban dominando sus expedientes.</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text">
+                Rotar <ArrowRight aria-hidden className="size-4" />
               </span>
-            </li>
-          ))}
+            </Link>
+          </li>
         </ul>
       </section>
 

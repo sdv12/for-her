@@ -6,6 +6,7 @@ import { AlertTriangle, ArrowDown, ArrowLeft, ArrowUp, BookOpen, ChevronDown, Mi
 import { cn } from "@/lib/cn";
 import { FUENTES } from "@/lib/rpg/expedientes";
 import { CASO } from "@/lib/rpg/hospital";
+import { mezclar } from "@/lib/rpg/mezclar";
 import { aplicar, bandera, CLASE_LABEL, ctxDe, nuevaPartida, ordenesVisibles, puntaje, terminada, type Partida, type Turno } from "@/lib/rpg/hospital/motor";
 import type { Caso, Clase, NivelCaso, TipoOrden, Valores } from "@/lib/rpg/hospital/types";
 import { responder } from "@/lib/rpg/progreso";
@@ -106,7 +107,7 @@ export function HospitalCaso({ id }: { id: string }) {
           {!turno ? (
             <>
               {TIPOS.map((t) => {
-                const os = ordenes.filter((o) => o.tipo === t.id);
+                const os = mezclar(ordenes.filter((o) => o.tipo === t.id), `${caso.id}:${fase.id}:${t.id}`);
                 if (!os.length) return null;
                 return (
                   <fieldset key={t.id} className="flex flex-col gap-2">
