@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.64.0 — 2026-12-26
+
+- Medical RPG: dos expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, cadenas causales, tablas y comprobaciones en las ocho competencias.
+  - **Hipertensión arterial**: definición y fenotipos, regulación renal y sistema renina-angiotensina, daño de órgano, causas secundarias, técnica de medición, esquema con dos fármacos en un comprimido, urgencia y emergencia. Fichas de IECA, ARA II, amlodipina y tiazidas. Tribunal con 8 preguntas.
+  - **Sepsis y shock séptico**: definiciones de Sepsis-3, respuesta desregulada y shock distributivo, lactato, SOFA y qSOFA, primera hora, control del foco, vasopresores, desescalamiento antibiótico. Fichas de noradrenalina y piperacilina-tazobactam. Tribunal con 8 preguntas.
+- La rotación de Guardia y emergencias de la Residencia se abre con sepsis, y clínica médica suma hipertensión a su pase de guardia.
+
 ## v0.63.0 — 2026-12-26
 
 - Medical RPG: **Residencia** (/rpg/residencia). Siete rotaciones por servicio: clínica médica, guardia, infectología, pediatría, tocoginecología, cirugía y oncología, y salud mental. Cada expediente pertenece a una sola.

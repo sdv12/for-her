@@ -53,3 +53,11 @@ it("comprobaciones: la opción correcta no queda siempre en el mismo lugar", () 
   for (const n of pos) expect(n).toBeLessThan(todas.length * 0.4);
   expect(pos.filter((n) => n > 0).length).toBeGreaterThanOrEqual(3);
 });
+
+it("hta y sepsis están completos, con comprobaciones en las ocho competencias", () => {
+  for (const id of ["hta", "sepsis"]) {
+    const e = EXPEDIENTE[id];
+    expect(e.estado, id).toBe("completo");
+    for (const [c, ids] of Object.entries(e.chequeos)) expect(ids.length, `${id} ${c}`).toBeGreaterThan(0);
+  }
+});
