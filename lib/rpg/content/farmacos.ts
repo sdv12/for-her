@@ -6,6 +6,16 @@ import { FARMACOS_NAC } from "./farmacos-nac";
 import { FARMACOS_PREECLAMPSIA } from "./farmacos-preeclampsia";
 import { FARMACOS_IRA } from "./farmacos-ira";
 import { FARMACOS_BILIAR } from "./farmacos-biliar";
+import { FARMACOS_EXANTEMAS } from "./exantemas";
+import { FARMACOS_DENGUE } from "./dengue";
+import { FARMACOS_CHAGAS } from "./chagas";
+import { FARMACOS_VIH } from "./vih";
+import { FARMACOS_TBC } from "./tbc";
+import { FARMACOS_EPILEPSIA } from "./epilepsia";
+import { FARMACOS_ANAFILAXIA } from "./anafilaxia";
+import { FARMACOS_ANEMIA } from "./anemia";
+import { FARMACOS_ERC } from "./erc";
+import { FARMACOS_EPOC } from "./epoc";
 import { FARMACOS_EMBARAZO } from "./embarazo";
 import { FARMACOS_MENINGITIS } from "./meningitis";
 import { FARMACOS_TEV } from "./tev";
@@ -26,6 +36,16 @@ export const FARMACOS: Record<string, Farmaco> = {
   ...FARMACOS_PREECLAMPSIA,
   ...FARMACOS_IRA,
   ...FARMACOS_BILIAR,
+  ...FARMACOS_EXANTEMAS,
+  ...FARMACOS_DENGUE,
+  ...FARMACOS_CHAGAS,
+  ...FARMACOS_VIH,
+  ...FARMACOS_TBC,
+  ...FARMACOS_EPILEPSIA,
+  ...FARMACOS_ANAFILAXIA,
+  ...FARMACOS_ANEMIA,
+  ...FARMACOS_ERC,
+  ...FARMACOS_EPOC,
   ...FARMACOS_EMBARAZO,
   ...FARMACOS_MENINGITIS,
   ...FARMACOS_TEV,

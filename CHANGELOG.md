@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.69.0 — 2026-12-28
+
+- Medical RPG: diez expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 7 u 8 preguntas cada uno.
+  - **EPOC**: tabaco e inflamación crónica, espirometría posbroncodilatador, grupos por síntomas y exacerbaciones, broncodilatadores de acción prolongada, cesación tabáquica, exacerbaciones y oxigenoterapia. Fichas de antimuscarínicos de acción prolongada y vareniclina.
+  - **Enfermedad renal crónica**: filtrado y albuminuria, estadios, nefroprotección, anemia, trastorno mineral y óseo, hiperpotasemia y preparación para el reemplazo renal. Fichas de eritropoyetina y quelantes del fósforo.
+  - **Anemias**: clasificación por volumen y reticulocitos, ferropenia y su causa, déficit de B12 y folato, hemólisis, hierro oral y endovenoso. Fichas de vitamina B12 y hierro endovenoso.
+  - **Anafilaxia**: criterios, adrenalina intramuscular como primer paso, posición, fluidos, reacción bifásica, autoinyector y plan escrito. Fichas de adrenalina y antihistamínicos.
+  - **Epilepsia**: crisis focales y generalizadas, primera crisis, electroencefalograma e imágenes, estado de mal, fármacos según el tipo de crisis, embarazo y valproato. Fichas de benzodiacepinas, levetiracetam y valproato.
+  - **Tuberculosis**: transmisión, infección latente y enfermedad, baciloscopía y GeneXpert, esquema de cuatro fármacos, adherencia, contactos y notificación. Fichas de isoniazida, rifampicina, y pirazinamida con etambutol.
+  - **VIH**: ciclo viral, infección aguda y período de ventana, diagnóstico según el algoritmo, tratamiento para todos lo antes posible, indetectable igual a intransmisible, oportunistas por CD4, transmisión vertical y la ley de respuesta integral. Fichas de antirretrovirales y trimetoprima-sulfametoxazol.
+  - **Chagas**: vías de transmisión, fase aguda y crónica, diagnóstico parasitológico y serológico, Chagas congénito, cardiopatía chagásica, a quién tratar y la ley nacional. Fichas de benznidazol y nifurtimox.
+  - **Dengue**: fases febril, crítica y de recuperación, signos de alarma, grupos de manejo, hidratación y shock por fuga plasmática, sin aspirina ni antiinflamatorios, eliminación de criaderos. Fichas de paracetamol y cristaloides.
+  - **Exantemas de la infancia**: sarampión, rubéola, varicela, escarlatina, exantema súbito, eritema infeccioso, mano-pie-boca, petequias como urgencia y Kawasaki, notificación y vacunación. Ficha de vitamina A (reutiliza aciclovir y amoxicilina).
+- La Residencia suma estos expedientes: 28 expedientes completos en total.
+
 ## v0.68.0 — 2026-12-27
 
 - Medical RPG: cinco expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 7 u 8 preguntas cada uno.

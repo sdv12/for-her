@@ -6,6 +6,16 @@ import { NAC_EXPEDIENTE } from "./nac";
 import { PREECLAMPSIA_EXPEDIENTE } from "./preeclampsia";
 import { IRA_EXPEDIENTE } from "./ira";
 import { BILIAR_EXPEDIENTE } from "./biliar";
+import { EXANTEMAS_EXPEDIENTE } from "./exantemas";
+import { DENGUE_EXPEDIENTE } from "./dengue";
+import { CHAGAS_EXPEDIENTE } from "./chagas";
+import { VIH_EXPEDIENTE } from "./vih";
+import { TBC_EXPEDIENTE } from "./tbc";
+import { EPILEPSIA_EXPEDIENTE } from "./epilepsia";
+import { ANAFILAXIA_EXPEDIENTE } from "./anafilaxia";
+import { ANEMIA_EXPEDIENTE } from "./anemia";
+import { ERC_EXPEDIENTE } from "./erc";
+import { EPOC_EXPEDIENTE } from "./epoc";
 import { EMBARAZO_EXPEDIENTE } from "./embarazo";
 import { MENINGITIS_EXPEDIENTE } from "./meningitis";
 import { TEV_EXPEDIENTE } from "./tev";
@@ -26,6 +36,16 @@ export const MANUALES: Record<string, ExpedienteManual> = {
   [PREECLAMPSIA_EXPEDIENTE.campaign]: PREECLAMPSIA_EXPEDIENTE,
   [IRA_EXPEDIENTE.campaign]: IRA_EXPEDIENTE,
   [BILIAR_EXPEDIENTE.campaign]: BILIAR_EXPEDIENTE,
+  [EXANTEMAS_EXPEDIENTE.campaign]: EXANTEMAS_EXPEDIENTE,
+  [DENGUE_EXPEDIENTE.campaign]: DENGUE_EXPEDIENTE,
+  [CHAGAS_EXPEDIENTE.campaign]: CHAGAS_EXPEDIENTE,
+  [VIH_EXPEDIENTE.campaign]: VIH_EXPEDIENTE,
+  [TBC_EXPEDIENTE.campaign]: TBC_EXPEDIENTE,
+  [EPILEPSIA_EXPEDIENTE.campaign]: EPILEPSIA_EXPEDIENTE,
+  [ANAFILAXIA_EXPEDIENTE.campaign]: ANAFILAXIA_EXPEDIENTE,
+  [ANEMIA_EXPEDIENTE.campaign]: ANEMIA_EXPEDIENTE,
+  [ERC_EXPEDIENTE.campaign]: ERC_EXPEDIENTE,
+  [EPOC_EXPEDIENTE.campaign]: EPOC_EXPEDIENTE,
   [EMBARAZO_EXPEDIENTE.campaign]: EMBARAZO_EXPEDIENTE,
   [MENINGITIS_EXPEDIENTE.campaign]: MENINGITIS_EXPEDIENTE,
   [TEV_EXPEDIENTE.campaign]: TEV_EXPEDIENTE,

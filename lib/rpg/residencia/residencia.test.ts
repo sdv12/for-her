@@ -55,7 +55,7 @@ it("comprobaciones: la opción correcta no queda siempre en el mismo lugar", () 
 });
 
 it("los expedientes escritos a mano están completos, con comprobaciones en las ocho competencias", () => {
-  for (const id of ["hta", "sepsis", "nac", "preeclampsia", "ira", "biliar", "ic", "urinaria", "acv", "diarrea", "depresion", "coronaria", "asma", "tev", "meningitis", "embarazo"]) {
+  for (const id of ["hta", "sepsis", "nac", "preeclampsia", "ira", "biliar", "ic", "urinaria", "acv", "diarrea", "depresion", "coronaria", "asma", "tev", "meningitis", "embarazo", "epoc", "erc", "anemia", "anafilaxia", "epilepsia", "tbc", "vih", "chagas", "dengue", "exantemas"]) {
     const e = EXPEDIENTE[id];
     expect(e.estado, id).toBe("completo");
     for (const [c, ids] of Object.entries(e.chequeos)) expect(ids.length, `${id} ${c}`).toBeGreaterThan(0);
