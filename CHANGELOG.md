@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.68.0 — 2026-12-27
+
+- Medical RPG: cinco expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 7 u 8 preguntas cada uno.
+  - **Síndrome coronario agudo**: de la placa vulnerable al trombo, con y sin elevación del ST, troponina y definición universal, infarto tipo 2, localización en el electrocardiograma, infarto de ventrículo derecho, reperfusión, Killip, complicaciones mecánicas, diferenciales que matan y prevención secundaria. Fichas de inhibidores de P2Y12, heparinas, estatinas y nitratos (reutiliza aspirina y betabloqueantes).
+  - **Asma**: inflamación tipo 2, control y riesgo, espirometría y variabilidad, corticoide inhalado para todos, budesonida-formoterol, crisis y signos de riesgo vital, tórax silencioso y PaCO2 normal, diferenciales. Fichas de corticoides inhalados, agonistas beta 2 de acción prolongada y corticoides sistémicos (reutiliza salbutamol y sulfato de magnesio).
+  - **Tromboembolismo venoso**: tríada de Virchow, probabilidad clínica, dímero D para descartar, angiotomografía y ecografía con compresión, estratificación del riesgo, anticoagulación y su duración, embolia con hipotensión, embarazo y profilaxis en internados. Fichas de anticoagulantes orales directos y antagonistas de la vitamina K (reutiliza heparinas y alteplasa).
+  - **Meningitis**: gérmenes por edad, tomografía solo si hay riesgo de herniación y nunca antes del antibiótico, dexametasona con la primera dosis, líquido cefalorraquídeo, Listeria, meningococo con notificación y quimioprofilaxis a contactos cercanos, encefalitis herpética. Fichas de vancomicina, dexametasona y aciclovir (reutiliza ceftriaxona).
+  - **Embarazo normal y control prenatal**: diagnóstico y fecha (Naegele y ecografía temprana), cambios fisiológicos, primera consulta, serologías, fármacos y teratógenos, vacunas, signos de alarma y diabetes gestacional. Fichas de ácido fólico y hierro.
+- La Residencia suma estos expedientes a Clínica médica, Guardia, Infectología y Tocoginecología: 18 expedientes completos en total.
+
 ## v0.67.0 — 2026-12-27
 
 - Medical RPG: cinco expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 8 preguntas cada uno.

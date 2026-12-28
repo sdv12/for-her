@@ -6,6 +6,11 @@ import { FARMACOS_NAC } from "./farmacos-nac";
 import { FARMACOS_PREECLAMPSIA } from "./farmacos-preeclampsia";
 import { FARMACOS_IRA } from "./farmacos-ira";
 import { FARMACOS_BILIAR } from "./farmacos-biliar";
+import { FARMACOS_EMBARAZO } from "./embarazo";
+import { FARMACOS_MENINGITIS } from "./meningitis";
+import { FARMACOS_TEV } from "./tev";
+import { FARMACOS_ASMA } from "./asma";
+import { FARMACOS_CORONARIA } from "./coronaria";
 import { FARMACOS_DEPRESION } from "./depresion";
 import { FARMACOS_DIARREA } from "./diarrea";
 import { FARMACOS_ACV } from "./acv";
@@ -21,6 +26,11 @@ export const FARMACOS: Record<string, Farmaco> = {
   ...FARMACOS_PREECLAMPSIA,
   ...FARMACOS_IRA,
   ...FARMACOS_BILIAR,
+  ...FARMACOS_EMBARAZO,
+  ...FARMACOS_MENINGITIS,
+  ...FARMACOS_TEV,
+  ...FARMACOS_ASMA,
+  ...FARMACOS_CORONARIA,
   ...FARMACOS_DEPRESION,
   ...FARMACOS_DIARREA,
   ...FARMACOS_ACV,

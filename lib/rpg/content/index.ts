@@ -6,6 +6,11 @@ import { NAC_EXPEDIENTE } from "./nac";
 import { PREECLAMPSIA_EXPEDIENTE } from "./preeclampsia";
 import { IRA_EXPEDIENTE } from "./ira";
 import { BILIAR_EXPEDIENTE } from "./biliar";
+import { EMBARAZO_EXPEDIENTE } from "./embarazo";
+import { MENINGITIS_EXPEDIENTE } from "./meningitis";
+import { TEV_EXPEDIENTE } from "./tev";
+import { ASMA_EXPEDIENTE } from "./asma";
+import { CORONARIA_EXPEDIENTE } from "./coronaria";
 import { DEPRESION_EXPEDIENTE } from "./depresion";
 import { DIARREA_EXPEDIENTE } from "./diarrea";
 import { ACV_EXPEDIENTE } from "./acv";
@@ -21,6 +26,11 @@ export const MANUALES: Record<string, ExpedienteManual> = {
   [PREECLAMPSIA_EXPEDIENTE.campaign]: PREECLAMPSIA_EXPEDIENTE,
   [IRA_EXPEDIENTE.campaign]: IRA_EXPEDIENTE,
   [BILIAR_EXPEDIENTE.campaign]: BILIAR_EXPEDIENTE,
+  [EMBARAZO_EXPEDIENTE.campaign]: EMBARAZO_EXPEDIENTE,
+  [MENINGITIS_EXPEDIENTE.campaign]: MENINGITIS_EXPEDIENTE,
+  [TEV_EXPEDIENTE.campaign]: TEV_EXPEDIENTE,
+  [ASMA_EXPEDIENTE.campaign]: ASMA_EXPEDIENTE,
+  [CORONARIA_EXPEDIENTE.campaign]: CORONARIA_EXPEDIENTE,
   [DEPRESION_EXPEDIENTE.campaign]: DEPRESION_EXPEDIENTE,
   [DIARREA_EXPEDIENTE.campaign]: DIARREA_EXPEDIENTE,
   [ACV_EXPEDIENTE.campaign]: ACV_EXPEDIENTE,
