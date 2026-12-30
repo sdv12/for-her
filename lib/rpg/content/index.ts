@@ -6,6 +6,16 @@ import { NAC_EXPEDIENTE } from "./nac";
 import { PREECLAMPSIA_EXPEDIENTE } from "./preeclampsia";
 import { IRA_EXPEDIENTE } from "./ira";
 import { BILIAR_EXPEDIENTE } from "./biliar";
+import { DELIRIUM_EXPEDIENTE } from "./delirium";
+import { LRA_EXPEDIENTE } from "./lra";
+import { HEPATITIS_EXPEDIENTE } from "./hepatitis";
+import { ULCERA_EXPEDIENTE } from "./ulcera";
+import { HEMORRAGIAS_EXPEDIENTE } from "./hemorragias";
+import { TIROIDES_EXPEDIENTE } from "./tiroides";
+import { CIRROSIS_EXPEDIENTE } from "./cirrosis";
+import { TRAUMA_EXPEDIENTE } from "./trauma";
+import { ITS_EXPEDIENTE } from "./its";
+import { ABDOMEN_EXPEDIENTE } from "./abdomen";
 import { EXANTEMAS_EXPEDIENTE } from "./exantemas";
 import { DENGUE_EXPEDIENTE } from "./dengue";
 import { CHAGAS_EXPEDIENTE } from "./chagas";
@@ -36,6 +46,16 @@ export const MANUALES: Record<string, ExpedienteManual> = {
   [PREECLAMPSIA_EXPEDIENTE.campaign]: PREECLAMPSIA_EXPEDIENTE,
   [IRA_EXPEDIENTE.campaign]: IRA_EXPEDIENTE,
   [BILIAR_EXPEDIENTE.campaign]: BILIAR_EXPEDIENTE,
+  [DELIRIUM_EXPEDIENTE.campaign]: DELIRIUM_EXPEDIENTE,
+  [LRA_EXPEDIENTE.campaign]: LRA_EXPEDIENTE,
+  [HEPATITIS_EXPEDIENTE.campaign]: HEPATITIS_EXPEDIENTE,
+  [ULCERA_EXPEDIENTE.campaign]: ULCERA_EXPEDIENTE,
+  [HEMORRAGIAS_EXPEDIENTE.campaign]: HEMORRAGIAS_EXPEDIENTE,
+  [TIROIDES_EXPEDIENTE.campaign]: TIROIDES_EXPEDIENTE,
+  [CIRROSIS_EXPEDIENTE.campaign]: CIRROSIS_EXPEDIENTE,
+  [TRAUMA_EXPEDIENTE.campaign]: TRAUMA_EXPEDIENTE,
+  [ITS_EXPEDIENTE.campaign]: ITS_EXPEDIENTE,
+  [ABDOMEN_EXPEDIENTE.campaign]: ABDOMEN_EXPEDIENTE,
   [EXANTEMAS_EXPEDIENTE.campaign]: EXANTEMAS_EXPEDIENTE,
   [DENGUE_EXPEDIENTE.campaign]: DENGUE_EXPEDIENTE,
   [CHAGAS_EXPEDIENTE.campaign]: CHAGAS_EXPEDIENTE,

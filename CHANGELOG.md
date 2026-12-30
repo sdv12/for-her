@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.70.0 — 2026-12-30
+
+- Medical RPG: diez expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal oral propio. Total: 38 expedientes completos.
+  - **Abdomen agudo**: apendicitis, obstrucción, perforación, isquemia mesentérica, imágenes y cuándo operar. Fichas de metronidazol y morfina.
+  - **Infecciones de transmisión sexual**: sífilis, gonorrea, clamidia, herpes, tricomonas, tratamiento de parejas y sífilis congénita. Ficha de penicilina benzatínica.
+  - **Trauma**: evaluación primaria, control de la hemorragia, shock hemorrágico, transfusión y tríada letal. Ficha de ácido tranexámico.
+  - **Cirrosis**: hipertensión portal, ascitis, várices, encefalopatía, peritonitis bacteriana espontánea y síndrome hepatorrenal. Fichas de lactulosa, betabloqueantes no selectivos y albúmina.
+  - **Tiroides**: hipotiroidismo, hipertiroidismo, nódulos, tormenta tiroidea y embarazo. Fichas de levotiroxina y antitiroideos.
+  - **Hemorragias obstétricas**: primer trimestre, placenta previa, desprendimiento y hemorragia posparto. Fichas de oxitocina y misoprostol.
+  - **Úlcera péptica**: Helicobacter pylori, antiinflamatorios, hemorragia digestiva alta y perforación. Ficha de inhibidores de la bomba de protones.
+  - **Hepatitis**: virus A a E, serología de la B, curación de la C, intoxicación por paracetamol e insuficiencia hepática aguda. Fichas de N-acetilcisteína y antivirales para hepatitis.
+  - **Lesión renal aguda**: estadios, causas prerrenales, renales y posrenales, hiperpotasemia e indicaciones de diálisis. Ficha de gluconato de calcio.
+  - **Delirium**: CAM, forma hipoactiva, causas, medidas no farmacológicas, abstinencia y Wernicke. Fichas de haloperidol y tiamina.
+
 ## v0.69.0 — 2026-12-28
 
 - Medical RPG: diez expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal de 7 u 8 preguntas cada uno.
