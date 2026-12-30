@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.71.0 — 2026-12-30
+
+- Medical RPG: diez expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal oral propio. Total: 47 expedientes completos (la v0.70.0 dejó 37, no 38 como decía su entrada).
+  - **Anticoncepción**: consejería, criterios de elegibilidad de la OMS, métodos de larga duración, trombosis por estrógeno, anticoncepción de emergencia y adolescencia. Fichas de anticonceptivos combinados y levonorgestrel.
+  - **Artritis y dolor articular**: artritis séptica, artritis reumatoidea, gota y artrosis. Fichas de metotrexato, antiinflamatorios no esteroides y colchicina.
+  - **Cáncer colorrectal**: secuencia adenoma-carcinoma, rastreo con sangre oculta y colonoscopia, grupos de riesgo, estadificación y tratamiento. Ficha de fluoropirimidinas.
+  - **Consumo de alcohol**: AUDIT, intervención breve, trastorno por consumo, intoxicación y abstinencia. Ficha de naltrexona.
+  - **Fracturas**: evaluación neurovascular, fractura expuesta, síndrome compartimental, cadera del adulto mayor, niños y osteoporosis. Fichas de cefazolina y bifosfonatos.
+  - **Ictericia neonatal**: fisiológica y patológica, alarmas, nomogramas, fototerapia, kernicterus y colestasis. Ficha de inmunoglobulina endovenosa.
+  - **Cánceres de la mujer**: mama, cuello uterino, endometrio y ovario, tamizaje y subtipos. Fichas de tamoxifeno y vacuna contra el virus del papiloma humano.
+  - **Ojo rojo**: signos de alarma, conjuntivitis, queratitis en usuarios de lentes, uveítis, glaucoma agudo y quemadura química. Fichas de antibióticos oculares e hipotensores oculares.
+  - **Quemaduras**: atención inicial, superficie y profundidad, reposición guiada por diuresis, inhalación y derivación. Ficha de sulfadiazina de plata.
+  - **Traumatismo de cráneo**: daño secundario, Glasgow, reglas para tomografía, hematoma epidural, herniación y alta. Ficha de terapia hiperosmolar.
+
 ## v0.70.0 — 2026-12-30
 
 - Medical RPG: diez expedientes completos nuevos, con las 34 secciones, profundidad A, B y C, comprobaciones en las ocho competencias y tribunal oral propio. Total: 38 expedientes completos.

@@ -6,6 +6,16 @@ import { FARMACOS_NAC } from "./farmacos-nac";
 import { FARMACOS_PREECLAMPSIA } from "./farmacos-preeclampsia";
 import { FARMACOS_IRA } from "./farmacos-ira";
 import { FARMACOS_BILIAR } from "./farmacos-biliar";
+import { FARMACOS_TEC } from "./tec";
+import { FARMACOS_QUEMADURAS } from "./quemaduras";
+import { FARMACOS_OJO } from "./ojo";
+import { FARMACOS_MUJER } from "./mujer";
+import { FARMACOS_ICTERICIA } from "./ictericia";
+import { FARMACOS_FRACTURAS } from "./fracturas";
+import { FARMACOS_ALCOHOL } from "./alcohol";
+import { FARMACOS_COLORRECTAL } from "./colorrectal";
+import { FARMACOS_ARTRITIS } from "./artritis";
+import { FARMACOS_ANTICONCEPCION } from "./anticoncepcion";
 import { FARMACOS_DELIRIUM } from "./delirium";
 import { FARMACOS_LRA } from "./lra";
 import { FARMACOS_HEPATITIS } from "./hepatitis";
@@ -46,6 +56,16 @@ export const FARMACOS: Record<string, Farmaco> = {
   ...FARMACOS_PREECLAMPSIA,
   ...FARMACOS_IRA,
   ...FARMACOS_BILIAR,
+  ...FARMACOS_TEC,
+  ...FARMACOS_QUEMADURAS,
+  ...FARMACOS_OJO,
+  ...FARMACOS_MUJER,
+  ...FARMACOS_ICTERICIA,
+  ...FARMACOS_FRACTURAS,
+  ...FARMACOS_ALCOHOL,
+  ...FARMACOS_COLORRECTAL,
+  ...FARMACOS_ARTRITIS,
+  ...FARMACOS_ANTICONCEPCION,
   ...FARMACOS_DELIRIUM,
   ...FARMACOS_LRA,
   ...FARMACOS_HEPATITIS,

@@ -6,6 +6,16 @@ import { NAC_EXPEDIENTE } from "./nac";
 import { PREECLAMPSIA_EXPEDIENTE } from "./preeclampsia";
 import { IRA_EXPEDIENTE } from "./ira";
 import { BILIAR_EXPEDIENTE } from "./biliar";
+import { TEC_EXPEDIENTE } from "./tec";
+import { QUEMADURAS_EXPEDIENTE } from "./quemaduras";
+import { OJO_EXPEDIENTE } from "./ojo";
+import { MUJER_EXPEDIENTE } from "./mujer";
+import { ICTERICIA_EXPEDIENTE } from "./ictericia";
+import { FRACTURAS_EXPEDIENTE } from "./fracturas";
+import { ALCOHOL_EXPEDIENTE } from "./alcohol";
+import { COLORRECTAL_EXPEDIENTE } from "./colorrectal";
+import { ARTRITIS_EXPEDIENTE } from "./artritis";
+import { ANTICONCEPCION_EXPEDIENTE } from "./anticoncepcion";
 import { DELIRIUM_EXPEDIENTE } from "./delirium";
 import { LRA_EXPEDIENTE } from "./lra";
 import { HEPATITIS_EXPEDIENTE } from "./hepatitis";
@@ -46,6 +56,16 @@ export const MANUALES: Record<string, ExpedienteManual> = {
   [PREECLAMPSIA_EXPEDIENTE.campaign]: PREECLAMPSIA_EXPEDIENTE,
   [IRA_EXPEDIENTE.campaign]: IRA_EXPEDIENTE,
   [BILIAR_EXPEDIENTE.campaign]: BILIAR_EXPEDIENTE,
+  [TEC_EXPEDIENTE.campaign]: TEC_EXPEDIENTE,
+  [QUEMADURAS_EXPEDIENTE.campaign]: QUEMADURAS_EXPEDIENTE,
+  [OJO_EXPEDIENTE.campaign]: OJO_EXPEDIENTE,
+  [MUJER_EXPEDIENTE.campaign]: MUJER_EXPEDIENTE,
+  [ICTERICIA_EXPEDIENTE.campaign]: ICTERICIA_EXPEDIENTE,
+  [FRACTURAS_EXPEDIENTE.campaign]: FRACTURAS_EXPEDIENTE,
+  [ALCOHOL_EXPEDIENTE.campaign]: ALCOHOL_EXPEDIENTE,
+  [COLORRECTAL_EXPEDIENTE.campaign]: COLORRECTAL_EXPEDIENTE,
+  [ARTRITIS_EXPEDIENTE.campaign]: ARTRITIS_EXPEDIENTE,
+  [ANTICONCEPCION_EXPEDIENTE.campaign]: ANTICONCEPCION_EXPEDIENTE,
   [DELIRIUM_EXPEDIENTE.campaign]: DELIRIUM_EXPEDIENTE,
   [LRA_EXPEDIENTE.campaign]: LRA_EXPEDIENTE,
   [HEPATITIS_EXPEDIENTE.campaign]: HEPATITIS_EXPEDIENTE,
